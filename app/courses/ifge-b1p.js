@@ -1376,95 +1376,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Film: Unwrapping Mummy Mysteries Goes High-Tech",
-"yt": "RQkOjKrWQts",
+"title": "2.3 Film: A day in the life of an ancient Egyptian doctor",
+"yt": "2rvLEJrQm7g",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Elizabeth Cox · YouTube · 5 min",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The girl was about fifteen years old.",
-"a": false,
-"why": "She was five"
-},
-{
-"t": "tf",
-"q": "The scientists did not unwrap the mummy.",
+"q": "Ancient Egyptian doctors used honey and garlic.",
 "a": true,
-"why": "The X-rays pass through the wrappings"
+"why": "True: part of Peseshet’s supplies"
 },
 {
 "t": "tf",
-"q": "The girl’s skeleton is in good condition.",
-"a": true,
-"why": "They saw no obvious problems"
-},
-{
-"t": "tf",
-"q": "This kind of X-ray is often used on mummies.",
+"q": "Egyptian doctors had a treatment for every illness.",
 "a": false,
-"why": "It was the first time"
+"why": "False: some had no treatment"
+},
+{
+"t": "tf",
+"q": "Doctors in ancient Egypt also used spells.",
+"a": true,
+"why": "True: for a scorpion sting"
+},
+{
+"t": "tf",
+"q": "Some doctors trained as scribes first.",
+"a": true,
+"why": "True: Peseshet did"
 },
 {
 "t": "mc",
-"q": "Where is the mummy on show?",
+"q": "In which city does Peseshet work?",
 "o": [
-"in a hospital",
-"at a university near Chicago",
-"in a museum in Egypt"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does the scientist compare the X-ray beam to?",
-"o": [
-"a laser pointer",
-"a torch",
-"a knife"
+"Memphis",
+"Alexandria",
+"Thebes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did the scientists do first?",
+"q": "How was the temple worker hurt?",
 "o": [
-"They took a piece of bone.",
-"They cleaned the mummy.",
-"They made CAT scans of the body."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why were the scans useful?",
-"o": [
-"They showed which parts to study more closely.",
-"They showed the girl’s face.",
-"They proved her name."
+"He had a broken arm.",
+"He had a bad cough.",
+"He had a snake bite."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What would the team like to learn about the Egyptians?",
+"q": "What does Peseshet do for the boy with the scorpion sting?",
 "o": [
-"what they ate",
-"how they preserved bodies",
-"how they made jewellery"
+"She gives him honey only.",
+"She says a spell and tries to cut out the poison.",
+"She sends him home."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What might happen if the method works well?",
+"q": "What do the old texts advise for the woman with the hard lump?",
 "o": [
-"The girl will go back to Egypt.",
-"The mummy will be opened.",
-"It could be used for other mummies."
+"an operation",
+"a special diet",
+"to do nothing"
 ],
 "a": 2
+},
+{
+"t": "mc",
+"q": "How did Peseshet become a doctor?",
+"o": [
+"She trained as a scribe and studied medical papyri.",
+"Her father taught her.",
+"She travelled to Greece."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was the House of Life?",
+"o": [
+"a hospital for kings",
+"the place where she studied the medical papyri",
+"a temple garden"
+],
+"a": 1
 }
 ]
 },
@@ -2196,92 +2196,93 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Film: Young Violin Maker Keeps Family Tradition Alive",
-"yt": "DzSlN0msnQU",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: How to practice effectively...for just about anything",
+"yt": "f2O6mQkFiiw",
+"ok": 1,
+"src": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min",
+"intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Some of Richard’s tools are more than a hundred years old.",
-"a": true,
-"why": "They came from his great-great-grandfather’s workshop"
-},
-{
-"t": "tf",
-"q": "Richard’s father was a violin maker, too.",
+"q": "Our muscles have their own memory.",
 "a": false,
-"why": "He was a violinist and a music critic"
+"why": "Myth: the changes happen in the brain"
 },
 {
 "t": "tf",
-"q": "It took Richard two weeks to make his first violin.",
+"q": "The number of hours you practise is the only thing that matters.",
 "a": false,
-"why": "About nine months"
+"why": "Myth: quality matters too"
 },
 {
 "t": "tf",
-"q": "Some violins cost as much as a flat.",
+"q": "Starting slowly can help you learn faster.",
 "a": true,
-"why": "Up to 60,000 dollars"
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "You can improve a skill just by imagining it.",
+"a": true,
+"why": "Fact: the basketball study"
 },
 {
 "t": "mc",
-"q": "How did Richard feel about his grandfather’s work as a child?",
+"q": "What is myelin?",
 "o": [
-"bored",
-"fascinated",
-"afraid"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Who helped him with his first violin?",
-"o": [
-"a mentor",
-"his father",
-"nobody"
+"a fatty covering around nerve fibres in the brain",
+"a kind of muscle",
+"a type of exercise"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did he spend two months on?",
+"q": "What does the video compare myelin to?",
 "o": [
-"choosing the wood",
-"finishing the surface",
-"learning to play it"
+"a road map",
+"insulation on electrical cables",
+"a computer screen"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is his first job at the violin company?",
+"q": "Which animals were used in the studies about repetition and myelin?",
 "o": [
-"selling violins",
-"teaching children",
-"repairing violins"
+"dogs",
+"mice",
+"birds"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What must Richard do to become as good as his family, says his boss?",
+"q": "What does effective practice target?",
 "o": [
-"keep doing it every day",
-"buy better tools",
-"move to Europe"
+"things you can already do well",
+"content or weaknesses at the edge of your ability",
+"only the easiest exercises"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "According to the violin teacher, when do students fall in love with the sound?",
+"q": "What is the advice about speed?",
 "o": [
-"when they win a prize",
-"when they can make a beautiful sound",
-"when they play in an orchestra"
+"Start fast and slow down.",
+"Start slowly and gradually go faster.",
+"Speed doesn’t matter."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened in the basketball study?",
+"o": [
+"Only the players who trained physically improved.",
+"Players who only imagined free throws improved almost as much.",
+"Nobody improved."
 ],
 "a": 1
 }
@@ -3029,8 +3030,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: Could we actually live on Mars?",
+"title": "4.3 Film: Could we actually live on Mars?",
 "yt": "DMMPYkRrd4o",
+"ok": 1,
+"src": "TED-Ed · Mari Foroutan · YouTube · 4 min",
 "intro": "TED-Ed · Mari Foroutan · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -4696,95 +4699,95 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Film: Algae May Provide Next Generation of Sun Protection",
-"yt": "u1pVQiMC3q0",
+"title": "6.3 Film: Why do we have to wear sunscreen?",
+"yt": "ZSJITdsTze0",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Kevin P. Boyd · YouTube · 5 min",
+"intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Some sun creams can damage coral.",
-"a": true,
-"why": "The artificial chemicals in them are the problem"
-},
-{
-"t": "tf",
-"q": "Seaweed can protect itself from the sun.",
-"a": true,
-"why": "It makes natural compounds"
-},
-{
-"t": "tf",
-"q": "All seaweed makes exactly the same compounds.",
+"q": "If you don’t get sunburn, you don’t need sunscreen.",
 "a": false,
-"why": "It depends on where it lives"
+"why": "Myth: UVA can still damage skin"
 },
 {
 "t": "tf",
-"q": "The new sun cream is already in every shop.",
+"q": "Car windows block all the sun’s rays.",
 "a": false,
-"why": "They still can’t make enough of it"
+"why": "Myth: they block UVB but not UVA"
+},
+{
+"t": "tf",
+"q": "Snow and water can make the sun’s rays stronger.",
+"a": true,
+"why": "Fact: they reflect them"
+},
+{
+"t": "tf",
+"q": "You should put sunscreen on again every two to three hours.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "What two problems does the report describe?",
+"q": "Which rays cause sunburn?",
 "o": [
-"high prices and bad smells",
-"skin cancer and damage to coral",
-"dirty beaches and plastic"
+"UVA",
+"UVB",
+"both equally"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which products could contain the seaweed compounds?",
+"q": "How do physical blockers like zinc oxide work?",
 "o": [
-"only sun cream",
-"toothpaste",
-"hand cream and shampoo"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How do the scientists’ tests work?",
-"o": [
-"Some algae grow in safe light, others in UV light.",
-"They test the cream on fish.",
-"They ask swimmers."
+"They reflect the rays like a barrier.",
+"They make skin darker.",
+"They cool the skin."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happens under UV light?",
+"q": "What does SPF measure?",
 "o": [
-"The algae die.",
-"The algae make more of the protective compounds.",
-"The algae change shape."
+"how well sunscreen protects against UVB",
+"how long it lasts in the bottle",
+"how waterproof it is"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the video show about the truck driver?",
+"o": [
+"His left side looked older because of sun through the window.",
+"He never used sunscreen.",
+"He worked only at night."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When should you avoid the sun, if you can?",
+"o": [
+"between 6 a.m. and 9 a.m.",
+"between 10 a.m. and 4 p.m.",
+"after 6 p.m."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What else is seaweed already used for?",
+"q": "Why do sprays need several coats?",
 "o": [
-"clothes",
-"building",
-"food"
+"They smell bad.",
+"Like spray paint, one coat doesn’t cover everything.",
+"They are cheaper."
 ],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is the next challenge?",
-"o": [
-"to make enough to sell",
-"to find seaweed",
-"to change its colour"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -5532,93 +5535,93 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: While We Sleep, Our Brains Are Hard at Work",
-"yt": "_DDgWwVFmq4",
+"title": "7.3 Film: What would happen if you didn’t sleep?",
+"yt": "dqONk48l5vY",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Claudia Aguirre · YouTube · 4 min",
+"intro": "TED-Ed · Claudia Aguirre · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The brain stops working when we sleep.",
-"a": false,
-"why": "It may be just as busy as in the day"
-},
-{
-"t": "tf",
-"q": "The brain removes waste at night.",
+"q": "A student once stayed awake for 11 days.",
 "a": true,
-"why": "It clears what collects in the day"
+"why": "True: 264 hours in 1965"
 },
 {
 "t": "tf",
-"q": "The scientists studied people first.",
+"q": "Teenagers need less sleep than adults.",
 "a": false,
-"why": "They studied mice"
+"why": "False: about 10 hours, adults 7 to 8"
 },
 {
 "t": "tf",
-"q": "Brain cells get smaller during sleep.",
+"q": "The brain cleans itself mainly while we sleep.",
 "a": true,
-"why": "This helps the waste to leave"
+"why": "True: the glymphatic system"
+},
+{
+"t": "tf",
+"q": "Two thirds of US teenagers are regularly sleep-deprived.",
+"a": true,
+"why": "True: an estimated 66%"
 },
 {
 "t": "mc",
-"q": "How did the researchers see what was happening?",
+"q": "How old was Randy Gardner in 1965?",
 "o": [
-"They asked the sleepers.",
-"They listened to the heart.",
-"They used a coloured dye."
+"15",
+"17",
+"21"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What is the brain’s main job when we are awake?",
+"q": "What happened to Randy by the second day?",
 "o": [
-"to process information about the world around us",
-"to clean itself",
-"to rest"
+"His eyes stopped focusing.",
+"He fell asleep.",
+"He felt stronger."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What can the waste include?",
+"q": "How did he feel by the third day?",
 "o": [
-"water and salt",
-"poisons linked to brain diseases",
-"old memories"
+"calm and relaxed",
+"moody and uncoordinated",
+"very hungry"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why is it good that brain cells shrink?",
+"q": "How much sleep do adults need, according to the video?",
 "o": [
-"They use less oxygen.",
-"We dream more.",
-"Waste can leave more effectively."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why was this cleaning system not studied earlier?",
-"o": [
-"Nobody was interested.",
-"Scientists needed new imaging technology.",
-"Mice don’t sleep."
+"5 to 6 hours",
+"7 to 8 hours",
+"10 to 11 hours"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the next step?",
+"q": "Which chemicals build up and help us feel sleepy?",
 "o": [
-"to look for the same process in people",
-"to build a sleep machine",
-"to sell a medicine"
+"adenosine and melatonin",
+"sugar and salt",
+"vitamin C and iron"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the glymphatic system do?",
+"o": [
+"It clears waste from the brain.",
+"It controls our dreams.",
+"It wakes us up."
 ],
 "a": 0
 }
@@ -6359,8 +6362,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What would happen if you didn’t drink water?",
+"title": "8.3 Film: What would happen if you didn’t drink water?",
 "yt": "9iMGFqMmUFs",
+"ok": 1,
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
 "intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7179,8 +7184,10 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: The history of chocolate",
+"title": "9.3 Film: The history of chocolate",
 "yt": "ibjUpk9Iagk",
+"ok": 1,
+"src": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min",
 "intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -9652,8 +9659,10 @@ IFX.course({
 {
 "id": "12.3w",
 "type": "video",
-"title": "12.3 Video: Why you procrastinate even when it feels bad",
+"title": "12.3 Film: Why you procrastinate even when it feels bad",
 "yt": "FWTNMzK9vG4",
+"ok": 1,
+"src": "TED-Ed · YouTube · 6 min",
 "intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

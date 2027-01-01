@@ -541,8 +541,10 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: The benefits of a bilingual brain",
+"title": "1.3 Film: The benefits of a bilingual brain",
 "yt": "MMmOLN5zBLY",
+"ok": 1,
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
 "intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3011,95 +3013,95 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Film: The Benefits of Walking",
-"yt": "eVhLNdM6D_g",
+"title": "4.3 Film: The benefits of daydreaming",
+"yt": "oiAQlDBJ88U",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Elizabeth Cox · YouTube · 4 min",
+"intro": "TED-Ed · Elizabeth Cox · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The project started during the pandemic.",
-"a": true,
-"why": "Amy was looking for a change of scenery"
-},
-{
-"t": "tf",
-"q": "She had already known her town well.",
+"q": "We spend less than a tenth of our waking hours daydreaming.",
 "a": false,
-"why": "She was surprised by how much she discovered"
+"why": "Myth: between a third and a half"
 },
 {
 "t": "tf",
-"q": "Her doctor told her to be active.",
+"q": "For years, scientists linked the brain activity of daydreaming with rest.",
 "a": true,
-"why": "Walking was one of the things that could help her bones"
+"why": "Fact: the name “default mode” suggests nothing is going on"
 },
 {
 "t": "tf",
-"q": "She came home from the walks feeling tired and low.",
+"q": "A wandering mind always goes to pleasant places.",
 "a": false,
-"why": "She always came back in a better mood"
+"why": "Myth: it can brood over negative events"
+},
+{
+"t": "tf",
+"q": "Creative thinking needs the daydreaming network and the logical network to work together.",
+"a": true,
+"why": "Fact: imaging studies suggest this is crucial"
 },
 {
 "t": "mc",
-"q": "What did Amy get from the town hall?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"a dog licence",
-"a large map with all the streets",
-"permission to walk"
+"Daydreaming is a habit teenagers grow out of.",
+"Daydreaming uses a brain network that, with logical thinking, helps us plan, create and understand others.",
+"The brain is completely at rest when we daydream."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What struck her most about the town?",
+"q": "How much of our waking time do we spend daydreaming?",
 "o": [
-"how close nature is to the houses",
-"how noisy it is",
-"how many shops there are"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does her neighbour Patty do every day?",
-"o": [
-"She walks six dogs.",
-"She waters the flowers.",
-"She picks up rubbish."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What has somebody put out for passers-by?",
-"o": [
-"water for dogs and a first aid kit",
-"free coffee",
-"old books"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does she say about students and natural light?",
-"o": [
-"It makes them tired.",
-"It is good for learning and mental health.",
-"It is bad for their eyes."
+"about a tenth",
+"between a third and a half",
+"almost all of it"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did they go out even in the rain?",
+"q": "What are the brain areas that are active during a task called?",
 "o": [
-"The dog insisted.",
-"She had lost a bet.",
-"It was never a question: they were going to discover the town together."
+"the executive network",
+"the default mode network",
+"the memory network"
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are the areas that become active when the mind wanders called?",
+"o": [
+"the executive network",
+"the default mode network",
+"the rest network"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to the evidence, what can daydreaming help people do?",
+"o": [
+"sleep less",
+"envision ways to reach their goals and navigate relationships",
+"remember phone numbers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do imaging studies suggest is crucial for creative thinking?",
+"o": [
+"no daydreaming at all",
+"the two networks working in sync",
+"only the executive network"
+],
+"a": 1
 }
 ]
 },
@@ -3835,8 +3837,10 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: How miscommunication happens (and how to avoid it)",
+"title": "5.3 Film: How miscommunication happens (and how to avoid it)",
 "yt": "gCfzeONu3Mo",
+"ok": 1,
+"src": "TED-Ed · Katherine Hampsten · YouTube · 5 min",
 "intro": "TED-Ed · Katherine Hampsten · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -4657,92 +4661,93 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Film: More Americans Turning 100 than Ever Before",
-"yt": "yk2LiMTQE6I",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.3 Film: Why do our bodies age?",
+"yt": "GASaqPv0t0g",
+"ok": 1,
+"src": "TED-Ed · Monica Menesini · YouTube · 5 min",
+"intro": "TED-Ed · Monica Menesini · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "One of them plays a whole concert from memory.",
+"q": "The oldest person on record lived to more than 120.",
 "a": true,
-"why": "Every week at a community centre"
+"why": "Fact: 122 years"
 },
 {
 "t": "tf",
-"q": "All of them say that marriage was the secret.",
+"q": "Scientists fully understand how ageing works.",
 "a": false,
-"why": "One of them chose to stay single"
+"why": "Myth: the exact mechanisms are still poorly understood"
 },
 {
 "t": "tf",
-"q": "Attitude matters, according to a war veteran.",
+"q": "The protective ends of our chromosomes get longer as cells divide.",
+"a": false,
+"why": "Myth: they get shorter"
+},
+{
+"t": "tf",
+"q": "Stem cells become fewer and less effective as we age.",
 "a": true,
-"why": "You can’t go around complaining"
-},
-{
-"t": "tf",
-"q": "Scientists have found no link with family.",
-"a": false,
-"why": "Brothers, sisters and children of very old people tend to live long, too"
+"why": "Fact: they lose their power to renew the body"
 },
 {
 "t": "mc",
-"q": "What does the pianist say about music?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"It pays the bills.",
-"Without it, she wouldn’t want to live.",
-"She started too late."
+"Ageing is caused by one faulty gene.",
+"Ageing results from many kinds of damage and decline in our cells, which science is only beginning to understand.",
+"The right diet can stop ageing completely."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is “the highlight” of the second woman’s life?",
+"q": "When did the oldest known person die?",
 "o": [
-"making somebody happy",
-"a letter from the president",
-"travelling"
+"1977",
+"1997",
+"2017"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "At about what age is the human body’s capacity set?",
+"o": [
+"70",
+"90",
+"120"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Besides processes inside the body, what drives ageing?",
+"o": [
+"the environment, such as sunlight and toxins",
+"only our genes",
+"the weather"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did she never marry, according to her joke?",
+"q": "How many physiological traits do scientists see as central to ageing?",
 "o": [
-"She never had time.",
-"Nobody asked her.",
-"Single, she could make all the men happy, not one miserable."
+"three",
+"six",
+"nine"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What values did the man learn growing up in Texas?",
+"q": "Which parts of the cell produce energy?",
 "o": [
-"church, school and work",
-"music and dance",
-"money and success"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What false idea did he and his fellow soldiers disprove?",
-"o": [
-"that old people can’t work",
-"that wars are necessary",
-"that Black soldiers were not as good as others"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is happening to this age group in the USA?",
-"o": [
-"It is shrinking.",
-"It is growing fast.",
-"It is moving south."
+"telomeres",
+"mitochondria",
+"stem cells"
 ],
 "a": 1
 }
@@ -5477,8 +5482,10 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: The ethical dilemma of self-driving cars",
+"title": "7.3 Film: The ethical dilemma of self-driving cars",
 "yt": "ixIoDYVfKA0",
+"ok": 1,
+"src": "TED-Ed · Patrick Lin · YouTube · 4 min",
 "intro": "TED-Ed · Patrick Lin · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7957,98 +7964,93 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Film: Exhibit at National Portrait Gallery Expands Definition of ‘Celebrity’",
-"yt": "E-ByzJU5x-0",
-"cl": [
-[
-0,
-92
-]
-],
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: Who decides what art means?",
+"yt": "HoXyw909Qu0",
+"ok": 1,
+"src": "TED-Ed · Hayley Levitt · YouTube · 4 min",
+"intro": "TED-Ed · Hayley Levitt · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The museum shows only a small part of its collection here.",
-"a": true,
-"why": "53 of more than 21,000 portraits"
-},
-{
-"t": "tf",
-"q": "Every face in the exhibition is easy to recognise.",
+"q": "Experts have agreed for decades on what gives art its meaning.",
 "a": false,
-"why": "Some people are known for their work, not their faces"
+"why": "Myth: there is no consensus"
 },
 {
 "t": "tf",
-"q": "The curator thinks that fame is changing quickly.",
+"q": "Some critics argued that the artist’s intention does not matter.",
 "a": true,
-"why": "Because of social media"
+"why": "Fact: the “Intentional Fallacy”"
 },
 {
 "t": "tf",
-"q": "The visitors are told exactly what to think.",
+"q": "Other thinkers argued that only the artist’s meaning counts.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "The video gives a final answer to the question.",
 "a": false,
-"why": "The museum hopes that they will think critically"
+"why": "Myth: there will probably never be one"
 },
 {
 "t": "mc",
-"q": "What question does the exhibition raise, besides who is a celebrity?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"how much a portrait costs",
-"how celebrities are made",
-"why people paint"
+"The meaning of art is whatever the artist says it is.",
+"Thinkers disagree about how far an artist’s intention decides what art means.",
+"Art has no meaning, so interpreting it is a waste of time."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does the curator want “celebrity” to be understood?",
+"q": "What is the painting in the example really a copy of?",
 "o": [
-"as film stars only",
-"as people in magazines",
-"as people from many different fields"
+"a famous war painting",
+"the artist’s first-grade art project",
+"a photograph of the night sky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the silver dots, according to the artist?",
+"o": [
+"stars",
+"pollution",
+"fairies"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does she say about today?",
+"q": "Why did Wimsatt and Beardsley compare art to a pudding?",
 "o": [
-"Almost anyone can become a celebrity.",
-"Nobody is famous for long.",
-"Painting is dead."
+"The cook’s intentions don’t change whether we enjoy it.",
+"Art should be sweet and simple.",
+"Both are made to be sold."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did the actor and the painter spend many hours together?",
+"q": "Why would the poem in the sand lose its meaning, for Knapp and Michaels?",
 "o": [
-"They were making a film.",
-"The actor wanted to learn to paint.",
-"They were old friends."
+"The tide would wash it away.",
+"Nobody intended it: it was made by the waves.",
+"It was written in a foreign language."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which people with “less recognisable faces” are mentioned?",
+"q": "What does the middle position compare art to?",
 "o": [
-"two sports stars",
-"a king and a queen",
-"the founders of a technology company and an architect"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What might a visitor do in front of a less familiar portrait?",
-"o": [
-"ask why this person is here",
-"leave the museum",
-"take a selfie"
+"a conversation",
+"a game",
+"a dessert"
 ],
 "a": 0
 }

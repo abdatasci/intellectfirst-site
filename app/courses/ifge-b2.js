@@ -1392,95 +1392,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Film: Spot the Fake News",
-"yt": "KLC2Vx6nsyM",
+"title": "2.3 Film: How do you know what’s true?",
+"yt": "xg5y6Ao7VE4",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min",
+"intro": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Younger pupils often think that everything online has been checked.",
+"q": "The Rashomon effect is named after a 1950 Japanese film.",
 "a": true,
-"why": "So they believe it and share it"
+"why": "Fact: Akira Kurosawa’s Rashomon"
 },
 {
 "t": "tf",
-"q": "Older pupils usually trust all news.",
+"q": "Scientists using the same data always reach the same results.",
 "a": false,
-"why": "They are often cynical and think that it is all biased"
+"why": "Myth: they often publish different results"
 },
 {
 "t": "tf",
-"q": "The teacher sees a difference between a cynic and a sceptic.",
+"q": "Remembering an event can change the memory.",
 "a": true,
-"why": "A sceptic asks questions"
+"why": "Fact: we add new information each time"
 },
 {
 "t": "tf",
-"q": "One pupil wants the government to ban fake news.",
+"q": "The video says there is always one objective truth.",
 "a": false,
-"why": "They would rather have it taught at school"
+"why": "Myth: it suggests we accept some ambiguity"
 },
 {
 "t": "mc",
-"q": "What is missing, according to the teacher?",
+"q": "Who wrote the short story “In a Grove”?",
 "o": [
-"faster computers",
-"critical thinking",
-"longer lessons"
+"Akira Kurosawa",
+"Ryūnosuke Akutagawa",
+"one of the witnesses"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which question does a healthy sceptic ask?",
+"q": "What did Kurosawa do in 1950?",
 "o": [
-"“Why should I read this?”",
-"“How many people liked it?”",
-"“Who is the source, and what might they want?”"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What should you check, as well as the headline?",
-"o": [
-"who published the story",
-"how long it is",
-"the colour of the page"
+"He combined two of Akutagawa’s stories into one film.",
+"He wrote a book about memory.",
+"He solved a real crime."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why are well-informed students important, according to the film?",
+"q": "When does the Rashomon effect usually happen?",
 "o": [
-"They get better jobs.",
-"Democracy depends on them.",
-"They read more books."
+"when everybody agrees",
+"when there is no evidence and pressure to find an answer",
+"when there are cameras everywhere"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does one student feel after the course?",
+"q": "How did the two anthropologists describe the people of Tepoztlán, Mexico?",
 "o": [
-"worried",
-"bored",
-"calmer, because they won’t be tricked so easily"
+"Both said they were happy.",
+"One said happy and content, the other paranoid and unhappy.",
+"Both said they were paranoid."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does the teacher want the students to take away from the class?",
+"q": "What happened after the 2015 summit between US and Arab leaders?",
 "o": [
-"the importance of taking part as citizens",
-"a certificate",
-"a list of good websites"
+"The news reports were very different.",
+"Every report was positive.",
+"Nobody reported it."
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What does egocentric bias do?",
+"o": [
+"It makes us forget everything.",
+"It makes us trust strangers.",
+"It makes us remember our own actions in a better light."
+],
+"a": 2
 }
 ]
 },
@@ -4689,94 +4689,95 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Film: Frida Kahlo Exhibit Opens at Brooklyn Museum",
-"yt": "oGV6YYK80Z0",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.3 Film: Frida Kahlo: The woman behind the legend",
+"yt": "B9XYtPqWLB4",
+"ok": 1,
+"src": "TED-Ed · Iseult Gillespie · YouTube · 4 min",
+"intro": "TED-Ed · Iseult Gillespie · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "As a girl, Frida broke the rules.",
+"q": "Frida Kahlo began painting after a serious accident.",
 "a": true,
-"why": "She ran off to the market dressed as a boy"
+"why": "Fact: in 1925"
 },
 {
 "t": "tf",
-"q": "She started painting because her parents were painters.",
-"a": false,
-"why": "She started after a serious accident kept her in bed"
-},
-{
-"t": "tf",
-"q": "She often painted herself.",
+"q": "She was married to another famous painter.",
 "a": true,
-"why": "She was the centre of her own artistic experiments"
+"why": "Fact: Diego Rivera"
 },
 {
 "t": "tf",
-"q": "The speaker thinks she was fragile.",
+"q": "She painted only landscapes.",
 "a": false,
-"why": "She was one of the strongest people the speaker has known of"
+"why": "Myth: many self-portraits"
+},
+{
+"t": "tf",
+"q": "She lived to be over 80.",
+"a": false,
+"why": "Myth: she died at 47"
 },
 {
 "t": "mc",
-"q": "What can visitors see besides pictures?",
+"q": "What happened in 1925?",
 "o": [
-"her clothes and personal belongings",
-"her letters to a king",
-"a film about Mexico"
+"Her bus crashed into a streetcar.",
+"She left Mexico for Paris.",
+"She had her first exhibition."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which illness did she have as a child?",
+"q": "How was she able to paint while she was recovering?",
 "o": [
-"malaria",
-"polio",
-"measles"
+"Her father painted for her.",
+"A special easel was attached to her bed.",
+"She painted with her feet."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did she make a point of showing in her self-portraits?",
+"q": "What does The Broken Column show?",
 "o": [
-"her hands",
-"her garden",
-"her thick dark eyebrows"
+"a famous building in Mexico City",
+"her physical and mental state",
+"her husband at work"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Why did she come to New York in 1931?",
+"q": "Which movement celebrated indigenous Mexican culture?",
 "o": [
-"Her husband was asked to paint there.",
-"She was looking for a doctor.",
-"She had won a prize."
+"Mexicanidad",
+"Surrealism",
+"Impressionism"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What contrast did she see in New York?",
+"q": "Why did she use dreamlike images, according to the video?",
 "o": [
-"old and new art",
-"rich dinners and queues for bread",
-"snow and sun"
+"to show the unconscious mind",
+"to show her own body and experiences",
+"to copy European artists"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did her bright Mexican dresses do?",
+"q": "What happened to her popularity after her death?",
 "o": [
-"They kept her warm.",
-"They were cheap.",
-"They made a political point and hid her injuries."
+"It disappeared.",
+"It grew enormously.",
+"It stayed only in Mexico."
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -8841,105 +8842,95 @@ IFX.course({
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Film: Conversations, one on one, hope to bring about meaningful discussion",
-"yt": "ySrJyN_7SQQ",
+"title": "11.3 Film: How can you change someone’s mind?",
+"yt": "58jHhNzUHm4",
 "ok": 1,
-"cl": [
-[
-0,
-15
-],
-[
-53,
-326
-]
-],
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Hugo Mercier · YouTube · 5 min",
+"intro": "TED-Ed · Hugo Mercier · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "One speaker is more conservative and the other more liberal.",
-"a": true,
-"why": "That is how the pairs are chosen"
-},
-{
-"t": "tf",
-"q": "They spend most of the time attacking each other’s ideas.",
+"q": "Good facts always change people’s minds.",
 "a": false,
-"why": "They listen and look for things that they can agree on"
+"why": "Myth: arguments can backfire"
 },
 {
 "t": "tf",
-"q": "One speaker’s family came to America from abroad.",
+"q": "People often accept a correct answer once it is explained.",
 "a": true,
-"why": "From China, and then from Venezuela"
+"why": "Fact: the dinner party puzzle"
 },
 {
 "t": "tf",
-"q": "The aim is to change the other person’s mind.",
+"q": "Who an argument comes from can matter.",
+"a": true,
+"why": "Fact: trusted sources"
+},
+{
+"t": "tf",
+"q": "Talking to people who disagree is a waste of time.",
 "a": false,
-"why": "The aim is to understand"
+"why": "Myth: it can strengthen your arguments"
 },
 {
 "t": "mc",
-"q": "Why did one speaker join the group?",
+"q": "What is the correct answer to the dinner party puzzle?",
 "o": [
-"for work",
-"it was hard to meet and talk to people in the pandemic",
-"to become a politician"
+"There is not enough information.",
+"Yes",
+"No"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did that speaker like about it?",
+"q": "What do most people do when the puzzle is explained?",
 "o": [
-"meeting new people and getting new ideas",
-"winning arguments",
-"the free meals"
+"They refuse to listen.",
+"They change their minds.",
+"They get angry."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened in the 2005 study when people read a correction?",
+"o": [
+"Everyone accepted it.",
+"Many became even more sure of their original view.",
+"Nobody read it."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why was Gödel’s 1931 proof accepted?",
+"o": [
+"It started from ideas the field already agreed on.",
+"He was very famous.",
+"It was very short."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What do both speakers say is the important thing?",
+"q": "Which three things make arguments more convincing?",
 "o": [
-"speaking clearly",
-"listening",
-"knowing the facts"
+"volume, speed and length",
+"the audience’s beliefs, trusted sources and values",
+"money, power and fame"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does one speaker say we all have some trouble with?",
+"q": "What is the video’s final advice?",
 "o": [
-"telling the truth",
-"remembering names",
-"really listening to other people"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does one speaker say about people who believe in very little government?",
-"o": [
-"They are always right.",
-"Others often misunderstand them.",
-"They never vote."
+"Never discuss difficult topics.",
+"Talk with people to find out what they believe and value.",
+"Use as many facts as possible."
 ],
 "a": 1
-},
-{
-"t": "mc",
-"q": "What do the speakers hope for at the end?",
-"o": [
-"more conversations like this one",
-"one party for everyone",
-"fewer elections"
-],
-"a": 0
 }
 ]
 },

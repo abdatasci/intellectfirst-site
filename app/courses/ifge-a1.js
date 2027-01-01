@@ -542,8 +542,10 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: How some friendships last — and others don’t",
+"title": "1.3 Film: How some friendships last — and others don’t",
 "yt": "kOVdiDUlNsg",
+"ok": 1,
+"src": "TED-Ed · Iseult Gillespie · YouTube · 5 min",
 "intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -4683,101 +4685,95 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Film: Teaching Children the Power of Music",
-"yt": "KEODZjPzD10",
+"title": "6.3 Film: How playing an instrument benefits your brain",
+"yt": "R0JKCYZ8hng",
 "ok": 1,
-"cl": [
-[
-0,
-128
-]
-],
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Anita Collins · YouTube · 5 min",
+"intro": "TED-Ed · Anita Collins · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The children write songs with a real musician.",
+"q": "Playing music is like a full-body workout for the brain.",
 "a": true,
-"why": "With Paul Reisler"
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The group works in only one school.",
+"q": "Listening to music doesn’t use the brain.",
 "a": false,
-"why": "In schools across the USA"
+"why": "False: many parts of the brain work"
 },
 {
 "t": "tf",
-"q": "The children sing in a concert.",
+"q": "Playing music uses both sides of the brain.",
 "a": true,
-"why": "They gave a concert in Washington"
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The group is new. It started last year.",
+"q": "Musicians usually have a bad memory.",
 "a": false,
-"why": "It started in 1999"
+"why": "False: musicians often have a better memory"
 },
 {
 "t": "mc",
-"q": "What is the group’s name?",
+"q": "What goes off in musicians’ brains, the video says?",
 "o": [
-"Kid Pan Alley",
-"Kid Music Box",
-"Orr School"
+"fireworks",
+"lights in a car",
+"an alarm"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is Paul’s job?",
+"q": "How do scientists see the brain at work?",
 "o": [
-"He is a doctor.",
-"He writes songs.",
-"He is a bus driver."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How many students did Paul work with?",
-"o": [
-"35",
-"350",
-"more than 35,000"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How many songs are there?",
-"o": [
-"22",
-"more than 2,200",
-"22,000"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Where is the school in the film?",
-"o": [
-"in Washington",
-"in London",
-"in New York"
+"with scanners",
+"with a camera on the head",
+"with a test on paper"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Paul want?",
+"q": "Which three parts of the brain work most when we play?",
 "o": [
-"quiet children",
-"more tests",
-"creative children"
+"seeing, hearing and moving",
+"eating, sleeping and running",
+"smelling, tasting and touching"
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the left side of the brain do, the video says?",
+"o": [
+"language and maths",
+"creative ideas",
+"nothing"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is the corpus callosum?",
+"o": [
+"a bridge between the two sides of the brain",
+"an instrument",
+"a type of music"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can musicians do quickly?",
+"o": [
+"make and find memories",
+"run",
+"sleep"
+],
+"a": 0
 }
 ]
 },
@@ -4785,7 +4781,7 @@ IFX.course({
 "id": "6.3g",
 "type": "grammar",
 "title": "6.3 Grammar: can / can’t",
-"rule": "<p><b>positive:</b> I can play the piano., She can sing very well. — <i>can + verb (no to, no s)</i></p><p><b>negative:</b> Nick can’t read music., I can’t swim. — <i>can’t (cannot) + verb</i></p><p><b>questions:</b> Can you play an instrument? Yes, I can. / No, I can’t., What can you play? — <i>Can + you + verb…?</i></p>",
+"rule": "<p><b>positive:</b> I can play the piano., She can sing very well. — <i>can + verb (no to, no s)</i></p><p><b>negative:</b> Neil can’t read music., I can’t swim. — <i>can’t (cannot) + verb</i></p><p><b>questions:</b> Can you play an instrument? Yes, I can. / No, I can’t., What can you play? — <i>Can + you + verb…?</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -6339,99 +6335,93 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Film: The Joys of Cycling",
-"yt": "qB9YTFD2Q0Q",
+"title": "8.3 Film: Newton’s 3 Laws, with a bicycle",
+"yt": "JGO_zDWmkvk",
 "ok": 1,
-"cl": [
-[
-8,
-127
-]
-],
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Joshua Manley · YouTube · 4 min",
+"intro": "TED-Ed · Joshua Manley · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Her bike was old, and she repaired it.",
+"q": "It is harder to start pedalling than to keep going.",
 "a": true,
-"why": "It was rusty"
+"why": "True"
 },
 {
 "t": "tf",
-"q": "She always rides alone.",
-"a": false,
-"why": "Her friends came, and then many more people"
-},
-{
-"t": "tf",
-"q": "She sells bikes now.",
+"q": "Isaac Newton described the laws of motion in the 17th century.",
 "a": true,
-"why": "She has a bike shop"
+"why": "True"
 },
 {
 "t": "tf",
-"q": "She doesn’t think cycling is fun.",
+"q": "A heavier bicycle needs less force.",
 "a": false,
-"why": "“it’s just fun”"
+"why": "False: it needs more force"
+},
+{
+"t": "tf",
+"q": "The wheels push the ground forward.",
+"a": false,
+"why": "False: they push the ground backwards"
 },
 {
 "t": "mc",
-"q": "What work did she do before?",
+"q": "What does a stopped bicycle do, the first law says?",
 "o": [
-"She did lots of small jobs.",
-"She was a teacher.",
-"She was a nurse."
+"It stays stopped.",
+"It starts to move.",
+"It goes backwards."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many people were behind her one Tuesday night?",
+"q": "Where does the force come from?",
 "o": [
-"10",
-"100",
-"1,000"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What didn’t many people have?",
-"o": [
-"a bike",
-"a car",
-"a friend"
+"your legs pushing on the pedals",
+"the wind",
+"the bell"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many bikes did she buy first?",
+"q": "What happens when you push harder?",
 "o": [
-"one",
-"three",
-"a hundred"
+"You go faster more quickly.",
+"You stop.",
+"Nothing."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What did she want in the same place two years ago?",
+"q": "Why is a 10,000-pound bicycle hard to pedal?",
 "o": [
-"a café",
-"a car wash",
-"a school"
+"It is very heavy.",
+"It is very small.",
+"It has got no wheels."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What does she forget when she is on her bike?",
+"q": "Which example shows the third law?",
 "o": [
-"She forgets that she is exercising.",
-"her phone",
-"her friends"
+"a bouncy ball",
+"a cup of tea",
+"a book"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why doesn’t the Earth move when you ride?",
+"o": [
+"It is really, really big.",
+"It is very fast.",
+"It is cold."
 ],
 "a": 0
 }
@@ -7167,95 +7157,95 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Film: When it Comes to Drinking Water, Are Cats and Dogs Different?",
-"yt": "cni2h7AAPNg",
+"title": "9.3 Film: The history of the world according to cats",
+"yt": "Jsj-hDW9bS8",
 "ok": 1,
-"src": "VOA Learning English · YouTube",
-"intro": "VOA Learning English · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min",
+"intro": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Cats and dogs drink in different ways.",
+"q": "The story of cats and people started more than 10,000 years ago.",
 "a": true,
-"why": "Each animal has its own way"
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Dogs drink slowly.",
+"q": "Farmers didn’t like cats near their grain.",
 "a": false,
-"why": "Their tongues move very fast"
+"why": "False: cats gave free pest control"
 },
 {
 "t": "tf",
-"q": "A cat’s tongue only touches the top of the water.",
+"q": "In ancient Egypt, some cats were mummified.",
 "a": true,
-"why": "It doesn’t go into the water"
+"why": "True: with their owners"
 },
 {
 "t": "tf",
-"q": "Cats and dogs drink like people.",
+"q": "Modern cats are very different from ancient cats.",
 "a": false,
-"why": "They can’t, because their mouths are different"
+"why": "False: they are very similar"
 },
 {
 "t": "mc",
-"q": "What is on the floor when a dog drinks?",
+"q": "Why were cats useful on ships?",
 "o": [
-"food",
-"water",
-"milk"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Where do the scientists work?",
-"o": [
-"at a university",
-"at a zoo",
-"at a pet shop"
+"Animals like rats ate the ropes, and cats caught them.",
+"They kept people warm.",
+"They found fish."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The mouths of cats and dogs are …",
+"q": "Why did wildcats come to the first farms?",
 "o": [
-"almost the same",
-"very different",
-"very big"
+"There were mice near the grain.",
+"Farmers gave them milk.",
+"It was warm there."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which animal can drink like people?",
+"q": "How were ancient wildcats different?",
 "o": [
-"a cat",
-"a dog",
-"an elephant"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does a dog do with its tongue?",
-"o": [
-"It bends it back.",
-"It doesn’t use it.",
-"It keeps it dry."
+"They were stronger and less social.",
+"They were very small.",
+"They were white."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "A cat drinks …",
+"q": "Why did Egyptians love cats?",
 "o": [
-"fast and loudly",
-"slowly and quietly",
-"only at night"
+"Cats killed dangerous snakes.",
+"Cats were good swimmers.",
+"Cats could sing."
 ],
-"a": 1
+"a": 0
+},
+{
+"t": "mc",
+"q": "Who took Egyptian cats to the Baltic Sea?",
+"o": [
+"Vikings",
+"Romans",
+"farmers"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are cats today, the video says?",
+"o": [
+"more or less wild animals",
+"like dogs",
+"very different animals"
+],
+"a": 0
 }
 ]
 },
@@ -7288,7 +7278,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "Did you watch the film? – Yes, I ___.",
+"q": "Did you watch the video? – Yes, I ___.",
 "a": [
 "did"
 ]
@@ -7992,8 +7982,10 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Why do we have to wear sunscreen?",
+"title": "10.3 Film: Why do we have to wear sunscreen?",
 "yt": "ZSJITdsTze0",
+"ok": 1,
+"src": "TED-Ed · Kevin P. Boyd · YouTube · 5 min",
 "intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

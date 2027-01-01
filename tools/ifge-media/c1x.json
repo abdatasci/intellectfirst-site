@@ -1,75 +1,74 @@
 {
  "1.1w": {
-  "title": "Why Are We Drawn to New Year’s Resolutions?",
-  "yt": "46v1b_iLhzc",
-  "src": "Voice of America",
+  "title": "Why you procrastinate even when it feels bad",
+  "yt": "FWTNMzK9vG4",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Promising to change is an ancient habit, and it works best with small, concrete goals.",
-    "New Year’s resolutions are a modern invention that shops and gyms benefit from.",
-    "People fail because they start their new habits on the wrong day of the year."
+    "Procrastination is an emotional reaction to a task that feels threatening.",
+    "Procrastination is a time-management problem that discipline can fix.",
+    "Procrastination is a sign that the task is not really important to you."
    ],
    [
-    "What did the Babylonians promise to do?",
-    "pay their debts and return farm equipment",
-    "promise their gods that they would stop all wars",
-    "work longer hours for the king"
+    "The amygdala’s job is to …",
+    "spot threats and process emotions",
+    "store old memories",
+    "control our movements"
    ],
    [
-    "Why does Janus fit the first month of the year?",
-    "He looks back and forward at the same time.",
-    "He was the god of the harvest.",
-    "He punished people who broke promises."
+    "It releases hormones such as …",
+    "adrenaline",
+    "insulin",
+    "melatonin"
    ],
    [
-    "What do Brazilians do at midnight?",
-    "jump over seven waves, making a wish each time",
-    "give each other red envelopes with a letter inside",
-    "write down everything they regret"
+    "The prefrontal cortex is responsible for …",
+    "long-term thinking, controlling emotions",
+    "breathing and heartbeat",
+    "sight and hearing"
    ],
    [
-    "According to psychologists, which goal is easiest to keep?",
-    "reading 20 pages a day",
-    "reading more",
-    "becoming a better person"
+    "The body’s stress response is called …",
+    "fight, flight or freeze",
+    "rest and digest",
+    "sink or swim"
    ],
    [
-    "Why may a huge, life-changing goal be a bad idea?",
-    "Slow progress at the start makes people give up.",
-    "Friends and family will not support it.",
-    "It leaves no time for other duties."
+    "Once students actually started studying, they said it was …",
+    "not so bad",
+    "even worse than they feared",
+    "a waste of time"
    ],
    [
-    "When are resolutions most successful?",
-    "when they answer a real need and fit other changes in your life",
-    "when they follow a family tradition",
-    "when you announce them to as many people as possible"
+    "People are more prone to it if they have …",
+    "low self-esteem",
+    "too much free time",
+    "very high marks"
    ]
   ],
   "tf": [
    [
-    "People were making promises for the new year thousands of years ago.",
-    true,
-    "the ancient Babylonians already did it"
-   ],
-   [
-    "In every culture, the new year is a time for promises about self-improvement.",
+    "Every time you put a task off, you are procrastinating.",
     false,
-    "in Brazil, for example, people make wishes, not promises"
+    "Choosing what can wait is good time management"
    ],
    [
-    "A long list of resolutions is easily forgotten.",
+    "Procrastination is your brain trying to protect you.",
     true,
-    "too many goals at once can feel overwhelming"
+    "It treats the task as a threat"
    ],
    [
-    "The film says that a resolution only works if you begin on 1 January.",
+    "People who procrastinate are usually lazy.",
     false,
-    "every morning can be a chance to start again"
+    "Many of them care too much"
+   ],
+   [
+    "The best cure is to be much stricter with yourself.",
+    false,
+    "Self-criticism makes it worse"
    ]
-  ],
-  "ok": 0
+  ]
  },
  "1.1l": {
   "title": "A time to work and a time to play",
@@ -123,76 +122,75 @@
   ]
  },
  "1.2w": {
-  "title": "Zimbabwe’s “Friendship Bench”",
-  "yt": "rZP8s1CIVMY",
-  "src": "Voice of America",
+  "title": "How to stay calm under pressure",
+  "yt": "CqgmozFr_GM",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "With a little training, local grandmothers can give real help to people with depression.",
-    "Zimbabwe is solving its mental health problem by training more psychiatrists.",
-    "Sitting outdoors is as good for depression as any medicine."
+    "Choking is mostly a problem of focus: pressure pulls attention to worries or to technique.",
+    "Choking is caused by a lack of practice and preparation.",
+    "Choking is a matter of personality and cannot really be changed."
    ],
    [
-    "Why doesn’t the country simply train more specialists?",
-    "It would take about fifteen years.",
-    "Nobody wants to do the job.",
-    "The clinics have no space for them."
+    "Both groups of theories say choking comes down to …",
+    "focus",
+    "talent",
+    "luck"
    ],
    [
-    "What were visitors to the benches offered?",
-    "six one-to-one sessions",
-    "a weekly group meeting",
-    "free medicine for six months"
+    "Distraction theories: the mind is busy with …",
+    "worries, doubts and fears",
+    "plans for the next event",
+    "a different task"
    ],
    [
-    "What was the result after six months?",
-    "14 per cent still had symptoms, against 50 per cent in the control group.",
-    "About 50 per cent still had symptoms, whether they had used the bench or not.",
-    "Both groups had improved by the same amount."
+    "Working memory is described as the brain’s …",
+    "temporary “scratch pad”",
+    "permanent store",
+    "alarm system"
    ],
    [
-    "What is a “control group” in a study like this?",
-    "people who don’t get the new treatment, for comparison",
-    "the scientists who check the results before they are published",
-    "patients who leave before the end"
+    "In the maths study, stressed students did worse on …",
+    "the complex problems",
+    "all of the problems",
+    "the simple problems"
    ],
    [
-    "What happened because of the success?",
-    "The benches spread to 60 clinics in three cities.",
-    "The grandmothers became full-time nurses.",
-    "The government closed the older clinics."
+    "Explicit monitoring: pressure makes people …",
+    "overanalyse the task",
+    "forget the rules",
+    "work too quickly"
    ],
    [
-    "Why might the idea interest richer countries too?",
-    "They could learn from a simple, cheap treatment.",
-    "They have even fewer doctors.",
-    "They already have benches in every clinic."
+    "Golfers who focused on their stroke mechanics became …",
+    "less accurate",
+    "more relaxed",
+    "faster but less careful"
    ]
   ],
   "tf": [
    [
-    "Zimbabwe has very few psychiatrists for the size of its population.",
-    true,
-    "there are twelve for about 14 million people"
-   ],
-   [
-    "The grandmothers are retired doctors.",
+    "Choking under pressure happens mainly to beginners.",
     false,
-    "they are lay health workers who have had some training"
+    "Automatic, well-practised skills are most at risk"
    ],
    [
-    "Patients learn that they can do something about their own problems.",
+    "Under pressure, hard thinking tasks suffer more than easy ones.",
     true,
-    "this is the idea of problem-solving therapy"
+    "Stress uses up working memory"
    ],
    [
-    "The project only improved people’s mental health.",
+    "Thinking carefully about your technique helps you perform.",
     false,
-    "it also helped with illnesses such as diabetes and high blood pressure"
+    "It interrupts skills that should be automatic"
+   ],
+   [
+    "You can train yourself to perform well under pressure.",
+    true,
+    "Practise under stress"
    ]
-  ],
-  "ok": 0
+  ]
  },
  "1.2l": {
   "title": "A vaccine against stress",
@@ -368,73 +366,73 @@
   ]
  },
  "2.1w": {
-  "title": "Spot the Fake News",
-  "yt": "KLC2Vx6nsyM",
-  "src": "Voice of America",
+  "title": "Why people fall for misinformation",
+  "yt": "hz6GULbowAk",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Pupils can be taught to question information without believing nothing at all.",
-    "Governments should ban false stories before young people see them.",
-    "Teenagers believe everything that they read on the internet."
+    "The tongue map shows how honest research can be distorted by retelling, simple pictures and our love of a neat story.",
+    "The tongue map shows how careless scientists can mislead the public for a century.",
+    "The tongue map shows that textbooks cannot be trusted and should be replaced by original research."
    ],
    [
-    "What skill is missing, according to the expert?",
-    "knowing what to do with all the information",
-    "typing quickly",
-    "being able to remember facts for much longer"
+    "Hänig published his paper in the year …",
+    "1901",
+    "1801",
+    "1974"
    ],
    [
-    "What is the difference between a sceptic and a cynic here?",
-    "A sceptic asks questions; a cynic believes that everything is biased.",
-    "A sceptic believes everything; a cynic asks questions.",
-    "There is no difference."
+    "According to the map, sweetness is detected at …",
+    "the tip of the tongue",
+    "the sides of the tongue",
+    "the back of the tongue"
    ],
    [
-    "What does the pupil say she learnt to look at?",
-    "headlines and who the publisher is",
-    "the number of likes and comments",
-    "the quality of the photos"
+    "For the bitter taste, Hänig used …",
+    "quinine sulfate",
+    "lemon juice",
+    "strong coffee"
    ],
    [
-    "What does the teacher mean by “bombarded with information”?",
-    "They receive far more than they can easily deal with.",
-    "They are forced to read the news at school.",
-    "They only see news about wars."
+    "He was careful to note that every taste …",
+    "can be sensed all over the tongue",
+    "needs a different part of the brain",
+    "changes as we grow older"
    ],
    [
-    "Why does the teacher connect this skill with democracy?",
-    "Democracy needs well-informed people.",
-    "Schools are paid by the government.",
-    "Voting is a school subject."
+    "Misinformation, unlike disinformation, is …",
+    "unintentional: the result of mistakes",
+    "deliberate: the result of a plan",
+    "official: the result of bad laws"
    ],
    [
-    "How will one pupil feel in future?",
-    "calmer, because false stories won’t work so easily",
-    "worried, because there is so much fake news",
-    "proud, because a career in journalism is waiting"
+    "Few people could read the original because …",
+    "it was written in German",
+    "only one copy was printed",
+    "it was kept secret for years"
    ]
   ],
   "tf": [
    [
-    "Younger pupils tend to think that online information has been checked.",
-    true,
-    "so they believe it and share it"
-   ],
-   [
-    "By the time they are in high school, pupils trust all sources more.",
+    "Each part of the tongue detects a different taste.",
     false,
-    "they are often more cynical"
+    "Every taste can be sensed across the whole tongue"
    ],
    [
-    "The teacher wants the government to ban fake news.",
+    "The scientist behind the “tongue map” got his results wrong.",
     false,
-    "she thinks that pupils need to be taught about it"
+    "His data were sound; later versions distorted them"
    ],
    [
-    "The teacher can now use ready materials that took her weeks or months to make before.",
+    "False facts always start with somebody who wants to deceive.",
+    false,
+    "Many grow from honest mistakes"
+   ],
+   [
+    "A clear, simple story is easier to believe than a complicated truth.",
     true,
-    "they are interactive and up to date"
+    "We like neat stories, and science is often messy"
    ]
   ]
  },
@@ -612,76 +610,75 @@
   ]
  },
  "2.3w": {
-  "title": "What Is Disinformation and Why Is It Important?",
-  "yt": "RKDVH4Ig8ZM",
-  "src": "Voice of America",
+  "title": "How to choose your news",
+  "yt": "q-Y-z6HmRgI",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "False stories, spread on purpose or not, make journalists’ work harder and damage trust.",
-    "Journalists are today the main source of false stories, and readers have stopped trusting them.",
-    "Social media has found a way to stop false stories."
+    "We are freer than ever to choose our news, so we must take responsibility for checking and selecting it.",
+    "There is now so much news that the best solution is to follow one trusted source.",
+    "Traditional newspapers and television were more reliable than the internet is today."
    ],
    [
-    "What does “covertly” mean in the definition?",
-    "secretly",
-    "quickly",
-    "legally"
+    "A few decades ago, TV news came from only three or four …",
+    "networks",
+    "newspapers",
+    "presenters"
    ],
    [
-    "What is the key difference between the two words?",
-    "intention",
-    "length",
-    "language"
+    "Public trust broke down after a series of …",
+    "scandals",
+    "strikes",
+    "elections"
    ],
    [
-    "What has disinformation done to the public?",
-    "made them trust reporters less",
-    "made them read more newspapers",
-    "made them stop using phones"
+    "With social media and blogs, every citizen became a potential …",
+    "reporter",
+    "censor",
+    "advertiser"
    ],
    [
-    "What was the false content about the pandemic meant to do?",
-    "make people doubt vaccines",
-    "sell expensive medicines",
-    "make people laugh"
+    "One of the best ways to get the truth is to find the original …",
+    "material and judge for yourself",
+    "headline and share it",
+    "journalist and write to them"
    ],
    [
-    "What do experts advise you to do first?",
-    "think before you share",
-    "delete your accounts",
-    "write to the journalist"
+    "The more chaotic the story, the less you should …",
+    "follow it in real time",
+    "discuss it with friends",
+    "trust the first photographs"
    ],
    [
-    "What does “credible” mean in the film?",
-    "that can be believed",
-    "that costs money",
-    "that many people like"
+    "When you cannot get the direct story, read coverage in …",
+    "several different outlets",
+    "one outlet that you like",
+    "the comments under the article"
    ]
   ],
   "tf": [
    [
-    "Disinformation is spread on purpose.",
+    "A few decades ago, people had far fewer news sources to choose from.",
     true,
-    "the intention is what makes it different from misinformation"
+    "A few papers and three or four TV networks"
    ],
    [
-    "Misinformation is harmless because nobody means to cause harm.",
+    "In a breaking story, following every update keeps you best informed.",
     false,
-    "it spreads quickly and tends to stay around longer"
+    "Check a few times a day and let the details emerge"
    ],
    [
-    "Journalists have had to learn new skills.",
+    "Words such as “likely” and “probably” show that a report is being careful or guessing.",
     true,
-    "disinformation has changed how newsrooms work"
+    "They help you separate fact from opinion"
    ],
    [
-    "According to the study in the film, the truth travels faster than false news.",
+    "Social media helps the truth to spread but not rumours.",
     false,
-    "false news spreads about six times faster"
+    "Rumours spread before they can be verified"
    ]
-  ],
-  "ok": 0
+  ]
  },
  "2.3l": {
   "title": "From the fax machine to today",
@@ -1094,83 +1091,73 @@
   ]
  },
  "4.1w": {
-  "title": "Artrepreneur",
-  "yt": "yYOZSIUL83U",
-  "src": "Voice of America",
+  "title": "What is imposter syndrome and how can you combat it?",
+  "yt": "ZQUxL4Jm1Lo",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "A jeweller who has worked for himself for fifty years shows that artists can also be good at business.",
-    "An artist explains why he gave up a successful business after fifty years in order to concentrate on art.",
-    "A businessman collects old jewellery from around the world."
+    "Feeling like a fraud is extremely common, has little to do with real ability, and is best fought by talking about it openly.",
+    "Imposter syndrome is a rare condition that affects mostly women and needs professional treatment.",
+    "People who feel like impostors are usually right to doubt their abilities."
    ],
    [
-    "Who first recognised his talent?",
-    "his mother",
-    "a customer",
-    "a school friend"
+    "Maya Angelou had written …",
+    "eleven books",
+    "three books",
+    "more than forty books"
    ],
    [
-    "Why did jewellery interest him as a teenager?",
-    "He saw a connection between jewellery, money and girls.",
-    "His family had owned a jewellery shop for many years.",
-    "He wanted to leave school early."
+    "Einstein called himself an “involuntary …",
+    "swindler”",
+    "genius",
+    "celebrity"
    ],
    [
-    "What does the speaker mean by a “tinkerer”?",
-    "someone who creates new things out of bits and pieces",
-    "someone who sells things door to door",
-    "someone who starts many projects and never finishes one"
+    "The psychologist first noticed the problem in her …",
+    "undergraduate patients",
+    "young children",
+    "male colleagues"
    ],
    [
-    "What does one customer say about the brooches?",
-    "They start conversations.",
-    "They are too heavy to wear.",
-    "They remind her of her mother."
+    "Some students believed their place at the university was …",
+    "an admissions error",
+    "a reward for hard work",
+    "a secret that others knew"
    ],
    [
-    "What does he say about the building that he bought?",
-    "He lives in the middle of his work all the time.",
-    "He’d like to sell it and move to the country.",
-    "It was already a jewellery shop."
+    "Highly skilled people tend to think that others are …",
+    "just as skilled",
+    "less honest",
+    "more anxious"
    ],
    [
-    "What belief in our culture does he want to change?",
-    "that you can’t make a living as an artist",
-    "that art should always be free for everyone",
-    "that old things are valuable"
+    "When everyone doubts privately but nobody says so, it is called …",
+    "pluralistic ignorance",
+    "social loafing",
+    "confirmation bias"
    ]
   ],
   "tf": [
    [
-    "He believes that artists are entrepreneurs by nature.",
-    true,
-    "that is where the word “artrepreneur” comes from"
-   ],
-   [
-    "He started making jewellery at university.",
+    "Only people with modest achievements feel like frauds.",
     false,
-    "he discovered it in high school, thanks to a student teacher"
+    "A famous writer and a famous physicist felt it too"
    ],
    [
-    "He uses found objects that other people see as worthless.",
-    true,
-    "he puts them together with things that he makes himself"
-   ],
-   [
-    "He sells his work online and has no place of his own.",
+    "Imposter syndrome is a recognised mental illness.",
     false,
-    "he bought an old bar in New Orleans and turned it into his workshop and gallery"
-   ]
-  ],
-  "cl": [
-   [
-    0,
-    262
+    "It is not a disease or an abnormality"
    ],
    [
-    371,
-    457
+    "It was first studied among female students and staff at a university.",
+    true,
+    "By two psychologists, Clance and Imes"
+   ],
+   [
+    "Positive feedback usually makes the feeling disappear.",
+    false,
+    "It often fails to ease it"
    ]
   ]
  },
@@ -1226,73 +1213,73 @@
   ]
  },
  "4.2w": {
-  "title": "Teletherapist",
-  "yt": "eqi_6aka8NQ",
-  "src": "Voice of America",
+  "title": "How to manage your time more effectively (according to machines)",
+  "yt": "iDbdXTMnOmE",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Working online lets a psychologist reach many people, but it has brought new problems for her and her clients.",
-    "A psychologist explains why therapy by video never works, and why she has gone back to her old office.",
-    "A psychologist describes how the pandemic doubled her income."
+    "Computer scheduling teaches two lessons: do not over-prioritise, and group your interruptions.",
+    "Computers manage time perfectly, so people should plan their days with software.",
+    "Modern life has too many interruptions, so we should give up email."
    ],
    [
-    "Which clients feel comfortable with video?",
-    "young people who already work from home",
-    "people who have never used a computer",
-    "those who live with large families"
+    "The spacecraft landed on Mars in the summer of …",
+    "1997",
+    "1969",
+    "2012"
    ],
    [
-    "Why has she cut her working hours?",
-    "Her daughter’s daycare is closed.",
-    "She is studying for an exam.",
-    "She has moved to another city."
+    "The bug was in the part of the system called the …",
+    "scheduler",
+    "camera",
+    "battery"
    ],
    [
-    "What has she seen in her clients lately?",
-    "more anxiety",
-    "more energy",
-    "fewer problems at work"
+    "With an inbox twice as full, sorting by importance means …",
+    "four times the work",
+    "twice the work",
+    "half the work"
    ],
    [
-    "What is needed above all for a good online session?",
-    "a strong Wi-Fi signal",
-    "a new computer",
-    "a large screen"
+    "The Linux programmers replaced full ranking with a few priority …",
+    "“buckets”",
+    "alarms",
+    "calendars"
    ],
    [
-    "What is missing when you don’t meet face to face?",
-    "a kind of “special sauce”",
-    "clear rules",
-    "the chance to take notes"
+    "You might be better off answering emails in chronological order or …",
+    "at random",
+    "by length",
+    "by sender"
    ],
    [
-    "What is hard for clients who live with other people?",
-    "finding a private place to talk",
-    "paying for the sessions",
-    "remembering the time"
+    "Moving from one task to another is called a …",
+    "context switch",
+    "system crash",
+    "priority bucket"
    ]
   ],
   "tf": [
    [
-    "She had worked mainly face to face before March 2020.",
-    true,
-    "she opened her practice in 2012"
-   ],
-   [
-    "“Teletherapy” only means video calls.",
+    "The spacecraft stopped sending pictures because it had nothing to do.",
     false,
-    "also phone, email and text, although video is the most common"
+    "It was fully occupied, but not with its most important work"
    ],
    [
-    "Research shows that it is just as effective as meeting in person.",
+    "Time spent deciding what to do first is time not spent doing it.",
     true,
-    "if the therapist uses the same methods"
+    "This is the film’s first insight"
    ],
    [
-    "Her practice has grown because of the change.",
+    "Always doing the most important task first is the most efficient system.",
     false,
-    "it has become much smaller"
+    "Constant re-ranking can take longer than the work"
+   ],
+   [
+    "Checking messages the moment they arrive makes you more productive.",
+    false,
+    "Every switch has a cost; group them instead"
    ]
   ]
  },
@@ -1592,73 +1579,73 @@
   ]
  },
  "5.2w": {
-  "title": "Human Library Project Works to Eliminate Prejudice",
-  "yt": "Z3QjCz4ZOVw",
-  "src": "Voice of America",
+  "title": "4 things all great listeners know",
+  "yt": "i3ku5nx4tMU",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "By “borrowing” a person instead of a book, people learn to look past their prejudices.",
-    "A college library has replaced its books with computers.",
-    "Students write books about the people in their town and lend them to the college library."
+    "Good listening is active: remove distractions, do not interrupt, ask and summarise, and accept silence, even when you disagree.",
+    "Good listening means staying silent and agreeing with the speaker.",
+    "Listening is a natural talent that cannot really be learned."
    ],
    [
-    "What is the goal of the event?",
-    "to break down barriers between people",
-    "to get students to read more",
-    "to collect money for the library"
+    "Features of good listening include attentiveness, conveying understanding and …",
+    "a positive intention towards the speaker",
+    "a good memory for names",
+    "a quick reply"
    ],
    [
-    "What does the man from Afghanistan ask people not to do?",
-    "judge others by a name or an accent",
-    "ask strangers personal questions",
-    "travel by plane"
+    "Before the conversation starts, remove any …",
+    "distractions",
+    "questions",
+    "notes"
    ],
    [
-    "“Life is 10% what happens to us and 90% how we deal with it.” What does this mean?",
-    "Our reaction matters more than events.",
-    "Most of life is bad luck.",
-    "We should plan nearly everything."
+    "The most obvious rule is: try not to …",
+    "interrupt",
+    "nod",
+    "take notes"
    ],
    [
-    "What helped one woman to escape violence at home?",
-    "a college education",
-    "a new name",
-    "a friend in the police"
+    "Ask open-ended questions that benefit …",
+    "the speaker, not just your curiosity",
+    "the next speaker",
+    "your own advice"
    ],
    [
-    "What did the artist ask people in 113 countries for?",
-    "one word in answer to another word",
-    "a family photo",
-    "directions to the next town"
+    "To show understanding, you can …",
+    "summarise what you heard",
+    "change the subject politely",
+    "tell a similar story of your own"
    ],
    [
-    "What did the word “war” mean to people in refugee camps?",
-    "tears, hunger and fear",
-    "freedom and peace",
-    "a distant memory"
+    "A common way to miss what is said is …",
+    "planning your response",
+    "looking at the speaker",
+    "writing things down"
    ]
   ],
   "tf": [
    [
-    "The “books” are people who tell their own stories.",
-    true,
-    "visitors can talk to somebody they might otherwise avoid"
-   ],
-   [
-    "The man from Afghanistan looks the way people expect.",
+    "Smiling and nodding at regular intervals is enough to be a good listener.",
     false,
-    "his fair skin surprises them, and he has been stopped at airports"
+    "Going through the motions does not work"
    ],
    [
-    "One of the human books lived in a shelter for homeless people.",
+    "A phone on the table can make a conversation feel less close, even if nobody touches it.",
     true,
-    "he learnt to value people more than possessions"
+    "One study found exactly this"
    ],
    [
-    "The project exists only in Virginia.",
+    "Asking someone to repeat what you missed shows that you were not listening.",
     false,
-    "colleges around the world take part"
+    "It shows that you want to understand"
+   ],
+   [
+    "Trying hard to change someone’s mind makes them defend their view more strongly.",
+    true,
+    "The theory of psychological reactance"
    ]
   ]
  },
@@ -1958,73 +1945,73 @@
   ]
  },
  "6.2w": {
-  "title": "Health Concerns Push Sedentary Office Workers to Their Feet",
-  "yt": "dgGiDPfjasw",
-  "src": "Voice of America",
+  "title": "Why sitting is bad for you",
+  "yt": "wUEl8KrMz14",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Sitting all day is a danger in itself, so we should build movement into the working day.",
-    "An hour in the gym every evening cancels out the damage of a whole day on a chair.",
-    "Standing at work is healthy but makes people less productive."
+    "The body is built for motion, and long periods of sitting harm the spine, the circulation, the brain and long-term health, so move often.",
+    "Sitting is harmless as long as you sit up straight.",
+    "Only people who never exercise are harmed by sitting."
    ],
    [
-    "What does “sedentary” mean?",
-    "sitting most of the time",
-    "unhealthy and tired",
-    "working in an office"
+    "The body has over 360 …",
+    "joints",
+    "muscles",
+    "bones"
    ],
    [
-    "What do the facts about older adults show?",
-    "Every hour spent sitting is linked to a much higher risk of disability.",
-    "They sit much less than young people do, so their risk of disability is lower.",
-    "They should not exercise."
+    "It also has about 700 skeletal …",
+    "muscles",
+    "nerves",
+    "organs"
    ],
    [
-    "What does the expert suggest instead of an email?",
-    "walking to your colleague’s office",
-    "sending a voice message",
-    "waiting until the next meeting"
+    "A curved back and slumped shoulders put uneven pressure on the …",
+    "spine",
+    "knees",
+    "stomach"
    ],
    [
-    "What should we look for first when we enter a building?",
-    "the stairs",
-    "the lift",
-    "a chair"
+    "A hunched position leaves less space for the …",
+    "lungs to expand",
+    "heart to slow down",
+    "muscles to relax"
    ],
    [
-    "What is special about the new building?",
-    "The staircase is in the centre.",
-    "It has no chairs.",
-    "It has a swimming pool."
+    "Compressed nerves and blood vessels cause numbness and …",
+    "swelling in the limbs",
+    "warmth in the hands",
+    "pain in the eyes"
    ],
    [
-    "What is Michelle’s advice?",
-    "Everybody, stand, just for a little while.",
-    "Change your job.",
-    "Ask your boss for a better chair."
+    "Sitting switches off an enzyme that breaks down …",
+    "fats in the blood",
+    "sugar in food",
+    "salt in the body"
    ]
   ],
   "tf": [
    [
-    "Michelle started standing because of pain.",
-    true,
-    "she has an illness that affects her muscles and joints"
-   ],
-   [
-    "Standing gives her more energy for her work.",
-    true,
-    "and she burns more calories"
-   ],
-   [
-    "Only older people are at risk from sitting.",
+    "The human body is designed for long periods of rest.",
     false,
-    "nobody is spared at any age"
+    "It is built to move"
    ],
    [
-    "If you run in the evening, sitting all day does no harm.",
+    "Sitting with a curved back puts uneven pressure on the spine.",
+    true,
+    "Over time it causes wear and tear"
+   ],
+   [
+    "Sitting still helps the brain to concentrate for longer.",
     false,
-    "sitting is its own risk factor"
+    "Less blood and oxygen reach it, so concentration dips"
+   ],
+   [
+    "The effects of sitting last only as long as you sit.",
+    false,
+    "There are long-term links with serious illness"
    ]
   ]
  },
@@ -2080,76 +2067,75 @@
   ]
  },
  "6.3w": {
-  "title": "More Americans Turning 100 than Ever Before",
-  "yt": "yk2LiMTQE6I",
-  "src": "Voice of America",
+  "title": "Why do our bodies age?",
+  "yt": "GASaqPv0t0g",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Three very old people share their joy in life, and a researcher adds that family history plays a part.",
-    "Scientists have found the one food that helps people to live to a hundred, whatever their family history.",
-    "Most people over a hundred live alone and feel unhappy."
+    "Ageing is the result of many kinds of damage and decline in our cells, which science is only beginning to understand.",
+    "Ageing is caused by a single faulty gene that scientists will soon be able to switch off.",
+    "With the right diet and exercise, humans can expect to live to 150."
    ],
    [
-    "What does Marianne say about music?",
-    "Without it, she wouldn’t want to live.",
-    "It was only a job for her.",
-    "She has forgotten most of it."
+    "The oldest known person died in 1997 at the age of …",
+    "122",
+    "102",
+    "112"
    ],
    [
-    "What arrived for Madeline’s hundredth birthday?",
-    "a greeting from the President",
-    "a new piano",
-    "a letter from a scientist"
+    "The human body’s capacity is set at about …",
+    "90 years",
+    "70 years",
+    "120 years"
    ],
    [
-    "What is the “highlight” of Madeline’s life?",
-    "making somebody happy",
-    "travelling",
-    "winning a prize"
+    "Ageing is driven by intrinsic processes and by the …",
+    "environment (sunlight, toxins)",
+    "number of children we have",
+    "country where we are born"
    ],
    [
-    "What does George say about attitude?",
-    "Don’t go around frowning, complaining and criticising.",
-    "Always say exactly what you think of other people.",
-    "Never trust your neighbours."
+    "Scientists have identified, as central to ageing, …",
+    "nine physiological traits",
+    "three bad habits",
+    "twenty dangerous genes"
    ],
    [
-    "What does “longevity” mean?",
-    "long life",
-    "good health",
-    "a long marriage"
+    "Over the years our bodies accumulate genetic …",
+    "damage",
+    "energy",
+    "memory"
    ],
    [
-    "What did George’s unit prove during the war?",
-    "that people were wrong about black soldiers",
-    "that the war could have been avoided",
-    "that age is not important"
+    "The parts of the cell that produce energy are the …",
+    "mitochondria",
+    "chromosomes",
+    "stem cells"
    ]
   ],
   "tf": [
    [
-    "Marianne still plays songs from memory.",
+    "The oldest person on record lived to more than 120.",
     true,
-    "she performs for friends and neighbours once a week"
+    "122 years and 164 days"
    ],
    [
-    "Madeline regrets that she never married.",
+    "Scientists fully understand how ageing works.",
     false,
-    "she jokes that she stayed single to make all the men happy"
+    "The exact mechanisms are poorly understood"
    ],
    [
-    "George believes that his wife helped him to live so long.",
+    "The protective ends of our chromosomes get longer as cells divide.",
+    false,
+    "They shorten every time"
+   ],
+   [
+    "Stem cells become fewer and less effective as we age.",
     true,
-    "they have been married for more than seventy years"
-   ],
-   [
-    "The children of very old people have no advantage.",
-    false,
-    "they often live long and healthy lives, too"
+    "They lose their regenerative potential"
    ]
-  ],
-  "ok": 0
+  ]
  },
  "6.3l": {
   "title": "Twenty years older in six months?",
@@ -2325,76 +2311,75 @@
   ]
  },
  "7.2w": {
-  "title": "Companion Robot Aims to Fight Social Isolation",
-  "yt": "qhvH99-zemA",
-  "src": "Voice of America",
+  "title": "Can machines read your emotions?",
+  "yt": "QFk3e5PcK7s",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "A small talking robot tries to keep older people active and in touch with others.",
-    "A robot that looks like a human will soon replace nurses in homes for older people.",
-    "Older people prefer robots to their families."
+    "Machines are learning to recognise our emotions from data, which could help us greatly or be used to manipulate and watch us.",
+    "Machines will never be able to recognise human emotions, because feelings cannot be measured.",
+    "Emotion recognition is already perfect and is used mainly to treat illness."
    ],
    [
-    "What does the robot say when its owner has been sitting all day?",
-    "Go for a walk.",
-    "Have a rest.",
-    "Call the doctor."
+    "If machines can read our emotional states, they may assist us or …",
+    "manipulate us",
+    "ignore us",
+    "replace us"
    ],
    [
-    "How does it connect with people, apart from talking?",
-    "It imitates head movements.",
-    "It changes its shape.",
-    "It follows them around the house."
+    "The psychologist named anger, disgust, fear, joy, sadness and …",
+    "surprise",
+    "boredom",
+    "pride"
    ],
    [
-    "What does “proactive” mean?",
-    "acting first, without waiting to be asked",
-    "working very fast and without a break",
-    "being kind to everybody"
+    "Neural networks consist of artificial …",
+    "nodes",
+    "wires",
+    "pixels"
    ],
    [
-    "Which global change does its maker talk about?",
-    "The population is getting older.",
-    "People are moving to cities.",
-    "Families are buying more phones."
+    "To train the network, photos are first …",
+    "marked happy or sad (pre-classified)",
+    "printed in black and white",
+    "sent to the people in them"
    ],
    [
-    "What does he say about Europe?",
-    "Too few babies have been born for a long time.",
-    "Most people there already have robots.",
-    "Older people there never feel lonely."
+    "The more training data it is given, the …",
+    "better it identifies new images",
+    "slower it becomes",
+    "more mistakes it makes"
    ],
    [
-    "What does “fend off” isolation mean?",
-    "keep it away",
-    "get used to it",
-    "talk about it"
+    "Besides the face, emotions show in body language and …",
+    "vocal tone",
+    "clothing",
+    "job title"
    ]
   ],
   "tf": [
    [
-    "The robot looks like a person.",
-    false,
-    "it has no face, arms or legs"
-   ],
-   [
-    "It can make the first move in a conversation.",
+    "Numbers are the only language that machines understand.",
     true,
-    "it starts most of the interactions itself"
+    "Emotions must be turned into numbers"
    ],
    [
-    "It learns about the person it lives with.",
-    true,
-    "for example, their needs and their surroundings"
-   ],
-   [
-    "Its makers want it to replace human contact.",
+    "A smile signals joy only in certain cultures.",
     false,
-    "it should connect people with those they love"
+    "Some emotions are universal"
+   ],
+   [
+    "Machines can detect emotion only from the face.",
+    false,
+    "Also voice, heart rate and even writing"
+   ],
+   [
+    "Machines already recognise irony reliably.",
+    false,
+    "They have a long way to go"
    ]
-  ],
-  "ok": 0
+  ]
  },
  "7.2l": {
   "title": "A stepping stone, not the destination",
@@ -2448,73 +2433,73 @@
   ]
  },
  "7.3w": {
-  "title": "Ready for the Road? Experts Ride a Self-Driving Shuttle",
-  "yt": "HJDd3ghtV24",
-  "src": "Voice of America",
+  "title": "The ethical dilemma of self-driving cars",
+  "yt": "ixIoDYVfKA0",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "A small bus can nearly drive itself, but even its supporters agree that it still needs a human on board.",
-    "A self-driving bus had a serious accident on a college campus, so the whole project was stopped for good.",
-    "Self-driving buses are already better than human drivers."
+    "Self-driving cars should make roads safer, but someone must decide in advance how they behave in a crash, and those choices are ethically difficult.",
+    "Self-driving cars are too dangerous and should not be allowed on public roads.",
+    "Programmers have already agreed on a fair rule for every possible accident."
    ],
    [
-    "Where do the shuttles drive?",
-    "on a college campus and public streets",
-    "only on motorways outside the city",
-    "inside an airport"
+    "The car is boxed in when a heavy object falls off …",
+    "the truck in front",
+    "a bridge above",
+    "a cyclist’s bag"
    ],
    [
-    "What self-driving features does one expert’s own car have?",
-    "cruise control that adapts and help with staying in the lane",
-    "a voice that answers questions",
-    "a camera that takes photos of other drivers who break the law"
+    "It can go straight, swerve left into an SUV or swerve right into …",
+    "a motorcycle",
+    "a wall",
+    "a bus"
    ],
    [
-    "What does the sceptic think might be more useful?",
-    "better pavements and bike lanes",
-    "more car parks near the centre",
-    "faster roads"
+    "A human driver’s move would be seen as a reaction, not …",
+    "a deliberate decision",
+    "a legal decision",
+    "a programmed decision"
    ],
    [
-    "Why do the drivers behind the shuttle get annoyed?",
-    "It is very slow.",
-    "It makes a lot of noise.",
-    "It stops to pick them up."
+    "Self-driving cars should cut accidents by removing …",
+    "human error",
+    "traffic lights",
+    "older cars"
    ],
    [
-    "Why did the shuttle suddenly stop?",
-    "A car came over the line at a roundabout.",
-    "The battery was empty.",
-    "The operator fell asleep for a few seconds."
+    "Other benefits include less road congestion and fewer …",
+    "harmful emissions",
+    "parking spaces",
+    "petrol stations"
    ],
    [
-    "What will the shuttle collect in the meantime?",
-    "data",
-    "money from tickets",
-    "signatures"
+    "Hitting the rider with the helmet would penalise …",
+    "the responsible motorist",
+    "the faster driver",
+    "the passenger behind"
    ]
   ],
   "tf": [
    [
-    "The shuttles have no steering wheel.",
+    "Self-driving cars are expected to reduce road accidents.",
     true,
-    "they follow routes that were programmed in advance"
+    "By removing human error"
    ],
    [
-    "One of the experts doubts that fully driverless vehicles will come soon.",
-    true,
-    "five years ago everybody made the same promise"
-   ],
-   [
-    "The shuttle decides on its own when to drive off from a stop sign.",
+    "A driver’s panicked move and a programmed move are judged alike.",
     false,
-    "an operator has to press a button"
+    "One is a reaction, the other a decision"
    ],
    [
-    "The sceptic wants the project to end.",
+    "“Minimise harm” is a simple rule that settles every case.",
     false,
-    "he thinks that it should continue, in order to learn"
+    "It soon leads to murky choices"
+   ],
+   [
+    "Thought experiments are pointless, since real life is different.",
+    false,
+    "They test our intuitions"
    ]
   ]
  },
@@ -2692,73 +2677,73 @@
   ]
  },
  "8.2w": {
-  "title": "US City of Phoenix Copes With Rising Temperatures, Deadly Heat",
-  "yt": "zpuVEmTJmXY",
-  "src": "Voice of America",
+  "title": "How does extreme heat affect your body?",
+  "yt": "fLu080UX25o",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "A very hot city gives quick help to people on the street and plans changes for the long term.",
-    "A city has solved its heat problem by moving thousands of people to cooler towns in the north.",
-    "A city tells its people to stay at home every summer."
+    "Heatwaves are becoming more frequent, the body can only cool itself under the right conditions, and extreme heat disrupts a whole city.",
+    "Heatwaves are uncomfortable but harmless for healthy people in modern cities.",
+    "Air conditioning has solved the problem of heat for everyone."
    ],
    [
-    "What was the hottest day ever measured there?",
-    "50 degrees, in 1990",
-    "43 degrees, last year",
-    "110 degrees, in 2020"
+    "By 2050, the mid-latitudes could see extreme heat on …",
+    "90 to 180 days a year",
+    "10 to 20 days a year",
+    "every day of the year"
    ],
    [
-    "Who suffers most from the heat?",
-    "more than 5,000 people who live on the street",
-    "tourists who stay in hotels without a pool",
-    "people with long journeys to work"
+    "To release heat, blood vessels near the skin …",
+    "widen",
+    "close completely",
+    "turn blue"
    ],
    [
-    "Where can people go to cool down?",
-    "libraries, businesses and the YMCA",
-    "cinemas, hotels and the city hall",
-    "the city hall"
+    "When humidity is high, evaporation …",
+    "slows and finally stops",
+    "becomes faster",
+    "turns into ice"
    ],
    [
-    "What do some roads have now?",
-    "a coating that reflects the heat",
-    "more lanes",
-    "cold water running on both sides"
+    "The limit of human survival is a wet-bulb temperature of about …",
+    "35°C",
+    "25°C",
+    "55°C"
    ],
    [
-    "What is missing in many neighbourhoods?",
-    "enough trees for shade",
-    "roads for all the cars",
-    "shops"
+    "A heatwave is unusually hot weather lasting …",
+    "two or more days",
+    "a whole month",
+    "at least one hour"
    ],
    [
-    "What is the best long-term protection, in the expert’s opinion?",
-    "affordable housing and new shelters",
-    "more workers who hand out water",
-    "cooling towels"
+    "Heat stroke occurs when body temperature goes above …",
+    "40°C",
+    "37°C",
+    "45°C"
    ]
   ],
   "tf": [
    [
-    "Workers hand out water twice a day.",
-    true,
-    "and things that help people to keep cool"
-   ],
-   [
-    "The nights are getting warmer faster than the days.",
-    true,
-    "the expert also says that the summer is getting longer"
-   ],
-   [
-    "It is easy for people without a home to find a cheap flat.",
+    "Sweating cools the body in any kind of weather.",
     false,
-    "rents are rising and there aren’t enough affordable homes"
+    "Not when humidity is high"
    ],
    [
-    "Phoenix is the only city with a heat officer.",
+    "The same temperature can be normal in July and a heatwave in March.",
+    true,
+    "It depends on place and season"
+   ],
+   [
+    "Office workers are the first to feel a city heatwave.",
     false,
-    "Miami, Athens, Freetown and Los Angeles have one, too"
+    "Outdoor workers are"
+   ],
+   [
+    "In extreme heat, aircraft may have to carry less weight.",
+    true,
+    "So passengers lose their seats"
    ]
   ]
  },
@@ -2814,73 +2799,73 @@
   ]
  },
  "8.3w": {
-  "title": "Overfishing Off Senegal Is Threatening Fish Stocks",
-  "yt": "3sh3XaIQsq8",
-  "src": "Voice of America",
+  "title": "What is the tragedy of the commons?",
+  "yt": "CxC161GvMPc",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Too much fishing, above all by large ships, is taking away the living of small fishermen.",
-    "Fishermen in Senegal are catching more than ever before, because they have bought larger ships.",
-    "Senegal has decided to close its fishing industry."
+    "When individuals each take a little extra from a shared resource, everyone loses in the end, but agreements and laws can prevent it.",
+    "Shared resources always collapse, so everything should be privately owned.",
+    "The tragedy of the commons was a problem for villages in the past, not for modern societies."
    ],
    [
-    "What did the first fisherman have after four hours at sea?",
-    "very little",
-    "a full canoe",
-    "a broken net"
+    "The pond starts off with …",
+    "a dozen (12) fish",
+    "four fish",
+    "a hundred fish"
    ],
    [
-    "How has the shortage affected the markets?",
-    "Prices have risen and some fish is hard to find.",
-    "They sell only meat now, because nobody wants fish.",
-    "They open only at weekends."
+    "For every two fish, each night there will be …",
+    "one baby fish",
+    "two baby fish",
+    "ten baby fish"
    ],
    [
-    "How many people work in the fishing industry there?",
-    "more than 600,000",
-    "about 60,000",
-    "more than six million"
+    "If each villager takes one fish, the number left overnight is …",
+    "eight",
+    "four",
+    "twelve"
    ],
    [
-    "What is a “biological rest”?",
-    "a period without fishing",
-    "a holiday for fishermen",
-    "a place where fish sleep"
+    "The idea first appeared in a pamphlet published in …",
+    "1833",
+    "1733",
+    "1968"
    ],
    [
-    "What does “deplete” mean?",
-    "use up almost completely",
-    "count carefully every year",
-    "protect by law"
+    "The ecologist used it for any limited resource that many people …",
+    "share",
+    "own",
+    "destroy"
    ],
    [
-    "How is this an example of a “tragedy of the commons”?",
-    "Everybody uses the sea, and together they destroy it.",
-    "Nobody is interested in the sea.",
-    "One person owns all the fish, and the others have to pay."
+    "Such situations set short-term self-interest against …",
+    "the common good",
+    "the laws of nature",
+    "tradition"
    ]
   ],
   "tf": [
    [
-    "Their grandfathers could see plenty of fish from the beach.",
+    "In the pond example, the best plan is for each villager to take one fish a day.",
     true,
-    "now they have to sail about four miles"
+    "Then the pond refills each night"
    ],
    [
-    "Overfishing has always been a problem there.",
+    "The idea was first described in the twentieth century.",
     false,
-    "only for about the last two decades"
+    "In a pamphlet of 1833"
    ],
    [
-    "Foreign ships take a large amount of fish illegally.",
+    "In a tragedy of the commons, one person gains while everyone shares the cost.",
     true,
-    "more than 260,000 tonnes a year, according to one research group"
+    "That is its key feature"
    ],
    [
-    "The government says that it can do nothing.",
+    "The film concludes that people cannot solve such problems.",
     false,
-    "it stops fishing at certain times so that the fish can grow back"
+    "Agreements and laws can"
    ]
   ]
  },
@@ -2936,73 +2921,73 @@
   ]
  },
  "9.1w": {
-  "title": "Urban Forest Grows in Small US Town",
-  "yt": "0EppKxlA9p0",
-  "src": "Voice of America",
+  "title": "What happens if you cut down all of a city’s trees?",
+  "yt": "zarll9bx6FI",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "A small town invests in trees because they save money, protect homes and bring people together.",
-    "A small town has to cut down most of its trees because a new motorway will be built there.",
-    "A small town plants trees only because they look nice."
+    "From ancient times to today, trees have been essential to the water, air and health of successful cities.",
+    "Trees are a luxury that crowded cities cannot afford.",
+    "Modern technology has made trees unnecessary in cities."
    ],
    [
-    "What is the mayor’s vision?",
-    "the greenest town in Maryland",
-    "the largest business centre in the state",
-    "a town without cars"
+    "As Uruk grew, farmers cut down trees to make space for …",
+    "more crops",
+    "wider roads",
+    "a new palace"
    ],
    [
-    "What does one student want to show the neighbours?",
-    "that someone cares about their community",
-    "how to plant vegetables",
-    "how much money a tree can cost"
+    "In Anuradhapura trees were protected because they were …",
+    "sacred",
+    "rare",
+    "useful for ships"
    ],
    [
-    "How many trees had the town planted since 2008?",
-    "1,100",
-    "500",
-    "a hundred million"
+    "Without trees, Uruk’s soil became …",
+    "too salty for farming",
+    "too wet for building",
+    "too hard to dig"
    ],
    [
-    "What are the trees worth to the town, according to the mayor?",
-    "about three million dollars",
-    "about three thousand dollars",
-    "nothing yet"
+    "Trees act like a natural sponge for …",
+    "storm water",
+    "noise",
+    "insects"
    ],
    [
-    "How did the mayor’s reasons change?",
-    "At first it was about beauty; later she learnt what trees can do.",
-    "At first it was about money; later she only wanted a pretty town.",
-    "She never had a reason."
+    "In the 1870s, buildings in Manhattan absorbed up to nine times more …",
+    "solar radiation",
+    "rainwater",
+    "street noise"
    ],
    [
-    "What does Betty like about the tree at her house?",
-    "It makes her home beautiful.",
-    "It gives her fruit every summer.",
-    "It hides the road."
+    "Green foliage increases attention spans and decreases …",
+    "stress levels",
+    "reading speed",
+    "sleep at night"
    ]
   ],
   "tf": [
    [
-    "Students helped to prepare the land for 500 trees.",
+    "Some ancient cities were more crowded than New York is today.",
     true,
-    "about 150 came from the University of Maryland"
+    "Uruk, in 3000 BC"
    ],
    [
-    "The school stands on a hill.",
+    "Trees matter for the look of a city, not for its health.",
     false,
-    "it is on land that can flood"
+    "They protect water, air and minds"
    ],
    [
-    "Trees can lower the risk of water in people’s basements.",
+    "Hospital patients with a view of trees recover faster.",
     true,
-    "they soak up some of the groundwater"
+    "Faster than those facing a brick wall"
    ],
    [
-    "Most Americans live in the countryside.",
-    false,
-    "about 80 per cent live in urban areas"
+    "Most of the world will live in cities by 2050.",
+    true,
+    "Over 65%, it is estimated"
    ]
   ]
  },
@@ -3180,73 +3165,73 @@
   ]
  },
  "9.3w": {
-  "title": "Girls Building Robots",
-  "yt": "tXQMdGecGoE",
-  "src": "Voice of America",
+  "title": "The missing ingredient in how we learn",
+  "yt": "mA1lnxfqHk8",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "When young people see how robots help others, more of them, including girls, want to learn computer science.",
-    "Girls are naturally better at building robots than boys, but most schools don’t want to admit it.",
-    "Schools have too many robots and too few teachers."
+    "Several school models keep learning through play alive, and evidence suggests it works, though it demands a lot from teachers.",
+    "Play is a pleasant break that has no place in serious education.",
+    "Traditional lessons at desks have always been the main way children learn."
    ],
    [
-    "When did the subject become interesting to her?",
-    "when she saw how it could help real people",
-    "when she won a prize",
-    "when she met a hacker who was famous"
+    "Fröbel’s school was banned by Prussia in …",
+    "1851",
+    "1751",
+    "1951"
    ],
    [
-    "What stereotype does the film mention?",
-    "hackers in a dark room",
-    "artists without money",
-    "teachers who never use computers"
+    "The strict model separated learning time from …",
+    "play time",
+    "reading time",
+    "exam time"
    ],
    [
-    "What is the open day for?",
-    "to let visitors see where the research happens",
-    "to sell robots to schools",
-    "to test students who want to join the team"
+    "Fröbel’s toys taught volume, density and …",
+    "geometry",
+    "history",
+    "grammar"
    ],
    [
-    "What do the children do afterwards, according to the organiser?",
-    "They go home more motivated to learn.",
-    "They ask for their money back.",
-    "They stop playing with toys."
+    "Montessori classrooms have mixed ages and low …",
+    "teacher to student ratios",
+    "school fees",
+    "test scores"
    ],
    [
-    "Which schools does she visit all year?",
-    "those that don’t have enough equipment",
-    "the most expensive ones in the city",
-    "only schools for girls"
+    "Reggio Emilia schools especially let students …",
+    "direct their own learning",
+    "write their own exams",
+    "teach the younger children"
    ],
    [
-    "What does “if you light a spark, it’ll go on forever” mean?",
-    "A little interest can grow into a lifelong passion.",
-    "Robots can be dangerous if children use them alone.",
-    "Lessons should never end."
+    "Sceptics fear children will avoid subjects and …",
+    "fall behind",
+    "get bored with play",
+    "refuse to go home"
    ]
   ],
   "tf": [
    [
-    "The researcher started computer science almost by accident.",
-    true,
-    "she wanted to avoid a maths class"
-   ],
-   [
-    "She had always planned to be a scientist.",
+    "Kindergarten was welcomed by every government that saw it.",
     false,
-    "she was studying fine arts"
+    "Prussia banned it in 1851"
    ],
    [
-    "The green robot helps children with autism at home.",
-    true,
-    "with maths exercises and with recognising emotions"
-   ],
-   [
-    "There are more women in computer science now than thirty years ago.",
+    "Separating play from learning is a very old idea.",
     false,
-    "the film says that there are fewer"
+    "A relatively new one"
+   ],
+   [
+    "Montessori classrooms mix children of different ages.",
+    true,
+    "So they learn from each other"
+   ],
+   [
+    "Learning through play is only for young children.",
+    false,
+    "Universities use it too"
    ]
   ]
  },
@@ -3302,73 +3287,73 @@
   ]
  },
  "10.1w": {
-  "title": "A Creative, Helpful Life",
-  "yt": "vWxET42t-_M",
-  "src": "Voice of America",
+  "title": "How to increase your happiness",
+  "yt": "m4Ics03xzUQ",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "An artist uses his work to help people and to build understanding between cultures.",
-    "An artist explains how he became rich by selling tents to restaurants in different countries.",
-    "An artist has given up because the world can’t be changed."
+    "Gratefulness leads to happiness, and anyone can practise it, moment by moment, by stopping, looking and acting.",
+    "Happy people are grateful because they have been lucky in life.",
+    "Happiness depends on reaching important goals and owning valuable things."
    ],
    [
-    "What did he study in Jordan?",
-    "how people set up their tents to suit the wind",
-    "how to cook for very large groups of guests",
-    "how to paint the desert"
+    "Many people think happiness makes us …",
+    "grateful",
+    "generous",
+    "lazy"
    ],
    [
-    "What did he see on his return to Boston?",
-    "a homeless person sleeping under a vent",
-    "an exhibition of tents in a museum",
-    "a restaurant with Iraqi food"
+    "Gratefulness arises when something is valuable and …",
+    "really given",
+    "hard to get",
+    "expensive"
    ],
    [
-    "What did his mother say about New York during the war?",
-    "There were no Iraqi restaurants.",
-    "There were too many soldiers.",
-    "The food was too expensive."
+    "Every moment is described as …",
+    "a gift",
+    "a test",
+    "a memory"
    ],
    [
-    "What did he start with her recipes?",
-    "a cooking project that became a food truck",
-    "a cookbook for children",
-    "a shop that sold spices from Iraq"
+    "We cannot be grateful for violence, war or …",
+    "the loss of a friend",
+    "ordinary days",
+    "hard work"
    ],
    [
-    "What is unusual about the people who work there?",
-    "Refugees are the chefs, and American veterans help them.",
-    "They are all members of one large family from Iraq.",
-    "They work without pay or customers."
+    "The three steps of the method are …",
+    "stop, look, go",
+    "plan, work, rest",
+    "ask, listen, answer"
    ],
    [
-    "What does he say about cynicism?",
-    "It hasn’t washed away his belief that something can be done.",
-    "It makes artists more honest about what they can’t change.",
-    "It is only for older people."
+    "To stop more often, we need to build …",
+    "stop signs into our lives",
+    "more free days into our calendar",
+    "new goals into our plans"
    ]
   ],
   "tf": [
    [
-    "His shelters use warm air from buildings.",
-    true,
-    "the air that leaves through a vent also keeps the shelter up"
-   ],
-   [
-    "He makes every shelter exactly the same.",
+    "People who have everything they need are always happy.",
     false,
-    "each one answers the needs and wishes of one person"
+    "Many want more and stay unhappy"
    ],
    [
-    "Anyone can read his instructions for building a shelter.",
+    "Gratefulness needs something valuable that is truly given.",
     true,
-    "so homeless people can build one themselves"
+    "Both must come together"
    ],
    [
-    "His grandparents came from Germany.",
+    "We should be grateful for everything, even war.",
     false,
-    "they were Jews who left Iraq in 1946"
+    "For the opportunity in each moment"
+   ],
+   [
+    "The method has three simple steps.",
+    true,
+    "Stop, look, go"
    ]
   ]
  },
@@ -3424,73 +3409,73 @@
   ]
  },
  "10.2w": {
-  "title": "Slam Poetry Gives Voice to Young Senegalese",
-  "yt": "P9NMElqQoh8",
-  "src": "Voice of America",
+  "title": "The art of the metaphor",
+  "yt": "A0edKgL9EgM",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Slam poetry lets young people in Senegal say what they think and feel about their society.",
-    "Slam poetry is a competition that young people in Senegal enter in order to become famous.",
-    "Slam poetry has replaced music in the streets of Dakar."
+    "Metaphors use images and the senses to let us feel and know things directly, which is why they are at the heart of poetry.",
+    "Metaphors are decorations that make simple ideas harder to understand.",
+    "Good writers avoid metaphors because they say things that are not true."
    ],
    [
-    "Why does she like slam?",
-    "It is simpler and fits many situations.",
-    "It pays well.",
-    "It needs expensive equipment."
+    "A metaphor talks about one thing by …",
+    "describing something else",
+    "repeating it many times",
+    "giving its exact definition"
    ],
    [
-    "What did she really want to share?",
-    "her writing and her feelings",
-    "her music",
-    "her family’s history"
+    "Before abstract ideas, we know the world through …",
+    "our senses",
+    "our dictionaries",
+    "our teachers"
    ],
    [
-    "What is slam for, according to one expert?",
-    "to wake up a sense of community",
-    "to choose the best poet",
-    "to sell recordings"
+    "A metaphor isn’t true or untrue: it is …",
+    "art, not science",
+    "science, not art",
+    "a lie, not a fact"
    ],
    [
-    "Why is it becoming more visible?",
-    "It is easy to get a message across with it.",
-    "Schools have made it a subject for all pupils.",
-    "The songs are played in shops."
+    "A bad metaphor leaves you …",
+    "confused",
+    "amused",
+    "persuaded"
    ],
    [
-    "How is the music in slam described?",
-    "calm",
-    "loud",
-    "fast"
+    "A simile is a metaphor that admits it is making a …",
+    "comparison",
+    "mistake",
+    "joke"
    ],
    [
-    "What does “paint a picture about their life” mean here?",
-    "describe it vividly in words",
-    "draw it on a wall",
-    "make a film about it"
+    "Similes tend to make you think; metaphors let you …",
+    "feel things directly",
+    "remember facts",
+    "see the grammar"
    ]
   ],
   "tf": [
    [
-    "The young poet criticises problems in her society.",
+    "A metaphor talks about one thing by describing another.",
     true,
-    "she calls them evils"
+    "That is the definition"
    ],
    [
-    "She chose slam because it is more popular than rap.",
+    "Metaphors are true or false, like scientific statements.",
     false,
-    "rap is more popular; she says that she didn’t have the flow for it"
+    "They are art, not science"
    ],
    [
-    "Slam has helped people with little power to speak out.",
+    "A simile openly admits that it is making a comparison.",
     true,
-    "the film mentions minorities and the oppressed"
+    "With “like” or “as”"
    ],
    [
-    "There are already many slam poets in Senegal.",
+    "Metaphors live only in nouns.",
     false,
-    "there are still not many"
+    "Also in verbs and adjectives"
    ]
   ]
  },
@@ -3546,76 +3531,75 @@
   ]
  },
  "10.3w": {
-  "title": "Daring Installation Draws Visitors to Met Museum’s Roof",
-  "yt": "2kOYbKdt1XI",
-  "src": "Voice of America",
+  "title": "Who decides what art means?",
+  "yt": "HoXyw909Qu0",
+  "src": "TED-Ed",
   "mc": [
    [
     "Which sentence is the best summary of the film?",
-    "Visitors can climb inside a huge work of art, which plays with their senses and asks how we might live.",
-    "A museum has had to close its roof to visitors because a huge work of art was too heavy for it.",
-    "An architect has built flats on top of a museum."
+    "Thinkers disagree about how far an artist’s intention decides what art means, from “not at all” to “completely”, with a middle ground.",
+    "The meaning of a work of art is whatever the artist says it is.",
+    "Art has no meaning at all, so interpreting it is a waste of time."
    ],
    [
-    "What gave the artist the idea?",
-    "floating soap bubbles",
-    "a spider’s web",
-    "a children’s toy"
+    "In the example, the painting turns out to be a copy of the artist’s …",
+    "first-grade art project",
+    "last unfinished work",
+    "most expensive painting"
    ],
    [
-    "What makes the work complete?",
-    "people and their reactions",
-    "good weather",
-    "a new coat of paint"
+    "The silver dots were really …",
+    "fairies",
+    "stars",
+    "coins"
    ],
    [
-    "Why do the surfaces confuse visitors?",
-    "They reflect the sky, the park and the city.",
-    "They are painted black.",
-    "They are covered with words in many languages."
+    "The view that the artist’s intention is irrelevant is called …",
+    "the Intentional Fallacy",
+    "the Golden Rule",
+    "the Silver Standard"
    ],
    [
-    "How many people with tickets had been inside?",
-    "ten thousand",
-    "a hundred thousand",
-    "a thousand"
+    "Art was compared to a dessert: what matters is whether it …",
+    "“works”",
+    "costs a lot",
+    "looks familiar"
    ],
    [
-    "What does one visitor compare it to?",
-    "a labyrinth",
-    "a boat",
-    "a cave"
+    "The opposite view: the artist’s meaning is …",
+    "the only possible interpretation",
+    "one opinion among many",
+    "the least useful guide"
    ],
    [
-    "What future does the artist imagine?",
-    "people living in flying structures that connect",
-    "museums without walls in every town",
-    "cities under the sea"
+    "Marks in the sand would lose their meaning if they were made by …",
+    "the waves",
+    "a child",
+    "a famous artist"
    ]
   ],
   "tf": [
    [
-    "The work looks light, but it weighs more than twenty tons.",
-    true,
-    "it is made of steel, mirrors and acrylic"
-   ],
-   [
-    "The artist was a little afraid when he first stepped inside.",
-    true,
-    "the floors move and make sounds"
-   ],
-   [
-    "Everybody reacts to it in the same way.",
+    "Experts have agreed for decades on what gives art its meaning.",
     false,
-    "everyone has a different reaction"
+    "There is no consensus"
    ],
    [
-    "It was built on the roof from the very beginning.",
+    "Some critics said the artist’s intention does not matter.",
+    true,
+    "The “Intentional Fallacy”"
+   ],
+   [
+    "Other thinkers said only the artist’s meaning counts.",
+    true,
+    "The only possible interpretation"
+   ],
+   [
+    "The film gives a final answer to the question.",
     false,
-    "a giant crane lifted it up piece by piece"
+    "It probably never will"
    ]
-  ],
-  "ok": 0
+  ]
  },
  "10.3l": {
   "title": "Visitors want experiences, not things",

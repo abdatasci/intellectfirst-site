@@ -542,8 +542,10 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: What would happen if you didn’t sleep?",
+"title": "1.3 Film: What would happen if you didn’t sleep?",
 "yt": "dqONk48l5vY",
+"ok": 1,
+"src": "TED-Ed · Claudia Aguirre · YouTube · 5 min",
 "intro": "TED-Ed · Claudia Aguirre · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2185,93 +2187,93 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Film: Students Compete Designing Future Cities",
-"yt": "B1_Jdl-IfIU",
+"title": "3.3 Film: Urbanization and the future of cities",
+"yt": "fKnAJCSGSdk",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Vance Kite · YouTube · 4 min",
+"intro": "TED-Ed · Vance Kite · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The students built models of cities.",
+"q": "Today, more than half of all people live in cities.",
 "a": true,
-"why": "Models of cities they want to live in"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "The winners were from Washington.",
+"q": "100 years ago, most people lived in cities.",
 "a": false,
-"why": "They were from Austin, Texas"
+"why": "Myth: only about 2 in 10"
 },
 {
 "t": "tf",
-"q": "Some teams came from other countries.",
+"q": "The first people moved from place to place to find food.",
 "a": true,
-"why": "From China, Egypt and Canada"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "The students only built. They didn’t write.",
+"q": "Old cities had no walls.",
 "a": false,
-"why": "They also wrote an essay"
+"why": "Myth: walls protected them"
 },
 {
 "t": "mc",
-"q": "How did Hunter feel about the competition?",
+"q": "About a century ago, how many people lived in cities?",
 "o": [
-"It was hard but fun.",
-"It was easy.",
-"It was boring."
+"about 2 in 10",
+"about 5 in 10",
+"about 8 in 10"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much money did his team win?",
+"q": "What did people learn about 10,000 years ago?",
 "o": [
-"700 dollars",
-"7,000 dollars",
-"70,000 dollars"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How many teams went to Washington?",
-"o": [
-"4",
-"44",
-"404"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did the teams do in front of the judges?",
-"o": [
-"They explained their project.",
-"They sang a song.",
-"They took a test."
+"how to grow food",
+"how to build ships",
+"how to make electricity"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did the judges say?",
+"q": "Why did people move from the countryside to the cities?",
 "o": [
-"One team was terrible.",
-"Every team was wonderful.",
-"The models were too small."
+"for jobs",
+"for the weather",
+"for the beaches"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "When did the students work on the models?",
+"q": "In old cities, why was everything close?",
 "o": [
-"in English lessons",
-"only in summer",
-"in extra time, after their school work"
+"People had to walk everywhere.",
+"People liked small houses.",
+"There was no money."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Where might we grow food in future cities?",
+"o": [
+"in skyscrapers and on roofs",
+"only in the countryside",
+"in the sea"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "By the middle of this century, how many people may live in cities?",
+"o": [
+"about 30%",
+"about 50%",
+"about 70%"
 ],
 "a": 2
 }
@@ -3010,95 +3012,95 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Film: One-Man Chocolate Factory Flourishes",
-"yt": "1IrXBeETz44",
+"title": "4.3 Film: The history of chocolate",
+"yt": "ibjUpk9Iagk",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min",
+"intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "His chocolate has only two ingredients.",
-"a": true,
-"why": "Cocoa beans and sugar"
-},
-{
-"t": "tf",
-"q": "He learned to make chocolate at a big company.",
+"q": "People first ate chocolate as a sweet bar.",
 "a": false,
-"why": "He taught himself, with the internet and old books"
+"why": "Myth: it was a bitter drink"
 },
 {
 "t": "tf",
-"q": "His chocolate won prizes.",
+"q": "Cacao beans were once used as money.",
 "a": true,
-"why": "Several awards"
+"why": "Fact: by the Aztecs"
 },
 {
 "t": "tf",
-"q": "Chocolate is his only job.",
+"q": "In Europe, chocolate was first used as a medicine.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Milk chocolate is thousands of years old.",
 "a": false,
-"why": "He works with computers during the day"
+"why": "Myth: it came much later, from Daniel Peter"
 },
 {
 "t": "mc",
-"q": "What does he put in the grinder?",
+"q": "What did early people in Mesoamerica mix with cacao?",
 "o": [
+"milk and sugar",
+"cornmeal and chili peppers",
+"honey and vanilla"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did the Aztecs use cacao beans?",
+"o": [
+"as money",
+"as building stones",
+"as toys"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When did Hernán Cortés see chocolate at Moctezuma’s court?",
+"o": [
+"in 1419",
+"in 1519",
+"in 1828"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Coenraad van Houten’s machine make?",
+"o": [
+"cocoa powder",
 "milk",
-"parts of the cocoa beans",
-"nuts"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does he add to the chocolate?",
-"o": [
-"sugar",
-"salt",
-"milk powder"
+"chocolate boxes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When did he fall in love with chocolate?",
+"q": "What did Daniel Peter add to make milk chocolate?",
 "o": [
-"when he tasted a very good dark chocolate",
-"when he was a child",
-"when he was in Africa"
+"fresh cream",
+"powdered milk",
+"goat’s milk"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where does a lot of the world’s cocoa come from today?",
+"o": [
+"West Africa",
+"Europe",
+"Australia"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "Where did he make his first chocolate?",
-"o": [
-"in a shop",
-"in his kitchen",
-"at school"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why did he move to the basement?",
-"o": [
-"His wife was angry.",
-"The kitchen was too hot.",
-"Many people wanted his chocolate."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How many children has he got?",
-"o": [
-"two",
-"four",
-"eight"
-],
-"a": 1
 }
 ]
 },
@@ -3110,7 +3112,7 @@ IFX.course({
 "ex": [
 {
 "t": "gap",
-"q": "___ you watch the film yesterday?",
+"q": "___ you watch the video yesterday?",
 "a": [
 "Did"
 ]
@@ -3138,7 +3140,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "Did you like the film? Yes, I ___.",
+"q": "Did you like the video? Yes, I ___.",
 "a": [
 "did"
 ]
@@ -4660,8 +4662,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: A day in the life of an ancient Egyptian doctor",
+"title": "6.3 Film: A day in the life of an ancient Egyptian doctor",
 "yt": "2rvLEJrQm7g",
+"ok": 1,
+"src": "TED-Ed · Elizabeth Cox · YouTube · 5 min",
 "intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5483,95 +5487,95 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: Los Angeles Volunteers Welcome Arriving Air Passengers",
-"yt": "_4Ens-acxcU",
+"title": "7.3 Film: Why do airlines sell too many tickets?",
+"yt": "ZFNstNKgEDI",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Nina Klietsch · YouTube · 5 min",
+"intro": "TED-Ed · Nina Klietsch · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "You can read the sign only from the sky.",
+"q": "Airlines sell more tickets than there are seats.",
 "a": true,
-"why": "It is under the path of the planes"
+"why": "Fact: this is called overbooking"
 },
 {
 "t": "tf",
-"q": "The sign is only in English.",
+"q": "Everyone with a ticket always comes to the airport.",
 "a": false,
-"why": "It is in four languages"
+"why": "Myth: some people don’t show up"
 },
 {
 "t": "tf",
-"q": "The people on the ground are volunteers.",
+"q": "Hotels and doctors overbook too.",
 "a": true,
-"why": "Nobody pays them"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "The sign says “Goodbye”.",
+"q": "Overbooking is never a problem for passengers.",
 "a": false,
-"why": "It says “Welcome”"
+"why": "Myth: some passengers can’t fly"
 },
 {
 "t": "mc",
-"q": "Where were the volunteers?",
+"q": "Why do airlines sell extra tickets?",
 "o": [
-"near the airport",
-"in the airport shop",
-"on a plane"
+"Some passengers don’t show up.",
+"Planes have secret seats.",
+"Tickets are cheap."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which languages were on the sign?",
+"q": "In the example, how many seats are on the plane?",
 "o": [
-"Arabic, Spanish, Chinese and English",
-"French, German, Spanish and English",
-"Russian, Chinese, Hindi and English"
+"108",
+"180",
+"250"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "In the example, how many passengers usually show up out of 180?",
+"o": [
+"about 162",
+"about 100",
+"all 180"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does one woman like about the day?",
+"q": "What does the airline use to decide how many tickets to sell?",
 "o": [
-"the free food",
-"You meet new people.",
-"the weather"
+"maths and statistics",
+"the weather",
+"the pilot"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What does the man from India say?",
+"q": "What happens if too many passengers show up?",
 "o": [
-"It is about politics.",
-"We are all human beings.",
-"He wants to go home."
+"The airline has to pay or give them something.",
+"Everyone flies.",
+"The plane gets bigger."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What does another woman say about the world right now?",
+"q": "What question does the video ask at the end?",
 "o": [
-"It is quiet.",
-"It is very rich.",
-"There is a lot of division."
+"Is overbooking fair?",
+"Which airline is the cheapest?",
+"Why are planes white?"
 ],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How often did they show the sign?",
-"o": [
-"only once",
-"for many planes",
-"every year"
-],
-"a": 1
+"a": 0
 }
 ]
 },
@@ -6306,8 +6310,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: How playing sports benefits your body ... and your brain",
+"title": "8.3 Film: How playing sports benefits your body ... and your brain",
 "yt": "hmFQqjMF_f0",
+"ok": 1,
+"src": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min",
 "intro": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7944,8 +7950,10 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Why do we feel nostalgia?",
+"title": "10.3 Film: Why do we feel nostalgia?",
 "yt": "WiTgn5QH_HU",
+"ok": 1,
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
 "intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

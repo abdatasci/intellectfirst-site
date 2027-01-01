@@ -92,11 +92,12 @@
 "ifge-c1-1-3": {
 "video": {
 "yt": "MMmOLN5zBLY",
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "The benefits of a bilingual brain",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -501,12 +502,12 @@
 },
 "ifge-c1-4-3": {
 "video": {
-"yt": "eVhLNdM6D_g",
-"src": "Voice of America · YouTube",
+"yt": "oiAQlDBJ88U",
+"src": "TED-Ed · Elizabeth Cox · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "The Benefits of Walking",
+"title": "The benefits of daydreaming",
 "ok": 1
 },
 "words": [
@@ -639,11 +640,12 @@
 "ifge-c1-5-3": {
 "video": {
 "yt": "gCfzeONu3Mo",
+"src": "TED-Ed · Katherine Hampsten · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "How miscommunication happens (and how to avoid it)",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -774,12 +776,13 @@
 },
 "ifge-c1-6-3": {
 "video": {
-"yt": "yk2LiMTQE6I",
-"src": "Voice of America · YouTube",
+"yt": "GASaqPv0t0g",
+"src": "TED-Ed · Monica Menesini · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "More Americans Turning 100 than Ever Before"
+"title": "Why do our bodies age?",
+"ok": 1
 },
 "words": [
 [
@@ -908,11 +911,12 @@
 "ifge-c1-7-3": {
 "video": {
 "yt": "ixIoDYVfKA0",
+"src": "TED-Ed · Patrick Lin · YouTube · 4 min",
 "slides": [
 7
 ],
 "title": "The ethical dilemma of self-driving cars",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -1327,18 +1331,13 @@
 },
 "ifge-c1-10-3": {
 "video": {
-"yt": "E-ByzJU5x-0",
-"src": "Voice of America · YouTube",
+"yt": "HoXyw909Qu0",
+"src": "TED-Ed · Hayley Levitt · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "Exhibit at National Portrait Gallery Expands Definition of ‘Celebrity’",
-"cl": [
-[
-0,
-92
-]
-]
+"title": "Who decides what art means?",
+"ok": 1
 },
 "words": [
 [
@@ -3199,12 +3198,12 @@
 },
 "ifge-b2-2-3": {
 "video": {
-"yt": "KLC2Vx6nsyM",
-"src": "Voice of America · YouTube",
+"yt": "xg5y6Ao7VE4",
+"src": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Spot the Fake News",
+"title": "How do you know what’s true?",
 "ok": 1
 },
 "words": [
@@ -3744,12 +3743,13 @@
 },
 "ifge-b2-6-3": {
 "video": {
-"yt": "oGV6YYK80Z0",
-"src": "Voice of America · YouTube",
+"yt": "B9XYtPqWLB4",
+"src": "TED-Ed · Iseult Gillespie · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "Frida Kahlo Exhibit Opens at Brooklyn Museum"
+"title": "Frida Kahlo: The woman behind the legend",
+"ok": 1
 },
 "words": [
 [
@@ -4421,23 +4421,13 @@
 },
 "ifge-b2-11-3": {
 "video": {
-"yt": "ySrJyN_7SQQ",
-"src": "Voice of America · YouTube",
+"yt": "58jHhNzUHm4",
+"src": "TED-Ed · Hugo Mercier · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Conversations, one on one, hope to bring about meaningful discussion",
-"ok": 1,
-"cl": [
-[
-0,
-15
-],
-[
-53,
-326
-]
-]
+"title": "How can you change someone’s mind?",
+"ok": 1
 },
 "words": [
 [
@@ -4838,12 +4828,12 @@
 },
 "ifge-b1p-2-3": {
 "video": {
-"yt": "RQkOjKrWQts",
-"src": "Voice of America · YouTube",
+"yt": "2rvLEJrQm7g",
+"src": "TED-Ed · Elizabeth Cox · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Unwrapping Mummy Mysteries Goes High-Tech",
+"title": "A day in the life of an ancient Egyptian doctor",
 "ok": 1
 },
 "words": [
@@ -4972,12 +4962,13 @@
 },
 "ifge-b1p-3-3": {
 "video": {
-"yt": "DzSlN0msnQU",
-"src": "Voice of America · YouTube",
+"yt": "f2O6mQkFiiw",
+"src": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Young Violin Maker Keeps Family Tradition Alive"
+"title": "How to practice effectively...for just about anything",
+"ok": 1
 },
 "words": [
 [
@@ -5106,11 +5097,12 @@
 "ifge-b1p-4-3": {
 "video": {
 "yt": "DMMPYkRrd4o",
+"src": "TED-Ed · Mari Foroutan · YouTube · 4 min",
 "slides": [
 7
 ],
 "title": "Could we actually live on Mars?",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -5378,12 +5370,12 @@
 },
 "ifge-b1p-6-3": {
 "video": {
-"yt": "u1pVQiMC3q0",
-"src": "Voice of America · YouTube",
+"yt": "ZSJITdsTze0",
+"src": "TED-Ed · Kevin P. Boyd · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Algae May Provide Next Generation of Sun Protection",
+"title": "Why do we have to wear sunscreen?",
 "ok": 1
 },
 "words": [
@@ -5512,12 +5504,12 @@
 },
 "ifge-b1p-7-3": {
 "video": {
-"yt": "_DDgWwVFmq4",
-"src": "VOA Learning English · YouTube",
+"yt": "dqONk48l5vY",
+"src": "TED-Ed · Claudia Aguirre · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "While We Sleep, Our Brains Are Hard at Work",
+"title": "What would happen if you didn’t sleep?",
 "ok": 1
 },
 "words": [
@@ -5648,11 +5640,12 @@
 "ifge-b1p-8-3": {
 "video": {
 "yt": "9iMGFqMmUFs",
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "What would happen if you didn’t drink water?",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -5781,11 +5774,12 @@
 "ifge-b1p-9-3": {
 "video": {
 "yt": "ibjUpk9Iagk",
+"src": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "The history of chocolate",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -6191,11 +6185,12 @@
 "ifge-b1p-12-3": {
 "video": {
 "yt": "FWTNMzK9vG4",
+"src": "TED-Ed · YouTube · 6 min",
 "slides": [
 7
 ],
 "title": "Why you procrastinate even when it feels bad",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -6460,12 +6455,13 @@
 },
 "ifge-b1-2-3": {
 "video": {
-"yt": "8LRSDfF3dUE",
-"src": "Voice of America · YouTube",
+"yt": "mP5p4QbvPtc",
+"src": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Ancient Chinese Warriors Take DC by Storm"
+"title": "The incredible history of China’s terracotta warriors",
+"ok": 1
 },
 "words": [
 [
@@ -6599,12 +6595,13 @@
 },
 "ifge-b1-3-3": {
 "video": {
-"yt": "8ZCWFDGZRVo",
-"src": "Voice of America · YouTube",
+"yt": "CqgmozFr_GM",
+"src": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "Overcoming Sports Injuries is both Mental, Physical Challenge"
+"title": "How to stay calm under pressure",
+"ok": 1
 },
 "words": [
 [
@@ -6735,12 +6732,13 @@
 },
 "ifge-b1-4-3": {
 "video": {
-"yt": "46v1b_iLhzc",
-"src": "Voice of America · YouTube",
+"yt": "FWTNMzK9vG4",
+"src": "TED-Ed · YouTube · 6 min",
 "slides": [
 7
 ],
-"title": "Why Are We Drawn to New Year’s Resolutions?"
+"title": "Why you procrastinate even when it feels bad",
+"ok": 1
 },
 "words": [
 [
@@ -7007,11 +7005,12 @@
 "ifge-b1-6-3": {
 "video": {
 "yt": "f2O6mQkFiiw",
+"src": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "How to practice effectively...for just about anything",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -7142,19 +7141,13 @@
 },
 "ifge-b1-7-3": {
 "video": {
-"yt": "TV0gINICYyk",
-"src": "Voice of America · YouTube",
+"yt": "kF54-camgCg",
+"src": "TED-Ed · Stefan Al · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Newest Los Angeles Skyscraper is Earthquake Proof",
-"ok": 1,
-"cl": [
-[
-12,
-120
-]
-]
+"title": "Will there ever be a mile-high skyscraper?",
+"ok": 1
 },
 "words": [
 [
@@ -7283,11 +7276,12 @@
 "ifge-b1-8-3": {
 "video": {
 "yt": "_6xlNyWPpB8",
+"src": "TED-Ed · Emma Bryce · YouTube · 4 min",
 "slides": [
 7
 ],
 "title": "What really happens to the plastic you throw away?",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -7687,11 +7681,12 @@
 "ifge-a2-1-3": {
 "video": {
 "yt": "dqONk48l5vY",
+"src": "TED-Ed · Claudia Aguirre · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "What would happen if you didn’t sleep?",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -7954,12 +7949,12 @@
 },
 "ifge-a2-3-3": {
 "video": {
-"yt": "B1_Jdl-IfIU",
-"src": "Voice of America · YouTube",
+"yt": "fKnAJCSGSdk",
+"src": "TED-Ed · Vance Kite · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "Students Compete Designing Future Cities",
+"title": "Urbanization and the future of cities",
 "ok": 1
 },
 "words": [
@@ -8091,12 +8086,12 @@
 },
 "ifge-a2-4-3": {
 "video": {
-"yt": "1IrXBeETz44",
-"src": "Voice of America · YouTube",
+"yt": "ibjUpk9Iagk",
+"src": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "One-Man Chocolate Factory Flourishes",
+"title": "The history of chocolate",
 "ok": 1
 },
 "words": [
@@ -8366,11 +8361,12 @@
 "ifge-a2-6-3": {
 "video": {
 "yt": "2rvLEJrQm7g",
+"src": "TED-Ed · Elizabeth Cox · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "A day in the life of an ancient Egyptian doctor",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -8501,12 +8497,12 @@
 },
 "ifge-a2-7-3": {
 "video": {
-"yt": "_4Ens-acxcU",
-"src": "Voice of America · YouTube",
+"yt": "ZFNstNKgEDI",
+"src": "TED-Ed · Nina Klietsch · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Los Angeles Volunteers Welcome Arriving Air Passengers",
+"title": "Why do airlines sell too many tickets?",
 "ok": 1
 },
 "words": [
@@ -8637,11 +8633,12 @@
 "ifge-a2-8-3": {
 "video": {
 "yt": "hmFQqjMF_f0",
+"src": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min",
 "slides": [
 7
 ],
 "title": "How playing sports benefits your body ... and your brain",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -8910,11 +8907,12 @@
 "ifge-a2-10-3": {
 "video": {
 "yt": "WiTgn5QH_HU",
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
 "slides": [
 7
 ],
 "title": "Why do we feel nostalgia?",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -9043,11 +9041,12 @@
 "ifge-a1-1-3": {
 "video": {
 "yt": "kOVdiDUlNsg",
+"src": "TED-Ed · Iseult Gillespie · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "How some friendships last — and others don’t",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [
@@ -9724,19 +9723,13 @@
 },
 "ifge-a1-6-3": {
 "video": {
-"yt": "KEODZjPzD10",
-"src": "VOA Learning English · YouTube",
+"yt": "R0JKCYZ8hng",
+"src": "TED-Ed · Anita Collins · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Teaching Children the Power of Music",
-"ok": 1,
-"cl": [
-[
-0,
-128
-]
-]
+"title": "How playing an instrument benefits your brain",
+"ok": 1
 },
 "words": [
 [
@@ -10004,19 +9997,13 @@
 },
 "ifge-a1-8-3": {
 "video": {
-"yt": "qB9YTFD2Q0Q",
-"src": "Voice of America · YouTube",
+"yt": "JGO_zDWmkvk",
+"src": "TED-Ed · Joshua Manley · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "The Joys of Cycling",
-"ok": 1,
-"cl": [
-[
-8,
-127
-]
-]
+"title": "Newton’s 3 Laws, with a bicycle",
+"ok": 1
 },
 "words": [
 [
@@ -10144,12 +10131,12 @@
 },
 "ifge-a1-9-3": {
 "video": {
-"yt": "cni2h7AAPNg",
-"src": "VOA Learning English · YouTube",
+"yt": "Jsj-hDW9bS8",
+"src": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "When it Comes to Drinking Water, Are Cats and Dogs Different?",
+"title": "The history of the world according to cats",
 "ok": 1
 },
 "words": [
@@ -10282,11 +10269,12 @@
 "ifge-a1-10-3": {
 "video": {
 "yt": "ZSJITdsTze0",
+"src": "TED-Ed · Kevin P. Boyd · YouTube · 5 min",
 "slides": [
 7
 ],
 "title": "Why do we have to wear sunscreen?",
-"src": "TED-Ed · YouTube"
+"ok": 1
 },
 "words": [
 [

@@ -1367,94 +1367,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Film: Ancient Chinese Warriors Take DC by Storm",
-"yt": "8LRSDfF3dUE",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: The incredible history of China’s terracotta warriors",
+"yt": "mP5p4QbvPtc",
+"ok": 1,
+"src": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min",
+"intro": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The clay soldiers are as big as real people.",
-"a": true,
-"why": "They are life-sized"
-},
-{
-"t": "tf",
-"q": "Scientists found the tomb after a long search.",
+"q": "The clay soldiers were found by archaeologists in 1974.",
 "a": false,
-"why": "Farmers found it by chance in 1974"
+"why": "Myth: by farmers digging a well"
 },
 {
 "t": "tf",
-"q": "There are more than soldiers in the tomb.",
+"q": "There are more than 8,000 soldiers.",
 "a": true,
-"why": "Also musicians, officials, strongmen and others"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "All the soldiers are above the ground now.",
+"q": "All the soldiers look the same.",
 "a": false,
-"why": "About 1,000 of perhaps 7,000"
+"why": "Myth: each one is different"
+},
+{
+"t": "tf",
+"q": "The emperor’s real tomb is still closed.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "Why did the emperor want the army?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"to win a war",
-"to protect him after his death",
-"to decorate his palace"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How old are the soldiers?",
-"o": [
-"about 200 years",
-"about 1,000 years",
-"more than 2,000 years"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does one visitor compare the army to?",
-"o": [
-"a bodyguard",
-"a football team",
-"a family"
+"China’s first emperor built a huge clay army to protect him after death.",
+"The soldiers were real people turned into stone.",
+"The army was made last century for tourists."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did the archaeologists leave many soldiers in the ground?",
+"q": "How old was Ying Zheng when he became king?",
 "o": [
-"They had no money.",
-"They wanted to protect the site.",
-"They couldn’t find them."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How many figures came to Washington?",
-"o": [
-"15",
-"100",
-"1,000"
+"13",
+"26",
+"36"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is special about the suit of stone armour?",
+"q": "How many kingdoms did he unite?",
 "o": [
-"It is very light.",
-"It was made for the emperor’s son.",
-"It was not made for living soldiers."
+"three",
+"seven",
+"twelve"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many soldiers are in the main pit?",
+"o": [
+"about 600",
+"about 6,000",
+"about 60,000"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happened to the bright paint?",
+"o": [
+"It dried and came off in the air.",
+"It turned gold.",
+"Farmers washed it off."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why is the tomb still closed?",
+"o": [
+"Archaeologists don’t want to damage it.",
+"Nobody knows where it is.",
+"It is full of water."
+],
+"a": 0
 }
 ]
 },
@@ -1480,7 +1481,7 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "___ I was watching the film, my phone rang.",
+"q": "___ I was watching the video, my phone rang.",
 "a": [
 "While"
 ]
@@ -1674,7 +1675,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a young woman singing into a microphone on a stage. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a stressed young man holding his head at a desk with a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
 "Is a little pressure good for us?",
-"What can we learn from the two sportswomen in the film?"
+"Which tip from the video would help you most?"
 ],
 "lessons": [
 {
@@ -2194,94 +2195,95 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Film: Overcoming Sports Injuries is both Mental, Physical Challenge",
-"yt": "8ZCWFDGZRVo",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: How to stay calm under pressure",
+"yt": "CqgmozFr_GM",
+"ok": 1,
+"src": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min",
+"intro": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Nicole started basketball when she was four.",
-"a": true,
-"why": "She loved it from the first time"
-},
-{
-"t": "tf",
-"q": "She has had only one injury.",
+"q": "Only beginners choke under pressure.",
 "a": false,
-"why": "She has had many, almost every year"
+"why": "Myth: experts choke too"
 },
 {
 "t": "tf",
-"q": "Women have some knee injuries more often than men.",
+"q": "Thinking too much about an easy skill can make you worse at it.",
 "a": true,
-"why": "About eight to ten times more often, the surgeon says"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "Ivy gave up after her injuries.",
+"q": "Practising under stress can help you later.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "It is better to think about your arms than about where the ball is going.",
 "a": false,
-"why": "She worked for two years and came back"
+"why": "Myth: focus on the goal"
 },
 {
 "t": "mc",
-"q": "What kind of family does Nicole come from?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"a family that loves sport",
-"a family of doctors",
-"a family of artists"
+"Pressure can make experts fail, but there are ways to stay calm and perform well.",
+"Nerves always help us do better.",
+"Only athletes have problems with pressure."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did Nicole break in her second year at university?",
+"q": "In the 2004 study, which students did worse?",
 "o": [
-"her foot",
-"her wrist",
-"her nose"
+"the stressed students, on the harder problems",
+"all students, on easy problems",
+"the calm students"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What happened to the golfers who thought about how they moved?",
+"o": [
+"They played better.",
+"Their accuracy went down.",
+"Nothing changed."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the main reason for women’s knee injuries, according to the surgeon?",
+"q": "Which dart players did worse when they were anxious?",
 "o": [
-"They have had less training.",
-"They are not strong.",
-"They play too much."
+"those who never practised under stress",
+"those who practised every day",
+"the youngest players"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is Ivy’s motto?",
+"q": "Which of these is a pre-performance routine?",
 "o": [
-"“Winning is everything.”",
-"“It’s going to hurt, so just get through it.”",
-"“Rest first, play later.”"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does Ivy’s coach admire?",
-"o": [
-"her hard work and sacrifice",
-"her height",
-"her speed"
+"taking deep breaths",
+"eating a big meal",
+"watching TV"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How do both women feel about their injuries now?",
+"q": "What should you focus on, according to the video?",
 "o": [
-"They are angry.",
-"They want to stop.",
-"The injuries have made them stronger."
+"the goal, like the flight of the ball",
+"your arms and legs",
+"the crowd"
 ],
-"a": 2
+"a": 0
 }
 ]
 },
@@ -2501,7 +2503,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a young man with headphones looking at his phone in front of a laptop. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a hand ticking items on a to-do list in a notebook. Describe it for one minute: who, where, what is happening, how they feel.",
 "Is procrastination always bad? Can it ever help?",
-"Why do people forget their New Year’s promises after a few months?"
+"Which tip from the video will you try first?"
 ],
 "lessons": [
 {
@@ -3018,92 +3020,93 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Film: Why Are We Drawn to New Year’s Resolutions?",
-"yt": "46v1b_iLhzc",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "4.3 Film: Why you procrastinate even when it feels bad",
+"yt": "FWTNMzK9vG4",
+"ok": 1,
+"src": "TED-Ed · YouTube · 6 min",
+"intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People made New Year’s promises in ancient times.",
-"a": true,
-"why": "The Babylonians did"
-},
-{
-"t": "tf",
-"q": "January has the name of a king.",
+"q": "People who procrastinate are just lazy.",
 "a": false,
-"why": "Of Janus, a Roman god with two faces"
+"why": "Myth: many care a lot about their work"
 },
 {
 "t": "tf",
-"q": "In Brazil, people jump over waves at New Year.",
+"q": "The brain can react to a difficult task like a danger.",
 "a": true,
-"why": "Seven waves, with a wish for each"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "Everyone in the world makes promises at New Year.",
+"q": "Being very hard on yourself is the best way to stop.",
 "a": false,
-"why": "In some countries people make wishes instead"
+"why": "Myth: it can make the task feel worse"
+},
+{
+"t": "tf",
+"q": "Breaking a task into smaller parts can help.",
+"a": true,
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "Which promise is NOT in the film’s first examples?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"to lose weight",
-"to save money",
-"to travel more"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What usually happens to the promises?",
-"o": [
-"People forget them after a few months.",
-"People keep them all year.",
-"People write them down."
+"Procrastination is our body trying to protect us, and kindness to ourselves helps us stop.",
+"Procrastination only happens to lazy people.",
+"Procrastination is always good for us."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did the Babylonians promise?",
+"q": "What does the amygdala release?",
 "o": [
-"to work less",
-"to pay back what they owed",
-"to visit the king"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why has Janus got two faces?",
-"o": [
-"He looks back at the old year and forward to the new one.",
-"He is both good and bad.",
-"He is a twin."
+"adrenaline",
+"sugar",
+"sleep"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What do American resolutions often focus on?",
+"q": "Which tasks are we most likely to avoid?",
 "o": [
-"helping neighbours",
-"making yourself better",
-"having more parties"
+"tasks that make us feel worried or not good enough",
+"tasks we enjoy",
+"very short tasks"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What do people do after the Jewish New Year?",
+"q": "What happened when students started studying?",
 "o": [
-"They think about the past year and ask for forgiveness.",
-"They open red envelopes.",
-"They go into the sea."
+"It felt less bad than they expected.",
+"It felt worse.",
+"They stopped after a minute."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does avoiding a task feel good for a short time?",
+"o": [
+"It lowers stress for a moment.",
+"It saves money.",
+"It makes us sleep."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was the traditional advice?",
+"o": [
+"more discipline and strict time management",
+"more holidays",
+"more sleep"
 ],
 "a": 0
 }
@@ -4665,8 +4668,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: How to practice effectively...for just about anything",
+"title": "6.3 Film: How to practice effectively...for just about anything",
 "yt": "f2O6mQkFiiw",
+"ok": 1,
+"src": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min",
 "intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5488,101 +5493,95 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: Newest Los Angeles Skyscraper is Earthquake Proof",
-"yt": "TV0gINICYyk",
+"title": "7.3 Film: Will there ever be a mile-high skyscraper?",
+"yt": "kF54-camgCg",
 "ok": 1,
-"cl": [
-[
-12,
-120
-]
-],
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · Stefan Al · YouTube · 5 min",
+"intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The building can bend a little.",
-"a": true,
-"why": "It can sway almost half a metre"
-},
-{
-"t": "tf",
-"q": "It stands on sand.",
+"q": "The mile-high tower from 1956 was built in the end.",
 "a": false,
-"why": "It stands on a concrete foundation more than five metres thick"
+"why": "Myth: it was never built"
 },
 {
 "t": "tf",
-"q": "The entrance hall of the hotel is at the top.",
+"q": "In tall buildings, the upper floors press down on the lower ones.",
 "a": true,
-"why": "The architects put the lobby there"
+"why": "Fact"
 },
 {
 "t": "tf",
-"q": "Glass is a good example of how the building should behave.",
+"q": "Concrete with steel bars inside is very strong.",
+"a": true,
+"why": "Fact"
+},
+{
+"t": "tf",
+"q": "Tall buildings never move in the wind.",
 "a": false,
-"why": "Glass breaks suddenly; the building should bend"
+"why": "Myth: they can sway"
 },
 {
 "t": "mc",
-"q": "Which world record did the building break?",
+"q": "Which sentence best summarises the video?",
 "o": [
-"the tallest hotel",
-"the biggest pour of concrete without a break",
-"the fastest lift"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What do the large steel parts do in an earthquake?",
-"o": [
-"They take in the energy, like shock absorbers.",
-"They make a loud noise.",
-"They hold the windows."
+"New materials and ideas have solved old problems, so a mile-high building may soon be possible.",
+"A mile-high building will never be possible.",
+"Tall buildings are too dangerous to build."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What sport does the engineer compare it to?",
+"q": "Who proposed the mile-high skyscraper in 1956?",
 "o": [
-"surfing",
-"skiing",
-"cycling"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What happens when you bend a paper clip too far?",
-"o": [
-"It breaks at once.",
-"It changes shape but doesn’t break.",
-"It gets longer."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does “ductile” mean here?",
-"o": [
-"able to bend without breaking",
-"very heavy",
-"very tall"
+"Frank Lloyd Wright",
+"Gustave Eiffel",
+"Stefan Al"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why were the architects not afraid to put the lobby at the top?",
+"q": "How did ancient builders deal with the weight of tall buildings?",
 "o": [
-"The view was cheap.",
-"The computer tests were so good.",
-"The owner wanted it."
+"They used wide bases and narrower tops.",
+"They used glass walls.",
+"They built underground."
 ],
-"a": 1
+"a": 0
+},
+{
+"t": "mc",
+"q": "What stops a building from sinking or leaning?",
+"o": [
+"steel piles in the ground",
+"very light walls",
+"a flat roof"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What is a tuned mass damper?",
+"o": [
+"a heavy weight that moves against the building’s movement",
+"a fast lift",
+"a type of window"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What has helped with the problem of waiting for lifts?",
+"o": [
+"faster lifts with smarter computer systems",
+"more stairs",
+"fewer floors"
+],
+"a": 0
 }
 ]
 },
@@ -6316,8 +6315,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What really happens to the plastic you throw away?",
+"title": "8.3 Film: What really happens to the plastic you throw away?",
 "yt": "_6xlNyWPpB8",
+"ok": 1,
+"src": "TED-Ed · Emma Bryce · YouTube · 4 min",
 "intro": "TED-Ed · Emma Bryce · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

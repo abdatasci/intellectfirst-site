@@ -10,22 +10,22 @@ D = json.load(open(os.path.join(HERE, 'lessons.json')))
 SERIES = 'VOA Learning English'
 # lessons that keep their TED-Ed film and its tasks (director, 1 Jan 2027: quality first, not mostly VOA). TED's policy puts TED-Ed films on YouTube
 # under YouTube's standard terms, so they play in YouTube's own player, unchanged, with the publisher's link beside them.
-KEEP = {'b1-9-3', 'b1-10-3', 'b2-1-3', 'c1-9-3'}
+KEEP = set('''a1-1-3 a1-6-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-6-3 a2-7-3 a2-8-3 a2-10-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-7-3 b1p-8-3 b1p-9-3 b1p-12-3 b2-1-3 b2-2-3 b2-6-3 b2-11-3 c1-1-3 c1-4-3 c1-5-3 c1-6-3 c1-7-3 c1-9-3 c1-10-3'''.split())
 
 # id: (new title or None, new topic in the tags or None)
 T = {
  'a1-2-3': ('Where does your family come from?', 'family history'), 'a1-3-3': ('Food in space', 'food and the kitchen'), 'a1-4-3': (None, 'standing, staying and moving'),
- 'a1-6-3': ('Music for every child', None), 'a1-7-2': ('What’s your job?', None), 'a1-8-3': ('Two wheels', 'bicycles'), 'a1-9-3': ('Cats and water', 'cats and dogs'),
- 'a2-2-3': ('Hidden sugar', None), 'a2-3-3': ('Cities of the future', 'cities then, now and tomorrow'), 'a2-4-3': ('A small chocolate factory', 'making chocolate'),
- 'a2-5-2': ('Buying things', 'shopping'), 'a2-5-3': ('Old clothes, new life', None), 'a2-7-3': ('Welcome to the airport', None),
- 'b1-5-3': ('Every drop counts', 'water'), 'b1-7-3': ('Built to move', None), 'b1-9-2': (None, 'people of the distant past'),
- 'b1p-1-3': ('New country, new friends', None), 'b1p-2-3': ('Secrets of a mummy', None), 'b1p-5-3': ('What makes it stick?', None), 'b1p-6-2': ('Keep talking', 'conversation at the table and after it'),
- 'b1p-7-3': ('The sleeping brain', None), 'b1p-10-2': ('Black, white and in danger', 'penguins and the sea'), 'b1p-10-3': ('The woman behind the Moon landing', 'a great mathematician'),
+ 'a1-7-2': ('What’s your job?', None), 
+ 'a2-2-3': ('Hidden sugar', None), 
+ 'a2-5-2': ('Buying things', 'shopping'), 'a2-5-3': ('Old clothes, new life', None), 
+ 'b1-5-3': ('Every drop counts', 'water'), 'b1-9-2': (None, 'people of the distant past'),
+ 'b1p-1-3': ('New country, new friends', None), 'b1p-5-3': ('What makes it stick?', None), 'b1p-6-2': ('Keep talking', 'conversation at the table and after it'),
+ 'b1p-10-2': ('Black, white and in danger', 'penguins and the sea'), 'b1p-10-3': ('The woman behind the Moon landing', 'a great mathematician'),
  'b1p-11-3': ('Your brain under construction', 'the teenage brain'),
- 'b2-2-3': ('Which story is true?', 'real and fake news'), 'b2-3-3': (None, 'specialists and generalists'), 'b2-4-3': (None, 'technology and ethics'),
+ 'b2-3-3': (None, 'specialists and generalists'), 'b2-4-3': (None, 'technology and ethics'),
  'b2-5-3': ('Homesick: building a lost home', 'art, home and memory'), 'b2-6-2': (None, None), 'b2-7-2': ('Lucky food', None), 'b2-7-3': ('Mind over matter', 'the mind, the body and belief'),
  'b2-8-3': ('Journey to the South Pole', 'an expedition today'), 'b2-9-2': (None, None), 'b2-9-3': (None, None), 'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
- 'b2-11-3': (None, None), 'b2-12-3': ('Taller than the truth', 'an American tall tale'),
+ 'b2-12-3': ('Taller than the truth', 'an American tall tale'),
  'c1-2-3': ('Pictures of numbers', 'charts, maps and data'), 'c1-3-3': (None, 'income scams'), 'c1-9-2': ('A quieter city', None),
 }
 
@@ -44,20 +44,13 @@ N = {
 E = {
  'a1-4-3': [('The change in Seattle started ___ 2016.', 'My English course started ___ 2026.')],
  'a1-5-2': [('Neil ___ like rocket.', 'Nick ___ like rocket.')],
- 'a2-4-3': [('I learned that the first chocolate was a bitter drink with chili peppers. I also learned that a man called Daniel Peter made the first milk chocolate.', 'It was about Ben, who makes chocolate in his basement. I learned that he only uses cocoa beans and sugar. He didn’t go to a chocolate school: he used the internet and old books.'),
-            ('The most surprising fact was that the Aztecs used cacao beans as money. I didn’t know that!', 'The most surprising fact was that he made his first chocolate in his kitchen and won a prize. I didn’t know that was possible!')],
  'b1-1-3': [('When did Siffre go into the cave?', 'When did the alarm go off?'), ('Who went into the cave? (not Who did go)', 'Who went to bed late? (not Who did go)'),
             ('When ___ Michel Siffre go into the cave?', 'When ___ you go to bed last night?'), ('Who ___ the experiment in 1962? (do)', 'Who ___ this experiment last year? (do)'),
             ('What ___ our body clock? Light and food. (control)', 'What ___ our body clock? A tiny part of the brain. (control)'), ('How ___ did he stay underground?', 'How ___ did you sleep on Sunday? Nine hours.'),
             ('Would you like to take part in an experiment like Siffre’s?', 'Would you like to spend a week without clocks, phones or daylight? Why or why not?')],
- 'b1-3-3': [('Which tip from the video would help you most?', 'What can we learn from the two sportswomen in the film?'),
-            ('The video shows that practising under pressure and taking deep breaths can help a lot.', 'The athletes in the film had terrible injuries, but they worked hard and came back stronger. Students can learn to think in the same way.')],
- 'b1-4-3': [('Which tip from the video will you try first?', 'Why do people forget their New Year’s promises after a few months?')],
  'b1-5-2': [('What do you think about the story of the “Jim Twins”?', 'What makes us who we are: our genes or the place where we grow up?')],
  'b1-5-3': [('and our bodies lose two to three litres every day.', 'and we all need a lot of it: an astronaut uses nearly four litres every day, and the space station cleans and uses almost all of it again.')],
- 'b1-7-3': [('the video explains that some modern towers use a heavy damper that moves against the building’s movement, so they are safer than we might think.', 'the film explains that one modern tower has large steel parts that take in the energy of an earthquake, so it may be safer than we think.')],
  'b1-9-2': [('Do you think the Silurian hypothesis is possible?', 'What could scientists learn about you from your bones and your rubbish?')],
- 'b1p-6-3': [('Finally, try to stay in the shade in the middle of the day, and wear a hat and sunglasses.', 'Finally, try to stay in the shade in the middle of the day, and check the label: some sun creams can damage coral, so scientists are studying seaweed as a safer idea.')],
  'b1p-10-2': [('Becca, whose favourite animal is the panda, asked the question.', 'Bella, whose favourite animal is the panda, asked the question.'), ('Which fact from the podcast was most interesting?', 'Which fact from the film worried you most?')],
  'b1p-10-3': [('What do you know about Marie Curie?', 'What do you know about the people who sent the first astronauts to the Moon?'), ('What do you think made Marie Curie so successful?', 'What do you think made Katherine Johnson so successful?')],
  'b1p-11-3': [('Scientists say the teenage brain finds time with friends especially rewarding, so shared hobbies are a great way to build friendships.', 'Scientists say the brain keeps developing until our mid-twenties and that everyday experiences can change it, so new hobbies are good for you and for your friendships.')],

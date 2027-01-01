@@ -68,102 +68,103 @@ IFX.course({
 {
 "id": "1.1w",
 "type": "video",
-"title": "1.1 Film: Why Are We Drawn to New Year’s Resolutions?",
-"yt": "46v1b_iLhzc",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.1 Film: Why you procrastinate even when it feels bad",
+"yt": "FWTNMzK9vG4",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"New Year’s resolutions are a modern invention that shops and gyms benefit from.",
-"People fail because they start their new habits on the wrong day of the year.",
-"Promising to change is an ancient habit, and it works best with small, concrete goals."
+"Procrastination is a time-management problem that discipline can fix.",
+"Procrastination is a sign that the task is not really important to you.",
+"Procrastination is an emotional reaction to a task that feels threatening."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "People were making promises for the new year thousands of years ago.",
-"a": true,
-"why": "The ancient Babylonians already did it"
-},
-{
-"t": "tf",
-"q": "In every culture, the new year is a time for promises about self-improvement.",
+"q": "Every time you put a task off, you are procrastinating.",
 "a": false,
-"why": "In Brazil, for example, people make wishes, not promises"
+"why": "Choosing what can wait is good time management"
 },
 {
 "t": "tf",
-"q": "A long list of resolutions is easily forgotten.",
+"q": "Procrastination is your brain trying to protect you.",
 "a": true,
-"why": "Too many goals at once can feel overwhelming"
+"why": "It treats the task as a threat"
 },
 {
 "t": "tf",
-"q": "The film says that a resolution only works if you begin on 1 January.",
+"q": "People who procrastinate are usually lazy.",
 "a": false,
-"why": "Every morning can be a chance to start again"
+"why": "Many of them care too much"
+},
+{
+"t": "tf",
+"q": "The best cure is to be much stricter with yourself.",
+"a": false,
+"why": "Self-criticism makes it worse"
 },
 {
 "t": "mc",
-"q": "What did the Babylonians promise to do?",
+"q": "The amygdala’s job is to …",
 "o": [
-"promise their gods that they would stop all wars",
-"pay their debts and return farm equipment",
-"work longer hours for the king"
+"store old memories",
+"spot threats and process emotions",
+"control our movements"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does Janus fit the first month of the year?",
+"q": "It releases hormones such as …",
 "o": [
-"He looks back and forward at the same time.",
-"He punished people who broke promises.",
-"He was the god of the harvest."
+"adrenaline",
+"melatonin",
+"insulin"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What do Brazilians do at midnight?",
+"q": "The prefrontal cortex is responsible for …",
 "o": [
-"write down everything they regret",
-"jump over seven waves, making a wish each time",
-"give each other red envelopes with a letter inside"
+"sight and hearing",
+"long-term thinking, controlling emotions",
+"breathing and heartbeat"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "According to psychologists, which goal is easiest to keep?",
+"q": "The body’s stress response is called …",
 "o": [
-"reading 20 pages a day",
-"becoming a better person",
-"reading more"
+"fight, flight or freeze",
+"sink or swim",
+"rest and digest"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why may a huge, life-changing goal be a bad idea?",
+"q": "Once students actually started studying, they said it was …",
 "o": [
-"Slow progress at the start makes people give up.",
-"It leaves no time for other duties.",
-"Friends and family will not support it."
+"not so bad",
+"a waste of time",
+"even worse than they feared"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When are resolutions most successful?",
+"q": "People are more prone to it if they have …",
 "o": [
-"when you announce them to as many people as possible",
-"when they answer a real need and fit other changes in your life",
-"when they follow a family tradition"
+"very high marks",
+"low self-esteem",
+"too much free time"
 ],
 "a": 1
 }
@@ -448,102 +449,103 @@ IFX.course({
 {
 "id": "1.2w",
 "type": "video",
-"title": "1.2 Film: Zimbabwe’s “Friendship Bench”",
-"yt": "rZP8s1CIVMY",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.2 Film: How to stay calm under pressure",
+"yt": "CqgmozFr_GM",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Zimbabwe is solving its mental health problem by training more psychiatrists.",
-"Sitting outdoors is as good for depression as any medicine.",
-"With a little training, local grandmothers can give real help to people with depression."
+"Choking is caused by a lack of practice and preparation.",
+"Choking is a matter of personality and cannot really be changed.",
+"Choking is mostly a problem of focus: pressure pulls attention to worries or to technique."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "Zimbabwe has very few psychiatrists for the size of its population.",
-"a": true,
-"why": "There are twelve for about 14 million people"
-},
-{
-"t": "tf",
-"q": "The grandmothers are retired doctors.",
+"q": "Choking under pressure happens mainly to beginners.",
 "a": false,
-"why": "They are lay health workers who have had some training"
+"why": "Automatic, well-practised skills are most at risk"
 },
 {
 "t": "tf",
-"q": "Patients learn that they can do something about their own problems.",
+"q": "Under pressure, hard thinking tasks suffer more than easy ones.",
 "a": true,
-"why": "This is the idea of problem-solving therapy"
+"why": "Stress uses up working memory"
 },
 {
 "t": "tf",
-"q": "The project only improved people’s mental health.",
+"q": "Thinking carefully about your technique helps you perform.",
 "a": false,
-"why": "It also helped with illnesses such as diabetes and high blood pressure"
+"why": "It interrupts skills that should be automatic"
+},
+{
+"t": "tf",
+"q": "You can train yourself to perform well under pressure.",
+"a": true,
+"why": "Practise under stress"
 },
 {
 "t": "mc",
-"q": "Why doesn’t the country simply train more specialists?",
+"q": "Both groups of theories say choking comes down to …",
 "o": [
-"Nobody wants to do the job.",
-"The clinics have no space for them.",
-"It would take about fifteen years."
+"talent",
+"luck",
+"focus"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What were visitors to the benches offered?",
+"q": "Distraction theories: the mind is busy with …",
 "o": [
-"a weekly group meeting",
-"six one-to-one sessions",
-"free medicine for six months"
+"plans for the next event",
+"worries, doubts and fears",
+"a different task"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What was the result after six months?",
+"q": "Working memory is described as the brain’s …",
 "o": [
-"Both groups had improved by the same amount.",
-"14 per cent still had symptoms, against 50 per cent in the control group.",
-"About 50 per cent still had symptoms, whether they had used the bench or not."
+"alarm system",
+"temporary “scratch pad”",
+"permanent store"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is a “control group” in a study like this?",
+"q": "In the maths study, stressed students did worse on …",
 "o": [
-"people who don’t get the new treatment, for comparison",
-"the scientists who check the results before they are published",
-"patients who leave before the end"
+"the complex problems",
+"all of the problems",
+"the simple problems"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened because of the success?",
+"q": "Explicit monitoring: pressure makes people …",
 "o": [
-"The grandmothers became full-time nurses.",
-"The government closed the older clinics.",
-"The benches spread to 60 clinics in three cities."
+"forget the rules",
+"work too quickly",
+"overanalyse the task"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why might the idea interest richer countries too?",
+"q": "Golfers who focused on their stroke mechanics became …",
 "o": [
-"They already have benches in every clinic.",
-"They have even fewer doctors.",
-"They could learn from a simple, cheap treatment."
+"faster but less careful",
+"more relaxed",
+"less accurate"
 ],
 "a": 2
 }
@@ -1348,103 +1350,103 @@ IFX.course({
 {
 "id": "2.1w",
 "type": "video",
-"title": "2.1 Film: Spot the Fake News",
-"yt": "KLC2Vx6nsyM",
+"title": "2.1 Film: Why people fall for misinformation",
+"yt": "hz6GULbowAk",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Teenagers believe everything that they read on the internet.",
-"Pupils can be taught to question information without believing nothing at all.",
-"Governments should ban false stories before young people see them."
+"The tongue map shows that textbooks cannot be trusted and should be replaced by original research.",
+"The tongue map shows how honest research can be distorted by retelling, simple pictures and our love of a neat story.",
+"The tongue map shows how careless scientists can mislead the public for a century."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "Younger pupils tend to think that online information has been checked.",
-"a": true,
-"why": "So they believe it and share it"
-},
-{
-"t": "tf",
-"q": "By the time they are in high school, pupils trust all sources more.",
+"q": "Each part of the tongue detects a different taste.",
 "a": false,
-"why": "They are often more cynical"
+"why": "Every taste can be sensed across the whole tongue"
 },
 {
 "t": "tf",
-"q": "The teacher wants the government to ban fake news.",
+"q": "The scientist behind the “tongue map” got his results wrong.",
 "a": false,
-"why": "She thinks that pupils need to be taught about it"
+"why": "His data were sound; later versions distorted them"
 },
 {
 "t": "tf",
-"q": "The teacher can now use ready materials that took her weeks or months to make before.",
+"q": "False facts always start with somebody who wants to deceive.",
+"a": false,
+"why": "Many grow from honest mistakes"
+},
+{
+"t": "tf",
+"q": "A clear, simple story is easier to believe than a complicated truth.",
 "a": true,
-"why": "They are interactive and up to date"
+"why": "We like neat stories, and science is often messy"
 },
 {
 "t": "mc",
-"q": "What skill is missing, according to the expert?",
+"q": "Hänig published his paper in the year …",
 "o": [
-"knowing what to do with all the information",
-"typing quickly",
-"being able to remember facts for much longer"
+"1901",
+"1801",
+"1974"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the difference between a sceptic and a cynic here?",
+"q": "According to the map, sweetness is detected at …",
 "o": [
-"A sceptic asks questions; a cynic believes that everything is biased.",
-"There is no difference.",
-"A sceptic believes everything; a cynic asks questions."
+"the tip of the tongue",
+"the back of the tongue",
+"the sides of the tongue"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the pupil say she learnt to look at?",
+"q": "For the bitter taste, Hänig used …",
 "o": [
-"headlines and who the publisher is",
-"the number of likes and comments",
-"the quality of the photos"
+"quinine sulfate",
+"lemon juice",
+"strong coffee"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the teacher mean by “bombarded with information”?",
+"q": "He was careful to note that every taste …",
 "o": [
-"They are forced to read the news at school.",
-"They only see news about wars.",
-"They receive far more than they can easily deal with."
+"needs a different part of the brain",
+"changes as we grow older",
+"can be sensed all over the tongue"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why does the teacher connect this skill with democracy?",
+"q": "Misinformation, unlike disinformation, is …",
 "o": [
-"Voting is a school subject.",
-"Schools are paid by the government.",
-"Democracy needs well-informed people."
+"official: the result of bad laws",
+"deliberate: the result of a plan",
+"unintentional: the result of mistakes"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How will one pupil feel in future?",
+"q": "Few people could read the original because …",
 "o": [
-"calmer, because false stories won’t work so easily",
-"proud, because a career in journalism is waiting",
-"worried, because there is so much fake news"
+"it was written in German",
+"it was kept secret for years",
+"only one copy was printed"
 ],
 "a": 0
 }
@@ -2138,102 +2140,103 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Film: What Is Disinformation and Why Is It Important?",
-"yt": "RKDVH4Ig8ZM",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: How to choose your news",
+"yt": "q-Y-z6HmRgI",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Social media has found a way to stop false stories.",
-"Journalists are today the main source of false stories, and readers have stopped trusting them.",
-"False stories, spread on purpose or not, make journalists’ work harder and damage trust."
+"Traditional newspapers and television were more reliable than the internet is today.",
+"There is now so much news that the best solution is to follow one trusted source.",
+"We are freer than ever to choose our news, so we must take responsibility for checking and selecting it."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "Disinformation is spread on purpose.",
+"q": "A few decades ago, people had far fewer news sources to choose from.",
 "a": true,
-"why": "The intention is what makes it different from misinformation"
+"why": "A few papers and three or four TV networks"
 },
 {
 "t": "tf",
-"q": "Misinformation is harmless because nobody means to cause harm.",
+"q": "In a breaking story, following every update keeps you best informed.",
 "a": false,
-"why": "It spreads quickly and tends to stay around longer"
+"why": "Check a few times a day and let the details emerge"
 },
 {
 "t": "tf",
-"q": "Journalists have had to learn new skills.",
+"q": "Words such as “likely” and “probably” show that a report is being careful or guessing.",
 "a": true,
-"why": "Disinformation has changed how newsrooms work"
+"why": "They help you separate fact from opinion"
 },
 {
 "t": "tf",
-"q": "According to the study in the film, the truth travels faster than false news.",
+"q": "Social media helps the truth to spread but not rumours.",
 "a": false,
-"why": "False news spreads about six times faster"
+"why": "Rumours spread before they can be verified"
 },
 {
 "t": "mc",
-"q": "What does “covertly” mean in the definition?",
+"q": "A few decades ago, TV news came from only three or four …",
 "o": [
-"legally",
-"quickly",
-"secretly"
+"presenters",
+"newspapers",
+"networks"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the key difference between the two words?",
+"q": "Public trust broke down after a series of …",
 "o": [
-"intention",
-"length",
-"language"
+"scandals",
+"strikes",
+"elections"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What has disinformation done to the public?",
+"q": "With social media and blogs, every citizen became a potential …",
 "o": [
-"made them stop using phones",
-"made them trust reporters less",
-"made them read more newspapers"
+"advertiser",
+"reporter",
+"censor"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What was the false content about the pandemic meant to do?",
+"q": "One of the best ways to get the truth is to find the original …",
 "o": [
-"make people laugh",
-"make people doubt vaccines",
-"sell expensive medicines"
+"journalist and write to them",
+"material and judge for yourself",
+"headline and share it"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do experts advise you to do first?",
+"q": "The more chaotic the story, the less you should …",
 "o": [
-"write to the journalist",
-"think before you share",
-"delete your accounts"
+"trust the first photographs",
+"follow it in real time",
+"discuss it with friends"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does “credible” mean in the film?",
+"q": "When you cannot get the direct story, read coverage in …",
 "o": [
-"that many people like",
-"that costs money",
-"that can be believed"
+"the comments under the article",
+"one outlet that you like",
+"several different outlets"
 ],
 "a": 2
 }
@@ -3961,113 +3964,103 @@ IFX.course({
 {
 "id": "4.1w",
 "type": "video",
-"title": "4.1 Film: Artrepreneur",
-"yt": "yYOZSIUL83U",
+"title": "4.1 Film: What is imposter syndrome and how can you combat it?",
+"yt": "ZQUxL4Jm1Lo",
 "ok": 1,
-"cl": [
-[
-0,
-262
-],
-[
-371,
-457
-]
-],
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"A businessman collects old jewellery from around the world.",
-"An artist explains why he gave up a successful business after fifty years in order to concentrate on art.",
-"A jeweller who has worked for himself for fifty years shows that artists can also be good at business."
+"People who feel like impostors are usually right to doubt their abilities.",
+"Imposter syndrome is a rare condition that affects mostly women and needs professional treatment.",
+"Feeling like a fraud is extremely common, has little to do with real ability, and is best fought by talking about it openly."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "He believes that artists are entrepreneurs by nature.",
-"a": true,
-"why": "That is where the word “artrepreneur” comes from"
-},
-{
-"t": "tf",
-"q": "He started making jewellery at university.",
+"q": "Only people with modest achievements feel like frauds.",
 "a": false,
-"why": "He discovered it in high school, thanks to a student teacher"
+"why": "A famous writer and a famous physicist felt it too"
 },
 {
 "t": "tf",
-"q": "He uses found objects that other people see as worthless.",
-"a": true,
-"why": "He puts them together with things that he makes himself"
-},
-{
-"t": "tf",
-"q": "He sells his work online and has no place of his own.",
+"q": "Imposter syndrome is a recognised mental illness.",
 "a": false,
-"why": "He bought an old bar in New Orleans and turned it into his workshop and gallery"
+"why": "It is not a disease or an abnormality"
+},
+{
+"t": "tf",
+"q": "It was first studied among female students and staff at a university.",
+"a": true,
+"why": "By two psychologists, Clance and Imes"
+},
+{
+"t": "tf",
+"q": "Positive feedback usually makes the feeling disappear.",
+"a": false,
+"why": "It often fails to ease it"
 },
 {
 "t": "mc",
-"q": "Who first recognised his talent?",
+"q": "Maya Angelou had written …",
 "o": [
-"a customer",
-"a school friend",
-"his mother"
+"three books",
+"more than forty books",
+"eleven books"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why did jewellery interest him as a teenager?",
+"q": "Einstein called himself an “involuntary …",
 "o": [
-"He saw a connection between jewellery, money and girls.",
-"His family had owned a jewellery shop for many years.",
-"He wanted to leave school early."
+"swindler”",
+"genius",
+"celebrity"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the speaker mean by a “tinkerer”?",
+"q": "The psychologist first noticed the problem in her …",
 "o": [
-"someone who sells things door to door",
-"someone who starts many projects and never finishes one",
-"someone who creates new things out of bits and pieces"
+"young children",
+"male colleagues",
+"undergraduate patients"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does one customer say about the brooches?",
+"q": "Some students believed their place at the university was …",
 "o": [
-"They are too heavy to wear.",
-"They remind her of her mother.",
-"They start conversations."
+"a reward for hard work",
+"a secret that others knew",
+"an admissions error"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does he say about the building that he bought?",
+"q": "Highly skilled people tend to think that others are …",
 "o": [
-"It was already a jewellery shop.",
-"He lives in the middle of his work all the time.",
-"He’d like to sell it and move to the country."
+"more anxious",
+"just as skilled",
+"less honest"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What belief in our culture does he want to change?",
+"q": "When everyone doubts privately but nobody says so, it is called …",
 "o": [
-"that you can’t make a living as an artist",
-"that art should always be free for everyone",
-"that old things are valuable"
+"pluralistic ignorance",
+"social loafing",
+"confirmation bias"
 ],
 "a": 0
 }
@@ -4366,103 +4359,103 @@ IFX.course({
 {
 "id": "4.2w",
 "type": "video",
-"title": "4.2 Film: Teletherapist",
-"yt": "eqi_6aka8NQ",
+"title": "4.2 Film: How to manage your time more effectively (according to machines)",
+"yt": "iDbdXTMnOmE",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Working online lets a psychologist reach many people, but it has brought new problems for her and her clients.",
-"A psychologist explains why therapy by video never works, and why she has gone back to her old office.",
-"A psychologist describes how the pandemic doubled her income."
+"Computer scheduling teaches two lessons: do not over-prioritise, and group your interruptions.",
+"Computers manage time perfectly, so people should plan their days with software.",
+"Modern life has too many interruptions, so we should give up email."
 ],
 "a": 0
 },
 {
 "t": "tf",
-"q": "She had worked mainly face to face before March 2020.",
-"a": true,
-"why": "She opened her practice in 2012"
-},
-{
-"t": "tf",
-"q": "“Teletherapy” only means video calls.",
+"q": "The spacecraft stopped sending pictures because it had nothing to do.",
 "a": false,
-"why": "Also phone, email and text, although video is the most common"
+"why": "It was fully occupied, but not with its most important work"
 },
 {
 "t": "tf",
-"q": "Research shows that it is just as effective as meeting in person.",
+"q": "Time spent deciding what to do first is time not spent doing it.",
 "a": true,
-"why": "If the therapist uses the same methods"
+"why": "This is the film’s first insight"
 },
 {
 "t": "tf",
-"q": "Her practice has grown because of the change.",
+"q": "Always doing the most important task first is the most efficient system.",
 "a": false,
-"why": "It has become much smaller"
+"why": "Constant re-ranking can take longer than the work"
+},
+{
+"t": "tf",
+"q": "Checking messages the moment they arrive makes you more productive.",
+"a": false,
+"why": "Every switch has a cost; group them instead"
 },
 {
 "t": "mc",
-"q": "Which clients feel comfortable with video?",
+"q": "The spacecraft landed on Mars in the summer of …",
 "o": [
-"those who live with large families",
-"people who have never used a computer",
-"young people who already work from home"
+"2012",
+"1969",
+"1997"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why has she cut her working hours?",
+"q": "The bug was in the part of the system called the …",
 "o": [
-"She has moved to another city.",
-"She is studying for an exam.",
-"Her daughter’s daycare is closed."
+"battery",
+"camera",
+"scheduler"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What has she seen in her clients lately?",
+"q": "With an inbox twice as full, sorting by importance means …",
 "o": [
-"more energy",
-"fewer problems at work",
-"more anxiety"
+"twice the work",
+"half the work",
+"four times the work"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is needed above all for a good online session?",
+"q": "The Linux programmers replaced full ranking with a few priority …",
 "o": [
-"a strong Wi-Fi signal",
-"a large screen",
-"a new computer"
+"“buckets”",
+"calendars",
+"alarms"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is missing when you don’t meet face to face?",
+"q": "You might be better off answering emails in chronological order or …",
 "o": [
-"clear rules",
-"the chance to take notes",
-"a kind of “special sauce”"
+"by length",
+"by sender",
+"at random"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is hard for clients who live with other people?",
+"q": "Moving from one task to another is called a …",
 "o": [
-"remembering the time",
-"finding a private place to talk",
-"paying for the sessions"
+"priority bucket",
+"context switch",
+"system crash"
 ],
 "a": 1
 }
@@ -5676,103 +5669,103 @@ IFX.course({
 {
 "id": "5.2w",
 "type": "video",
-"title": "5.2 Film: Human Library Project Works to Eliminate Prejudice",
-"yt": "Z3QjCz4ZOVw",
+"title": "5.2 Film: 4 things all great listeners know",
+"yt": "i3ku5nx4tMU",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"By “borrowing” a person instead of a book, people learn to look past their prejudices.",
-"Students write books about the people in their town and lend them to the college library.",
-"A college library has replaced its books with computers."
+"Good listening is active: remove distractions, do not interrupt, ask and summarise, and accept silence, even when you disagree.",
+"Listening is a natural talent that cannot really be learned.",
+"Good listening means staying silent and agreeing with the speaker."
 ],
 "a": 0
 },
 {
 "t": "tf",
-"q": "The “books” are people who tell their own stories.",
-"a": true,
-"why": "Visitors can talk to somebody they might otherwise avoid"
-},
-{
-"t": "tf",
-"q": "The man from Afghanistan looks the way people expect.",
+"q": "Smiling and nodding at regular intervals is enough to be a good listener.",
 "a": false,
-"why": "His fair skin surprises them, and he has been stopped at airports"
+"why": "Going through the motions does not work"
 },
 {
 "t": "tf",
-"q": "One of the human books lived in a shelter for homeless people.",
+"q": "A phone on the table can make a conversation feel less close, even if nobody touches it.",
 "a": true,
-"why": "He learnt to value people more than possessions"
+"why": "One study found exactly this"
 },
 {
 "t": "tf",
-"q": "The project exists only in Virginia.",
+"q": "Asking someone to repeat what you missed shows that you were not listening.",
 "a": false,
-"why": "Colleges around the world take part"
+"why": "It shows that you want to understand"
+},
+{
+"t": "tf",
+"q": "Trying hard to change someone’s mind makes them defend their view more strongly.",
+"a": true,
+"why": "The theory of psychological reactance"
 },
 {
 "t": "mc",
-"q": "What is the goal of the event?",
+"q": "Features of good listening include attentiveness, conveying understanding and …",
 "o": [
-"to break down barriers between people",
-"to collect money for the library",
-"to get students to read more"
+"a positive intention towards the speaker",
+"a quick reply",
+"a good memory for names"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the man from Afghanistan ask people not to do?",
+"q": "Before the conversation starts, remove any …",
 "o": [
-"judge others by a name or an accent",
-"ask strangers personal questions",
-"travel by plane"
+"distractions",
+"questions",
+"notes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "“Life is 10% what happens to us and 90% how we deal with it.” What does this mean?",
+"q": "The most obvious rule is: try not to …",
 "o": [
-"We should plan nearly everything.",
-"Most of life is bad luck.",
-"Our reaction matters more than events."
+"take notes",
+"nod",
+"interrupt"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What helped one woman to escape violence at home?",
+"q": "Ask open-ended questions that benefit …",
 "o": [
-"a friend in the police",
-"a new name",
-"a college education"
+"your own advice",
+"the next speaker",
+"the speaker, not just your curiosity"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What did the artist ask people in 113 countries for?",
+"q": "To show understanding, you can …",
 "o": [
-"one word in answer to another word",
-"a family photo",
-"directions to the next town"
+"summarise what you heard",
+"change the subject politely",
+"tell a similar story of your own"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did the word “war” mean to people in refugee camps?",
+"q": "A common way to miss what is said is …",
 "o": [
-"freedom and peace",
-"a distant memory",
-"tears, hunger and fear"
+"looking at the speaker",
+"writing things down",
+"planning your response"
 ],
 "a": 2
 }
@@ -6986,103 +6979,103 @@ IFX.course({
 {
 "id": "6.2w",
 "type": "video",
-"title": "6.2 Film: Health Concerns Push Sedentary Office Workers to Their Feet",
-"yt": "dgGiDPfjasw",
+"title": "6.2 Film: Why sitting is bad for you",
+"yt": "wUEl8KrMz14",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Standing at work is healthy but makes people less productive.",
-"Sitting all day is a danger in itself, so we should build movement into the working day.",
-"An hour in the gym every evening cancels out the damage of a whole day on a chair."
+"Only people who never exercise are harmed by sitting.",
+"The body is built for motion, and long periods of sitting harm the spine, the circulation, the brain and long-term health, so move often.",
+"Sitting is harmless as long as you sit up straight."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "Michelle started standing because of pain.",
-"a": true,
-"why": "She has an illness that affects her muscles and joints"
-},
-{
-"t": "tf",
-"q": "Standing gives her more energy for her work.",
-"a": true,
-"why": "And she burns more calories"
-},
-{
-"t": "tf",
-"q": "Only older people are at risk from sitting.",
+"q": "The human body is designed for long periods of rest.",
 "a": false,
-"why": "Nobody is spared at any age"
+"why": "It is built to move"
 },
 {
 "t": "tf",
-"q": "If you run in the evening, sitting all day does no harm.",
+"q": "Sitting with a curved back puts uneven pressure on the spine.",
+"a": true,
+"why": "Over time it causes wear and tear"
+},
+{
+"t": "tf",
+"q": "Sitting still helps the brain to concentrate for longer.",
 "a": false,
-"why": "Sitting is its own risk factor"
+"why": "Less blood and oxygen reach it, so concentration dips"
+},
+{
+"t": "tf",
+"q": "The effects of sitting last only as long as you sit.",
+"a": false,
+"why": "There are long-term links with serious illness"
 },
 {
 "t": "mc",
-"q": "What does “sedentary” mean?",
+"q": "The body has over 360 …",
 "o": [
-"working in an office",
-"sitting most of the time",
-"unhealthy and tired"
+"bones",
+"joints",
+"muscles"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do the facts about older adults show?",
+"q": "It also has about 700 skeletal …",
 "o": [
-"They should not exercise.",
-"They sit much less than young people do, so their risk of disability is lower.",
-"Every hour spent sitting is linked to a much higher risk of disability."
+"organs",
+"nerves",
+"muscles"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does the expert suggest instead of an email?",
+"q": "A curved back and slumped shoulders put uneven pressure on the …",
 "o": [
-"waiting until the next meeting",
-"walking to your colleague’s office",
-"sending a voice message"
+"stomach",
+"spine",
+"knees"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What should we look for first when we enter a building?",
+"q": "A hunched position leaves less space for the …",
 "o": [
-"the lift",
-"the stairs",
-"a chair"
+"heart to slow down",
+"lungs to expand",
+"muscles to relax"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is special about the new building?",
+"q": "Compressed nerves and blood vessels cause numbness and …",
 "o": [
-"The staircase is in the centre.",
-"It has a swimming pool.",
-"It has no chairs."
+"swelling in the limbs",
+"pain in the eyes",
+"warmth in the hands"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is Michelle’s advice?",
+"q": "Sitting switches off an enzyme that breaks down …",
 "o": [
-"Change your job.",
-"Ask your boss for a better chair.",
-"Everybody, stand, just for a little while."
+"sugar in food",
+"salt in the body",
+"fats in the blood"
 ],
 "a": 2
 }
@@ -7381,102 +7374,103 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Film: More Americans Turning 100 than Ever Before",
-"yt": "yk2LiMTQE6I",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.3 Film: Why do our bodies age?",
+"yt": "GASaqPv0t0g",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Most people over a hundred live alone and feel unhappy.",
-"Scientists have found the one food that helps people to live to a hundred, whatever their family history.",
-"Three very old people share their joy in life, and a researcher adds that family history plays a part."
+"With the right diet and exercise, humans can expect to live to 150.",
+"Ageing is caused by a single faulty gene that scientists will soon be able to switch off.",
+"Ageing is the result of many kinds of damage and decline in our cells, which science is only beginning to understand."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "Marianne still plays songs from memory.",
+"q": "The oldest person on record lived to more than 120.",
 "a": true,
-"why": "She performs for friends and neighbours once a week"
+"why": "122 years and 164 days"
 },
 {
 "t": "tf",
-"q": "Madeline regrets that she never married.",
+"q": "Scientists fully understand how ageing works.",
 "a": false,
-"why": "She jokes that she stayed single to make all the men happy"
+"why": "The exact mechanisms are poorly understood"
 },
 {
 "t": "tf",
-"q": "George believes that his wife helped him to live so long.",
+"q": "The protective ends of our chromosomes get longer as cells divide.",
+"a": false,
+"why": "They shorten every time"
+},
+{
+"t": "tf",
+"q": "Stem cells become fewer and less effective as we age.",
 "a": true,
-"why": "They have been married for more than seventy years"
-},
-{
-"t": "tf",
-"q": "The children of very old people have no advantage.",
-"a": false,
-"why": "They often live long and healthy lives, too"
+"why": "They lose their regenerative potential"
 },
 {
 "t": "mc",
-"q": "What does Marianne say about music?",
+"q": "The oldest known person died in 1997 at the age of …",
 "o": [
-"She has forgotten most of it.",
-"Without it, she wouldn’t want to live.",
-"It was only a job for her."
+"112",
+"122",
+"102"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What arrived for Madeline’s hundredth birthday?",
+"q": "The human body’s capacity is set at about …",
 "o": [
-"a letter from a scientist",
-"a greeting from the President",
-"a new piano"
+"120 years",
+"90 years",
+"70 years"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the “highlight” of Madeline’s life?",
+"q": "Ageing is driven by intrinsic processes and by the …",
 "o": [
-"making somebody happy",
-"travelling",
-"winning a prize"
+"environment (sunlight, toxins)",
+"number of children we have",
+"country where we are born"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does George say about attitude?",
+"q": "Scientists have identified, as central to ageing, …",
 "o": [
-"Don’t go around frowning, complaining and criticising.",
-"Always say exactly what you think of other people.",
-"Never trust your neighbours."
+"nine physiological traits",
+"three bad habits",
+"twenty dangerous genes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “longevity” mean?",
+"q": "Over the years our bodies accumulate genetic …",
 "o": [
-"a long marriage",
-"long life",
-"good health"
+"memory",
+"damage",
+"energy"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did George’s unit prove during the war?",
+"q": "The parts of the cell that produce energy are the …",
 "o": [
-"that age is not important",
-"that the war could have been avoided",
-"that people were wrong about black soldiers"
+"stem cells",
+"chromosomes",
+"mitochondria"
 ],
 "a": 2
 }
@@ -8295,102 +8289,103 @@ IFX.course({
 {
 "id": "7.2w",
 "type": "video",
-"title": "7.2 Film: Companion Robot Aims to Fight Social Isolation",
-"yt": "qhvH99-zemA",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.2 Film: Can machines read your emotions?",
+"yt": "QFk3e5PcK7s",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"A small talking robot tries to keep older people active and in touch with others.",
-"Older people prefer robots to their families.",
-"A robot that looks like a human will soon replace nurses in homes for older people."
+"Machines are learning to recognise our emotions from data, which could help us greatly or be used to manipulate and watch us.",
+"Emotion recognition is already perfect and is used mainly to treat illness.",
+"Machines will never be able to recognise human emotions, because feelings cannot be measured."
 ],
 "a": 0
 },
 {
 "t": "tf",
-"q": "The robot looks like a person.",
-"a": false,
-"why": "It has no face, arms or legs"
-},
-{
-"t": "tf",
-"q": "It can make the first move in a conversation.",
+"q": "Numbers are the only language that machines understand.",
 "a": true,
-"why": "It starts most of the interactions itself"
+"why": "Emotions must be turned into numbers"
 },
 {
 "t": "tf",
-"q": "It learns about the person it lives with.",
-"a": true,
-"why": "For example, their needs and their surroundings"
-},
-{
-"t": "tf",
-"q": "Its makers want it to replace human contact.",
+"q": "A smile signals joy only in certain cultures.",
 "a": false,
-"why": "It should connect people with those they love"
+"why": "Some emotions are universal"
+},
+{
+"t": "tf",
+"q": "Machines can detect emotion only from the face.",
+"a": false,
+"why": "Also voice, heart rate and even writing"
+},
+{
+"t": "tf",
+"q": "Machines already recognise irony reliably.",
+"a": false,
+"why": "They have a long way to go"
 },
 {
 "t": "mc",
-"q": "What does the robot say when its owner has been sitting all day?",
+"q": "If machines can read our emotional states, they may assist us or …",
 "o": [
-"Have a rest.",
-"Go for a walk.",
-"Call the doctor."
+"ignore us",
+"manipulate us",
+"replace us"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does it connect with people, apart from talking?",
+"q": "The psychologist named anger, disgust, fear, joy, sadness and …",
 "o": [
-"It changes its shape.",
-"It imitates head movements.",
-"It follows them around the house."
+"boredom",
+"surprise",
+"pride"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does “proactive” mean?",
+"q": "Neural networks consist of artificial …",
 "o": [
-"acting first, without waiting to be asked",
-"working very fast and without a break",
-"being kind to everybody"
+"nodes",
+"wires",
+"pixels"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which global change does its maker talk about?",
+"q": "To train the network, photos are first …",
 "o": [
-"Families are buying more phones.",
-"The population is getting older.",
-"People are moving to cities."
+"sent to the people in them",
+"marked happy or sad (pre-classified)",
+"printed in black and white"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does he say about Europe?",
+"q": "The more training data it is given, the …",
 "o": [
-"Too few babies have been born for a long time.",
-"Older people there never feel lonely.",
-"Most people there already have robots."
+"better it identifies new images",
+"more mistakes it makes",
+"slower it becomes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “fend off” isolation mean?",
+"q": "Besides the face, emotions show in body language and …",
 "o": [
-"keep it away",
-"get used to it",
-"talk about it"
+"vocal tone",
+"clothing",
+"job title"
 ],
 "a": 0
 }
@@ -8689,103 +8684,103 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: Ready for the Road? Experts Ride a Self-Driving Shuttle",
-"yt": "HJDd3ghtV24",
+"title": "7.3 Film: The ethical dilemma of self-driving cars",
+"yt": "ixIoDYVfKA0",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"A small bus can nearly drive itself, but even its supporters agree that it still needs a human on board.",
-"A self-driving bus had a serious accident on a college campus, so the whole project was stopped for good.",
-"Self-driving buses are already better than human drivers."
+"Self-driving cars should make roads safer, but someone must decide in advance how they behave in a crash, and those choices are ethically difficult.",
+"Self-driving cars are too dangerous and should not be allowed on public roads.",
+"Programmers have already agreed on a fair rule for every possible accident."
 ],
 "a": 0
 },
 {
 "t": "tf",
-"q": "The shuttles have no steering wheel.",
+"q": "Self-driving cars are expected to reduce road accidents.",
 "a": true,
-"why": "They follow routes that were programmed in advance"
+"why": "By removing human error"
 },
 {
 "t": "tf",
-"q": "One of the experts doubts that fully driverless vehicles will come soon.",
-"a": true,
-"why": "Five years ago everybody made the same promise"
-},
-{
-"t": "tf",
-"q": "The shuttle decides on its own when to drive off from a stop sign.",
+"q": "A driver’s panicked move and a programmed move are judged alike.",
 "a": false,
-"why": "An operator has to press a button"
+"why": "One is a reaction, the other a decision"
 },
 {
 "t": "tf",
-"q": "The sceptic wants the project to end.",
+"q": "“Minimise harm” is a simple rule that settles every case.",
 "a": false,
-"why": "He thinks that it should continue, in order to learn"
+"why": "It soon leads to murky choices"
+},
+{
+"t": "tf",
+"q": "Thought experiments are pointless, since real life is different.",
+"a": false,
+"why": "They test our intuitions"
 },
 {
 "t": "mc",
-"q": "Where do the shuttles drive?",
+"q": "The car is boxed in when a heavy object falls off …",
 "o": [
-"on a college campus and public streets",
-"inside an airport",
-"only on motorways outside the city"
+"the truck in front",
+"a cyclist’s bag",
+"a bridge above"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What self-driving features does one expert’s own car have?",
+"q": "It can go straight, swerve left into an SUV or swerve right into …",
 "o": [
-"cruise control that adapts and help with staying in the lane",
-"a camera that takes photos of other drivers who break the law",
-"a voice that answers questions"
+"a motorcycle",
+"a bus",
+"a wall"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the sceptic think might be more useful?",
+"q": "A human driver’s move would be seen as a reaction, not …",
 "o": [
-"faster roads",
-"more car parks near the centre",
-"better pavements and bike lanes"
+"a programmed decision",
+"a legal decision",
+"a deliberate decision"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why do the drivers behind the shuttle get annoyed?",
+"q": "Self-driving cars should cut accidents by removing …",
 "o": [
-"It makes a lot of noise.",
-"It is very slow.",
-"It stops to pick them up."
+"traffic lights",
+"human error",
+"older cars"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did the shuttle suddenly stop?",
+"q": "Other benefits include less road congestion and fewer …",
 "o": [
-"A car came over the line at a roundabout.",
-"The operator fell asleep for a few seconds.",
-"The battery was empty."
+"harmful emissions",
+"petrol stations",
+"parking spaces"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What will the shuttle collect in the meantime?",
+"q": "Hitting the rider with the helmet would penalise …",
 "o": [
-"signatures",
-"data",
-"money from tickets"
+"the passenger behind",
+"the responsible motorist",
+"the faster driver"
 ],
 "a": 1
 }
@@ -9599,103 +9594,103 @@ IFX.course({
 {
 "id": "8.2w",
 "type": "video",
-"title": "8.2 Film: US City of Phoenix Copes With Rising Temperatures, Deadly Heat",
-"yt": "zpuVEmTJmXY",
+"title": "8.2 Film: How does extreme heat affect your body?",
+"yt": "fLu080UX25o",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"A city tells its people to stay at home every summer.",
-"A very hot city gives quick help to people on the street and plans changes for the long term.",
-"A city has solved its heat problem by moving thousands of people to cooler towns in the north."
+"Air conditioning has solved the problem of heat for everyone.",
+"Heatwaves are becoming more frequent, the body can only cool itself under the right conditions, and extreme heat disrupts a whole city.",
+"Heatwaves are uncomfortable but harmless for healthy people in modern cities."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "Workers hand out water twice a day.",
-"a": true,
-"why": "And things that help people to keep cool"
-},
-{
-"t": "tf",
-"q": "The nights are getting warmer faster than the days.",
-"a": true,
-"why": "The expert also says that the summer is getting longer"
-},
-{
-"t": "tf",
-"q": "It is easy for people without a home to find a cheap flat.",
+"q": "Sweating cools the body in any kind of weather.",
 "a": false,
-"why": "Rents are rising and there aren’t enough affordable homes"
+"why": "Not when humidity is high"
 },
 {
 "t": "tf",
-"q": "Phoenix is the only city with a heat officer.",
+"q": "The same temperature can be normal in July and a heatwave in March.",
+"a": true,
+"why": "It depends on place and season"
+},
+{
+"t": "tf",
+"q": "Office workers are the first to feel a city heatwave.",
 "a": false,
-"why": "Miami, Athens, Freetown and Los Angeles have one, too"
+"why": "Outdoor workers are"
+},
+{
+"t": "tf",
+"q": "In extreme heat, aircraft may have to carry less weight.",
+"a": true,
+"why": "So passengers lose their seats"
 },
 {
 "t": "mc",
-"q": "What was the hottest day ever measured there?",
+"q": "By 2050, the mid-latitudes could see extreme heat on …",
 "o": [
-"43 degrees, last year",
-"110 degrees, in 2020",
-"50 degrees, in 1990"
+"10 to 20 days a year",
+"every day of the year",
+"90 to 180 days a year"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Who suffers most from the heat?",
+"q": "To release heat, blood vessels near the skin …",
 "o": [
-"people with long journeys to work",
-"more than 5,000 people who live on the street",
-"tourists who stay in hotels without a pool"
+"turn blue",
+"widen",
+"close completely"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where can people go to cool down?",
+"q": "When humidity is high, evaporation …",
 "o": [
-"libraries, businesses and the YMCA",
-"the city hall",
-"cinemas, hotels and the city hall"
+"slows and finally stops",
+"turns into ice",
+"becomes faster"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What do some roads have now?",
+"q": "The limit of human survival is a wet-bulb temperature of about …",
 "o": [
-"a coating that reflects the heat",
-"more lanes",
-"cold water running on both sides"
+"35°C",
+"25°C",
+"55°C"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is missing in many neighbourhoods?",
+"q": "A heatwave is unusually hot weather lasting …",
 "o": [
-"roads for all the cars",
-"shops",
-"enough trees for shade"
+"a whole month",
+"at least one hour",
+"two or more days"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the best long-term protection, in the expert’s opinion?",
+"q": "Heat stroke occurs when body temperature goes above …",
 "o": [
-"affordable housing and new shelters",
-"more workers who hand out water",
-"cooling towels"
+"40°C",
+"37°C",
+"45°C"
 ],
 "a": 0
 }
@@ -9994,103 +9989,103 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Film: Overfishing Off Senegal Is Threatening Fish Stocks",
-"yt": "3sh3XaIQsq8",
+"title": "8.3 Film: What is the tragedy of the commons?",
+"yt": "CxC161GvMPc",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Fishermen in Senegal are catching more than ever before, because they have bought larger ships.",
-"Too much fishing, above all by large ships, is taking away the living of small fishermen.",
-"Senegal has decided to close its fishing industry."
+"Shared resources always collapse, so everything should be privately owned.",
+"When individuals each take a little extra from a shared resource, everyone loses in the end, but agreements and laws can prevent it.",
+"The tragedy of the commons was a problem for villages in the past, not for modern societies."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "Their grandfathers could see plenty of fish from the beach.",
+"q": "In the pond example, the best plan is for each villager to take one fish a day.",
 "a": true,
-"why": "Now they have to sail about four miles"
+"why": "Then the pond refills each night"
 },
 {
 "t": "tf",
-"q": "Overfishing has always been a problem there.",
+"q": "The idea was first described in the twentieth century.",
 "a": false,
-"why": "Only for about the last two decades"
+"why": "In a pamphlet of 1833"
 },
 {
 "t": "tf",
-"q": "Foreign ships take a large amount of fish illegally.",
+"q": "In a tragedy of the commons, one person gains while everyone shares the cost.",
 "a": true,
-"why": "More than 260,000 tonnes a year, according to one research group"
+"why": "That is its key feature"
 },
 {
 "t": "tf",
-"q": "The government says that it can do nothing.",
+"q": "The film concludes that people cannot solve such problems.",
 "a": false,
-"why": "It stops fishing at certain times so that the fish can grow back"
+"why": "Agreements and laws can"
 },
 {
 "t": "mc",
-"q": "What did the first fisherman have after four hours at sea?",
+"q": "The pond starts off with …",
 "o": [
-"very little",
-"a full canoe",
-"a broken net"
+"a dozen (12) fish",
+"four fish",
+"a hundred fish"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How has the shortage affected the markets?",
+"q": "For every two fish, each night there will be …",
 "o": [
-"They open only at weekends.",
-"They sell only meat now, because nobody wants fish.",
-"Prices have risen and some fish is hard to find."
+"ten baby fish",
+"two baby fish",
+"one baby fish"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How many people work in the fishing industry there?",
+"q": "If each villager takes one fish, the number left overnight is …",
 "o": [
-"more than 600,000",
-"about 60,000",
-"more than six million"
+"eight",
+"four",
+"twelve"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is a “biological rest”?",
+"q": "The idea first appeared in a pamphlet published in …",
 "o": [
-"a period without fishing",
-"a holiday for fishermen",
-"a place where fish sleep"
+"1833",
+"1733",
+"1968"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “deplete” mean?",
+"q": "The ecologist used it for any limited resource that many people …",
 "o": [
-"use up almost completely",
-"protect by law",
-"count carefully every year"
+"share",
+"destroy",
+"own"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How is this an example of a “tragedy of the commons”?",
+"q": "Such situations set short-term self-interest against …",
 "o": [
-"One person owns all the fish, and the others have to pay.",
-"Nobody is interested in the sea.",
-"Everybody uses the sea, and together they destroy it."
+"tradition",
+"the laws of nature",
+"the common good"
 ],
 "a": 2
 }
@@ -10514,103 +10509,103 @@ IFX.course({
 {
 "id": "9.1w",
 "type": "video",
-"title": "9.1 Film: Urban Forest Grows in Small US Town",
-"yt": "0EppKxlA9p0",
+"title": "9.1 Film: What happens if you cut down all of a city’s trees?",
+"yt": "zarll9bx6FI",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"A small town plants trees only because they look nice.",
-"A small town invests in trees because they save money, protect homes and bring people together.",
-"A small town has to cut down most of its trees because a new motorway will be built there."
+"Modern technology has made trees unnecessary in cities.",
+"From ancient times to today, trees have been essential to the water, air and health of successful cities.",
+"Trees are a luxury that crowded cities cannot afford."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "Students helped to prepare the land for 500 trees.",
+"q": "Some ancient cities were more crowded than New York is today.",
 "a": true,
-"why": "About 150 came from the University of Maryland"
+"why": "Uruk, in 3000 BC"
 },
 {
 "t": "tf",
-"q": "The school stands on a hill.",
+"q": "Trees matter for the look of a city, not for its health.",
 "a": false,
-"why": "It is on land that can flood"
+"why": "They protect water, air and minds"
 },
 {
 "t": "tf",
-"q": "Trees can lower the risk of water in people’s basements.",
+"q": "Hospital patients with a view of trees recover faster.",
 "a": true,
-"why": "They soak up some of the groundwater"
+"why": "Faster than those facing a brick wall"
 },
 {
 "t": "tf",
-"q": "Most Americans live in the countryside.",
-"a": false,
-"why": "About 80 per cent live in urban areas"
+"q": "Most of the world will live in cities by 2050.",
+"a": true,
+"why": "Over 65%, it is estimated"
 },
 {
 "t": "mc",
-"q": "What is the mayor’s vision?",
+"q": "As Uruk grew, farmers cut down trees to make space for …",
 "o": [
-"the largest business centre in the state",
-"the greenest town in Maryland",
-"a town without cars"
+"wider roads",
+"more crops",
+"a new palace"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does one student want to show the neighbours?",
+"q": "In Anuradhapura trees were protected because they were …",
 "o": [
-"that someone cares about their community",
-"how to plant vegetables",
-"how much money a tree can cost"
+"sacred",
+"rare",
+"useful for ships"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many trees had the town planted since 2008?",
+"q": "Without trees, Uruk’s soil became …",
 "o": [
-"a hundred million",
-"500",
-"1,100"
+"too hard to dig",
+"too wet for building",
+"too salty for farming"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What are the trees worth to the town, according to the mayor?",
+"q": "Trees act like a natural sponge for …",
 "o": [
-"about three million dollars",
-"about three thousand dollars",
-"nothing yet"
+"storm water",
+"noise",
+"insects"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did the mayor’s reasons change?",
+"q": "In the 1870s, buildings in Manhattan absorbed up to nine times more …",
 "o": [
-"At first it was about beauty; later she learnt what trees can do.",
-"She never had a reason.",
-"At first it was about money; later she only wanted a pretty town."
+"solar radiation",
+"street noise",
+"rainwater"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does Betty like about the tree at her house?",
+"q": "Green foliage increases attention spans and decreases …",
 "o": [
-"It gives her fruit every summer.",
-"It makes her home beautiful.",
-"It hides the road."
+"reading speed",
+"stress levels",
+"sleep at night"
 ],
 "a": 1
 }
@@ -11304,103 +11299,103 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Film: Girls Building Robots",
-"yt": "tXQMdGecGoE",
+"title": "9.3 Film: The missing ingredient in how we learn",
+"yt": "mA1lnxfqHk8",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Schools have too many robots and too few teachers.",
-"Girls are naturally better at building robots than boys, but most schools don’t want to admit it.",
-"When young people see how robots help others, more of them, including girls, want to learn computer science."
+"Traditional lessons at desks have always been the main way children learn.",
+"Play is a pleasant break that has no place in serious education.",
+"Several school models keep learning through play alive, and evidence suggests it works, though it demands a lot from teachers."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "The researcher started computer science almost by accident.",
-"a": true,
-"why": "She wanted to avoid a maths class"
-},
-{
-"t": "tf",
-"q": "She had always planned to be a scientist.",
+"q": "Kindergarten was welcomed by every government that saw it.",
 "a": false,
-"why": "She was studying fine arts"
+"why": "Prussia banned it in 1851"
 },
 {
 "t": "tf",
-"q": "The green robot helps children with autism at home.",
-"a": true,
-"why": "With maths exercises and with recognising emotions"
-},
-{
-"t": "tf",
-"q": "There are more women in computer science now than thirty years ago.",
+"q": "Separating play from learning is a very old idea.",
 "a": false,
-"why": "The film says that there are fewer"
+"why": "A relatively new one"
+},
+{
+"t": "tf",
+"q": "Montessori classrooms mix children of different ages.",
+"a": true,
+"why": "So they learn from each other"
+},
+{
+"t": "tf",
+"q": "Learning through play is only for young children.",
+"a": false,
+"why": "Universities use it too"
 },
 {
 "t": "mc",
-"q": "When did the subject become interesting to her?",
+"q": "Fröbel’s school was banned by Prussia in …",
 "o": [
-"when she met a hacker who was famous",
-"when she won a prize",
-"when she saw how it could help real people"
+"1951",
+"1751",
+"1851"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What stereotype does the film mention?",
+"q": "The strict model separated learning time from …",
 "o": [
-"artists without money",
-"teachers who never use computers",
-"hackers in a dark room"
+"reading time",
+"exam time",
+"play time"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the open day for?",
+"q": "Fröbel’s toys taught volume, density and …",
 "o": [
-"to test students who want to join the team",
-"to sell robots to schools",
-"to let visitors see where the research happens"
+"grammar",
+"history",
+"geometry"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What do the children do afterwards, according to the organiser?",
+"q": "Montessori classrooms have mixed ages and low …",
 "o": [
-"They go home more motivated to learn.",
-"They ask for their money back.",
-"They stop playing with toys."
+"teacher to student ratios",
+"school fees",
+"test scores"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which schools does she visit all year?",
+"q": "Reggio Emilia schools especially let students …",
 "o": [
-"only schools for girls",
-"the most expensive ones in the city",
-"those that don’t have enough equipment"
+"teach the younger children",
+"write their own exams",
+"direct their own learning"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does “if you light a spark, it’ll go on forever” mean?",
+"q": "Sceptics fear children will avoid subjects and …",
 "o": [
-"Robots can be dangerous if children use them alone.",
-"A little interest can grow into a lifelong passion.",
-"Lessons should never end."
+"get bored with play",
+"fall behind",
+"refuse to go home"
 ],
 "a": 1
 }
@@ -11824,103 +11819,103 @@ IFX.course({
 {
 "id": "10.1w",
 "type": "video",
-"title": "10.1 Film: A Creative, Helpful Life",
-"yt": "vWxET42t-_M",
+"title": "10.1 Film: How to increase your happiness",
+"yt": "m4Ics03xzUQ",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"An artist explains how he became rich by selling tents to restaurants in different countries.",
-"An artist has given up because the world can’t be changed.",
-"An artist uses his work to help people and to build understanding between cultures."
+"Happy people are grateful because they have been lucky in life.",
+"Happiness depends on reaching important goals and owning valuable things.",
+"Gratefulness leads to happiness, and anyone can practise it, moment by moment, by stopping, looking and acting."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "His shelters use warm air from buildings.",
-"a": true,
-"why": "The air that leaves through a vent also keeps the shelter up"
-},
-{
-"t": "tf",
-"q": "He makes every shelter exactly the same.",
+"q": "People who have everything they need are always happy.",
 "a": false,
-"why": "Each one answers the needs and wishes of one person"
+"why": "Many want more and stay unhappy"
 },
 {
 "t": "tf",
-"q": "Anyone can read his instructions for building a shelter.",
+"q": "Gratefulness needs something valuable that is truly given.",
 "a": true,
-"why": "So homeless people can build one themselves"
+"why": "Both must come together"
 },
 {
 "t": "tf",
-"q": "His grandparents came from Germany.",
+"q": "We should be grateful for everything, even war.",
 "a": false,
-"why": "They were Jews who left Iraq in 1946"
+"why": "For the opportunity in each moment"
+},
+{
+"t": "tf",
+"q": "The method has three simple steps.",
+"a": true,
+"why": "Stop, look, go"
 },
 {
 "t": "mc",
-"q": "What did he study in Jordan?",
+"q": "Many people think happiness makes us …",
 "o": [
-"how to paint the desert",
-"how to cook for very large groups of guests",
-"how people set up their tents to suit the wind"
+"lazy",
+"generous",
+"grateful"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What did he see on his return to Boston?",
+"q": "Gratefulness arises when something is valuable and …",
 "o": [
-"an exhibition of tents in a museum",
-"a homeless person sleeping under a vent",
-"a restaurant with Iraqi food"
+"hard to get",
+"really given",
+"expensive"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did his mother say about New York during the war?",
+"q": "Every moment is described as …",
 "o": [
-"There were too many soldiers.",
-"There were no Iraqi restaurants.",
-"The food was too expensive."
+"a test",
+"a gift",
+"a memory"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did he start with her recipes?",
+"q": "We cannot be grateful for violence, war or …",
 "o": [
-"a cookbook for children",
-"a cooking project that became a food truck",
-"a shop that sold spices from Iraq"
+"ordinary days",
+"the loss of a friend",
+"hard work"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is unusual about the people who work there?",
+"q": "The three steps of the method are …",
 "o": [
-"They work without pay or customers.",
-"They are all members of one large family from Iraq.",
-"Refugees are the chefs, and American veterans help them."
+"ask, listen, answer",
+"plan, work, rest",
+"stop, look, go"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does he say about cynicism?",
+"q": "To stop more often, we need to build …",
 "o": [
-"It makes artists more honest about what they can’t change.",
-"It is only for older people.",
-"It hasn’t washed away his belief that something can be done."
+"more free days into our calendar",
+"new goals into our plans",
+"stop signs into our lives"
 ],
 "a": 2
 }
@@ -12219,103 +12214,103 @@ IFX.course({
 {
 "id": "10.2w",
 "type": "video",
-"title": "10.2 Film: Slam Poetry Gives Voice to Young Senegalese",
-"yt": "P9NMElqQoh8",
+"title": "10.2 Film: The art of the metaphor",
+"yt": "A0edKgL9EgM",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"Slam poetry has replaced music in the streets of Dakar.",
-"Slam poetry is a competition that young people in Senegal enter in order to become famous.",
-"Slam poetry lets young people in Senegal say what they think and feel about their society."
+"Good writers avoid metaphors because they say things that are not true.",
+"Metaphors are decorations that make simple ideas harder to understand.",
+"Metaphors use images and the senses to let us feel and know things directly, which is why they are at the heart of poetry."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "The young poet criticises problems in her society.",
+"q": "A metaphor talks about one thing by describing another.",
 "a": true,
-"why": "She calls them evils"
+"why": "That is the definition"
 },
 {
 "t": "tf",
-"q": "She chose slam because it is more popular than rap.",
+"q": "Metaphors are true or false, like scientific statements.",
 "a": false,
-"why": "Rap is more popular; she says that she didn’t have the flow for it"
+"why": "They are art, not science"
 },
 {
 "t": "tf",
-"q": "Slam has helped people with little power to speak out.",
+"q": "A simile openly admits that it is making a comparison.",
 "a": true,
-"why": "The film mentions minorities and the oppressed"
+"why": "With “like” or “as”"
 },
 {
 "t": "tf",
-"q": "There are already many slam poets in Senegal.",
+"q": "Metaphors live only in nouns.",
 "a": false,
-"why": "There are still not many"
+"why": "Also in verbs and adjectives"
 },
 {
 "t": "mc",
-"q": "Why does she like slam?",
+"q": "A metaphor talks about one thing by …",
 "o": [
-"It is simpler and fits many situations.",
-"It needs expensive equipment.",
-"It pays well."
+"describing something else",
+"giving its exact definition",
+"repeating it many times"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did she really want to share?",
+"q": "Before abstract ideas, we know the world through …",
 "o": [
-"her writing and her feelings",
-"her family’s history",
-"her music"
+"our senses",
+"our teachers",
+"our dictionaries"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is slam for, according to one expert?",
+"q": "A metaphor isn’t true or untrue: it is …",
 "o": [
-"to sell recordings",
-"to wake up a sense of community",
-"to choose the best poet"
+"a lie, not a fact",
+"art, not science",
+"science, not art"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why is it becoming more visible?",
+"q": "A bad metaphor leaves you …",
 "o": [
-"It is easy to get a message across with it.",
-"Schools have made it a subject for all pupils.",
-"The songs are played in shops."
+"confused",
+"amused",
+"persuaded"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How is the music in slam described?",
+"q": "A simile is a metaphor that admits it is making a …",
 "o": [
-"calm",
-"loud",
-"fast"
+"comparison",
+"mistake",
+"joke"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “paint a picture about their life” mean here?",
+"q": "Similes tend to make you think; metaphors let you …",
 "o": [
-"describe it vividly in words",
-"draw it on a wall",
-"make a film about it"
+"feel things directly",
+"remember facts",
+"see the grammar"
 ],
 "a": 0
 }
@@ -12614,102 +12609,103 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Film: Daring Installation Draws Visitors to Met Museum’s Roof",
-"yt": "2kOYbKdt1XI",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: Who decides what art means?",
+"yt": "HoXyw909Qu0",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
 "q": "Which sentence is the best summary of the film?",
 "o": [
-"An architect has built flats on top of a museum.",
-"A museum has had to close its roof to visitors because a huge work of art was too heavy for it.",
-"Visitors can climb inside a huge work of art, which plays with their senses and asks how we might live."
+"Art has no meaning at all, so interpreting it is a waste of time.",
+"The meaning of a work of art is whatever the artist says it is.",
+"Thinkers disagree about how far an artist’s intention decides what art means, from “not at all” to “completely”, with a middle ground."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "The work looks light, but it weighs more than twenty tons.",
-"a": true,
-"why": "It is made of steel, mirrors and acrylic"
-},
-{
-"t": "tf",
-"q": "The artist was a little afraid when he first stepped inside.",
-"a": true,
-"why": "The floors move and make sounds"
-},
-{
-"t": "tf",
-"q": "Everybody reacts to it in the same way.",
+"q": "Experts have agreed for decades on what gives art its meaning.",
 "a": false,
-"why": "Everyone has a different reaction"
+"why": "There is no consensus"
 },
 {
 "t": "tf",
-"q": "It was built on the roof from the very beginning.",
+"q": "Some critics said the artist’s intention does not matter.",
+"a": true,
+"why": "The “Intentional Fallacy”"
+},
+{
+"t": "tf",
+"q": "Other thinkers said only the artist’s meaning counts.",
+"a": true,
+"why": "The only possible interpretation"
+},
+{
+"t": "tf",
+"q": "The film gives a final answer to the question.",
 "a": false,
-"why": "A giant crane lifted it up piece by piece"
+"why": "It probably never will"
 },
 {
 "t": "mc",
-"q": "What gave the artist the idea?",
+"q": "In the example, the painting turns out to be a copy of the artist’s …",
 "o": [
-"floating soap bubbles",
-"a spider’s web",
-"a children’s toy"
+"first-grade art project",
+"last unfinished work",
+"most expensive painting"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What makes the work complete?",
+"q": "The silver dots were really …",
 "o": [
-"a new coat of paint",
-"good weather",
-"people and their reactions"
+"coins",
+"stars",
+"fairies"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why do the surfaces confuse visitors?",
+"q": "The view that the artist’s intention is irrelevant is called …",
 "o": [
-"They reflect the sky, the park and the city.",
-"They are painted black.",
-"They are covered with words in many languages."
+"the Intentional Fallacy",
+"the Golden Rule",
+"the Silver Standard"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many people with tickets had been inside?",
+"q": "Art was compared to a dessert: what matters is whether it …",
 "o": [
-"a hundred thousand",
-"a thousand",
-"ten thousand"
+"costs a lot",
+"looks familiar",
+"“works”"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does one visitor compare it to?",
+"q": "The opposite view: the artist’s meaning is …",
 "o": [
-"a boat",
-"a labyrinth",
-"a cave"
+"one opinion among many",
+"the only possible interpretation",
+"the least useful guide"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What future does the artist imagine?",
+"q": "Marks in the sand would lose their meaning if they were made by …",
 "o": [
-"cities under the sea",
-"museums without walls in every town",
-"people living in flying structures that connect"
+"a famous artist",
+"a child",
+"the waves"
 ],
 "a": 2
 }
