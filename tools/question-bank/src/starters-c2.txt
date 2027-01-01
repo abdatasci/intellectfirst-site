@@ -1,0 +1,49 @@
+@talk2|Talking|Family & friends
+starters-c-0016|1|“Good morning!”|Good morning, Mrs Hill!|Goodnight, Mum!|It’s a morning.
+starters-c-0017|1|“Goodbye, Tom!”|Bye! See you tomorrow!|Hello! I’m Tom.|Yes, please.
+starters-c-0018|1|“Thank you for the present!”|You’re welcome!|No, thank you.|I’m seven.
+starters-c-0019|2|“This is my friend Kim.”|Hello, Kim!|Goodbye, Kim!|It’s Kim’s.
+starters-c-0022|2|“What’s your favourite colour?”|I like blue.|I like cats.|It’s three.
+starters-c-0023|2|“What’s your favourite food?”|Pizza!|Football!|Purple!
+starters-c-0024|2|“How do you spell your name?”|B-E-N.|I’m Ben.|His name’s Ben.
+starters-c-0025|2|“Where do you live?”|In Green Street.|I’m eight.|At nine o’clock.
+starters-c-0026|2|“What’s your dog’s name?”|It’s Spot.|It’s brown.|It’s a dog.
+starters-c-0027|2|“Have you got a sister?”|No, but I’ve got a brother.|Yes, I am.|She’s a girl.
+starters-c-0028|2|“Can you swim?”|Yes, I can!|Yes, I have.|Yes, I am.
+starters-c-0029|2|“What can you see in the picture?”|A boy and a dog.|Yes, I can.|I’m a picture.
+starters-c-0030|2|“What are you doing, Sue?”|I’m drawing a horse.|I’m Sue.|I’m fine.
+starters-c-0031|2|“Is it a cat or a dog?”|It’s a cat.|Yes, it is.|No, it isn’t.
+starters-c-0032|2|“Whose shoes are these?”|They’re Mum’s.|They’re black.|They’re shoes.
+starters-c-0033|2|“How many children are in your class?”|Twenty.|They’re children.|I’m in class.
+starters-c-0034|2|“Do you want an apple or a pear?”|A pear, please.|Yes, I do.|It’s a pear.
+starters-c-0036|2|“Sorry, I’m late.”|That’s OK. Come in.|Thank you.|Goodbye.
+starters-c-0037|2|“Oh no! I haven’t got a pencil.”|Here, have this one.|Yes, I have.|It’s a pencil.
+starters-c-0038|2|“Wow! I like your T-shirt.”|Thanks! It’s new.|No, it isn’t.|I’m a T-shirt.
+starters-c-0039|2|“Goodnight, Ben. Sleep well.”|Goodnight, Mum.|Good morning, Mum.|I’m Ben.
+starters-c-0040|2|“Are you hungry?”|Yes! What’s for lunch?|Yes, I’ve got.|I’m a boy.
+starters-c-0041|2|“Is Grandma in the kitchen?”|No, she’s in the garden.|Yes, it is.|No, he isn’t.
+starters-c-0042|2|“Who’s your teacher?”|Mr Brown.|A school.|He’s tall.
+starters-c-0043|2|“Do you like my picture?”|Yes, it’s beautiful!|Yes, I am.|It’s my picture.
+starters-c-0044|2|“What time do you go to bed?”|At eight o’clock.|In my bedroom.|With my teddy bear.
+starters-c-0045|2|“Come and look at this!”|OK! What is it?|It’s OK.|Goodbye!
+@what|What do you say?|School & study
+starters-c-0046|1|You meet a new boy at school. What do you say?|Hello! What’s your name?|Goodnight!|Happy birthday!
+starters-c-0047|2|It’s your friend’s birthday. What do you say?|Happy birthday!|Good morning!|Sorry!
+starters-c-0049|2|You kick the ball, and it hits your friend. What do you say?|I’m sorry! Are you OK?|Thank you!|Well done!
+starters-c-0050|2|Your friend’s picture is very good. What do you say?|Well done! It’s great!|Oh dear!|Goodnight!
+starters-c-0051|2|You want to go to the toilet in the lesson. What do you say?|Can I go to the toilet, please?|Where’s my book?|I like the toilet.
+starters-c-0052|2|You don’t want more milk. What do you say?|No, thank you.|Yes, please.|Give me milk!
+starters-c-0053|2|You see your grandma in the morning. What do you say?|Good morning, Grandma!|Goodnight, Grandma!|Goodbye, Grandma!
+starters-c-0054|2|You go home after school. What do you say to your friends?|Bye! See you!|Hello! I’m new.|Come in!
+starters-c-0055|2|You can’t find your bag. What do you ask Mum?|Where’s my bag?|Who’s my bag?|How old is my bag?
+starters-c-0056|2|You want to know the English word for something. What do you ask?|What’s this in English?|Where are you?|Can you swim?
+starters-c-0057|2|Your friend can’t open the box. What do you say?|Can I help you?|Can I have it?|Can you dance?
+@mission|Clues|Mixed
+starters-c-0058|2|Clue: “I’m in the kitchen. I’m white, and it’s very cold inside me.” Where do you look?|In the fridge|In the bath|Under the bed
+starters-c-0059|2|Clue: “Look under the place where you sleep.” Where do you look?|Under the bed|Under the table|Behind the door
+starters-c-0060|2|Clue: “I’ve got lots of books, but I can’t read.” What is it?|A bookcase|A teacher|A clock
+starters-c-0061|2|Clue: “I’ve got a face and two hands, but no mouth.” What is it?|A clock|A doll|A monkey
+starters-c-0062|2|Clue: “I’ve got four legs, but I can’t walk.” What is it?|A table|A horse|A snake
+starters-c-0063|2|Clue: “I’m up in the sky at night. I’m small, and there are lots of us.” What is it?|A star|The sun|A plane
+starters-c-0064|2|Map: “Start at the door. Go to the tree. The box is behind the tree.” Where’s the box?|Behind the tree|On the door|In the tree
+starters-c-0065|2|Note: “The key is in the red shoe, not in the blue shoe.” Where’s the key?|In the red shoe|In the blue shoe|In the bag

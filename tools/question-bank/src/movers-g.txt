@@ -1,0 +1,51 @@
+@past|Yesterday|Travel
+movers-g-0001|1|Yesterday we ___ to the zoo.|went|go|goes
+movers-g-0002|1|I ___ a kangaroo last week.|saw|see|seen
+movers-g-0003|2|Dad ___ a cake for us on Sunday.|made|make|makes
+movers-g-0004|2|She ___ home because she was ill.|went|go|going
+movers-g-0005|2|The clown ___ a funny hat yesterday.|had|has|have
+movers-g-0006|2|We ___ happy because it was a holiday.|were|was|are
+movers-g-0007|2|It ___ very cold last night.|was|were|is
+movers-g-0008|2|“Did you like the film?” “Yes, I ___.”|did|do|liked
+movers-g-0009|2|He ___ go to school yesterday. He was ill.|didn’t|doesn’t|isn’t
+movers-g-0011|2|What did you ___ for breakfast?|have|had|has
+movers-g-0012|2|The monkey ___ my banana!|took|taked|taking
+@comp|Bigger and best|Mixed
+movers-g-0013|1|An elephant is ___ than a dog.|bigger|big|biggest
+movers-g-0014|2|My sister is ___ than me.|older|old|oldest
+movers-g-0015|2|This is the ___ mountain in the country.|highest|high|higher
+movers-g-0016|2|The red car is ___ than the blue one.|faster|fast|fastest
+movers-g-0017|2|My brother swims ___ than me.|better|well|best
+movers-g-0018|2|This puzzle is ___ than that one.|more difficult|difficult|most difficult
+movers-g-0019|2|Who’s the ___ person in your class?|tallest|taller|tall
+@must|must, have to, could|School & study
+movers-g-0020|1|You ___ be quiet in the library.|must|can’t|are
+movers-g-0021|2|We ___ run in the classroom.|mustn’t|must|has to
+movers-g-0022|2|I ___ to clean my room today.|have|must|can
+movers-g-0023|2|___ I go to the park, please, Mum?|Can|Do|Am
+movers-g-0024|2|Grandma ___ swim when she was four.|could|can|is
+@freq|How often?|Daily life
+movers-g-0025|2|I ___ brush my teeth. I never forget!|always|never|sometimes
+movers-g-0026|2|He ___ eats meat. He doesn’t like it.|never|always|often
+movers-g-0027|2|How ___ do you play tennis?|often|many|much
+movers-g-0028|2|She goes swimming ___ Mondays.|on|in|at
+@prep|Where?|Cities & places
+movers-g-0030|2|The plane is flying ___ the clouds.|above|below of|inside
+movers-g-0031|2|The cat is sitting ___ of the fire.|in front|next|opposite
+movers-g-0032|2|The boat went ___ the bridge.|under|between|in
+@which|who, which, where, because|Mixed
+movers-g-0033|2|A nurse is a person ___ helps ill people.|who|where|which
+movers-g-0034|2|A farm is a place ___ you can see cows.|where|who|what
+movers-g-0035|2|I’m wearing a coat ___ it’s cold.|because|but|or
+movers-g-0036|2|I like cats, ___ my sister likes dogs.|but|because|or
+@other|More|Mixed
+movers-g-0037|2|There’s ___ milk in the glass.|some|a|any of
+movers-g-0038|2|There aren’t ___ apples on the tree.|any|some|much
+movers-g-0039|2|She’s singing very ___.|well|good|nice
+movers-g-0040|2|He walks very ___, like a snail.|slowly|slow|quick
+movers-g-0041|2|What’s the weather ___ today?|like|is|look
+movers-g-0042|2|Shall we ___ to the beach?|go|going|goes
+movers-g-0043|2|I want ___ a book.|to read|read|reading
+movers-g-0044|2|This is my pen, and that’s ___.|yours|your|you
+movers-g-0045|2|Give the ball to ___, please.|him|he|his
+movers-g-0046|2|I’d ___ an ice cream, please.|like|want|love it

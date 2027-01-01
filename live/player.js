@@ -77,13 +77,18 @@
      the teacher's list (d.had) helps when the copy is missing, for example on another phone. The one with more answers is right. */
   function raceKey() { return 'live.r.' + S.pin; }
   function raceKeep() { var R = S.race; if (R) L.ls.set(raceKey(), { id: R.id, order: R.order, i: R.i, s: R.s, ok: R.ok, n: R.n, streak: R.streak, lock: R.lock }); }
+  /* everybody gets the same questions in blocks of six; inside a block each phone has its own order, so neighbours see different questions */
+  function raceOrder(seed, n, round) {
+    var all = []; for (var i = 0; i < n; i++) all.push(i);
+    return seed && window.IFBank ? IFBank.order(n, seed + '|' + round, S.pid, 6) : L.shuffle(all);
+  }
   function raceStart(d) {
     var R = S.race, fresh = !R || R.id !== d.id, had = d.had && d.had[S.pid], kept = fresh ? L.ls.get(raceKey()) : null;
     if (fresh) {
-      R = S.race = { id: d.id, qs: d.qs, salt: d.salt, order: L.shuffle(d.qs.map(function (_, i) { return i; })), i: 0, s: 0, ok: 0, n: 0, streak: 0, lock: 0 };
+      R = S.race = { id: d.id, qs: d.qs, salt: d.salt, seed: d.seed, order: raceOrder(d.seed, d.qs.length, 0), i: 0, s: 0, ok: 0, n: 0, streak: 0, lock: 0 };
       if (kept && kept.id === d.id && Array.isArray(kept.order) && kept.order.length === d.qs.length) ['order', 'i', 's', 'ok', 'n', 'streak', 'lock'].forEach(function (k) { R[k] = kept[k]; });
     }
-    if (had && had[2] > R.n) { R.s = had[0]; R.ok = had[1]; R.n = had[2]; R.streak = had[3] || 0; raceKeep(); return true; }
+    if (had && had[2] > R.n) { R.s = had[0]; R.ok = had[1]; R.n = had[2]; R.streak = had[3] || 0; if (R.seed) { R.order = raceOrder(R.seed, R.qs.length, Math.floor(R.n / R.qs.length)); R.i = R.n % R.qs.length; } raceKeep(); return true; }   // the same place in the same order: nothing is asked again
     return fresh;
   }
   function raceSend() { var R = S.race; R.sent = Date.now(); raceKeep(); S.bus.pub('p', 'race', { pid: S.pid, s: R.s, ok: R.ok, n: R.n }); }
@@ -120,8 +125,8 @@
     if (mine != null) return show('<div class="wait"><div class="pulse"></div><h2>Answer sent</h2><p>Wait for the others…</p></div>');
     var long = L.isLong(q.o);
     show('<div class="pq"><div class="meta"><span>Question ' + (d.i + 1) + ' / ' + d.n + '</span><span id="tl"></span></div>' +
-      '<div class="prompt">' + L.qhtml(q.p, esc) + '</div>' +
-      '<div class="opts' + (long ? ' long' : '') + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + esc(q.o[k]) + '</button>'; }).join('') + '</div></div>');
+      '<div class="prompt">' + L.qhtml(q.p, esc, q.o) + '</div>' +
+      '<div class="opts' + (long ? ' long' : '') + L.ocls(q) + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + L.ohtml(q, k, esc) + '</button>'; }).join('') + '</div></div>');
     view.querySelectorAll('.opt').forEach(function (b) {
       b.onclick = function () {
         var k = +b.dataset.k; if (S.answered[d.i] != null) return;
@@ -144,7 +149,7 @@
     if (!y) return vWait('You will play from the next question.');
     var ok = y[3], cls = ok === 1 ? 'good' : 'bad';
     var title = ok === 1 ? 'Correct!' : ok === 0 ? 'Not this time' : 'Time\'s up';
-    var right = d.reveal && d.q ? d.q.o[d.reveal.a] : '';
+    var right = d.reveal && d.q ? d.q.o[d.reveal.a] : ''; if (right) right = (/^Find: (.+)$/.exec(d.q.p || '') || [])[1] || right;
     show('<div class="res ' + cls + '"><div class="big">' + title + '</div>' +
       (ok === 1 ? '<div class="gain">+' + y[2] + ' points</div>' : (ok === 0 && y && y[2] < 0 ? '<div class="gain" style="color:#ff8a8a">' + y[2] + ' points</div>' : '') + (right ? '<p>Answer: <b>' + esc(right) + '</b></p>' : '')) +
       (y[4] > 1 ? '<div class="streak">🔥 Streak ' + y[4] + '</div>' : '') +
@@ -163,11 +168,11 @@
   function vRace() {
     var R = S.race; if (!R) return;
     var power = L.mode(S.st && S.st.mode).power;
-    if (R.i >= R.order.length) { R.order = L.shuffle(R.order); R.i = 0; }
+    if (R.i >= R.order.length) { R.order = raceOrder(R.seed, R.order.length, Math.round(R.n / R.order.length)); R.i = 0; }
     var q = R.qs[R.order[R.i]], long = L.isLong(q.o);
     show('<div class="pq"><div class="meta"><span id="rk"></span><span class="score-chip" id="rs">' + (power ? L.fmtN(myScore()) + ' ' + L.mode(S.st.mode).cur : R.s) + '</span></div>' + (S.st.mode === 'fish' && S.st.fz ? '<div class="fzline">🌊 FRENZY — catches ×2</div>' : '') +
-      '<div class="prompt">' + L.qhtml(q.p, esc) + '</div><div class="lock" id="lk"></div>' +
-      '<div class="opts' + (long ? ' long' : '') + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + esc(q.o[k]) + '</button>'; }).join('') + '</div></div>');
+      '<div class="prompt">' + L.qhtml(q.p, esc, q.o) + '</div><div class="lock" id="lk"></div>' +
+      '<div class="opts' + (long ? ' long' : '') + L.ocls(q) + '">' + L.shuffle(q.o.map(function (_, k) { return k; })).map(function (k, pos) { return '<button class="opt o' + pos + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[pos] + '</span>' + L.ohtml(q, k, esc) + '</button>'; }).join('') + '</div></div>');
     raceTop();
     var done = false;   // one answer per question: a double tap must not count twice
     view.querySelectorAll('.opt').forEach(function (b) {
@@ -500,22 +505,26 @@
     L.ls.set('live.practice', P);
     var err = $('#perr'), go = $('#pgo'); go.disabled = true; err.style.color = 'var(--navy)'; err.textContent = '✨ Writing your questions…';
     var qs = null, note = '';
-    try { qs = (await L.api('generate', { level: P.level, focus: P.focus, topic: P.topic, count: P.count })).qs; }
+    var own = { source: 'gen', level: P.level, focus: P.focus, topic: P.topic }, only = L.bank && L.bank.ONLY.indexOf(P.level) >= 0;
+    if (!only) try { qs = (await L.api('generate', { level: P.level, focus: P.focus, topic: P.topic, count: P.count })).qs; }
     catch (e) { note = e.status === 401 ? 'Sign in to your IF Academy account to get new AI questions every time. For now, here are questions from our course materials.' : e.code === 'quota' ? (e.free ? 'Free accounts get 6 AI rounds a day; full access gives unlimited practice (see My account). These questions come from our course materials.' : 'You have practised a lot today! These questions come from our course materials.') : 'AI is busy, so these questions come from our course materials.'; }
+    var at = Date.now();
+    if ((!qs || !qs.length) && L.bank && L.bank.wants(own) && await L.bank.load(own)) qs = L.bank.pick(own, +P.count || 10, 'practice', at + '|' + Math.random(), at);   // checked questions, unseen on this device first
     if (!qs || !qs.length) {
       try { if (!BANKS) BANKS = (await (await fetch('/live/banks.json')).json()).banks; qs = L.general(Object.assign({}, P, { count: P.count }), BANKS); } catch (e) { qs = []; }
     }
     if (!qs.length) { go.disabled = false; err.style.color = ''; err.textContent = 'Could not load questions. Check your internet.'; return; }
-    S.solo = { qs: qs, i: 0, score: 0, ok: 0, streak: 0, best: 0, note: note };
+    S.solo = { at: at, qs: qs, i: 0, score: 0, ok: 0, streak: 0, best: 0, note: note };
     soloQ();
   }
   function soloQ() {
     var R = S.solo, q = R.qs[R.i], long = L.isLong(q.o);
+    if (L.bank) L.bank.mark('practice', [q], R.at);
     document.body.classList.remove('light');
     show('<div class="pq"><div class="meta"><span>' + esc(L.genTitle(P)) + ' · ' + (R.i + 1) + ' / ' + R.qs.length + '</span><span class="score-chip">' + R.score + '</span></div>' +
       (R.note && R.i === 0 ? '<p style="font-size:14px;color:var(--gold)">' + esc(R.note) + '</p>' : '') +
-      '<div class="prompt">' + L.qhtml(q.p, esc) + '</div>' +
-      '<div class="opts' + (long ? ' long' : '') + '">' + q.o.map(function (o, k) { return '<button class="opt o' + k + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[k] + '</span>' + esc(o) + '</button>'; }).join('') + '</div><div id="fb"></div></div>');
+      '<div class="prompt">' + L.qhtml(q.p, esc, q.o) + '</div>' +
+      '<div class="opts' + (long ? ' long' : '') + L.ocls(q) + '">' + q.o.map(function (o, k) { return '<button class="opt o' + k + '" data-k="' + k + '"><span class="sh">' + L.SHAPES[k] + '</span>' + L.ohtml(q, k, esc) + '</button>'; }).join('') + '</div><div id="fb"></div></div>');
     view.querySelectorAll('.opt').forEach(function (b) {
       b.onclick = function () {
         if (R.done === R.i) return; R.done = R.i;

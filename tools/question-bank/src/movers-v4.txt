@@ -1,0 +1,21 @@
+@more|More words|Mixed
+movers-v-0244|1|It’s a very big grey fish with lots of teeth.|a shark|a parrot|a kitten
+movers-v-0245|1|This bird can say words.|a parrot|a duck|a chicken
+movers-v-0246|1|It hangs with its head down and flies at night.|a bat|a rabbit|a whale
+movers-v-0247|1|It’s a drink from a plant. It’s brown and hot, and grown-ups love it in the morning.|coffee|lemonade|milk
+movers-v-0248|1|You climb these to go up in a house.|stairs|windows|floors
+movers-v-0249|1|You stand in it, and it takes you up to the tenth floor.|a lift|a bath|a balcony
+movers-v-0250|1|You can stand outside here, high above the street.|a balcony|a basement|a cupboard
+movers-v-0251|1|You need a ___ to go into the cinema.|ticket|towel|toothbrush
+movers-v-0252|1|After a bath, you dry yourself with this.|a towel|a toothbrush|a map
+movers-v-0253|1|You put it over you in bed when it’s cold.|a blanket|a plate|a skirt
+movers-v-0254|1|This person works on a farm.|a farmer|a clown|a dentist
+movers-v-0256|1|This person looks for gold on a ship. He has a parrot.|a pirate|a farmer|a teacher
+movers-v-0258|1|It’s smaller than a town. There’s a church, a farm and ten houses.|a village|a city|a jungle
+movers-v-0259|1|There’s water all around it.|an island|a field|a road
+movers-v-0260|1|I’m not hungry, but I’m very ___. Can I have some water?|thirsty|tired|cold
+movers-v-0261|1|My shoes are wet. I walked in the ___.|rain|sun|wind
+movers-v-0262|1|You skate on this in winter.|ice|sand|grass
+movers-v-0263|1|It’s good for you, it’s yellow or white, and mice love it in stories.|cheese|pasta|soup
+movers-v-0264|1|You read this to know where to go.|a map|a comic|a film
+movers-v-0265|1|He’s on the roof! That’s ___!|dangerous|careful|boring

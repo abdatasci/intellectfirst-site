@@ -1,0 +1,52 @@
+@mix|C1 review|Mixed
+c1-g-0115|2|She walked past without ___ much as a glance.|so|as|very
+c1-g-0116|2|___ the circumstances, we have no choice.|Under|By|With of
+c1-g-0117|2|Hard ___ it is to believe, he’s only fifteen.|though|if|however
+c1-g-0118|3|The film is ___ watching, if only for the music.|well worth|worth to|worthwhile of
+c1-g-0119|2|He spends money as ___ it grew on trees.|though|like that|how
+c1-g-0120|2|I’ve no idea ___ he got hold of my number.|how|that|as
+c1-g-0121|2|She’d no sooner finished one book ___ she started another.|than|when that|as
+c1-g-0122|3|He was the last person ___ to see there.|I expected|whom expecting I|I was expect
+c1-g-0123|2|Try as we ___, we couldn’t start the engine.|might|must|should to
+c1-g-0124|2|The house was cold, ___ was only to be expected in January.|which|that|what
+c1-g-0125|2|There’s no ___ in rushing; we’ve got all day.|sense|reason to|cause
+c1-g-0126|2|They acted ___ if nothing had happened.|as|like that|so
+c1-g-0127|3|Such was the noise ___ we had to shout.|that|as|than
+c1-g-0128|2|Please make sure you ___ all the windows before leaving.|close|will have closing|closing
+c1-g-0129|2|He may be rich, ___ he isn’t happy.|but|although|despite
+c1-g-0130|2|It’s the kind of place ___ you never forget.|that|where|what
+c1-g-0131|3|Everyone, ___ the manager, was given a medal.|including|included|include
+c1-g-0132|2|I’d hate ___ to think I was ungrateful.|you|your|that you
+c1-g-0133|2|The more I hear about it, ___ I like it.|the less|less|the least
+c1-g-0134|2|It looks ___ we’re going to be late.|as though|as|like if to
+c1-g-0135|2|He insisted on ___ the bill.|our splitting|us split|we splitting
+c1-g-0136|2|She got ___ by a wasp.|stung|sting|stinging
+c1-g-0137|2|There were no seats left, ___ we stood at the back.|so|for|as
+c1-g-0138|2|I couldn’t help ___ that she had been crying.|noticing|to notice|noticed
+c1-g-0139|3|___ to popular belief, bulls are not angered by the colour red.|Contrary|Contrast|Opposite
+c1-g-0140|2|With ___ to your letter of 3 May, I enclose the form.|reference|refer|referring
+c1-g-0141|2|He’s ___ likely to win than he was a week ago.|less|least|fewer
+c1-g-0142|2|You can’t rely on ___ on time.|the trains being|the trains to|the trains are
+c1-g-0143|2|The museum, ___ in 1901, is being restored.|opened|opening|which opened it
+c1-g-0144|2|I was made ___ like an idiot.|to feel|feel|feeling
+c1-g-0145|2|He denied ever ___ met her.|having|has|to have
+c1-g-0146|2|___ what he says, there’s no danger.|According to|Regarding of|In accord
+c1-g-0147|2|The number of students ___ falling.|is|are|have been
+c1-g-0148|2|By ___ time you get this, I’ll be in Peru.|the|a|that the
+c1-g-0149|3|Not only ___ late, but he had also forgotten the documents.|did he arrive|he arrived|he did arrive
+c1-g-0150|2|It’s been ages since we ___ out for a meal.|went|will go|go
+c1-g-0151|3|Every bit ___ important is the question of cost.|as|so|more
+c1-g-0152|2|All things ___, it was a good day.|considered|considering|to consider
+c1-g-0153|3|I’ll be there, rain or ___.|shine|sun|shining
+c1-g-0154|2|She has written six novels, the best ___ which is her first.|of|from|in
+c1-g-0155|2|I’m sorry ___ you, but could you help me with this suitcase?|to disturb|for disturb|disturbing to
+c1-g-0156|2|The minister refused to be drawn ___ the subject.|on|for|to
+c1-g-0157|3|___ I to win, I’d give half of it away.|Were|Was|Had
+c1-g-0158|2|We’d better ___ a move on.|get|to get|getting
+c1-g-0159|2|I’d rather you ___ me the truth from the start.|had told|have told|will tell
+c1-g-0160|2|She’s used to ___ her own way.|getting|get|have got
+c1-g-0161|2|There’s bound ___ a simple explanation.|to be|being|be
+c1-g-0162|3|The results, ___ of which surprised us, were published today.|none|no|nothing
+c1-g-0163|2|It’s not ___ I don’t trust you; I just want to check.|that|because of|for
+c1-g-0164|2|No one can deny ___ she works hard.|that|what|of
+c1-g-0165|2|How he passed ___ a mystery to me.|is|are|it is

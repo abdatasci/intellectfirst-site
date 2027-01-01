@@ -1,0 +1,236 @@
+@routine|Daily routine|Daily life
+O|wake up|get dressed|have a shower|go to bed|get home|brush my hair|do the housework
+a1-v-0001|1|At 7 am my alarm rings and I ___.|wake up|!get dressed,have a shower
+a1-v-0002|1|I’m very tired, so I want to ___ early tonight.|go to bed|!get home,wake up
+a1-v-0003|2|I put on my shirt and trousers. I ___.|get dressed
+a1-v-0004|2|My house is an hour from the office. I leave work at five and I ___ at six.|get home
+a1-v-0005|2|I clean the floor and wash the clothes. I ___.|do the housework
+@home|At home|Daily life
+O|shower|carpet|washing machine|cooker|shelf|curtains|pillow|sink|stairs
+a1-v-0006|2|Put your dirty clothes in the ___.|washing machine
+a1-v-0007|2|You put your head on it when you sleep.|pillow
+a1-v-0008|2|You close them at night so nobody can see into the room.|curtains
+a1-v-0009|2|It’s on the floor. It’s soft and keeps your feet warm.|carpet
+a1-v-0010|2|You wash the plates in the kitchen ___.|sink
+a1-v-0011|2|You go up and down them in a house.|stairs
+a1-v-0012|2|Put your books on this ___ on the wall.|shelf
+a1-v-0013|2|You make hot food on it.|cooker
+@food|Food|Food & drink
+O|butter|honey|chips|sausages|mushrooms|onions|pepper|strawberries|carrots|biscuits
+a1-v-0014|2|This sweet yellow food comes from bees.|honey
+a1-v-0015|2|You put this on bread. It’s made from milk.|butter
+a1-v-0016|2|They are long, hot and made from potatoes. You eat them with fish or a burger.|chips
+a1-v-0017|2|When you cut these vegetables, you often cry.|onions
+a1-v-0018|2|These orange vegetables grow under the ground.|carrots
+a1-v-0019|2|These small red fruits are nice with cream.|strawberries
+a1-v-0020|2|It’s black, and you put it on food with salt.|pepper
+a1-v-0021|2|These small sweet things are nice with a cup of tea.|biscuits
+a1-v-0022|2|You make these from meat and often cook them on a barbecue.|sausages
+@table|On the table|Food & drink
+O|knife|fork|spoon|plate|glass|menu|bill|napkin
+a1-v-0023|1|You cut meat with a ___.|knife
+a1-v-0024|2|You put your food on a ___.|plate
+a1-v-0025|2|You eat soup with a ___.|spoon
+a1-v-0026|2|You drink water from a ___.|glass
+a1-v-0027|2|You read the ___ before you order food.|menu
+a1-v-0028|2|You pay the ___ at the end of the meal.|bill
+@taste|Meals|Food & drink
+a1-v-0029|2|The meal you eat in the middle of the day is ___.|lunch|breakfast|dinner|supper
+a1-v-0030|2|I’m a ___. I don’t eat meat.|vegetarian|farmer|cook|waiter
+a1-v-0031|2|I’d like a ___ of water, please. I’m thirsty.|bottle|slice|piece|plate
+a1-v-0032|2|Would you like a ___ of cake?|piece|cup|bottle|glass
+a1-v-0033|2|Can you buy a ___ of milk?|carton|slice|piece|bar
+a1-v-0034|2|She ate a whole ___ of chocolate!|bar|bottle|cup|loaf
+@family2|Family and people|Family & friends
+O|twins|neighbour|nephew|niece|teenager|classmate|guest|baby
+a1-v-0035|2|My sister’s daughter is my ___.|niece
+a1-v-0036|2|My brother’s son is my ___.|nephew
+a1-v-0037|2|Two children born on the same day to the same mother are ___.|twins
+a1-v-0038|2|The person who lives next door is my ___.|neighbour
+a1-v-0039|2|A person who is fifteen years old is a ___.|teenager
+a1-v-0040|2|The girl who sits next to me at school is my ___.|classmate|!neighbour
+a1-v-0041|2|A person who comes to stay at your house for a night is a ___.|guest|!neighbour
+@appearance|What people look like|Family & friends
+a1-v-0042|2|My dad has no hair. He’s ___.|bald|short|thin|slim
+a1-v-0043|2|My brother has a ___ on his face, but he doesn’t have a moustache.|beard|hat|scarf|curl
+a1-v-0044|2|Her hair isn’t straight. It’s ___.|curly|blue|tall|bald
+a1-v-0045|2|Actors and models are often ___.|good-looking|good-seeing|well-looking|looking-good
+a1-v-0046|2|He isn’t tall and he isn’t short. He’s ___ height.|medium|middle-aged|half|normal size
+a1-v-0047|2|My grandmother’s hair is ___ now, but it was brown.|grey|bald|slim|young
+@character|Character|Family & friends
+O|friendly|lazy|shy|funny|kind|quiet|clever
+a1-v-0048|2|She smiles and talks to everybody. She’s ___.|friendly|!kind,funny
+a1-v-0049|2|He never works and he sleeps all day. He’s ___.|lazy
+a1-v-0050|2|Her jokes always make me laugh. She’s ___.|funny
+a1-v-0051|2|He helps old people with their shopping. He’s ___.|kind|!friendly
+a1-v-0052|2|She knows all the answers and learns fast. She’s ___.|clever
+a1-v-0053|2|He’s afraid to talk to new people. He’s ___.|shy|!quiet
+@jobs2|Jobs|Work & jobs
+O|vet|journalist|builder|postman|dentist|receptionist|accountant|lawyer|scientist|mechanic
+a1-v-0054|2|He brings letters to your house.|postman
+a1-v-0055|2|She looks after your teeth.|dentist
+a1-v-0056|2|He makes houses.|builder
+a1-v-0057|2|She helps sick animals.|vet
+a1-v-0058|2|He repairs cars.|mechanic
+a1-v-0059|2|She writes for a newspaper.|journalist
+a1-v-0060|2|He works at a hotel desk and gives you your key.|receptionist
+a1-v-0061|2|She works in a laboratory and studies nature.|scientist
+a1-v-0062|2|He works with numbers and money for a company.|accountant
+@work|At work|Work & jobs
+a1-v-0063|2|She works for a big ___ that makes phones.|company|colleague|job|work
+a1-v-0064|2|I go to work at 9 and I ___ at 6.|finish|end up|close|stop off
+a1-v-0065|2|My ___ is very friendly. She tells me what to do every day.|boss|customer|guest|patient
+a1-v-0066|2|He doesn’t have a job. He’s ___.|unemployed|busy|part-time|a colleague
+a1-v-0067|2|I have a ___ at ten with five people from my office.|meeting|holiday|lunchtime|desk
+a1-v-0068|2|My mum is 67. She’s ___ now, so she doesn’t work.|retired|tired|closed|finished
+@town2|In town|Cities & places
+O|bakery|chemist’s|post office|bus stop|car park|bridge|market|police station|swimming pool|petrol station
+a1-v-0069|2|You buy fresh bread at the ___.|bakery
+a1-v-0070|2|You buy medicine at the ___.|chemist’s
+a1-v-0071|2|You send a parcel from the ___.|post office
+a1-v-0072|2|You wait for a bus at the ___.|bus stop
+a1-v-0073|2|You leave your car in the ___.|car park
+a1-v-0074|2|You walk over the river on a ___.|bridge
+a1-v-0075|2|Somebody took your bag! Go to the ___.|police station
+a1-v-0076|2|The car needs fuel. Stop at the ___.|petrol station
+a1-v-0077|2|You buy fruit and vegetables outside at the ___.|market
+@directions|Directions|Cities & places
+a1-v-0078|2|Go ___ this road for five minutes. Don’t turn.|along|between|opposite|under
+a1-v-0079|2|Go ___ on at the traffic lights. Don’t turn left or right.|straight|street|right|strong
+a1-v-0080|2|The bank is on the ___, where the two streets meet.|corner|middle|end|circle
+a1-v-0081|2|Go ___ the bridge to the other side of the river.|across|between|next|into
+a1-v-0082|2|You’re lost. You need a ___.|map|menu|ticket|calendar
+a1-v-0083|2|The opposite of near is ___.|far|long|next|away from
+@travel2|Travel|Travel
+O|ticket|suitcase|platform|passenger|journey|timetable|seat|traffic
+a1-v-0084|2|You put your clothes in it for a holiday.|suitcase
+a1-v-0085|2|You wait for your train on the ___.|platform
+a1-v-0086|2|You buy a ___ before you get on the train.|ticket
+a1-v-0087|2|Is this ___ free? Can I sit here?|seat
+a1-v-0088|2|It says what time all the buses go.|timetable
+a1-v-0089|2|A person who travels in a plane is a ___.|passenger
+a1-v-0090|2|The streets are full of cars at 6 pm. There’s a lot of ___.|traffic
+@holiday|Holidays|Travel
+a1-v-0091|2|We stayed in a ___ in the forest, and we slept on the ground.|tent|hotel|flat|house
+a1-v-0092|2|I sent my grandma a ___ from Egypt with a picture of a camel.|postcard|passport|ticket|menu
+a1-v-0093|2|She bought a small Eiffel Tower as a ___ of Paris.|souvenir|ticket|guide|map
+a1-v-0094|2|He was in the sun all day, and now his back is ___.|burnt|sunny|warm up|brown bread
+a1-v-0095|2|A ___ shows tourists the old city and tells them its history.|guide|pilot|guest|cook
+@clothes2|Clothes|Shopping & money
+O|belt|boots|dress|jumper|tie|trousers|pyjamas|jacket
+a1-v-0096|2|You wear them in bed.|pyjamas
+a1-v-0097|2|My trousers are too big, so I need a ___.|belt
+a1-v-0098|2|He wears a shirt and a ___ round his neck at the office.|tie
+a1-v-0099|2|It’s wet and muddy. Put on your ___.|boots|!jacket,trousers
+a1-v-0100|2|She wore a long white ___ on her wedding day.|dress
+a1-v-0101|2|It’s cold, so I’m wearing a warm wool ___ over my shirt.|jumper|!jacket,dress,tie
+@shopping|Shopping|Shopping & money
+O|receipt|size|price|change|customer|queue|purse|shop assistant
+a1-v-0102|2|I gave him ten euros for a six-euro book, and he gave me four euros ___.|change
+a1-v-0103|2|Keep the ___. You need it if you want to bring the shirt back.|receipt|!change
+a1-v-0104|2|The dress is beautiful, but the ___ is too high.|price|!size
+a1-v-0105|2|There’s a long ___ of people waiting to pay.|queue
+a1-v-0106|2|“What ___ are these shoes?” “42.”|size
+a1-v-0107|2|She helps people in a clothes shop. She’s a ___.|shop assistant
+@health|Health|Health & sport
+O|a headache|a temperature|a toothache|a cough|a stomach ache|a broken leg|a sore throat
+a1-v-0108|2|He ate four pizzas, and now he’s got ___.|a stomach ache
+a1-v-0109|2|She’s very hot: 39 degrees. She’s got ___.|a temperature
+a1-v-0110|2|Turn off the music, please! My head hurts. I’ve got ___.|a headache
+a1-v-0111|2|He can’t walk for six weeks. He’s got ___.|a broken leg
+a1-v-0112|2|Call the dentist. I’ve got ___.|a toothache
+@body2|Body|Health & sport
+O|finger|knee|neck|shoulder|stomach|toe|back|elbow
+a1-v-0113|2|You have five of these on each foot.|toe
+a1-v-0114|2|You wear a ring on it.|finger
+a1-v-0115|2|It’s in the middle of your leg.|knee
+a1-v-0116|2|It’s in the middle of your arm.|elbow
+a1-v-0117|2|It’s between your head and your body.|neck|!shoulder,back
+a1-v-0118|2|Your food goes there after you eat.|stomach
+@sport|Sport|Health & sport
+a1-v-0119|2|We ___ skiing every January.|go|play|do|make
+a1-v-0120|2|She ___ yoga in the park.|does|plays|goes|makes
+a1-v-0121|2|They ___ volleyball on the beach.|play|do|go|make
+a1-v-0122|2|Our team won, so we got a gold ___.|medal|match|goal|ball
+a1-v-0123|2|He scored a ___ in the last minute of the match.|goal|gate|point of|win
+a1-v-0124|2|You play tennis with a ball and a ___.|racket|stick|bat|net
+a1-v-0125|2|Ice skating and skiing are ___ sports.|winter|water|team|summer
+@animals2|Animals|Nature & environment
+O|bear|monkey|snake|sheep|penguin|frog|shark|bee|camel|chicken
+a1-v-0126|2|It has no legs and it’s long.|snake
+a1-v-0127|2|It lives in the forest and sleeps all winter.|bear
+a1-v-0128|2|It climbs trees and loves bananas.|monkey
+a1-v-0129|2|We get wool from it.|sheep
+a1-v-0130|2|It’s a black and white bird that can’t fly but swims very well.|penguin
+a1-v-0131|2|It’s a small insect that makes honey.|bee
+a1-v-0132|2|It carries people across the desert.|camel
+a1-v-0133|2|It’s a big fish with a lot of sharp teeth.|shark
+a1-v-0134|2|It’s small and green, and it jumps into the water.|frog|!snake
+@nature|Nature|Nature & environment
+O|island|mountain|forest|desert|lake|beach|river|field
+a1-v-0135|2|It has the sea all around it.|island
+a1-v-0136|2|It’s very hot and dry, and there’s a lot of sand but no sea.|desert
+a1-v-0137|2|It’s high, and there’s often snow on top.|mountain
+a1-v-0138|2|There are a lot of trees in it.|forest|!island,mountain
+a1-v-0139|2|You swim, sit in the sun and play in the sand there.|beach|!island
+a1-v-0140|2|The Nile is a long ___.|river
+@weather2|Weather|Nature & environment
+O|storm|fog|ice|rainbow|snow|wind|cloud
+a1-v-0141|2|I can’t see the road! There’s a lot of ___.|fog|!snow
+a1-v-0142|2|After the rain, we saw a beautiful ___ with seven colours.|rainbow
+a1-v-0143|2|Be careful! There’s ___ on the road, and it’s easy to fall.|ice|!snow
+a1-v-0144|2|Last night there was a big ___. It was loud, and it broke two trees.|storm|!wind
+a1-v-0145|2|The ___ took my hat!|wind|!storm
+@tech|Technology|Technology
+O|screen|battery|password|keyboard|charger|website|headphones|printer
+a1-v-0146|2|My phone is dead. The ___ is empty.|battery
+a1-v-0147|2|You type words on a ___.|keyboard
+a1-v-0148|2|Don’t tell anybody your ___!|password
+a1-v-0149|2|I listen to music with my ___, so nobody else can hear it.|headphones
+a1-v-0150|2|You can find our prices on our ___.|website
+a1-v-0151|2|I need this letter on paper. Where’s the ___?|printer
+@media|Films, music and books|Films, music & art
+a1-v-0152|2|This film is very funny. It’s a ___.|comedy|horror|history|news
+a1-v-0153|2|Tom Hanks is a famous ___.|actor|act|action|writer song
+a1-v-0154|2|A person who paints pictures is an ___.|artist|author|actor|athlete
+a1-v-0155|2|I read about it in the ___ this morning.|newspaper|radio|cinema|theatre
+a1-v-0156|2|She plays the ___ in a rock band. It’s very loud!|drums|cards|chess|songs
+a1-v-0157|2|What’s your favourite TV ___?|programme|channelled|theatre|player
+@feelings|Feelings|Feelings
+O|excited|worried|surprised|afraid|sad|angry|bored
+a1-v-0158|2|We’re going to Disneyland tomorrow! The kids are very ___.|excited
+a1-v-0159|2|Wow! I didn’t know about the party. I was so ___!|surprised|!excited,angry
+a1-v-0160|2|My son isn’t home yet and he isn’t answering his phone. I’m ___.|worried|!angry,afraid
+a1-v-0161|2|My cat died last week. I’m very ___.|sad|!angry
+a1-v-0162|2|She doesn’t like flying. She’s ___ of planes.|afraid
+@adj|Adjectives|Mixed
+a1-v-0163|2|The opposite of early is ___.|late|soon|before|slow
+a1-v-0164|2|The opposite of noisy is ___.|quiet|silence|loud|lazy
+a1-v-0165|2|The opposite of heavy is ___.|light|thin|small|soft
+a1-v-0166|2|The opposite of dangerous is ___.|safe|careful|afraid|strong
+a1-v-0167|2|The opposite of boring is ___.|interesting|bored|interested|tired
+a1-v-0168|2|The opposite of rich is ___.|poor|cheap|sad|empty
+a1-v-0169|2|The opposite of strong is ___.|weak|week|thin|short
+a1-v-0170|2|The opposite of the same is ___.|different|difficult|similar|other
+a1-v-0171|2|Your room is so ___! Your clothes are all over the floor.|untidy|clean|empty|modern
+@verbs|Common verbs|Mixed
+a1-v-0172|2|Can you ___ the light, please? It’s dark.|turn on|open|make|start up
+a1-v-0173|2|I ___ my mum in the kitchen. I wash the vegetables.|help|do|make|work
+a1-v-0174|2|She ___ a photo of the sunset.|took|made|did|drew up
+a1-v-0175|2|Don’t ___ the bus. It leaves at 8.15.|miss|lose|forget it|leave of
+a1-v-0176|2|I ___ my keys. I can’t find them anywhere!|lost|missed|forgot at|failed
+a1-v-0177|2|Can I ___ you a question?|ask|say|tell|speak
+a1-v-0178|2|He ___ me his name, but I forgot it.|told|said|spoke|asked
+a1-v-0179|2|Don’t ___ a noise. Dad’s asleep.|make|do|have|say
+a1-v-0180|2|We ___ fun at the zoo.|had|made|did|got a
+a1-v-0181|2|Please ___ your shoes before you come in.|take off|put on|turn off|take out
+a1-v-0182|2|It’s cold. ___ your gloves.|Put on|Take off|Turn on|Get off
+a1-v-0183|2|Can you ___ me your pen for a minute?|lend|borrow|rent|take
+a1-v-0184|2|I ___ in love with this city when I was a student.|fell|went|made|did
+@numbers|Numbers and time|School & study
+a1-v-0185|2|2:45 = quarter ___ three|to|past|before of|at
+a1-v-0186|2|The third month of the year is ___.|March|April|May|February
+a1-v-0187|2|The day before the 21st is the ___.|twentieth|twelfth|twenty|twenty-second
+a1-v-0188|2|1985 = ___|nineteen eighty-five|one thousand eight five|nineteen eight five|ninety eighty-five
+a1-v-0189|2|A hundred years is a ___.|century|month|season|decade
+a1-v-0190|2|12 is a dozen. 6 is ___ a dozen.|half|quarter|double|middle

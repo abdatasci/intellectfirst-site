@@ -1,0 +1,13 @@
+@talk|Talking|Family & friends
+flyers-c-0001|2|“Would you like to come to my party on Saturday?”|I’d love to! What time does it start?|Yes, it was great.|I like Saturdays.
+flyers-c-0002|2|“I’ve lost my rucksack.”|Oh no! What does it look like?|Well done!|What does it like?
+flyers-c-0004|2|“Have you ever been in a helicopter?”|No, never. But I’d like to!|Yes, I’m going tomorrow.|No, it isn’t.
+flyers-c-0005|2|“What shall we do this afternoon?”|Let’s go skateboarding!|We did it yesterday.|It’s two o’clock.
+flyers-c-0006|2|“May I leave the table, please?”|Yes, you may.|Yes, it’s a table.|I left it there.
+flyers-c-0007|2|“What’s the time?”|It’s twenty-five to six.|It’s the 5th of June.|I have no time.
+flyers-c-0008|2|“Which team do you think will win?”|The blue one, I hope.|They won yesterday.|It’s football.
+flyers-c-0009|2|“Why were you late this morning?”|Because I missed the bus.|Because I’ll be late.|At half past nine.
+flyers-c-0010|2|“Do you mind if I sit here?” You don’t mind.|No, please do.|Yes, I do.|I’m sitting.
+flyers-c-0011|2|“I’m sorry, I’ve broken your ruler.”|Don’t worry, it doesn’t matter.|You’re welcome.|Congratulations!
+flyers-c-0012|2|“I’m going to be in the school play!”|That’s fantastic! Who are you going to be?|I don’t like it.|Get well soon!
+flyers-c-0013|2|“What’s your cousin’s job?”|He’s a mechanic.|He’s twenty-three.|He’s got a car.

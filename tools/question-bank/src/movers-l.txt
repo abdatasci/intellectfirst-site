@@ -1,0 +1,49 @@
+# Two questions about each published Young Learners recording (listen/audio/yl-movers-N-11.mp3). Scripts: app/courses/yl-movers.js.
+@day|My day|Daily life
+P|yl-movers-1-11|22.0|Mia: Sam, what time do you get up? Sam: At half past six. Then I have breakfast with my dad. Mia: Do you go to school by bus? Sam: No, I walk. After school I play football and then I do my homework. Mia: And do you watch TV? Sam: Only on Saturdays! I go to bed at nine.
+movers-l-0001|2|When does Sam get up?|At half past six|At six o’clock|At nine o’clock
+movers-l-0002|2|When does Sam watch TV?|Only on Saturdays|Every day|Before breakfast
+@people|What do they look like?|Family & friends
+P|yl-movers-2-11|19.9|Sam: Who’s that man with the beard? Mia: That’s Mr Smith, our music teacher. He’s very tall. Sam: And the woman with curly hair? Mia: That’s Miss Amira, our English teacher. She’s got a lovely smile. Sam: Who’s the boy with fair hair? Mia: That’s my friend Ben.
+movers-l-0003|2|What does Mr Smith teach?|Music|English|Maths
+movers-l-0004|2|Who has got curly hair?|Miss Amira|Mr Smith|Ben
+@town|In town|Cities & places
+P|yl-movers-3-11|16.4|Girl: Excuse me, where’s the cinema, please? Sam: Go straight on and turn left at the park. Girl: Is it next to the library? Sam: No, it’s between the café and the supermarket. Girl: Thank you very much!
+movers-l-0005|2|Where must the girl turn left?|At the park|At the library|At the supermarket
+movers-l-0006|2|The cinema is between the supermarket and the …|café|park|library
+@zoo|At the zoo|Nature & environment
+P|yl-movers-4-11|18.5|Mia: Look at the giraffe! It’s taller than the tree! Sam: I like the monkeys. They’re funnier than the bears. Mia: What’s the elephant doing? Sam: It’s washing the baby elephant with its long nose! Mia: Let’s go and see the penguins now. They’re my favourite.
+movers-l-0007|2|Which animals does the boy like?|The monkeys|The bears|The giraffes
+movers-l-0008|2|Which animals are they going to see now?|The penguins|The elephants|The monkeys
+@weather|Weather|Nature & environment
+P|yl-movers-5-11|21.7|Radio: Good morning! Here’s the weather for Edinburgh. This morning it’s cloudy and cold. Radio: This afternoon it’s going to be windy, so hold on to your hats! Mia: Dad, can we go to the park? Dad: Yes, but put on your coat. And take your kite — it’s windy! Mia: Look, Dad! The sun is out and there’s a rainbow!
+movers-l-0009|2|What’s the weather like this morning?|Cloudy and cold|Hot and sunny|Wet and warm
+movers-l-0010|2|What must the girl take to the park?|Her kite|Her umbrella|Her camera
+@health|Health|Health & sport
+P|yl-movers-6-11|20.1|Doctor: Hello, Sam. What’s the matter? Sam: I’ve got a headache and I’m very tired. Doctor: Have you got a cold? Let me look… Yes, you have. Doctor: Drink a lot of water and go to bed early. Don’t go to school tomorrow. Sam: Can I watch TV? Mum: Only a little!
+movers-l-0011|2|What’s the matter with Sam?|He’s got a headache.|He’s got a toothache.|He’s hurt his leg.
+movers-l-0012|2|What mustn’t Sam do tomorrow?|Go to school|Drink water|Go to bed early
+@sport|Sport|Health & sport
+P|yl-movers-7-11|19.6|Mia: Sam, how often do you go to the sports club? Sam: Three times a week. I play basketball on Mondays and hockey on Fridays. Mia: Are you good at hockey? Sam: Yes, I am! And you? Mia: I never play hockey. I go climbing on Wednesdays. It’s great!
+movers-l-0013|2|When does Sam play hockey?|On Fridays|On Mondays|On Wednesdays
+movers-l-0014|2|Which sport does the girl do?|Climbing|Hockey|Basketball
+@past|Last weekend|Travel
+P|yl-movers-8-11|22.4|Mia: Hi Sam! What did you do at the weekend? Sam: On Saturday I went fishing with my grandpa. I caught three fish! Mia: Wow! Did you eat them? Sam: Yes, we did. Grandma cooked them. What about you? Mia: I went to my cousin’s party on Saturday, and on Sunday we went to the museum.
+movers-l-0015|2|How many fish did Sam catch?|Three|Two|Five
+movers-l-0016|2|Where did the girl go on Sunday?|To the museum|To a party|To the lake
+@cafe|At the café|Food & drink
+P|yl-movers-9-11|18.4|Waiter: Hello! What would you like? Mia: I’d like a pizza with cheese and tomato, please. Dad: And I’d like the soup and a salad. Waiter: Would you like something to drink? Mia: Can I have an apple juice, please? Dad: And a tea for me, please. With lemon.
+movers-l-0017|2|What does the girl want to eat?|A pizza|Some soup|A salad
+movers-l-0018|2|What does Dad want in his tea?|Lemon|Milk|Sugar
+@jobs|Jobs|Work & jobs
+P|yl-movers-10-11|19.5|Mia: What does your dad do, Sam? Sam: He’s a pilot. He flies to Paris and Rome. Mia: Cool! My mum is a dentist and my uncle is a farmer. Sam: What do you want to be? Mia: I want to be a doctor. And you? Sam: A firefighter! They’re so brave.
+movers-l-0019|2|What’s Sam’s dad’s job?|He’s a pilot.|He’s a farmer.|He’s a dentist.
+movers-l-0020|2|What does the girl want to be?|A doctor|A firefighter|A dentist
+@village|In the village|Cities & places
+P|yl-movers-11-11|21.1|Mia: Is your grandma’s village big? Sam: No, it’s very small. There isn’t a cinema or a supermarket. Mia: Is there a river? Sam: Yes, there is, and there’s a big forest. My uncle has got a farm with ten cows. Mia: Are there any sheep? Sam: Yes, there are lots!
+movers-l-0021|2|What isn’t there in the village?|A supermarket|A river|A farm
+movers-l-0022|2|How many cows has the uncle got?|Ten|Two|Twelve
+@holiday|Holidays|Travel
+P|yl-movers-12-11|21.4|Mum: Mia, is your suitcase ready? We go to the airport at eight. Mia: Nearly! I’ve got my T-shirts, my swimsuit and my sunglasses. Mum: Have you got your camera? Mia: Yes! I want to take photos of the island and the sea. Mum: Good. I’ve got the tickets and the passports. Let’s go!
+movers-l-0023|2|When do they go to the airport?|At eight|At six|At ten
+movers-l-0024|2|Who has got the tickets?|Mum|The girl|Dad

@@ -1,0 +1,79 @@
+@animals|Animals|Nature & environment
+O|cow|duck|frog|goat|snake|spider|elephant|giraffe|crocodile|bird
+starters-v-0002|1|I’m long and thin. I’ve got no legs.|snake
+starters-v-0003|1|I’m a farm animal. I give you milk and I say “moo”.|cow
+starters-v-0004|1|I’m yellow and brown. I’ve got a very long neck.|giraffe
+starters-v-0005|2|I’m small. I’ve got eight legs.|spider
+starters-v-0006|2|I’m green. I can jump and I can swim. I’m very small.|frog
+starters-v-0007|2|I live in the river. I’m long and green, with big teeth.|crocodile
+starters-v-0008|2|I live on a farm. I can swim and I say “quack”.|duck
+@body|My body|Health & sport
+O|eyes|ears|nose|mouth|hands|feet|hair
+starters-v-0010|1|You put shoes on your ___.|feet
+starters-v-0011|1|You eat with your ___.|mouth
+starters-v-0012|2|You put a hat on your head, on top of your ___.|hair
+starters-v-0013|2|You clap with your ___.|hands
+starters-v-0014|2|You listen with your ___.|ears
+@food|Food|Food & drink
+O|banana|apple|egg|cake|ice cream|carrot|lemon|bread
+starters-v-0015|1|It’s long and yellow. Monkeys like it.|banana
+starters-v-0016|1|It’s orange and long. Rabbits like it.|carrot
+starters-v-0017|1|It’s your birthday! You eat this.|cake|!ice cream
+starters-v-0018|2|It comes from a chicken.|egg
+starters-v-0019|2|It’s yellow, and it isn’t sweet.|lemon
+starters-v-0020|2|It’s very cold and sweet. You eat it in the sun.|ice cream
+@home|My house|Daily life
+O|bed|bath|clock|lamp|mat|mirror|sofa|table
+starters-v-0021|1|You sleep in it.|bed
+starters-v-0022|1|You sit in the water and wash in it.|bath
+starters-v-0023|2|It has numbers. It says “It’s three o’clock”.|clock
+starters-v-0024|2|Look in it. Who is that? It’s you!|mirror
+starters-v-0025|2|You sit on it with Mum and Dad and watch TV.|sofa|!bed,mat
+@toys|Toys and play|Health & sport
+O|ball|kite|doll|bike|robot|teddy bear|balloon
+starters-v-0026|1|You kick it.|ball
+starters-v-0027|1|You ride it. It has two wheels.|bike
+starters-v-0028|2|It flies in the wind. You hold it with a string.|kite
+starters-v-0029|2|It’s soft and brown, and it sleeps in your bed.|teddy bear|!doll
+starters-v-0030|2|It’s round and full of air. It goes POP!|balloon|!ball
+starters-v-0031|2|It’s a toy girl or baby.|doll
+@clothes|Clothes|Shopping & money
+O|hat|shoes|socks|jacket|T-shirt|glasses|bag
+starters-v-0033|1|You wear them on your feet and walk in the street.|shoes
+starters-v-0034|2|You wear them on your nose. They help you see.|glasses
+starters-v-0035|2|You put books in it and take it to school.|bag
+starters-v-0036|2|It’s cold outside. Put on your ___!|jacket|!hat,shoes
+@school|At school|School & study
+O|pencil|book|ruler|crayon|desk|teacher|playground
+starters-v-0037|1|You read it.|book
+starters-v-0038|1|You sit at it and write.|desk
+starters-v-0039|2|You draw with it. It’s grey.|pencil|!crayon
+starters-v-0040|2|It’s long, and it’s got numbers on it. It’s in your pencil case.|ruler
+starters-v-0041|2|You run and play here with your friends.|playground
+starters-v-0042|2|She says, “Open your books, please.”|teacher
+@colour|Colours|Mixed
+O|red|blue|green|yellow|black|white|orange|pink
+starters-v-0043|1|A tomato is ___.|red|!green
+starters-v-0044|1|A tree is brown and ___.|green
+starters-v-0045|2|Red and white make ___.|pink
+starters-v-0046|2|Red and yellow make ___.|orange
+starters-v-0047|2|Milk is ___.|white
+starters-v-0048|2|The night is ___.|black|!blue
+@numbers|Numbers|School & study
+starters-v-0049|1|two + two = ___|four|three|five
+starters-v-0050|1|How many legs has a dog got?|four|two|six
+starters-v-0051|2|How many fingers have you got on one hand?|five|ten|two
+starters-v-0052|2|ten – three = ___|seven|six|eight
+starters-v-0053|2|How many eyes have two cats got?|four|two|eight
+@family|My family|Family & friends
+O|mum|dad|brother|sister|grandma|grandpa|baby
+starters-v-0055|1|He’s a boy. We’ve got the same mum and dad. He’s my ___.|brother
+starters-v-0056|2|My dad’s mum is my ___.|grandma
+starters-v-0057|2|Look at this old man with my mum. He’s her dad, and he’s my ___.|grandpa|grandma|brother
+starters-v-0058|2|He’s very small. He can’t walk. He’s a ___.|baby
+@places|Places and things|Cities & places
+starters-v-0059|2|You see sand and the sea here.|the beach|the kitchen|the shop
+starters-v-0060|2|You see cows and horses here.|a farm|a bathroom|a car
+starters-v-0061|2|You buy toys here.|a toy shop|a garden|a bus
+starters-v-0062|2|It has wings and goes up in the sky.|a plane|a boat|a train
+starters-v-0063|2|You go across the sea in it.|a boat|a lorry|a bike

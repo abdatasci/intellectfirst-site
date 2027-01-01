@@ -1,0 +1,16 @@
+@talk|Talking|Family & friends
+starters-c-0001|1|“Hello! What’s your name?”|I’m Anna.|I’m six.|I’m fine.
+starters-c-0002|1|“How old are you?”|I’m seven.|I’m Tom.|I’m happy.
+starters-c-0003|1|“Here’s an apple for you.”|Thank you!|Hello!|Goodbye!
+starters-c-0004|1|“What’s this?”|It’s a kite.|It’s two.|It’s Sam.
+starters-c-0005|2|“Who’s that?”|That’s my teacher.|That’s my bag.|That’s blue.
+starters-c-0006|2|“Where’s the cat?”|It’s under the bed.|It’s black.|It’s a cat.
+starters-c-0007|2|“What colour is your bike?”|It’s red.|It’s big.|It’s new.
+starters-c-0008|2|“Can I play with you?”|Yes, come on!|Yes, it is.|No, it’s a ball.
+starters-c-0009|2|“Would you like an apple?”|Yes, please!|Yes, I am.|It’s an apple.
+starters-c-0010|2|“How many books have you got?”|I’ve got four.|I’m four.|It’s a book.
+starters-c-0011|2|“Do you like dogs?”|Yes, I do.|Yes, it is.|It’s a dog.
+starters-c-0012|2|“Let’s go to the beach!”|Great! I love the sea.|It’s a beach.|I’m a fish.
+starters-c-0013|2|Your friend is sad. What do you say?|Are you OK?|Goodbye!|Happy birthday!
+starters-c-0014|2|“Is this your pencil?”|No, it’s Ben’s.|No, he’s Ben.|No, I can’t.
+starters-c-0015|2|You want the ball. What do you say?|Can I have the ball, please?|Is this a ball?|I’m a ball.

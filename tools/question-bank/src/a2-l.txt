@@ -1,0 +1,14 @@
+@recorded|Recorded in the IF audio library|Travel
+A|game.if-world.drone-rescue.ingrid.ingrid.9d40c6e79a|Hi! Here's the battery case. Before you go, look at the light on it. If it's red, the battery's flat, so take it to the café. Kofi's got a fast charger. If it's green, it's full, so go straight to the control tower. OK?
+a2-l-0001|2|The light is red. Where must the driver go?|To the café|To the control tower|To the hangar
+A|game.if-world.drone-rescue.cabinet.aigerim.349d57072b|Once you're inside, pull up in front of the green cabinet. Ingrid will meet you there.
+a2-l-0002|2|Where will Ingrid be?|By the green cabinet|By the front door|Outside, near the car
+A|game.if-world.drone-rescue.truck.mei.41340025fd|Can you see the fuel truck? We're in front of it. Stop there, please.
+a2-l-0003|2|Where is Mei’s team?|In front of the truck|Behind the truck|Inside the truck
+A|game.if-world.drone-rescue.past.aigerim.03dd2ef095|First, go past the green sign. Then take the first entrance on the left, and drive into the hangar.
+a2-l-0004|2|What should the driver do after the green sign?|Take the first entrance on the left|Turn right|Stop next to the sign
+@waiting|Scripts that still need a recording|Daily life
+S|woman|The zoo opens at ten in winter and nine in summer. It’s July now, so you can go in at nine.
+a2-l-0005|2|When does the zoo open today?|At nine|At ten|At seven
+S|man|I was going to cook fish, but the shop was closed. We’re having eggs instead.
+a2-l-0006|2|What’s for dinner?|Eggs|Fish|Nothing

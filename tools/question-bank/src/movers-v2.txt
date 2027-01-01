@@ -1,0 +1,168 @@
+@animals2|Animals|Nature & environment
+movers-v-0071|2|It’s a baby cat.|a kitten|a puppy|a calf
+movers-v-0072|2|It’s a baby dog.|a puppy|a kitten|a cage
+movers-v-0073|2|It’s big and yellow. People call it the king of the animals.|a lion|a rabbit|a goat
+movers-v-0074|2|It’s got long ears, and it loves carrots.|a rabbit|a bat|a bear
+movers-v-0075|2|It’s a very dangerous fish with lots of teeth.|a shark|a dolphin|a duck
+movers-v-0076|2|It’s clever and friendly. It jumps out of the sea and plays.|a dolphin|a snail|a jellyfish
+movers-v-0077|2|It’s small and red with black spots. It can fly.|a ladybird|a mouse|a snail
+movers-v-0078|2|Some birds live in this in a house. They can’t fly away.|a cage|a cave|a tent
+movers-v-0079|2|Birds, bats and flies have these. We don’t.|wings|legs|eyes
+movers-v-0080|2|This animal is like a small horse with long ears. It says “hee-haw”.|a donkey|a goat|a cow
+@body3|Body and health|Health & sport
+movers-v-0081|2|You carry your school bag on this.|your back|your chin|your knee
+movers-v-0082|2|Your arm starts here, next to your neck.|your shoulder|your stomach|your foot
+movers-v-0084|2|Grandpa has got grey hair between his nose and his mouth. It’s a ___.|moustache|beard|tail
+movers-v-0085|2|She can’t see well, so she needs ___.|glasses|gloves|a map
+movers-v-0086|2|My brother is very ___. He can carry two big boxes.|strong|weak|thin
+movers-v-0087|2|He isn’t fat. He’s very ___.|thin|round|angry
+movers-v-0089|2|His hair isn’t dark. It’s ___.|fair|strong|loud
+movers-v-0090|2|When you’re ill, the doctor gives you some ___.|medicine|homework|money
+movers-v-0091|2|My ear hurts. I’ve got ___.|earache|a cough|a cold
+movers-v-0092|2|I fell on the ice, and now my leg ___.|hurts|laughs|climbs
+movers-v-0093|2|The nurse put a ___ on my cut finger.|plaster|sock|sticker
+@weather2|Weather|Nature & environment
+movers-v-0094|2|It’s white, soft and very cold. We play in it in winter.|snow|sand|rain
+movers-v-0095|2|It’s cold and hard. You can skate on it.|ice|grass|a cloud
+movers-v-0096|2|These are white or grey, and they’re high in the sky.|clouds|waves|leaves
+movers-v-0097|2|When it’s sunny and hot, wear a hat and drink a lot of ___.|water|soup|sauce
+movers-v-0099|2|Brr! It’s not hot today. It’s ___.|cold|warm|dry
+movers-v-0100|2|Today it isn’t raining, and my shoes are ___.|dry|wet|hungry
+movers-v-0101|2|It’s raining, and I haven’t got a coat. I’m very ___!|wet|dry|clean
+movers-v-0102|2|The ___ is moving the trees. Listen!|wind|snow|rainbow
+@town2|In town|Cities & places
+movers-v-0103|2|You can buy fruit and vegetables here, outside, from lots of different people.|a market|a hospital|a cinema
+movers-v-0104|2|You wait here, and the bus comes.|a bus stop|a car park|a circus
+movers-v-0105|2|You leave your car here when you go shopping.|a car park|a playground|a market
+movers-v-0106|2|You catch a train here.|a station|a library|a bank
+movers-v-0107|2|You can see clowns here in a very big tent.|a circus|a supermarket|a school
+movers-v-0108|2|You go here and you give money to the driver. Then you sit down.|on a bus|in a library|in a lift
+movers-v-0109|2|You need this to go on a train. You buy it first.|a ticket|a blanket|a towel
+movers-v-0110|2|My grandparents don’t live in the city. They live in a small ___.|village|cinema|lift
+movers-v-0111|2|This is the middle of the town, with lots of shops.|the town centre|the forest|the island
+movers-v-0112|2|You use this to find the right street.|a map|a film|a coat
+movers-v-0113|2|Keep your money here. It’s a very safe building.|a bank|a farm|a funfair
+movers-v-0114|2|You can go on fast rides and win toys here.|a funfair|a hospital|a bookshop
+movers-v-0115|2|There are lots of different things to buy here, on many floors.|a shopping centre|a forest|a bus stop
+@country2|In the country|Nature & environment
+movers-v-0116|2|This water is smaller than the sea. You can sail a boat on it, and it doesn’t go anywhere.|a lake|a road|a wave
+movers-v-0117|2|A long line of water that goes to the sea is a ___.|river|field|mountain
+movers-v-0118|2|There are lots and lots of trees here. It can be dark!|a forest|a beach|a field
+movers-v-0120|2|Trees and plants have these. They’re often green.|leaves|wheels|stairs
+movers-v-0121|2|The ___ in the garden is green. The goat eats it.|grass|sand|roof
+movers-v-0122|2|At night, there are lots of ___ in the sky.|stars|leaves|rocks
+movers-v-0123|2|We live on this big, round planet.|the world|the moon|the sun
+movers-v-0124|2|Don’t climb on those big ___! They’re wet.|rocks|clouds|plates
+movers-v-0125|2|Let’s take some food and eat outside. Let’s have a ___!|picnic|film|shower
+@food3|Food and drink|Food & drink
+movers-v-0126|2|You eat it hot with a spoon. You can put vegetables in it.|soup|a sandwich|cheese
+movers-v-0127|2|Mum and Dad drink this black or with milk in the morning.|coffee|lemonade|soup
+movers-v-0129|2|You drink your tea from this.|a cup|a plate|a fork
+movers-v-0130|2|You drink cold water or juice from this.|a glass|a fork|a blanket
+movers-v-0132|2|There’s orange juice in this. It’s made of glass or plastic.|a bottle|a plate|a fork
+movers-v-0133|2|I’m ___! What’s for dinner?|hungry|thirsty|naughty
+movers-v-0134|2|I ran for an hour. I’m ___. Can I have some water?|thirsty|hungry|cold
+movers-v-0135|2|I’d like a ___ of milk, please.|glass|plate|knife
+movers-v-0136|2|There’s a ___ of soup on the table for you.|bowl|bottle|bag
+movers-v-0137|2|Would you like tomato ___ on your burger?|sauce|tea|salad
+movers-v-0138|2|Mix red and yellow, and you get ___.|orange|green|purple
+@jobs2|People|Work & jobs
+movers-v-0139|2|This person teaches you to play a sport.|a coach|a cook|a dentist
+movers-v-0140|2|This person helps doctors in a hospital.|a nurse|a farmer|a driver
+movers-v-0141|2|This person sings songs for lots of people.|a pop star|a pilot|a dentist
+movers-v-0142|2|This person grows vegetables and has cows.|a farmer|a doctor|a teacher
+movers-v-0143|2|This person helps you when you’re ill, and tells you what to do.|a doctor|a clown|a farmer
+movers-v-0144|2|This person swims very well.|a swimmer|a singer|a skater
+movers-v-0145|2|This person dances very well.|a dancer|a driver|a painter
+movers-v-0146|2|This man stops cars and helps people in the street.|a policeman|a pirate|a cook
+@home3|Home|Daily life
+movers-v-0147|2|You stand under this and wash.|the shower|the fridge|the balcony
+movers-v-0149|2|You put milk and cheese here, because it’s cold inside.|the fridge|the sofa|the shower
+movers-v-0150|2|It’s at the top of the house. Birds sit on it.|the roof|the basement|the carpet
+movers-v-0151|2|It’s outside your flat, up high. You can sit there and look down.|the balcony|the basement|the cupboard
+movers-v-0152|2|The kitchen is downstairs, and the bedrooms are ___.|upstairs|under|into
+movers-v-0155|2|In a very tall building, my flat is on the tenth ___.|floor|roof|wall
+movers-v-0156|2|You write your message on this and send it to a friend.|a phone|a towel|a fridge
+movers-v-0157|2|You send this to a friend on their birthday.|a card|a carpet|a roof
+movers-v-0158|2|We’re going to live in a different house. We’re ___.|moving|raining|cooking
+@clothes3|Clothes|Shopping & money
+movers-v-0159|2|You wear this round your neck in winter.|a scarf|a belt|a sock
+movers-v-0160|2|You wear this when you go swimming.|a swimsuit|a coat|a jumper
+movers-v-0161|2|You wear this when you’re cold. It’s made of wool.|a sweater|a T-shirt|a cap
+movers-v-0162|2|You wear these on your hands in the snow.|gloves|socks|shorts
+movers-v-0163|2|You wear a long one over your other clothes when you go out in winter.|a coat|a helmet|a shirt
+movers-v-0164|2|Put on your ___ before you ride your bike!|helmet|pyjamas|swimsuit
+movers-v-0165|2|Before you go out, put ___ your shoes.|on|off|up
+movers-v-0166|2|It’s hot inside. Take ___ your coat.|off|on|down
+@adj2|How is it?|Feelings
+movers-v-0167|2|This box isn’t light. I can’t carry it. It’s ___.|heavy|loud|easy
+movers-v-0169|2|Turn down the music! It’s too ___.|loud|quiet|slow
+movers-v-0170|2|This homework isn’t difficult. It’s ___!|easy|heavy|wet
+movers-v-0171|2|This film isn’t good. I’m ___. Can we go home?|bored|pleased|brilliant
+movers-v-0172|2|I’ve got lots of new friends. I’m not ___.|sad|happy|pretty
+movers-v-0173|2|The lift is broken, so I’m ___. I walked up ten floors!|tired|bored|surprised
+movers-v-0174|2|We had a ___ time at the beach! I want to go again.|great|terrible|boring
+movers-v-0175|2|The water isn’t deep. It’s safe for ___ children.|small|loud|difficult
+movers-v-0176|2|He gave his sandwich to the hungry boy. He’s very ___.|kind|naughty|slow
+movers-v-0177|2|She answers all the questions. She’s very ___.|clever|hungry|weak
+movers-v-0178|2|A snail is ___, but a horse is fast.|slow|quick|loud
+movers-v-0179|2|I don’t know this animal. It’s very ___!|strange|easy|busy
+movers-v-0180|2|Mum has got a lot of work today. She’s ___.|busy|naughty|round
+movers-v-0181|2|Everyone in the world knows this singer. She’s ___.|famous|afraid|square
+movers-v-0182|2|The boxes are the same. They aren’t ___.|different|heavy|new
+@verbs2|Doing things|Mixed
+movers-v-0183|2|Sit down and ___ for me here. I’m coming in two minutes.|wait|hop|shout
+movers-v-0184|2|Can you ___ this box to the car? It isn’t heavy.|carry|laugh|dream
+movers-v-0185|2|I can’t ___ my shoes! Where are they?|find|lose|drop
+movers-v-0186|2|Be careful! Don’t ___ the eggs on the floor.|drop|climb|skate
+movers-v-0187|2|My dad can ___ very good soup.|cook|skip|sail
+movers-v-0188|2|You ___ with your friends at the party. The music is great!|dance|fish|dream
+movers-v-0189|2|Can you ___ me your new phone number?|give|climb|laugh
+movers-v-0190|2|Let’s ___ a film tonight.|watch|wear|ride
+movers-v-0191|2|In the sea, I like to ___ and look for fish under the water.|swim|skate|skip
+movers-v-0192|2|We ___ the bus to school every morning.|catch|throw|drop
+movers-v-0193|2|Please ___ the plants. They’re dry.|water|wash|drink
+movers-v-0194|2|I ___ my friend in the park on Saturdays.|meet|grow|wear
+movers-v-0195|2|These tomatoes ___ in Grandma’s garden.|grow|travel|sail
+movers-v-0196|2|I don’t ___ the answer. Can you help me?|know|carry|catch
+movers-v-0198|2|When do you ___ up in the morning?|get|put|look
+movers-v-0199|2|Think of a number, but don’t ___ me what it is!|tell|say|speak
+movers-v-0200|2|I like ___ emails to my cousin in London.|sending|drinking|wearing
+@tech|Phones and computers|Technology
+movers-v-0201|2|You can play games, write and send emails with this.|a laptop|a blanket|a towel
+movers-v-0202|2|You can watch this at the cinema or at home.|a film|a map|a coat
+movers-v-0203|2|It’s a short message on your phone.|a text|a ticket|a stair
+movers-v-0204|2|You can read about anything on the ___.|internet|balcony|towel
+movers-v-0206|2|You can read books on this. It’s small and thin, and it isn’t paper.|an e-book reader|a noticeboard|a comic
+@time|Days and months|School & study
+movers-v-0212|2|Which day has the letters S-A-T at the start?|Saturday|Sunday|Tuesday
+movers-v-0213|2|What number is “fifty”?|50|15|5
+movers-v-0214|2|What number is “thirteen”?|13|30|3
+movers-v-0215|2|Which is more?|sixty|sixteen|six
+movers-v-0216|2|twenty, thirty, ___, fifty|forty|fourteen|four
+movers-v-0217|2|The winner is first, and the next one is ___.|second|third|two
+movers-v-0218|2|Dan is number twenty in the line. He’s the ___ person.|twentieth|twelfth|twenty
+@game2|Play with words|School & study
+movers-v-0219|2|Which one is a drink?|tea|cheese|pasta
+movers-v-0220|2|Which one lives in the sea?|a whale|a parrot|a panda
+movers-v-0221|2|Which one do you find in a hospital?|a nurse|a pirate|a clown
+movers-v-0222|2|Which one is part of your body?|an elbow|a blanket|a lift
+movers-v-0223|2|Which one is a place with books?|a library|a lake|a lift
+movers-v-0224|2|Which word is different: lion, panda, carrot, bat?|carrot|lion|panda
+movers-v-0225|2|Which word is different: soup, scarf, coat, sweater?|soup|coat|sweater
+movers-v-0226|2|Which word is different: lake, river, sea, plate?|plate|lake|sea
+movers-v-0227|2|Which word is different: aunt, uncle, cousin, dentist?|dentist|aunt|cousin
+movers-v-0228|2|Which word is different: windy, sunny, naughty, cloudy?|naughty|windy|cloudy
+movers-v-0229|2|Which is the opposite of “weak”?|strong|thin|slow
+movers-v-0230|2|Which is the opposite of “first”?|last|next|fast
+movers-v-0231|2|Which is the opposite of “buy”?|sell|find|give
+movers-v-0232|2|Which is the opposite of “above”?|below|behind|between
+movers-v-0233|2|Which is the opposite of “lose”?|win|miss|drop
+movers-v-0234|2|Which is the opposite of “the same”?|different|similar|nice
+@family2|Family|Family & friends
+movers-v-0236|2|Grandpa has got one girl, my mum. Mum is his ___.|daughter|son|aunt
+movers-v-0237|2|My mum and dad have got two boys. I’m one of their ___.|sons|uncles|parents
+movers-v-0238|2|Grandma and Grandpa are my ___.|grandparents|children|cousins
+movers-v-0239|2|My mum’s brother has got a son. He’s my ___.|cousin|uncle|grandson
+movers-v-0240|2|Babies become children, and children become ___.|grown-ups|puppies|kittens
+movers-v-0241|2|She’s a girl. Grandpa says, “You’re my ___!”|granddaughter|grandson|aunt

@@ -168,7 +168,13 @@ const CSS = `
 @media (max-width:640px){.ifs-opts,.ifs-tq .ch{grid-template-columns:1fr}.ifs-row.big button{min-width:0;flex:1}.ifs-w .ifs-slots button{width:38px;height:46px;font-size:20px}.ifs-w .ifs-tiles button{width:42px;height:48px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){.ifs-in,.ifs-bar i{transition:none}}
 `;
-function css(){ if (document.getElementById('ifs-style')) return; const s = document.createElement('style'); s.id = 'ifs-style'; s.textContent = CSS; document.head.appendChild(s); }
+const PICCSS = `.ifs-pic{text-align:center;line-height:0;margin:4px 0 8px}.ifs-pic img{width:min(46vh,62vw,280px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 5px #fff,0 6px 0 5px rgba(0,0,0,.14)}
+.ifs .ifs-popts{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.ifs-popts button{position:relative;padding:6px!important;justify-content:center}.ifs-popts img{width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}.ifs-popts .n{position:absolute;left:8px;top:8px;z-index:1}
+.ifs .ifs-mem.pics{grid-template-columns:repeat(3,1fr)}.ifs .ifs-mem.pics button{min-height:96px;font-size:20px;padding:6px}@media (min-width:600px){.ifs .ifs-mem.pics{grid-template-columns:repeat(6,1fr)}}.ifs-ast.pic{width:min(28vw,150px)!important;height:min(28vw,150px)!important;padding:5px!important;overflow:hidden}.ifs-ast.pic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.ifs-mem img{width:100%;max-width:130px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin:auto}
+@media (orientation:portrait) and (max-width:560px){.ifs-pic~.ifs-balloons,.ifs-pic~.ifs-basket{font-size:25px;letter-spacing:0;min-height:0;margin:0}.ifs-pic~.ifs-basket{display:none}.ifs-pic:has(~.ifs-balloons) img{width:min(24vh,50vw)}}
+@media (orientation:landscape) and (max-height:520px){.ifs-pic{float:left;margin:0 16px 6px 0}.ifs-pic img{width:min(50vh,34vw,220px)}.ifs .ifs-popts{grid-template-columns:repeat(4,1fr)!important}.ifs-popts img{max-height:46vh;object-fit:contain}.ifs-pic~.ifs-balloons,.ifs-pic~.ifs-basket{display:inline-block;font-size:25px;min-height:0;margin:0;vertical-align:middle}.ifs-pic:has(~.ifs-balloons) img{width:min(40vh,30vw)}.ifs-pic~.ifs-keysb{clear:both;margin-top:6px}}
+`;
+function css(){ if (document.getElementById('ifs-style')) return; const s = document.createElement('style'); s.id = 'ifs-style'; s.textContent = CSS + PICCSS; document.head.appendChild(s); }
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -221,11 +227,15 @@ function shell(how, body){
   C.el.innerHTML = `<div class="ifs-w">${tabs}<div class="ifs-title">${esc(NAME[C.mode])}${C.title ? ' · ' + esc(C.title) : ''}</div><p class="ifs-how">${how}</p>${body}</div>`;
   C.el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
+/* a word may bring its picture (x.img, young learners): then it is shown big beside the meaning, and the choices can be pictures */
+function pic(x){ return x && x.img ? `<div class="ifs-pic"><img src="${esc(x.img)}" alt=""></div>` : ''; }
+function allPics(ops){ return ops.length > 1 && ops.every(o => o.img); }
+function picOpts(ops){ return `<div class="ifs-opts ifs-popts">${ops.map((o, i) => `<button type="button" data-i="${i}" aria-label="Picture ${i + 1}"><span class="n">${i + 1}</span><img src="${esc(o.img)}" alt=""></button>`).join('')}</div>`; }
 function ruHTML(x){ if (!C.ru || !x.ru) return ''; return `<div class="ru" lang="ru">${esc(x.ru)}</div>` + (x.dr ? `<div class="dr" lang="ru">${esc(x.dr)}</div>` : ''); }
 function reveal(x, ok, yours){
   return `<div class="ifs-fb ${ok ? 'ok' : 'no'}" role="status"><div class="h">${ok ? 'Correct!' : 'Not quite. The answer is:'}</div><div class="aw">${esc(x.w)}</div><div>${esc(x.d)}</div>${ruHTML(x)}${yours ? `<div class="yours">You wrote: ${esc(yours)}</div>` : ''}</div>`;
 }
-function mcqOpts(x, field){ const others = shuf(C.words.filter(y => y !== x && norm(y[field]) !== norm(x[field]))).slice(0, 3); return shuf([x].concat(others)); }
+function mcqOpts(x, field){ const others = shuf(C.words.filter(y => y !== x && norm(y[field]) !== norm(x[field]) && !(x.no && x.no.includes(y.w)))).slice(0, 3); return shuf([x].concat(others)); }
 
 /* ---------- Flashcards (Know it / Still learning) ---------- */
 function cardsInit(){
@@ -322,8 +332,8 @@ function learn(){
   };
   if (q.type === 'mc'){
     const field = q.dir === 'd2w' ? 'w' : 'd';
-    shell(how, `${prog}${stat}<div class="ifs-sub">${q.dir === 'd2w' ? 'Choose the word' : 'Choose the meaning'}</div><div class="ifs-q ${q.dir === 'w2d' ? 'word' : ''}">${esc(q.dir === 'd2w' ? x.d : x.w)}</div>
-      <div class="ifs-opts">${q.opts.map((o, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(o[field])}</span></button>`).join('')}</div>
+    shell(how, `${prog}${stat}<div class="ifs-sub">${q.dir === 'd2w' ? 'Choose the word' : allPics(q.opts) ? 'Find the picture' : 'Choose the meaning'}</div>${q.dir === 'd2w' ? pic(x) : ''}<div class="ifs-q ${q.dir === 'w2d' ? 'word' : ''}">${esc(q.dir === 'd2w' ? x.d : x.w)}</div>
+      ${q.dir === 'w2d' && allPics(q.opts) ? picOpts(q.opts) : `<div class="ifs-opts">${q.opts.map((o, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(o[field])}</span></button>`).join('')}</div>`}
       <div id="fbx"></div><p class="ifs-keys">Press 1–4 to answer · Enter to continue</p>`);
     const btns = C.el.querySelectorAll('.ifs-opts button');
     if (S.phase === 'fb'){
@@ -339,7 +349,7 @@ function learn(){
     return;
   }
   // written
-  shell(how, `${prog}${stat}<div class="ifs-sub">Type the word</div><div class="ifs-q">${esc(x.d)}</div>
+  shell(how, `${prog}${stat}<div class="ifs-sub">Type the word</div>${pic(x)}<div class="ifs-q">${esc(x.d)}</div>
     ${S.phase === 'q' ? `<div class="ifs-hintline" aria-live="polite">${q.hint ? esc(hintOf(x.w, q.hint)) : ''}</div>
     <form class="ifs-type" id="tf" autocomplete="off"><input id="ans" aria-label="Your answer" placeholder="Type the word…" autocapitalize="off" spellcheck="false"><button type="submit" class="ifs-gold">Check</button></form>
     <div class="ifs-tools"><button type="button" class="ifs-link" id="hint">Hint: show a letter</button>${C.ru && x.ru ? '<button type="button" class="ifs-link" id="rh">Russian hint</button>' : ''}<button type="button" class="ifs-link" id="dk">I don’t know</button></div><div id="rhx" class="ifs-center" lang="ru" style="font-weight:700;margin-top:6px"></div>` : '<div id="fbx"></div>'}`);
@@ -389,7 +399,7 @@ function typed(kind){
   const prompt = spell
     ? `<div class="ifs-row big" style="margin-top:6px"><button type="button" class="ifs-navy" id="say">🔊 Listen</button><button type="button" id="slow">🐢 Slowly</button></div>
        <div class="ifs-q" id="defl" style="font-size:19px;color:var(--s-muted)">${S.showDef || S.phase === 'fb' ? esc(x.d) : ''}</div>`
-    : `<div class="ifs-sub">Type the word</div><div class="ifs-q">${esc(x.d)}</div>`;
+    : `<div class="ifs-sub">Type the word</div>${pic(x)}<div class="ifs-q">${esc(x.d)}</div>`;
   const next = () => { S.i++; S.hint = 0; S.showDef = false; S.phase = S.i >= S.deck.length ? 'end' : 'q'; typed(kind); };
   if (S.phase === 'fb'){
     const fb = S.fb;
@@ -496,7 +506,7 @@ function scramble(){
   let li = 0;
   const slots = c.chars.map(ch => { if (ch.fixed) return ch.ch === ' ' ? '<span class="gap"></span>' : `<span class="fx">${esc(ch.ch)}</span>`; const k = li++; const t = c.fill[k]; return `<button type="button" data-s="${k}" class="${t !== null ? 'fill' : ''} ${c.state === 'bad' && t !== null ? 'bad' : ''} ${c.state === 'good' ? 'good' : ''}" aria-label="Answer letter ${k + 1}">${t !== null ? esc(c.tiles[t].ch) : ''}</button>`; }).join('');
   shell(how, `<div class="ifs-stats"><span>Word ${S.i + 1} / ${S.deck.length}</span><span>Score: ${S.score}</span></div>
-    <div class="ifs-q">${esc(x.d)}</div>${C.ru && x.ru && c.ruShown ? `<div class="ifs-center" lang="ru" style="font-weight:700">${esc(x.ru)}</div>` : ''}
+    ${pic(x)}<div class="ifs-q">${esc(x.d)}</div>${C.ru && x.ru && c.ruShown ? `<div class="ifs-center" lang="ru" style="font-weight:700">${esc(x.ru)}</div>` : ''}
     <div class="ifs-slots">${slots}</div>
     <div class="ifs-tiles">${c.tiles.map((t, k) => `<button type="button" data-t="${k}" class="${t.used ? 'used' : ''}" ${t.used ? 'tabindex="-1" aria-hidden="true"' : ''}>${esc(t.ch)}</button>`).join('')}</div>
     ${c.state === 'skip' ? reveal(x, false) + '<div class="ifs-row"><button type="button" class="ifs-gold" id="cont">Next word</button></div>' : `<div class="ifs-tools"><button type="button" class="ifs-link" id="clr">Clear</button><button type="button" class="ifs-link" id="hint">Hint (−3)</button>${C.ru && x.ru ? '<button type="button" class="ifs-link" id="rh">Russian hint</button>' : ''}<button type="button" class="ifs-link" id="say" ${TTS.ok ? '' : 'hidden'}>🔊 Listen (−2)</button><button type="button" class="ifs-link" id="skip">Skip</button></div>`}
@@ -549,7 +559,7 @@ function speed(){
   }
   const left = Math.max(0, Math.ceil((S.end - Date.now()) / 1000));
   shell(how, `<div class="ifs-timer ${left <= 10 ? 'low' : ''}">${left}</div><div class="ifs-stats"><span>Right: ${S.right}</span><span>Wrong: ${S.wrong}</span><span>Best: ${best}</span></div>
-    <div class="ifs-q">${esc(S.q.d)}</div><div class="ifs-opts">${S.opts.map((o, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(o.w)}</span></button>`).join('')}</div><p class="ifs-keys">Press 1–4 to answer</p>`);
+    ${pic(S.q)}<div class="ifs-q">${esc(S.q.d)}</div><div class="ifs-opts">${S.opts.map((o, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(o.w)}</span></button>`).join('')}</div><p class="ifs-keys">Press 1–4 to answer</p>`);
   const btns = C.el.querySelectorAll('.ifs-opts button');
   btns.forEach((b, i) => b.onclick = () => {
     if (S.lock) return;
@@ -737,9 +747,9 @@ function nextWord(S){ if (!S.bag || !S.bag.length){ S.bag = shuf(C.words); if (S
   return (S.lastW = S.bag.pop()); }
 /* Multiple-choice question into a host element. cb(ok, word) after feedback. */
 function askMC(host, S, cb, dirFixed){
-  const x = nextWord(S), dir = dirFixed || (Math.random() < 0.25 ? 'w2d' : 'd2w'), f = dir === 'd2w' ? 'w' : 'd', ops = mcqOpts(x, f);
-  host.innerHTML = `<div class="ifs-g"><div class="ifs-sub">${dir === 'd2w' ? 'Choose the word' : 'Choose the meaning'}</div><div class="ifs-q ${dir === 'w2d' ? 'word' : ''}">${esc(dir === 'd2w' ? x.d : x.w)}</div>
-    <div class="ifs-opts">${ops.map((o, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(o[f])}</span></button>`).join('')}</div><div class="ifs-mini" aria-live="polite"></div></div>`;
+  const x = nextWord(S), dir = dirFixed || (Math.random() < (C.words.every(y => y.img) ? 0.5 : 0.25) ? 'w2d' : 'd2w'), f = dir === 'd2w' ? 'w' : 'd', ops = mcqOpts(x, f);
+  host.innerHTML = `<div class="ifs-g"><div class="ifs-sub">${dir === 'd2w' ? 'Choose the word' : allPics(ops) ? 'Find the picture' : 'Choose the meaning'}</div>${dir === 'd2w' ? pic(x) : ''}<div class="ifs-q ${dir === 'w2d' ? 'word' : ''}">${esc(dir === 'd2w' ? x.d : x.w)}</div>
+    ${dir === 'w2d' && allPics(ops) ? picOpts(ops) : `<div class="ifs-opts">${ops.map((o, i) => `<button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${esc(o[f])}</span></button>`).join('')}</div>`}<div class="ifs-mini" aria-live="polite"></div></div>`;
   const btns = host.querySelectorAll('.ifs-opts button'); let done = false;
   const pick = i => { if (done) return; done = true; const ok = ops[i] === x;
     btns.forEach((b, j) => { b.disabled = true; if (ops[j] === x) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); });
@@ -779,9 +789,9 @@ function blast(){
   const round = () => {
     if (S.phase !== 'play') return;
     sp.querySelectorAll('.ifs-ast').forEach(a => a.remove());
-    const x = nextWord(S), ops = mcqOpts(x, 'w'); $('#tg').textContent = x.d;
+    const x = nextWord(S), ops = x.img && C.words.every(y => y.img) ? mcqOpts(x, 'w').filter((o, i, a) => o === x || a.filter(z => z !== x).indexOf(o) < 2) : mcqOpts(x, 'w'); $('#tg').textContent = allPics(ops) ? x.w : x.d;
     const H = sp.clientHeight, W = sp.clientWidth, n = ops.length;
-    const rocks = ops.map((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ifs-ast'; b.textContent = o.w;
+    const rocks = ops.map((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ifs-ast'; b.textContent = o.w; if (allPics(ops)){ b.classList.add('pic'); b.setAttribute('aria-label', o.w); b.innerHTML = `<img src="${esc(o.img)}" alt="">`; }
       const xpos = ((i + 0.5) / n) * 100 + (Math.random() * 3 - 1.5); b.style.left = xpos + '%'; sp.appendChild(b); return {b, o, y: 70 - (i % 2) * 75 - Math.random() * 20}; });
     const speed = (H - 40) / Math.max(5.5, 12 - S.level * 0.9); let last = performance.now(), over = false;
     const end = (ok) => { if (over) return; over = true; cancelAnimationFrame(C.raf);
@@ -1024,7 +1034,7 @@ function boss(){
     boss(); };
   if ((S.n + 1) % 4 === 0){
     const x = nextWord(S), qa = $('#qa');
-    qa.innerHTML = `<div class="ifs-g"><div class="ifs-sub">⚡ Power attack · type the word</div><div class="ifs-q">${esc(x.d)}</div><div class="ifs-hintline">${esc(hintOf(x.w, 1))}</div>
+    qa.innerHTML = `<div class="ifs-g"><div class="ifs-sub">⚡ Power attack · type the word</div>${pic(x)}<div class="ifs-q">${esc(x.d)}</div><div class="ifs-hintline">${esc(hintOf(x.w, 1))}</div>
       <form class="ifs-type" id="tf" autocomplete="off"><input id="ans" aria-label="Your answer" placeholder="Type the word…" autocapitalize="off" spellcheck="false"><button type="submit" class="ifs-gold">Attack</button></form><div class="ifs-mini"></div></div>`;
     const inp = $('#ans'); inp.focus(); C.keys = null;
     $('#tf').onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) return; const ok = isRight(inp.value, x.w);
@@ -1040,12 +1050,12 @@ function memory(){
   funCss(); const k = 'memory', how = 'Turn two cards at a time. Find each word and its meaning. Fewer moves and less time is better.';
   const S = C.s[k] || (C.s[k] = {phase:'intro'});
   if (S.phase === 'intro'){ introScreen(k, how, `Best time: ${bestOf(k) != null ? bestOf(k) + ' s' : '—'}`); $('#go').onclick = () => {
-      const ws = shuf(C.words).slice(0, Math.min(8, C.words.length));
-      Object.assign(S, {phase:'play', cards:shuf(ws.flatMap((x, i) => [{id:i, t:x.w, w:1}, {id:i, t:x.d, w:0}])), open:[], done:0, pairs:ws.length, moves:0, t0:Date.now(), lock:false}); memory(); }; return; }
+      const ws = shuf(C.words).slice(0, Math.min(C.words.every(x => x.img) ? 6 : 8, C.words.length));
+      Object.assign(S, {phase:'play', cards:shuf(ws.flatMap((x, i) => [{id:i, t:x.w, w:1}, {id:i, t:x.d, w:0, img:x.img || ''}])), open:[], done:0, pairs:ws.length, moves:0, t0:Date.now(), lock:false}); memory(); }; return; }
   if (S.phase === 'over'){ const secs = Math.round((S.tEnd - S.t0) / 1000), b = bestOf(k, secs, true); report(S.pairs, S.moves, 'Memory', secs);
     overScreen(k, how, `${secs} seconds`, `<p class="ifs-how">${S.moves} moves for ${S.pairs} pairs · best ${b} s</p>`, () => { S.phase = 'intro'; memory(); }); return; }
   shell(how, `<div class="ifs-hud"><span>Moves ${S.moves}</span><span>Pairs ${S.done} / ${S.pairs}</span><span id="mt">⏱ ${fmtT((Date.now() - S.t0) / 1000)}</span></div>
-    <div class="ifs-mem">${S.cards.map((c, i) => `<button type="button" data-i="${i}" class="${c.w ? 'w' : ''} ${c.ok ? 'ok up' : S.open.includes(i) ? 'up' : ''}" aria-label="${c.ok || S.open.includes(i) ? esc(c.t) : 'Hidden card'}">${c.ok || S.open.includes(i) ? esc(c.t) : '?'}</button>`).join('')}</div>`);
+    <div class="ifs-mem${S.cards.some(c => c.img) ? ' pics' : ''}">${S.cards.map((c, i) => `<button type="button" data-i="${i}" class="${c.w ? 'w' : ''} ${c.ok ? 'ok up' : S.open.includes(i) ? 'up' : ''}" aria-label="${c.ok || S.open.includes(i) ? esc(c.t) : 'Hidden card'}">${c.ok || S.open.includes(i) ? c.img ? `<img src="${esc(c.img)}" alt="">` : esc(c.t) : '?'}</button>`).join('')}</div>`);
   if (!S.timer) S.timer = every(() => { const t = $('#mt'); if (t) t.textContent = '⏱ ' + fmtT((Date.now() - S.t0) / 1000); }, 1000);
   C.el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const i = +b.dataset.i, c = S.cards[i]; if (S.lock || c.ok || S.open.includes(i)) return;
     S.open.push(i); if (S.open.length === 2){ S.moves++; const [a, d] = S.open.map(j => S.cards[j]);
@@ -1067,7 +1077,7 @@ function balloon(){
   const won = letters.every(l => S.guess.has(l)), lost = S.miss >= 7;
   const shown = S.word.split('').map(ch => /[a-z]/.test(ch) ? (S.guess.has(ch) || lost ? ch : '_') : ch === ' ' ? ' ' : ch).join('');
   shell(how, `<div class="ifs-hud"><span>Word ${S.i + 1} / ${ROUNDS}</span><span>Score ${S.score}</span></div>
-    <div class="ifs-q">${esc(S.x.d)}</div>${S.ruShown ? `<div class="ifs-center" lang="ru" style="font-weight:700">${esc(S.x.ru)}</div>` : ''}
+    ${pic(S.x)}<div class="ifs-q">${esc(S.x.d)}</div>${S.ruShown ? `<div class="ifs-center" lang="ru" style="font-weight:700">${esc(S.x.ru)}</div>` : ''}
     <div class="ifs-balloons" aria-label="${7 - S.miss} balloons left">${lost ? '💥' : '🎈'.repeat(7 - S.miss)}</div><div class="ifs-basket">${lost ? '🫣' : '🧺'}</div>
     <div class="ifs-slotw" style="${won ? 'color:var(--s-ok)' : lost ? 'color:var(--s-bad)' : ''}">${esc(shown)}</div>
     ${won || lost ? `<div class="ifs-row big"><button type="button" class="ifs-gold" id="nx">${S.i + 1 >= ROUNDS ? 'See score' : 'Next word'}</button></div>`

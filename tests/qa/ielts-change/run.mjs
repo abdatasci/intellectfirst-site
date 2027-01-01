@@ -161,7 +161,8 @@ console.log('-- mock tests: same code, same result');
 import { execSync } from 'node:child_process';
 const fnText = (src, name) => { const i = src.indexOf('  function ' + name + '('); return src.slice(i, src.indexOf('\n  }\n', i)); };
 const mainSrc = execSync('git show origin/main:app/ifx.js', { encoding: 'utf8', maxBuffer: 1 << 26 }), nowSrc = fs.readFileSync('app/ifx.js', 'utf8');
-ok(fnText(mainSrc, 'drawMock') === fnText(nowSrc, 'drawMock'), 'the mock-test player (drawMock) is unchanged');
+const still = t => t.replace("behavior: calm() ? 'auto' : 'smooth'", "behavior: 'smooth'");   // the only difference allowed: no sliding when the device asks for less motion
+ok(still(fnText(mainSrc, 'drawMock')) === still(fnText(nowSrc, 'drawMock')), 'the mock-test player (drawMock) is unchanged, apart from the reduce-motion setting');
 ok(!execSync('git diff --name-only origin/main -- a/ ielts/ app/courses/', { encoding: 'utf8' }).trim(), 'no IELTS mock or practice-test page and no course file changed (a/, ielts/, app/courses/)');
 pg = await page({ signed: true, hash: '#/courses' }); await pg.goto(B + '/app/lingo/#/lesson/es-a1/t1/t'); await pg.waitForSelector('.mopt');
 const nq = await pg.locator('.mq').count(); const keys = await pg.evaluate(() => { const r = []; document.querySelectorAll('.mq').forEach((q, i) => r.push(i)); return r; });

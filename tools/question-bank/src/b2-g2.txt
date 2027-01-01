@@ -1,0 +1,41 @@
+@mix|B2 review|Mixed
+b2-g-0149|2|I’d sooner ___ hungry than eat that.|go|to go|going
+b2-g-0150|2|The film was so sad that it made me ___.|cry|to cry|crying
+b2-g-0151|2|She’s the one person ___ I can really trust.|–|whose|which
+b2-g-0152|2|There’s no need ___ so loudly.|to shout|shouting|shout
+b2-g-0153|2|Not everyone ___ with the decision.|agrees|agree|are agreeing
+b2-g-0154|2|It smells as if something ___.|is burning|burns to|has burn
+b2-g-0155|2|I’m thinking of ___ my own business.|starting|to start|start
+b2-g-0156|2|How come ___ so early?|you’re up|are you up|you up are
+b2-g-0157|2|We were just about ___ when you called.|to leave|leaving|leave
+b2-g-0158|2|I’ve been meaning ___ you about that.|to ask|asking|ask
+b2-g-0159|2|She works as ___ in a hotel in summer.|a receptionist|receptionist|the receptionists
+b2-g-0160|2|The police ___ looking for a man in his forties.|are|is|has been
+b2-g-0161|2|You look different. ___ your hair cut?|Have you had|Have you|Did you had
+b2-g-0162|2|I’d no idea you ___ in Cairo as a child.|lived|have lived|live
+b2-g-0163|2|Everything ___ if you’d listened to me.|would have been fine|will be fine|had been fine
+b2-g-0164|2|Whatever ___, don’t open that box.|happens|will happen|happened to
+b2-g-0165|2|It’s not worth ___ upset about.|getting|to get|get
+b2-g-0166|2|His parents are both teachers, ___ explains his love of books.|which|what|that
+b2-g-0167|2|I’m not sure what ___ next.|to do|do|doing to
+b2-g-0168|2|Would you prefer me ___ later?|to come|come|coming
+b2-g-0169|2|I’d never seen such ___ before.|heavy rain|a heavy rain|heavy rains a
+b2-g-0170|2|She’s been a vet ___ over a decade.|for|since|during
+b2-g-0171|2|He’s got ___ experience for the job.|too little|too few|a few
+b2-g-0172|2|Did you remember ___ the gas off?|to turn|turning|turned
+b2-g-0173|2|I look forward ___ your reply.|to receiving|to receive|receiving
+b2-g-0174|2|He swims much ___ than he used to.|better|more well|best
+b2-g-0175|2|We had hoped the rain ___ by noon.|would stop|will stop|stops
+b2-g-0176|2|The sofa was ___ heavy for us to lift.|too|so|very
+b2-g-0177|2|There used ___ a farm where this mall stands.|to be|being|be
+b2-g-0178|2|Nobody else ___ about the plan yet.|knows|know|are knowing
+b2-g-0179|2|You’ll never guess who ___ at the airport!|I saw|did I see|saw I
+b2-g-0180|2|She asked how long ___ in Turkey.|I’d been|had I been|have I been
+b2-g-0181|2|I’ve got ___ much work to do this week.|too|so many|very
+b2-g-0182|2|We could have taken the train, but we ___ to drive.|chose|have chosen|choose
+b2-g-0183|2|If only he ___ stop interrupting!|would|will|had
+b2-g-0184|2|___ I’d love to come, I really can’t.|Much as|Even|So much
+b2-g-0185|2|Her French is better than ___.|mine|my|me one
+b2-g-0186|2|I spilled coffee on ___.|myself|me self|my
+b2-g-0187|2|They’re not very well off, but they’re never short ___ friends.|of|on|with
+b2-g-0188|2|___ is known about the artist’s early life.|Little|A few|Few

@@ -216,7 +216,7 @@ await step('IF App learner home has coordinated styling; course route does not',
   await pg.locator('.focus-disclosure summary').last().click();
   if(SHOTS) await pg.screenshot({path:SHOTS+'/10-app-phone.jpg',type:'jpeg',quality:85});
   await pg.click('.side.nav [data-k="progress"]');
-  await pg.waitForSelector('.focus-metrics');
+  await pg.waitForSelector('#view .pp');   // practice points and streak panel
   await pg.locator('.focus-course').first().click();
   await pg.waitForFunction(() => !document.querySelector('#view.if-learner-home'));
   await pg.context().close();
