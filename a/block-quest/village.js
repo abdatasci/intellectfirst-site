@@ -161,7 +161,7 @@ window.BQVillage = function (K) {
   var shade = function (w, a, p) { var dx = p.x - w.x, dz = p.z - w.z, on = dx * Math.sin(a) + dz * Math.cos(a), off = Math.abs(dx * Math.cos(a) - dz * Math.sin(a)); return on > 0 && off < 1.3 ? (1.3 - off) * 4 : 0; };
   /** While two people talk the camera stands beside them, and looks at what is being built. The talk sits at the bottom (or the right) of the screen, so the picture moves the other way. */
   V.cam = function (p, free) {
-    var v = V.who, w = v.work, P = T3.Vector3, mid = new P((p.x + v.px) / 2, v.y + 1.2, (p.z + v.pz) / 2), a0 = Math.atan2(p.x - v.px, p.z - v.pz), far = innerHeight > innerWidth ? 6.4 : 5.2, side = innerWidth > innerHeight && innerHeight < 520;
+    var v = V.who, w = v.show, P = T3.Vector3, mid = new P((p.x + v.px) / 2, v.y + 1.2, (p.z + v.pz) / 2), a0 = Math.atan2(p.x - v.px, p.z - v.pz), far = innerHeight > innerWidth ? 6.4 : 5.2, side = innerWidth > innerHeight && innerHeight < 520;
     if (w) { mid.set(w.x * .6 + v.px * .4, v.y + 1.5, w.z * .6 + v.pz * .4); far = innerHeight > innerWidth ? 8.5 : 6.5; a0 = Math.atan2(v.x - w.x, v.z - w.z); }
     if (!v.cam || v.cam.w !== w) { var best = -1, list = w ? [-v.hand * .75, -v.hand * 1.1, v.hand * .5, v.hand * 1.2, 0] : [1.25, -1.25, .8, -.8, .45, -.45, 0]; list.forEach(function (k, n) { var a = a0 + k, s = free(Math.sin(a) * .93, .37, Math.cos(a) * .93, far) - n * .1 - (w ? shade(w, a, p) : 0); if (s > best + .3) { best = s; v.cam = { w: w, a: a }; } }); }
     var a = v.cam.a, c = new P(mid.x + Math.sin(a) * far * .93, mid.y + far * .37, mid.z + Math.cos(a) * far * .93), R = new P(Math.cos(a), 0, -Math.sin(a)), look = mid.clone();
@@ -189,7 +189,7 @@ window.BQVillage = function (K) {
     [].forEach.call(box.querySelectorAll('[data-do]'), function (b) { b.onclick = function () { ({ bye: V.bye, next: function () { V.meet(v, true); }, more: V.more })[b.dataset.do](); }; });
   }
   V.meet = function (v, again) {
-    if (V.fly) return; V.bagOpen = false; V.who = v; v.cam = null; var r = req(v), hi = v.met ? again ? [] : ['Hello again!'] : ['Hi! I’m ' + v.name + '.']; v.met = true; K.still();
+    if (V.fly) return; V.bagOpen = false; V.who = v; v.cam = v.show = null; var r = req(v), hi = v.met ? again ? [] : ['Hello again!'] : ['Hi! I’m ' + v.name + '.']; v.met = true; K.still();
     if (!r) return draw([v.work ? 'Look what we made!' : 'Everything is ready here. Thank you for your help!']);
     var old = r.heard; r.heard = true; r.asked = false; var words = old ? [r.need] : again ? [K.isKid(K.level()) ? 'Yes, please!' : 'Well, yes, there is one more thing.'].concat(r.ask) : r.ask.slice(); if (hi[0]) words[0] = hi[0] + ' ' + words[0]; draw(words); K.changed(); if (K.isKid(K.level())) K.say(r.ask[r.ask.length - 1]);
   };
@@ -206,7 +206,8 @@ window.BQVillage = function (K) {
     var f = V.fly; f.t += dt / (calm() ? .25 : .55); var k = Math.min(1, f.t), q = f.back ? 1 - k : k; f.m.position.lerpVectors(f.a, f.b, q); f.m.position.y += Math.sin(q * Math.PI) * .7; f.m.lookAt(K.camera().position); if (k < 1) return;
     if (!f.good && !f.back) { f.back = true; f.t = 0; f.r.missed = true; K.beep('bad'); draw(f.r.wrong(f.item), 'Is this what you need?'); [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; }); return; }
     K.drop(f.m); V.fly = null; if (!f.good) { [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = false; }); return; }
-    var v = f.v, r = f.r; v.n++; V.yes++; seen(r.item.id); v.work = build(r, v); K.beep('ok'); K.right(r, !r.missed); draw([r.thanks], 'Here you are!', true); K.say(r.item.w);
+    var v = f.v, r = f.r; v.n++; V.yes++; seen(r.item.id); v.work = v.show = build(r, v);   // the camera stays with it until the conversation goes on
+    K.beep('ok'); K.right(r, !r.missed); draw([r.thanks], 'Here you are!', true); K.say(r.item.w);
   }
   addEventListener('keydown', function (e) { if (!V.who && !V.bagOpen) return; if (e.code === 'Escape') { e.preventDefault(); V.bye(); } var n = '123456789'.indexOf(e.key); if (V.who && e.key.length === 1 && n >= 0) { var b = box.querySelector('button[data-it="' + n + '"]'); if (b && !b.disabled) b.click(); } });
   ['pointerdown', 'pointermove'].forEach(function (n) { box.addEventListener(n, function (e) { e.stopPropagation(); }); });
