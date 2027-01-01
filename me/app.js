@@ -2243,27 +2243,27 @@
   }
   /* IF General English C1 (director, 12 Dec 2026): each lesson's YouTube video and BBC podcast play right here in the
      app, and a lesson opens with Duolingo-style flashcards of its key words. Data: /lessons/ifge-media.json, built from
-     the decks (video and podcast slides, MP3 links from the BBC pages, the key words). Nothing is copied: the video plays
-     from YouTube (youtube-nocookie), the audio from the BBC's own download server, the article opens on the Guardian. */
+     the decks (video and podcast slides, MP3 links from the BBC pages, the key words). Nothing is copied: a cleared
+     film or podcast plays here in the official player, the rest opens on the publisher's own page. */
   var IFGE = null;
   function ifgeMedia(d) {
     if (!d || !/^(ifge|pet-teens|ge)-/.test(d.id)) return;   // also IF PET Teens B1+ (13 Dec 2026) and the IF General English A1–C2 listening (19 Dec 2026)
-    var get = function (f) { return fetch(f + '?v=' + (d.v || 1)).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+    var get = function (f) { return fetch(f + '?v=' + (d.v || 1) + 'm').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
     (IFGE ? Promise.resolve(IFGE) : Promise.all([get('/lessons/ifge-media.json'), get('/lessons/ge-media.json')]).then(function (x) { return Object.assign({}, x[1], x[0]); })).then(function (ix) {
       IFGE = ix; var M = ix[d.id], pst = $('#pst'), bar = pst && pst.querySelector('.ptools'); if (!M || !pst || pst.querySelector('.ifchip')) return;
       var cur = function () { return parseInt((($('#pk') || {}).textContent || ''), 10) || 1; };
       if (bar && !bar.querySelector('[data-ifge]')) {
         var tb = function (t, label, title, fn) { var b = document.createElement('button'); b.dataset.ifge = t; b.title = title; b.textContent = label; b.onclick = function (e) { e.stopPropagation(); fn(); }; bar.insertBefore(b, bar.children[1]); };
-        if (M.podcast) tb('pod', '🎧', 'Play the podcast here', function () { ifgePod(pst, M.podcast); });
-        if (M.video) tb('vid', '▶', 'Play the video here', function () { ifgeVideo(pst, M.video); });
+        if (M.podcast) tb('pod', '🎧', M.podcast.ok ? 'Play the podcast here' : 'Open the podcast page', function () { ifgePod(pst, M.podcast); });
+        if (M.video) tb('vid', '▶', M.video.ok ? 'Play the video here' : 'Watch on YouTube', function () { ifgeVideo(pst, M.video); });
         if (M.words && M.words.length) tb('fc', '🃏', 'Key words: flashcards', function () { ifgeCards(pst, d, M.words); });
       }
       // on the slides with the QR codes: a button to play it here instead of scanning
       var chip = document.createElement('button'); chip.className = 'ifchip'; chip.hidden = true; pst.appendChild(chip);
       function sync() {
         var n = cur(), a = null;
-        if (M.video && M.video.slides.indexOf(n) >= 0) a = ['▶ Play the video here', function () { ifgeVideo(pst, M.video); }];
-        else if (M.podcast && M.podcast.slides.indexOf(n) >= 0) a = ['🎧 Play the podcast here', function () { ifgePod(pst, M.podcast); }];
+        if (M.video && M.video.slides.indexOf(n) >= 0) a = [M.video.ok ? '▶ Play the video here' : '▶ Watch on YouTube', function () { ifgeVideo(pst, M.video); }];
+        else if (M.podcast && M.podcast.slides.indexOf(n) >= 0) a = [M.podcast.ok ? '🎧 Play the podcast here' : '🎧 Listen on the BBC page', function () { ifgePod(pst, M.podcast); }];
         else if (M.article && M.article.slides.indexOf(n) >= 0) a = ['📰 Open the article', function () { window.open(M.article.url, '_blank', 'noopener'); }];
         chip.hidden = !a; if (a) { chip.textContent = a[0]; chip.onclick = function (e) { e.stopPropagation(); a[1](); }; }
       }
@@ -2280,7 +2280,7 @@
   /* A button under every QR code on the slides (director, 24 Dec 2026: "so the teacher presenting can click to play instead of
      scanning"). The slides are pictures, so the button and the code are links drawn over them, in an SVG that grows and turns with
      the slide. Data: /lessons/qr-links.json (tools/slides/qr-links.py): {deck: {slide: [[url, kind, code box, button box]]}}.
-     IF's own recordings and the YouTube and BBC media open in the player on the slide; everything else opens in a new tab. */
+     IF's own recordings and cleared films and podcasts open in the player on the slide; everything else opens in a new tab. */
   var QRL = null, QRT = { play: 'Click to play', audio: 'Click to listen', video: 'Click to watch', read: 'Click to read', cards: 'Open the flashcards', game: 'Click to play' };
   function qrLinks(d) {
     var box = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), D = null, now = 0, cv = $('#pc');
@@ -2298,12 +2298,13 @@
     box.addEventListener('click', function (e) {
       var a = e.target.closest('a'); if (!a) return; e.stopPropagation();
       var pst = $('#pst'), u = a.getAttribute('href'), own = /^https:\/\/intellectfirst\.com\/listen\/([^\/]+)/.exec(u), yt = /youtube\.com\/watch\?v=([\w-]+)/.exec(u), chip = pst.querySelector('.ifchip');
-      if (own) { e.preventDefault(); ifgePod(pst, { title: d.title || 'Listening', src: 'IF Academy · Listening', mp3: '/listen/audio/' + own[1] + '.mp3', page: u, pageT: 'Open the listening page' }); }
-      else if (/bbc\.co\.uk\//.test(u) && !((((IFGE || {})[d.id] || {}).podcast || {}).mp3)) return;   // no download for this episode: straight to its BBC page
-      else if (chip && !chip.hidden) { e.preventDefault(); chip.click(); }
-      else if (yt) { e.preventDefault(); ifgeVideo(pst, { title: d.title || 'Video', src: 'YouTube', yt: yt[1] }); }
+      if (own) { e.preventDefault(); ifgePod(pst, { ok: 1, title: d.title || 'Listening', src: 'IF Academy · Listening', mp3: '/listen/audio/' + own[1] + '.mp3', page: u, pageT: 'Open the listening page' }); }
+      else {   // a film or podcast that may play here opens in the player on the slide; everything else opens on the publisher's own page
+        var W = (IFGE || {})[d.id] || {}, md = yt ? W.video : W.podcast;
+        if (md && md.ok && chip && !chip.hidden) { e.preventDefault(); chip.click(); }
+      }
     });
-    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20261230b').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
+    (QRL ? Promise.resolve(QRL) : fetch('/lessons/qr-links.json?v=20270101m').then(function (r) { return r.ok ? r.json() : {}; })).then(function (x) { QRL = x; D = x[d.id] || null; draw(); }).catch(function () {});
     return function (n) { if (n !== now) { now = n; draw(); } };
   }
   // an overlay on the slide; while it is open the arrow keys and Enter belong to it, not to the slides
@@ -2317,15 +2318,23 @@
     ['pointerdown', 'touchstart', 'touchend'].forEach(function (ev) { m.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
     pst.appendChild(m); return m;
   }
+  /* Rights rule (director, 30 Dec 2026): only an item marked ok in the data (public domain or an open licence, checked in the media
+     register) plays inside the slides. Everything else opens on the publisher's own page in a new tab. cl: the cleared parts, [[start, end], …] in seconds. */
+  function ifgePart(x) { var f = function (n) { return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }; return (x.cl || []).map(function (p) { return f(p[0]) + '–' + f(p[1]); }); }
+  function ifgeEmb(V, i) { var p = (V.cl || [])[i] || [0, 0]; return 'https://www.youtube-nocookie.com/embed/' + V.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1' + (p[0] ? '&start=' + p[0] : '') + (p[1] ? '&end=' + p[1] : ''); }
   function ifgeVideo(pst, V) {
-    ifgeLayer(pst, 'ifvid', '<div class="ifbox"><div class="ifhd"><span>▶ ' + esc(V.title) + '<small>' + esc(V.src || 'TED-Ed · YouTube') + '</small></span><a href="https://www.youtube.com/watch?v=' + esc(V.yt) + '" target="_blank" rel="noopener">Open on YouTube</a><button class="ifx" data-x aria-label="Close">×</button></div>' +
-      '<div class="ifframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(V.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(V.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>');
+    if (!V.ok) { window.open('https://www.youtube.com/watch?v=' + V.yt, '_blank', 'noopener'); return; }
+    var ps = ifgePart(V), m = ifgeLayer(pst, 'ifvid', '<div class="ifbox"><div class="ifhd"><span>▶ ' + esc(V.title) + '<small>' + esc((V.src || 'YouTube') + (ps.length === 1 ? ' · ' + ps[0] : '')) + '</small></span><a href="https://www.youtube.com/watch?v=' + esc(V.yt) + '" target="_blank" rel="noopener">Open on YouTube</a><button class="ifx" data-x aria-label="Close">×</button></div>' +
+      '<div class="ifframe"><iframe src="' + esc(ifgeEmb(V, 0)) + '" title="' + esc(V.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+      (ps.length > 1 ? '<div class="ifspd">' + ps.map(function (t, i) { return '<button data-p="' + i + '"' + (i ? '' : ' class="on"') + '>Part ' + (i + 1) + ' · ' + t + '</button>'; }).join('') + '</div>' : '') + '</div>');
+    m.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; m.querySelector('iframe').src = ifgeEmb(V, +b.dataset.p); m.querySelectorAll('[data-p]').forEach(function (x) { x.classList.toggle('on', x === b); }); });
   }
   function ifgePod(pst, P) {
-    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>' + esc(P.src || 'BBC Learning English · ' + (P.series || '6 Minute English')) + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
-      (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>'
+    if (!P.ok) { window.open(P.page, '_blank', 'noopener'); return; }
+    var m = ifgeLayer(pst, 'ifpod', '<div class="ifbox"><div class="ifhd"><span>🎧 ' + esc(P.title) + '<small>' + esc((P.src || 'Podcast') + (P.cl ? ' · ' + ifgePart(P)[0] : '')) + '</small></span><button class="ifx" data-x aria-label="Close">×</button></div>' +
+      (P.mp3 ? '<audio controls autoplay preload="auto" src="' + esc(P.mp3 + (P.cl ? '#t=' + P.cl[0].join(',') : '')) + '"></audio><div class="ifspd">Speed <button data-r="0.8">0.8×</button><button data-r="1" class="on">1×</button><button data-r="1.2">1.2×</button><button data-b>↺ 10 s</button></div>'
         : '<p class="ifnote">This episode has no download on the BBC site. Play it on the BBC page:</p>') +
-      '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">' + esc(P.pageT || 'The BBC page: transcript, quiz and worksheet') + '</a></p></div>',
+      '<p class="ifnote"><a href="' + esc(P.page) + '" target="_blank" rel="noopener">' + esc(P.pageT || 'The page of this episode') + '</a></p></div>',
       function (e) { var a = m && m.querySelector('audio'); if (!a) return; if (e.key === ' ') { if (a.paused) a.play(); else a.pause(); } else if (e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 10); else if (e.key === 'ArrowRight') a.currentTime += 10; });
     m.addEventListener('click', function (e) {
       var a = m.querySelector('audio'), b = e.target.closest('button'); if (!a || !b) return;
