@@ -49,7 +49,7 @@
     var extra = c.id === 'ifge-c1' || (ONE_COURSE && c.id === 'ge-c1') ? BY['ifge-c1x'] : null;
     if (!extra || ownLocked(extra)) return labHTML(c);
     var s = courseStats(extra);
-    return labHTML(c) + '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>Optional C1 practice · ' + s.d + ' / ' + s.n + ' lessons completed</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">Articles, podcasts and videos. Your earlier progress is preserved.</p></details>';
+    return labHTML(c) + '<details class="focus-disclosure" style="margin:6px 0 12px"><summary>' + L10('Optional C1 practice') + ' · ' + s.d + ' / ' + s.n + ' ' + L10('lessons completed') + '</summary><a class="focus-link" href="#/course/' + esc(extra.id) + '">C1 Advanced · Extra practice →</a><p class="note">' + L10('Articles, podcasts and videos. Your earlier progress is preserved.') + '</p></details>';
   }
   function catalogueCard(c, markup) {
     var extra = catalogueExtra(c);
@@ -140,14 +140,8 @@
   var lang = (function () { try { return localStorage.getItem('if.lang') || 'en'; } catch (e) { return 'en'; } })();
   if (!T[lang]) lang = 'en';
   var t = function (k) { return (T[lang] && T[lang][k]) || T.en[k] || k; };
-  /* Lines about the connection: the English text is the key. */
-  var NET_TEXT = {
-    'Loading…': ['Загрузка…', 'Жүктелуде…'],
-    'This page could not be loaded. Check your connection and try again.': ['Не удалось загрузить страницу. Проверьте соединение и попробуйте ещё раз.', 'Бет жүктелмеді. Байланысты тексеріп, қайталап көріңіз.'],
-    'Your account has not loaded: the connection is poor. Your progress is safe.': ['Аккаунт не загрузился: плохое соединение. Ваш прогресс сохранён.', 'Аккаунт жүктелмеді: байланыс нашар. Прогресіңіз сақталған.'],
-    'Try again': ['Попробовать ещё раз', 'Қайталап көру']
-  };
-  var L10 = function (en) { var a = lang === 'en' ? null : NET_TEXT[en]; return (a && a[lang === 'ru' ? 0 : 1]) || en; };
+  /* Shell sentences: the English text is the key, Russian and Kazakh are in shell-text.js. {x} parts come from v. */
+  var L10 = function (en, v) { var a = lang === 'en' ? null : (window.IFShellText || {})[en], s = (a && a[lang === 'ru' ? 0 : 1]) || en; return v ? s.replace(/\{(\w)\}/g, function (m, k) { return v[k] == null ? m : v[k]; }) : s; };
 
   /* ---------- progress ---------- */
   var KEY = 'ifx.v1', S;
@@ -173,7 +167,7 @@
   function nextLesson(c) { for (var i = 0; i < c.units.length; i++) for (var j = 0; j < c.units[i].lessons.length; j++) { var u = c.units[i], l = u.lessons[j]; if (!isDone(c.id, u.id, l.id)) return { u: u, l: l, ui: i, li: j }; } return null; }
 
   /* ---------- account (optional) ---------- */
-  var ME = null, meLoaded = false;
+  var ME = null, meLoaded = false, early = false;
   /* Inside the Telegram bot: Telegram signs the launch data, and the server uses the chat's bot connection to sign the
      student in (no password), so their access and progress are the same as on the website. */
   var TGW = window.Telegram && window.Telegram.WebApp, TGI = '';
@@ -206,10 +200,10 @@
   function lockTo() {
     var top = (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
     return access().signed ? { href: '/me/#/upgrade', label: '🔒 ' + t('locked'), attr: top ? ' target="_top"' : '' }
-      : { href: '/me/#/login?next=' + encodeURIComponent(location.pathname + location.hash), label: '🔑 Sign in to open', attr: top ? ' target="_top"' : '' };
+      : { href: '/me/#/login?next=' + encodeURIComponent(location.pathname + location.hash), label: '🔑 ' + L10('Sign in to open'), attr: top ? ' target="_top"' : '' };
   }
   var JOIN = '/me/#/register?next=' + encodeURIComponent('/app/');
-  function tasterHTML() { return meLoaded && !access().signed ? '<div class="taster"><div><b>You are trying IF App free — no account needed.</b><span>Open the first unit of every course, the placement test and a selection of games. Create a free account for the first two units of every course, a 7-day trial of everything, and your progress on every device.</span></div><a class="btn gold" href="' + JOIN + '">Create a free account</a></div>' : ''; }
+  function tasterHTML() { return meLoaded && !access().signed ? '<div class="taster"><div><b>' + L10('You are trying IF App free — no account needed.') + '</b><span>' + L10('Open the first unit of every course, the placement test and a selection of games. Create a free account for the first two units of every course, a 7-day trial of everything, and your progress on every device.') + '</span></div><a class="btn gold" href="' + JOIN + '">' + L10('Create a free account') + '</a></div>' : ''; }
   /* Full-access trial countdown (guests in their 7-day trial, not paid). */
   function trialHTML() {
     var p = ME && ME.profile;
@@ -217,18 +211,18 @@
     // a month of free access needs 90% activity (lessons + homework + app use) the month before. Below that: the student plan.
     if (p && !p.forever && p.role === 'student') {
       var A = ME.activity, need = A ? A.need : 90, now = A && A.month || '';
-      var sofar = A && A.score != null ? 'This month so far: <b>' + A.score + '% active</b>' + (A.att.of ? ' · lessons ' + A.att.done + '/' + A.att.of : '') + (A.hw.of ? ' · homework ' + A.hw.pct + '%' : '') + (A.app && A.app.days != null ? ' · app ' + A.app.days + '/' + A.app.of + ' days' : '') + '.' : '';
-      if (ME.access === 'free') return '<div class="taster trial"><div><b>⏸ Free access is paused this month</b><span>Last month you were ' + (p.act && p.act.score != null ? p.act.score + '%' : 'under ' + need + '%') + ' active. Be ' + need + '% active this month to get it back next month, or take the student plan (4 990 ₸ a month). ' + sofar + '</span></div><a class="btn gold" href="/me/#/upgrade" target="_top">Student plan</a></div>';
-      if (A && now < A.from) return '<div class="taster trial"><div><b>🎓 Everything is free for you until 31 December</b><span>From January, free access depends on your activity: be at least ' + need + '% active (lessons in class or online, homework, and the app at least 3 days a week) each month to keep it free the next month. ' + sofar + '</span></div></div>';
-      if (A) return '<div class="taster trial"><div><b>🎓 Free access: be ' + need + '% active to keep it next month</b><span>' + (sofar || 'Attend your lessons (in class or online), do your homework and use the app at least 3 days a week to keep everything free.') + '</span></div></div>';
+      var sofar = A && A.score != null ? L10('This month so far: <b>{s}% active</b>', { s: A.score }) + (A.att.of ? ' · ' + L10('lessons {x}', { x: A.att.done + '/' + A.att.of }) : '') + (A.hw.of ? ' · ' + L10('homework {x}', { x: A.hw.pct + '%' }) : '') + (A.app && A.app.days != null ? ' · ' + L10('app {x} days', { x: A.app.days + '/' + A.app.of }) : '') + '.' : '';
+      if (ME.access === 'free') return '<div class="taster trial"><div><b>⏸ ' + L10('Free access is paused this month') + '</b><span>' + L10('Last month you were {s} active. Be {n}% active this month to get it back next month, or take the student plan (4 990 ₸ a month).', { s: p.act && p.act.score != null ? p.act.score + '%' : L10('under {n}%', { n: need }), n: need }) + ' ' + sofar + '</span></div><a class="btn gold" href="/me/#/upgrade" target="_top">' + L10('Student plan') + '</a></div>';
+      if (A && now < A.from) return '<div class="taster trial"><div><b>🎓 ' + L10('Everything is free for you until 31 December') + '</b><span>' + L10('From January, free access depends on your activity: be at least {n}% active (lessons in class or online, homework, and the app at least 3 days a week) each month to keep it free the next month.', { n: need }) + ' ' + sofar + '</span></div></div>';
+      if (A) return '<div class="taster trial"><div><b>🎓 ' + L10('Free access: be {n}% active to keep it next month', { n: need }) + '</b><span>' + (sofar || L10('Attend your lessons (in class or online), do your homework and use the app at least 3 days a week to keep everything free.')) + '</span></div></div>';
       return '';
     }
     if (!p || p.role !== 'guest' || !p.trialUntil) return '';
     if (p.paidUntil && Date.parse(p.paidUntil) > Date.now()) return '';
     var left = Math.ceil((Date.parse(p.trialUntil) - Date.now()) / 864e5);
     if (left <= 0 && (access().member || Date.parse(p.trialUntil) < 1e12)) return '';   // a student, or a phone that already had a trial
-    if (left <= 0) return '<div class="taster trial"><div><b>Your free trial has ended</b><span>You still have the free account: the first two units of every course and ' + GAME_LIMIT + ' games a day. Get full access for everything again.</span></div><a class="btn gold" href="/me/#/upgrade">See plans</a></div>';
-    return '<div class="taster trial"><div><b>⭐ Full access: ' + left + ' day' + (left > 1 ? 's' : '') + ' left</b><span>Every course, game and test is open during your trial. After it, the free account keeps the first two units of every course and ' + GAME_LIMIT + ' games a day.</span></div><a class="btn ghost" href="/me/#/upgrade">See plans</a></div>';
+    if (left <= 0) return '<div class="taster trial"><div><b>' + L10('Your free trial has ended') + '</b><span>' + L10('You still have the free account: the first two units of every course and {g} games a day. Get full access for everything again.', { g: GAME_LIMIT }) + '</span></div><a class="btn gold" href="/me/#/upgrade">' + L10('See plans') + '</a></div>';
+    return '<div class="taster trial"><div><b>⭐ ' + L10(left > 1 ? 'Full access: {d} days left' : 'Full access: 1 day left', { d: left }) + '</b><span>' + L10('Every course, game and test is open during your trial. After it, the free account keeps the first two units of every course and {g} games a day.', { g: GAME_LIMIT }) + '</span></div><a class="btn ghost" href="/me/#/upgrade">' + L10('See plans') + '</a></div>';
   }
   /* Free game allowance: without full access, 3 different games a day (any level); reopening one of today's is free.
      IF Live (joining a class game with a PIN) never counts. Members, students and staff: unlimited. */
@@ -1215,15 +1209,39 @@
   function focusCard(c) {
     var name=c.title;
     var s=courseStats(c);
-    return catalogueCard(c, '<a class="focus-course" href="#/course/'+esc(c.id)+'"><span class="focus-book">'+esc(c.level||'IF')+'</span><span><strong>'+esc(name)+'</strong><small>'+s.d+' / '+s.n+' '+focusText('lessons','уроков','сабақ')+'</small></span><b>›</b></a>');
+    return catalogueCard(c, '<a class="focus-course" href="#/course/'+esc(c.id)+'"><span class="focus-book'+(String(c.level||'').length>3?' long':'')+'">'+esc(c.level||'IF')+'</span><span><strong>'+esc(name)+'</strong><small>'+s.d+' / '+s.n+' '+focusText('lessons','уроков','сабақ')+'</small></span><b>›</b></a>');
   }
   function focusHeader(kind,title,sub) {
     view().classList.add('if-learner-home','if-focus'); view().dataset.learner=kind==='kids'?'child':kind==='ielts'?'exam':'general';
-    return '<div class="focus-heading"><p>IF ACADEMY / '+esc(kind&&APPS[kind]?APPS[kind].name:'IF Learning')+'</p><h1>'+esc(title)+'</h1><div>'+esc(sub)+'</div></div>';
+    return '<div class="focus-heading"><p>IF ACADEMY / '+esc(focusName(kind)||L10('IF Learning'))+'</p><h1>'+esc(title)+'</h1><div>'+esc(sub)+'</div></div>';
   }
-  function focusApps(kind) {
-    var options=youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
-    return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+({ge:'EN',kids:'ABC',ielts:'9'}[k])+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(a.d)+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';
+  /* The name of the app on screen: Business English shares the learner's General English plan but keeps its own name. */
+  function focusName(kind) { return (APP === 'be' || !APP && ownApps()[0] === 'be') && kind === 'ge' ? APPS.be.name : kind && APPS[kind] ? APPS[kind].name : ''; }
+  /* App switcher in the header of every app, so nobody depends on the browser's Back button (Telegram, phones).
+     Same rule as the app cards: a young learner sees only the apps of their own courses. */
+  function switchApps() { return youngLearner() ? ['kids','ielts'].filter(function(k){return k===APP||k===focusKind()||focusAssigned(k).length;}) : ['ge','kids','ielts','be','lang']; }
+  /* The apps of a learner's own courses (director, 28 Dec 2026: "show them only the app relevant to them"); the rest waits
+     under "Other IF Apps". Empty for visitors, for staff and before a course is chosen: nothing can be left out then. */
+  function ownApps() {
+    if (fullView()) return []; if (youngLearner()) return switchApps();
+    var has = function (re) { return mine().some(function (k) { return re.test(k); }); };
+    return [['ge', /^(?!be:|ielts$|ket$|pet$|yl:|maths$)/], ['be', /^be:/], ['ielts', /^(ielts|ket|pet)$/], ['kids', /^(yl:|maths$)/]].filter(function (x) { return has(x[1]); }).map(function (x) { return x[0]; });
+  }
+  var APP_ART = { ge: 'EN', kids: 'ABC', ielts: '9', be: '💼', lang: '🗣️' };
+  function switchHTML() {
+    var row=function(k,path,name,d,art,on){return '<a class="appsw-a" data-app="'+k+'" href="'+(on?'#/':path)+'"'+(on?' aria-current="true"':'')+'><span class="appsw-i" aria-hidden="true">'+art+'</span><span><strong>'+esc(name)+'</strong><small>'+esc(L10(d))+(on?' · <em>'+esc(L10('Open now'))+'</em>':'')+'</small></span></a>';};
+    var app=function(k){var a=APPS[k];return row(k,a.path,a.name,a.d,APP_ART[k],APP===k);},home=row('app','/app/',L10('IF App home'),'All your courses in one place','IF',!APP);
+    var own=ownApps(),rest=switchApps().filter(function(k){return own.indexOf(k)<0;}),head=function(x){return own.length&&rest.length?'<p class="appsw-h">'+esc(L10(x))+'</p>':'';};
+    return '<div class="appsw"><button type="button" class="appsw-b" id="appsw" aria-expanded="false" aria-controls="appsw-m"><i aria-hidden="true">'+IFXPath.nav('apps')+'</i><span>'+esc(L10(rest.length?'Other IF Apps':'My IF apps'))+'</span></button><nav class="appsw-m" id="appsw-m" aria-label="'+esc(L10('Switch app'))+'" hidden>'+
+      (own.length?head('For your course')+own.map(app).join('')+home+head('Other IF Apps')+rest.map(app).join(''):rest.map(app).join('')+home)+'</nav></div>';
+  }
+  function switchOpen(on,back) { var b=$('#appsw'),m=$('#appsw-m');if(!b||m.hidden===!on)return;m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on)m.querySelector('a').focus({preventScroll:true});else if(back)b.focus(); }
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#appsw');if(b)return switchOpen($('#appsw-m').hidden);if(!e.target.closest||!e.target.closest('#appsw-m')||e.target.closest('a'))switchOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#appsw-m')&&!$('#appsw-m').hidden)switchOpen(false,true);});
+  window.addEventListener('pageshow',function(e){if(e.persisted)switchOpen(false);});   // coming back with the browser's Back button: the list is closed
+  function focusApps(kind,list) {
+    var options=list ? list : youngLearner()? ['kids','ielts'].filter(function(k){return k===kind||focusAssigned(k).length;}) : ['ge','kids','ielts'];
+    return '<div class="focus-products">'+options.map(function(k){var a=APPS[k];return '<a class="focus-product" data-product="'+k+'" href="'+a.path+'"><span class="focus-product-art">'+APP_ART[k]+'</span><strong>'+esc(a.name)+'</strong><small>'+esc(L10(a.d))+'</small><span class="focus-arrow">→</span></a>';}).join('')+'</div>';
   }
   function focusHome() {
     setNav('home');var kind=focusKind(),a=access(),picked=focusAssigned(kind),p=picked.find(function(c){return !!nextLesson(c);})||picked[0],nx=p&&nextLesson(p);
@@ -1234,13 +1252,14 @@
       h+='<div class="focus-hero"><div class="focus-art" aria-hidden="true"><span>'+esc((p.level||'IF').length>4 ? 'IF' : p.level||'IF')+'</span><i></i></div><div><p class="focus-overline">'+esc(p.title)+'</p><h2>'+esc(nx?nx.l.title:focusText('Course complete!','Курс завершён!','Курс аяқталды!'))+'</h2><p>'+esc(nx?nx.u.title:focusText('Review your progress','Проверьте прогресс','Ілгерілеуді қараңыз'))+'</p><div class="focus-meter"><i style="width:'+st.p+'%"></i></div><small>'+st.d+' / '+st.n+' '+focusText('lessons','уроков','сабақ')+'</small><a class="btn gold focus-main" href="'+esc(href)+'">'+esc(nx?focusText('Continue learning','Продолжить учёбу','Оқуды жалғастыру'):focusText('Review course','Повторить курс','Курсты қайталау'))+' →</a></div></div>';
       if(picked.length>1)h+='<details class="focus-disclosure"><summary>'+focusText('Other assigned courses','Другие назначенные курсы','Басқа бекітілген курстар')+'</summary>'+picked.filter(function(c){return c!==p;}).map(focusCard).join('')+'</details>';
     }else if(kind){
-      h+='<div class="focus-hero"><div><p class="focus-overline">'+esc(APPS[kind].name)+'</p><h2>'+focusText('Choose your learning plan','Выберите план обучения','Оқу жоспарын таңдаңыз')+'</h2><p>'+focusText('Find your level or browse the courses for this app.','Определите уровень или выберите курс.','Деңгейіңізді анықтаңыз немесе курс таңдаңыз.')+'</p><a class="btn gold focus-main" href="#/courses">'+focusText('Choose a course','Выбрать курс','Курс таңдау')+' →</a></div></div>';
+      h+='<div class="focus-hero"><div><p class="focus-overline">'+esc(focusName(kind))+'</p><h2>'+focusText('Choose your learning plan','Выберите план обучения','Оқу жоспарын таңдаңыз')+'</h2><p>'+focusText('Find your level or browse the courses for this app.','Определите уровень или выберите курс.','Деңгейіңізді анықтаңыз немесе курс таңдаңыз.')+'</p><a class="btn gold focus-main" href="#/courses">'+focusText('Choose a course','Выбрать курс','Курс таңдау')+' →</a></div></div>';
     }else{h+=focusApps(kind);}
+    var also=p?ownApps().filter(function(k,i,o){return k!==(APP||(kind==='ge'&&o[0]==='be'?'be':kind));}):[];if(also.length)h+=focusApps(kind,also);   // two kinds of courses: both apps are in sight
     var rooms=(ME&&ME.classes||[]).filter(function(c){return c&&c.id;});
     if(kind)h+='<div class="focus-actions"><a href="'+(rooms.length===1?'/me/#/room/'+encodeURIComponent(rooms[0].id):rooms.length?'/me/#/':'/online/')+'"><strong>'+focusText(rooms.length===1?'Join live lesson':rooms.length?'Live class & homework':'Live classes',rooms.length===1?'Войти на урок':rooms.length?'Уроки и домашние задания':'Онлайн-уроки',rooms.length===1?'Сабаққа қосылу':rooms.length?'Тікелей сабақ және үй жұмысы':'Онлайн сабақтар')+'</strong><small>'+ (rooms.length?focusText('Open your classroom','Открыть кабинет','Сыныпты ашу'):focusText('Explore teacher-led learning','Узнайте об уроках с преподавателем','Мұғаліммен оқу туралы'))+'</small> →</a><a href="#/practice"><strong>'+focusText('Daily practice','Ежедневная практика','Күнделікті жаттығу')+'</strong><small>'+focusText('Review and play','Повторение и игры','Қайталау және ойындар')+'</small> →</a></div>';
-    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/tips/">💡 IF IELTS EDGE tips →</a>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<section class="focus-ielts"><h2>'+L10('IELTS: four skills')+'</h2><p>'+L10('Lessons and practice for each part of the exam.')+'</p><div>'+[['🎧','Listening'],['📖','Reading'],['✍️','Writing'],['🗣️','Speaking']].map(function(x){return '<a href="/a/ielts/#/'+x[1].toLowerCase()+'"><i aria-hidden="true">'+x[0]+'</i>'+x[1]+'</a>';}).join('')+'</div><a class="focus-link" href="/a/ielts/">'+L10('IELTS Exam Centre: full mock exams')+' →</a><a class="focus-link" href="/a/ielts/tips/">💡 '+L10('IF IELTS EDGE tips')+' →</a></section>';
     if(!p&&kind==='ge')h+='<p><a href="/a/placement-test/">'+focusText('Not sure? Take a placement test','Не знаете уровень? Пройдите тест','Деңгейіңізді білмейсіз бе? Тест тапсырыңыз')+'</a></p>';
-    h+= '<details class="focus-disclosure"><summary>'+focusText('More learning options','Другие возможности','Басқа мүмкіндіктер')+'</summary>' +(kind?'<a class="focus-link" href="#/courses">'+focusText('Course library','Библиотека курсов','Курс кітапханасы')+'</a>':'')+(youngLearner()?(focusAssigned('kids').length&&focusAssigned('ielts').length?focusApps(kind):''):(kind?focusApps(kind):'')+'<a class="focus-link" href="/app/lingo/">IF Lingo →</a>')+'<a class="focus-link" href="/me/#/">'+focusText('My account and settings','Настройки аккаунта','Аккаунт параметрлері')+'</a></details>';
+    h+= '<details class="focus-disclosure"><summary>'+focusText('More learning options','Другие возможности','Басқа мүмкіндіктер')+'</summary>' +(kind?'<a class="focus-link" href="#/courses">'+focusText('Course library','Библиотека курсов','Курс кітапханасы')+'</a>':'')+(kind?'':'<a class="focus-link" href="/app/lingo/">IF Lingo →</a>')+'<a class="focus-link" href="/me/#/">'+focusText('My account and settings','Настройки аккаунта','Аккаунт параметрлері')+'</a></details>';
     h+=ownerStrip()+trialHTML()+tasterHTML();
     view().innerHTML=h;
     if(rooms.length&&kind&&a.signed)focusUpcoming(rooms);
@@ -1254,7 +1273,7 @@
       var lesson=d.lessons.filter(function(x){var at=Date.parse(x.at);return !x.cancelled&&at>=now&&at-now<=10*60000&&rooms.some(function(c){return String(c.id)===String(x.key||'').split('|')[0];});}).sort(function(a,b){return Date.parse(a.at)-Date.parse(b.at);})[0];
       if(!lesson)return;
       var id=String(lesson.key).split('|')[0],minutes=Math.max(1,Math.ceil((Date.parse(lesson.at)-now)/60000));
-      var banner=document.createElement('section');banner.className='focus-live';banner.innerHTML='<div><strong>'+focusText('Your live lesson starts soon','Скоро начнётся урок','Сабақ жақында басталады')+'</strong><small>'+esc(lesson.label||'')+' · '+minutes+' min</small></div><a class="btn gold" href="/me/#/room/'+encodeURIComponent(id)+'">'+focusText('Join lesson','Войти на урок','Сабаққа қосылу')+' →</a>';
+      var banner=document.createElement('section');banner.className='focus-live';banner.innerHTML='<div><strong>'+focusText('Your live lesson starts soon','Скоро начнётся урок','Сабақ жақында басталады')+'</strong><small>'+esc(lesson.label||'')+' · '+minutes+' '+L10('min')+'</small></div><a class="btn gold" href="/me/#/room/'+encodeURIComponent(id)+'">'+focusText('Join lesson','Войти на урок','Сабаққа қосылу')+' →</a>';
       var btn=hero.querySelector('.focus-main');if(btn){btn.classList.remove('gold');btn.classList.add('focus-secondary');}hero.before(banner);
     }).catch(function(){});
 
@@ -1269,7 +1288,7 @@
     if(p.length)h+='<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
     if(kind==='ge'&&!youngLearner()) {
       var companions=all.filter(function(c){return c.ef&&p.indexOf(c)>=0;});
-      if(companions.length)h+='<p class="note">English File · class companion. Your previous progress is kept.</p>';
+      if(companions.length)h+='<p class="note">'+L10('English File · class companion. Your previous progress is kept.')+'</p>';
     }
     if(main.some(function(c){return p.indexOf(c)<0;}))h+='<details class="focus-disclosure" '+(!p.length?'open':'')+'><summary>'+focusText('Explore courses','Другие курсы','Басқа курстар')+'</summary>'+main.filter(function(c){return p.indexOf(c)<0;}).map(focusCard).join('')+'</details>';
     if(rest.length)h+='<details class="focus-disclosure"><summary>'+focusText('Supplementary books and video lessons','Дополнительные книги и видео','Қосымша кітаптар мен бейне сабақтар')+'</summary>'+rest.map(focusCard).join('')+'</details>';
@@ -1283,21 +1302,40 @@
     var games=curatedGames(kind);
     var h=focusHeader(kind,focusText('Practise and play','Практика и игры','Жаттығу және ойындар'),focusText('Strengthen the English you are learning.','Закрепляйте изученный английский.','Үйренген ағылшын тіліңізді бекітіңіз.'));
     if(items.length)h+='<div class="sec"><h2>'+focusText('For your course','Для вашего курса','Курсыңыз үшін')+'</h2></div><div class="grid">'+items.slice(0,3).map(itemCard).join('')+'</div>';
-    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/">IELTS Exam Centre →</a><details class="focus-disclosure"><summary>IELTS skill practice and vocabulary</summary><div class="grid">'+IFX_DIR.filter(function(x){return x.s==='ielts'||(x.s==='vocab'&&(x.tags||[]).indexOf('ielts')>=0);}).map(itemCard).join('')+'</div></details>';
+    if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0))h+='<a class="focus-link" href="/a/ielts/">IELTS Exam Centre →</a><details class="focus-disclosure"><summary>'+L10('IELTS skill practice and vocabulary')+'</summary><div class="grid">'+IFX_DIR.filter(function(x){return x.s==='ielts'||(x.s==='vocab'&&(x.tags||[]).indexOf('ielts')>=0);}).map(itemCard).join('')+'</div></details>';
     h+='<details class="focus-disclosure"><summary>'+focusText('Games and missions','Игры и миссии','Ойындар мен тапсырмалар')+'</summary>'+gameShelf(games.filter(function(x){return items.indexOf(x)<0;}))+'</details>';
     h+='<a class="focus-link" href="/live/"> '+focusText('Join a class game with a PIN','Присоединиться к игре по PIN','PIN арқылы ойынға қосылу')+' →</a><a class="focus-link" href="#/games">'+focusText('All games','Все игры','Барлық ойындар')+' →</a>';
     if(kind==='ge')h+='<a class="focus-link" href="#/vocab">'+focusText('Vocabulary review','Повторение слов','Сөздерді қайталау')+' →</a><a class="focus-link" href="#/grammar">'+focusText('Grammar practice','Практика грамматики','Грамматика жаттығуы')+' →</a>';
     view().innerHTML=h;
   }
+  /* Practice points and streak. Points already earned are only shown here, never changed; they are practice scores, not money. */
+  var STARS = [50, 150, 300, 600, 1000, 1500, 2500, 4000, 6000, 9000, 13000, 20000];
+  var WEEK = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ru: ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], kk: ['жс', 'дс', 'сс', 'ср', 'бс', 'жм', 'сн'] };   // not every browser knows Kazakh day names
+  function practicePanel() {
+    var loc = lang === 'ru' ? 'ru-RU' : lang === 'kk' ? 'kk-KZ' : 'en-GB', fmt = function (n) { return Number(n || 0).toLocaleString(loc); };
+    var xp = Math.max(0, Math.round(+S.xp || 0)), now = S.today && S.today.d === day() ? +S.today.xp || 0 : 0, st = visibleStreak(), done = S.last === day(), left = Math.max(0, GOAL_XP - now);
+    var got = STARS.filter(function (n) { return xp >= n; }).length, next = STARS[got], from = got ? STARS[got - 1] : 0, pct = next ? Math.round((xp - from) / (next - from) * 100) : 100;
+    var lastT = S.last ? Date.parse(S.last) : 0, firstT = lastT - (Math.max(1, +S.streak || 0) - 1) * 864e5, days = '';
+    for (var i = 6; i >= 0; i--) { var d = day(new Date(Date.now() - i * 864e5)), T = Date.parse(d), on = lastT && T >= firstT && T <= lastT, name = WEEK[lang === 'ru' ? 'ru' : lang === 'kk' ? 'kk' : 'en'][new Date(T).getUTCDay()];
+      days += '<li class="' + (on ? 'on' : '') + (i ? '' : ' now') + '"><i aria-hidden="true">' + (on ? '✓' : '') + '</i><span>' + esc(name) + '</span><span class="pp-sr">' + (on ? focusText('practised', 'занятие было', 'жаттығу болды') : focusText('no practice', 'без занятий', 'жаттығу жоқ')) + '</span></li>'; }
+    var say = done ? (left ? focusText('You practised today. Well done!', 'Сегодня вы занимались. Отлично!', 'Бүгін жаттықтыңыз. Жарайсыз!') : focusText('Today’s goal is done. Great work!', 'Цель на сегодня выполнена. Отличная работа!', 'Бүгінгі мақсат орындалды. Керемет!'))
+      : st ? focusText('One short lesson today keeps your streak.', 'Один короткий урок сегодня сохранит серию.', 'Бүгін бір қысқа сабақ қатарыңызды сақтайды.')
+      : xp ? focusText('Start a new streak today. Your points are safe.', 'Начните новую серию сегодня. Ваши баллы сохранены.', 'Бүгін жаңа қатар бастаңыз. Ұпайларыңыз сақталған.') : focusText('Finish one lesson to get your first points.', 'Пройдите один урок и получите первые баллы.', 'Алғашқы ұпай үшін бір сабақ аяқтаңыз.');
+    return '<section class="pp" aria-label="' + focusText('Practice points and streak', 'Баллы за практику и серия', 'Жаттығу ұпайлары мен қатар') + '"><div class="pp-top"><div class="pp-pts"><span class="pp-star" aria-hidden="true">★</span><div><strong>' + fmt(xp) + '</strong><small>' + focusText('practice points (XP)', 'баллы за практику (XP)', 'жаттығу ұпайлары (XP)') + '</small></div></div>' +
+      '<div class="pp-day" style="--p:' + Math.min(100, Math.round(now / GOAL_XP * 100)) + '"><b>' + fmt(now) + '<small>/ ' + GOAL_XP + '</small></b><span>' + focusText('today', 'сегодня', 'бүгін') + '</span></div></div>' +
+      '<div class="pp-next"><div class="pp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + focusText('Next star', 'Следующая звезда', 'Келесі жұлдыз') + '"><i style="width:' + pct + '%"></i></div><p>' + (got ? '<b>' + focusText('Stars: ', 'Звёзды: ', 'Жұлдыздар: ') + got + '</b> · ' : '') + (next ? focusText(fmt(next - xp) + ' more points to the next star', 'До следующей звезды: ' + fmt(next - xp), 'Келесі жұлдызға дейін: ' + fmt(next - xp)) : focusText('You have every star!', 'У вас все звёзды!', 'Барлық жұлдыз сізде!')) + '</p></div>' +
+      '<div class="pp-streak"><h2><span aria-hidden="true">🔥</span> ' + (st ? focusText(st + (st === 1 ? ' day' : ' days') + ' in a row', 'Дней подряд: ' + st, 'Қатарынан күн: ' + st) : focusText('Your streak', 'Ваша серия', 'Сіздің қатарыңыз')) + '</h2><ol class="pp-week">' + days + '</ol><p>' + say + '</p></div>' +
+      '<p class="pp-note">' + focusText('Points show how much you practise. They are not money and cannot be exchanged for anything.', 'Баллы показывают, сколько вы занимаетесь. Это не деньги, их нельзя ни на что обменять.', 'Ұпайлар қанша жаттыққаныңызды көрсетеді. Бұл ақша емес, оларды ештеңеге айырбастауға болмайды.') + '</p></section>';
+  }
   function focusProgress(){
     setNav('progress');var kind=focusKind()||'ge',p=focusAssigned(kind);
     var h=focusHeader(kind,focusText('My progress','Мой прогресс','Менің ілгерілеуім'),focusText('Track what you have completed.','Следите за своими результатами.','Нәтижелеріңізді бақылаңыз.'));
-    h+='<div class="focus-metrics"><div><strong>'+S.xp+'</strong><small>XP</small></div><div><strong>'+visibleStreak()+'</strong><small>'+focusText('Day streak','Дней подряд','Күн қатарынан')+'</small></div></div><div class="focus-list">'+p.map(focusCard).join('')+'</div>';
+    h+=practicePanel()+'<div class="focus-list">'+p.map(focusCard).join('')+'</div>';
     h+='<a class="focus-link" href="/me/#/activity/me">'+focusText('Study report','Отчёт об учёбе','Оқу есебі')+' →</a>';
     if(kind==='ielts'&&(!youngLearner()||mine().indexOf('ielts')>=0)){
-      h+='<section class="if-ielts-progress"><h2>IELTS preparation</h2><p>See skills practice, feedback and mock results separately. Rewards never influence your band.</p><div class="if-reward-grid">'+['Listening','Reading','Speaking','Writing'].map(function(skill){
-        return '<a href="/a/ielts/#/progress" class="if-ielts-skill">'+skill+' <span>View progress →</span></a>';
-      }).join('')+'</div><a class="focus-link" href="/a/ielts/tips/">Study strategies and tips →</a><a class="focus-link" href="/a/ielts/#/progress">View IELTS reports and full mock results →</a></section>';
+      h+='<section class="if-ielts-progress"><h2>'+L10('IELTS preparation')+'</h2><p>'+L10('See skills practice, feedback and mock results separately. Rewards never influence your band.')+'</p><div class="if-reward-grid">'+['Listening','Reading','Speaking','Writing'].map(function(skill){
+        return '<a href="/a/ielts/#/progress" class="if-ielts-skill">'+skill+' <span>'+L10('View progress')+' →</span></a>';
+      }).join('')+'</div><a class="focus-link" href="/a/ielts/tips/">'+L10('Study strategies and tips')+' →</a><a class="focus-link" href="/a/ielts/#/progress">'+L10('View IELTS reports and full mock results')+' →</a></section>';
     }
     view().innerHTML=h;
   }
@@ -1305,20 +1343,20 @@
     var a = access();
     var emb = document.body.classList.contains('embed');
     document.body.innerHTML =
-      '<header class="top"><div class="top-in"><a class="brand" href="#/"><img src="/brand/if-shield-3d-180.webp" alt=""><span>' + (focused() && focusKind() ? esc(APPS[focusKind()].name) : APP ? esc(APPS[APP].name) : 'IF App') + '<small>IF ACADEMY</small></span></a>' +
-      '<label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="' + esc(t('search')) + '" autocomplete="off" aria-label="Search"></label>' +
+      '<header class="top"><div class="top-in"><a class="brand" href="#/"><img src="/brand/if-shield-3d-180.webp" alt=""><span>' + (focused() && focusKind() ? esc(focusName(focusKind())) : APP ? esc(APPS[APP].name) : 'IF App') + '<small>IF ACADEMY</small></span></a>' + switchHTML() +
+      '<label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="' + esc(t('search')) + '" autocomplete="off" aria-label="' + esc(L10('Search')) + '"></label>' +
       '<div class="stats"><span class="stat" title="' + esc(t('streak')) + '">🔥 <b id="stS">' + visibleStreak() + '</b></span><span class="stat xp" title="XP">⚡ <b id="stX">' + S.xp + '</b></span>' +
-      (window.IFVoice ? '<button class="lang" id="vox" title="Voice: British female / male" aria-label="Voice">' + (IFVoice.get() === 'male' ? '👨' : '👩') + '</button>' : '') +
-      '<button class="lang" id="lng" aria-label="Language">' + lang.toUpperCase() + '</button>' +
+      (window.IFVoice ? '<button class="lang" id="vox" title="Voice: British female / male" aria-label="' + esc(L10('Voice')) + '">' + (IFVoice.get() === 'male' ? '👨' : '👩') + '</button>' : '') +
+      '<button class="lang" id="lng" aria-label="' + esc(L10('Language')) + ': ' + lang.toUpperCase() + '">' + lang.toUpperCase() + '</button>' +
       (a.signed ? '<a class="acct" href="/me/" title="' + esc(a.name) + '">' + esc((a.name || '?').charAt(0).toUpperCase()) + '</a>' : '<a class="btn sm" href="/me/#/login?next=/app/">' + esc(t('signin')) + '</a>') + '</div></div></header>' +
-      '<div class="shell"><nav class="side nav" aria-label="Sections">' + (focused() ? focusNavMarkup() : NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>All IF apps</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>')) + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
+      '<div class="shell"><nav class="side nav" aria-label="' + esc(L10('Sections')) + '">' + (focused() ? focusNavMarkup() : NAV.map(function (n) { return '<a href="#/' + (n[0] === 'home' ? '' : n[0]) + '" data-k="' + n[0] + '"><i>' + (IFXPath.nav(n[0]) || n[1]) + '</i>' + esc(t(n[0])) + '</a>'; }).join('') + (APP ? '<a class="more-link" href="/app/"><i>' + IFXPath.nav('apps') + '</i>' + esc(L10('Other IF Apps')) + '</a>' : '<a class="more-link" href="#/more" data-k="more"><i>' + IFXPath.nav('apps') + '</i>' + esc(t('more')) + '</a>')) + '</nav><main class="main" id="view"></main></div><div class="toast" id="toast" role="status"></div>';
     document.body.classList.toggle('focused-learner', focused());
     if (emb) document.body.classList.add('embed');
     var q = $('#q'), qt;
     q.oninput = function () { clearTimeout(qt); qt = setTimeout(function () { var v = q.value.trim(); if (v) { if (location.hash.indexOf('#/search') !== 0) history.pushState(null, '', '#/search'); vSearch(v); } }, 180); };
     q.onkeydown = function (e) { if (e.key === 'Enter') { location.hash = '#/search'; vSearch(q.value.trim()); } };
     if ($('#vox')) $('#vox').onclick = function () { var n = IFVoice.toggle(); this.textContent = n === 'male' ? '👨' : '👩'; toast(n === 'male' ? 'British male voice' : 'British female voice'); say(n === 'male' ? 'Hello! This is the British male voice.' : 'Hello! This is the British female voice.'); };
-    $('#lng').onclick = function () { lang = { en: 'ru', ru: 'kk', kk: 'en' }[lang]; try { localStorage.setItem('if.lang', lang); } catch (e) {} document.documentElement.lang = lang; frame(); route(); };
+    $('#lng').onclick = function () { lang = { en: 'ru', ru: 'kk', kk: 'en' }[lang]; try { localStorage.setItem('if.lang', lang); } catch (e) {} document.documentElement.lang = lang; frame(); route(); try { window.dispatchEvent(new Event('if:lang')); } catch (e) {} };
   }
   function setNav(k) { if(focused()){if(['courses','course','lesson','onboard','level'].indexOf(k)>=0)k='home';if(['grammar','vocab','tests'].indexOf(k)>=0)k='practice';} var yl = !APP && youngLearner(); $$('.nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === k); if(a.dataset.k===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current'); if (a.dataset.k === 'ielts') a.hidden = yl; }); var x = $('#stS'); if (x) { x.textContent = visibleStreak(); $('#stX').textContent = S.xp; } }
   var view = function () { return $('#view'); };
@@ -1439,8 +1477,8 @@
     setNav('home');
     if (S.cls) return go('#/');
     if (step !== 'pick') {
-      view().innerHTML = tasterHTML() + trialHTML() + '<div class="onb"><p class="h-eyebrow">IF App</p><h1>Who is learning?</h1><p class="lead">We\'ll show what fits — and keep the rest out of the way.</p><div class="pick">' +
-        [['me', '🙋', 'Me', 'Teens and adults: General, Business, IELTS, KET, PET'], ['child', '🧸', 'My child', 'Young Learners (6–12) and Maths in English'], ['teach', '👩‍🏫', 'I am a teacher', 'Use every course in class with Teach mode']].map(function (g) { return '<button data-w="' + g[0] + '"><i>' + g[1] + '</i><span><b>' + g[2] + '</b><span>' + g[3] + '</span></span></button>'; }).join('') + '</div></div>';
+      view().innerHTML = tasterHTML() + trialHTML() + '<div class="onb"><p class="h-eyebrow">IF App</p><h1>' + L10('Who is learning?') + '</h1><p class="lead">' + L10('We\'ll show what fits — and keep the rest out of the way.') + '</p><div class="pick">' +
+        [['me', '🙋', 'Me', 'Teens and adults: General, Business, IELTS, KET, PET'], ['child', '🧸', 'My child', 'Young Learners (6–12) and Maths in English'], ['teach', '👩‍🏫', 'I am a teacher', 'Use every course in class with Teach mode']].map(function (g) { return '<button data-w="' + g[0] + '"><i>' + g[1] + '</i><span><b>' + L10(g[2]) + '</b><span>' + L10(g[3]) + '</span></span></button>'; }).join('') + '</div></div>';
       $$('[data-w]').forEach(function (b) { b.onclick = function () { S.who = b.dataset.w; S.teacher = S.who === 'teach'; save(); if (S.teacher) { S.study = S.study && S.study.length ? S.study : []; save(); return go('#/'); } vOnboard('pick'); }; });
       return;
     }
@@ -1449,19 +1487,19 @@
        and materials (General English + the English Files book of the level). "Choose courses myself" keeps the old picker. */
     if (!kid && !vOnboard.custom && window.IFClass) {
       var LV7 = [['A0', 'Beginner'], ['A1', 'Elementary'], ['A2', 'Pre-intermediate'], ['B1', 'Intermediate'], ['B2', 'Upper-intermediate'], ['C1', 'Advanced'], ['C2', 'Proficiency']];
-      view().innerHTML = '<div class="onb lvpage"><p class="h-eyebrow">Step 2 of 2</p><h1>What is your English level?</h1><p class="lead">We will give you the courses and materials of your level. You can change it any time.</p><div class="lvgrid">' +
+      view().innerHTML = '<div class="onb lvpage"><p class="h-eyebrow">' + L10('Step 2 of 2') + '</p><h1>' + L10('What is your English level?') + '</h1><p class="lead">' + L10('We will give you the courses and materials of your level. You can change it any time.') + '</p><div class="lvgrid">' +
         LV7.map(function (l) { return '<button class="lvb" data-lv="' + l[0] + '"><b>' + l[0] + '</b><span>' + l[1] + '</span></button>'; }).join('') + '</div>' +
-        '<p style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="/a/placement-test/index.html">🧭 Not sure? Free placement test</a><button class="btn ghost" id="own">Choose courses myself</button></p></div>';
+        '<p style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="/a/placement-test/index.html">🧭 ' + L10('Not sure? Free placement test') + '</a><button class="btn ghost" id="own">' + L10('Choose courses myself') + '</button></p></div>';
       $$('[data-lv]').forEach(function (b) { b.onclick = function () { var k = IFClass.forLevel(b.dataset.lv).filter(function (x) { return x !== 'ielts' && SNAME[x]; }); S.study = k; S.active = k[0]; save(); saveStudy(k); if (ME && ME.profile) fetch('/api/school/profile', { method: 'PUT', credentials: 'same-origin', headers: hdrs({ 'Content-Type': 'application/json' }), body: JSON.stringify({ level: b.dataset.lv }) }).catch(function () {}); go('#/'); }; });
       $('#own').onclick = function () { vOnboard.custom = true; vOnboard('pick'); };
       return;
     }
-    view().innerHTML = '<div class="onb" style="text-align:left"><p class="h-eyebrow" style="text-align:center">Step 2 of 2</p><h1 style="text-align:center">' + (kid ? 'What should your child study?' : 'What do you want to study?') + '</h1><p class="lead" style="text-align:center">Choose up to <b>3 courses</b> and up to <b>2 coursebooks</b>. You can change them any time.</p><div class="study-pick">' + pickerHTML(sel, kid) + '</div>' +
-      '<p style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="/a/placement-test/index.html">🧭 Not sure? Placement test</a><button class="btn gold" id="ok">Save →</button></p></div>';
+    view().innerHTML = '<div class="onb" style="text-align:left"><p class="h-eyebrow" style="text-align:center">' + L10('Step 2 of 2') + '</p><h1 style="text-align:center">' + L10(kid ? 'What should your child study?' : 'What do you want to study?') + '</h1><p class="lead" style="text-align:center">' + L10('Choose up to <b>3 courses</b> and up to <b>2 coursebooks</b>. You can change them any time.') + '</p><div class="study-pick">' + pickerHTML(sel, kid) + '</div>' +
+      '<p style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn ghost" href="/a/placement-test/index.html">🧭 ' + L10('Not sure? Free placement test') + '</a><button class="btn gold" id="ok">' + L10('Save') + ' →</button></p></div>';
     $$('[data-s]').forEach(function (b) { b.onclick = function () { var k = b.dataset.s, i = sel.indexOf(k), book = /^book:/.test(k);
-      if (i < 0 && sel.filter(function (x) { return /^book:/.test(x) === book; }).length >= (book ? 2 : 3)) return toast(book ? 'Up to 2 coursebooks.' : 'Up to 3 courses — untick one first.');
+      if (i < 0 && sel.filter(function (x) { return /^book:/.test(x) === book; }).length >= (book ? 2 : 3)) return toast(L10(book ? 'Up to 2 coursebooks.' : 'Up to 3 courses — untick one first.'));
       if (i >= 0) sel.splice(i, 1); else sel.push(k); b.classList.toggle('on', i < 0); }; });
-    $('#ok').onclick = function () { if (!sel.length) return toast('Choose at least one.'); S.study = sel; S.active = sel[0]; save(); saveStudy(sel); go('#/'); };
+    $('#ok').onclick = function () { if (!sel.length) return toast(L10('Choose at least one.')); S.study = sel; S.active = sel[0]; save(); saveStudy(sel); go('#/'); };
   }
   /* ---------- My level & materials: a class student chooses their own level (or follows the class) and which of
      that level's materials appear in the app. The level is saved on the school record (appLevel), the choice of
@@ -1705,7 +1743,7 @@
       var b = $('#msub'); if (b.dataset.sure) return true;
       ex.forEach(function (e, i) { if (pick[i] == null) $('#mq' + i).classList.add('miss'); });
       b.dataset.sure = 1; b.textContent = 'Finish anyway (' + (ex.length - Object.keys(pick).length) + ' unanswered) →';
-      var m = $('#mq' + first); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var m = $('#mq' + first); if (m) m.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
       return false;
     }
     $('#msub').onclick = function () { submit(false); };
@@ -1893,7 +1931,7 @@
       spans.slice(from).forEach(function (el, k) {
         try {
           var u = new SpeechSynthesisUtterance(el.textContent.trim()); u.lang = langOf(el.textContent); u.rate = .95;
-          u.onstart = function () { if (my !== tok) return; clear(); el.classList.add('on'); try { var r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} };
+          u.onstart = function () { if (my !== tok) return; clear(); el.classList.add('on'); try { var r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); } catch (e) {} };
           if (from + k === spans.length - 1) u.onend = function () { if (my === tok) stop(); };
           speechSynthesis.speak(u);
         } catch (e) {}
@@ -2114,7 +2152,9 @@
     confetti(score >= 50 ? 120 : 40);
     setNav('courses');
   }
+  var calm = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };   // the phone's "reduce motion" setting
   function confetti(n) {
+    if (calm()) return;
     var c = document.createElement('canvas'); c.className = 'confetti'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
     var x = c.getContext('2d'), P = []; for (var i = 0; i < n; i++) P.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: Math.random() * 6.28, s: 5 + Math.random() * 6, c: ['#C9A227', '#0B2545', '#16a34a', '#2f80ed', '#ea580c', '#db2777'][i % 6] });
     var f = 0; (function tick() { f++; x.clearRect(0, 0, c.width, c.height); P.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (f < 160) requestAnimationFrame(tick); else c.remove(); })();
@@ -2184,21 +2224,21 @@
   function kindKidsForGame(it){return fullView()||mine().some(function(q){return /^(yl:|maths|ket|pet)/.test(q);});}
   function gameTile(it) {
     var modern=GAME_ADVENTURE[it.id], lock=meLoaded&&!canOpen(it), lv=it.lv||[];
-    var label=modern?(it.id==='chess-lessons'?'Learn chess':'Play adventure'):'Play game';
+    var label=modern?L10(it.id==='chess-lessons'?'Learn chess':'Play adventure'):L10('Play game');
     return '<article class="game-tile"><a class="card game-main'+(lock?' locked':'')+'" href="#/play/'+esc(it.id)+(modern?'?mode=adventure':'')+'">'+
-      (lock?'<span class="lockb">🔒 Free account</span>':'')+
+      (lock?'<span class="lockb">🔒 '+L10('Free account')+'</span>':'')+
       '<div class="game-art" data-game="'+esc(it.id)+'">'+gameArtwork(it.id)+'</div>'+
-      '<div class="game-copy"><h3>'+esc(it.adv||it.t)+'</h3><p>'+esc(it.adv?it.t:it.d)+'</p>'+
-      (it.adv?'<p class="game-desc">'+esc(it.d)+'</p>':'')+
+      '<div class="game-copy"><h3>'+esc(it.adv||it.t)+'</h3><p>'+esc(it.adv?it.t:L10(it.d))+'</p>'+
+      (it.adv?'<p class="game-desc">'+esc(L10(it.d))+'</p>':'')+
       '<div class="meta">'+(lv.length?'<span class="tag">'+esc(lv[0]+(lv.length>1?'–'+lv[lv.length-1]:''))+'</span>':'')+
-      '<span class="tag">'+((it.tags||[]).indexOf('class')>=0?'Group / class':'Solo practice')+'</span></div>'+
-      '<span class="game-cta">'+(lock?'Open details':label)+' →</span></div></a>'+
-      (modern?'<a class="game-classic" href="#/play/'+esc(it.id)+'">Classic '+esc(it.t)+' →</a>':'')+(GLEVELS[it.id]?levelRow(it.id,it.id,false,kindKidsForGame(it)):'')+'</article>';
+      '<span class="tag">'+((it.tags||[]).indexOf('class')>=0?L10('Group / class'):L10('Solo practice'))+'</span></div>'+
+      '<span class="game-cta">'+(lock?L10('Open details'):label)+' →</span></div></a>'+
+      (modern?'<a class="game-classic" href="#/play/'+esc(it.id)+'">'+esc(L10('Classic {t}',{t:it.t}))+' →</a>':'')+(GLEVELS[it.id]?levelRow(it.id,it.id,false,kindKidsForGame(it)):'')+'</article>';
   }
   function gameShelf(list) {
     var used={},out='';
     function section(title,desc,rows){if(!rows.length)return '';rows.forEach(function(x){used[x.id]=true;});
-      return '<section class="game-section"><div class="sec"><h2>'+esc(title)+'</h2><p class="sec-d">'+esc(desc)+'</p></div><div class="game-grid">'+rows.map(gameTile).join('')+'</div></section>';
+      return '<section class="game-section"><div class="sec"><h2>'+esc(L10(title))+'</h2><p class="sec-d">'+esc(L10(desc))+'</p></div><div class="game-grid">'+rows.map(gameTile).join('')+'</div></section>';
     }
     GAME_GROUPS.forEach(function(g){var rows=g[2].map(function(id){return list.filter(function(x){return x.id===id;})[0];}).filter(Boolean);out+=section(g[0],g[1],rows);});
     out+=section('More games','Choose another game to practise.',list.filter(function(x){return !used[x.id];}));
@@ -2206,7 +2246,7 @@
   }
   function itemCard(it) {
     var lock = meLoaded && !canOpen(it);
-    return '<a class="card' + (lock ? ' locked' : '') + '" href="#/play/' + it.id + '">' + (lock ? '<span class="lockb">🔒 Free account</span>' : (!access().signed && isFree(it) ? '<span class="lockb free">Free to try</span>' : '')) + '<span class="ic">' + it.icon + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(it.d) + '</p>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<div class="meta">' + (it.lv || []).slice(0, 3).map(function (l) { return '<span class="tag ' + tagFor(it.tr) + '">' + l + '</span>'; }).join('') + ((it.lv || []).length > 3 ? '<span class="tag">+</span>' : '') + (it.tr === 'exam' ? '<span class="tag ex">Exam</span>' : it.tr === 'kids' ? '<span class="tag kd">Kids</span>' : '') + '</div></a>';
+    return '<a class="card' + (lock ? ' locked' : '') + '" href="#/play/' + it.id + '">' + (lock ? '<span class="lockb">🔒 '+L10('Free account')+'</span>' : (!access().signed && isFree(it) ? '<span class="lockb free">' + L10('Free to try') + '</span>' : '')) + '<span class="ic">' + it.icon + '</span><h3>' + esc(it.t) + '</h3><p>' + esc(L10(it.d)) + '</p>' + (it.adv ? '<p class="advn"><b>' + L10('New adventure') + '</b> ' + esc(it.adv) + '</p>' : '') + '<div class="meta">' + (it.lv || []).slice(0, 3).map(function (l) { return '<span class="tag ' + tagFor(it.tr) + '">' + l + '</span>'; }).join('') + ((it.lv || []).length > 3 ? '<span class="tag">+</span>' : '') + (it.tr === 'exam' ? '<span class="tag ex">' + L10('Exam') + '</span>' : it.tr === 'kids' ? '<span class="tag kd">' + L10('Kids') + '</span>' : '') + '</div></a>';
   }
   function lessonsOf(type) {   // course lessons of a kind, as cards
     var out = [];
@@ -2248,7 +2288,7 @@
   /* one game, several levels: the level is chosen on the game, not from separate entries in the list */
   var GLEVELS = { 'if-kart': [['if-kart', 'All levels'], ['kart-ket', 'A2 Key'], ['kart-pet', 'B1 PET']], 'block-quest': [['block-quest', 'All levels'], ['bq-kids', 'Kids A1'], ['bq-ket', 'A2 Key'], ['bq-pet', 'B1 PET']], 'kids-quest': [['kids-quest', 'All levels'], ['kq-flyers', 'Flyers'], ['kq-ket', 'A2 Key'], ['kq-pet', 'B1 PET']] };
   var GFAMILY = {}; Object.keys(GLEVELS).forEach(function (f) { GLEVELS[f].forEach(function (x) { GFAMILY[x[0]] = f; }); });
-  function levelRow(fam, cur, named, kidsOK) { var L2 = GLEVELS[fam]; if (!L2) return ''; if (kidsOK === false) L2 = L2.filter(function (x) { return x[0] !== 'bq-kids'; }); var g = byId(fam); return '<div class="eds"><b>' + (named && g ? esc(g.t) + ' · level:' : 'Level:') + '</b> ' + L2.filter(function (x) { return byId(x[0]); }).map(function (x) { return '<a class="chip' + (x[0] === cur && !named ? ' on' : '') + '" href="#/play/' + x[0] + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>'; }
+  function levelRow(fam, cur, named, kidsOK) { var L2 = GLEVELS[fam]; if (!L2) return ''; if (kidsOK === false) L2 = L2.filter(function (x) { return x[0] !== 'bq-kids'; }); var g = byId(fam); return '<div class="eds"><b>' + (named && g ? esc(g.t) + ' · ' + L10('Level:').toLowerCase() : L10('Level:')) + '</b> ' + L2.filter(function (x) { return byId(x[0]); }).map(function (x) { return '<a class="chip' + (x[0] === cur && !named ? ' on' : '') + '" href="#/play/' + x[0] + '">' + esc(L10(x[1])) + '</a>'; }).join('') + '</div>'; }
   function vPlay(id, mode) {
     if (OLD_IDS[id]) id = OLD_IDS[id];
     if (VREPL[id] && BY[VREPL[id]]) return go('#/words/' + VREPL[id]);
@@ -2258,10 +2298,10 @@
     if (!canOpen(it)) {
       if (!meLoaded) { view().innerHTML = '<p style="text-align:center;margin-top:40px">Loading…</p>'; return; }
       if (S.cls && access().signed) { view().innerHTML = '<div class="join"><span class="ic">🏫</span><h2>' + esc(it.t) + '</h2><p>This isn\'t part of your class. You can open everything for your class and level: ' + esc(mine().map(function (k) { return SNAME[k]; }).join(', ')) + '.</p><div class="row" style="justify-content:center"><a class="btn gold" href="#/">Back to my class</a></div></div>'; return; }
-      view().innerHTML = '<div class="join"><span class="ic">' + it.icon + '</span><h2>' + esc(it.t) + '</h2>' + (it.adv ? '<p class="advn"><b>New adventure</b> ' + esc(it.adv) + '</p>' : '') + '<p>This is part of the full IF App. Create a free account (it takes a minute) to open it — you also get the first two units of every course and 7 days of full access.</p>' +
-        '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + JOIN + '">Create a free account</a><a class="btn ghost" href="/me/#/login?next=' + encodeURIComponent('/app/#/play/' + it.id) + '">Sign in</a></div>' +
-        '<p class="note">🎟 Have a guest pass from IF Academy? <a href="/pass/">Scan your QR code again or type your code</a>: every game opens for 3 days.</p>' +
-        '<p class="note">Free without an account: the first unit of every course, the placement test, joining a class game (IF Live), the IELTS Centre and three vocabulary courses.</p>' +
+      view().innerHTML = '<div class="join"><span class="ic">' + it.icon + '</span><h2>' + esc(it.t) + '</h2>' + (it.adv ? '<p class="advn"><b>' + L10('New adventure') + '</b> ' + esc(it.adv) + '</p>' : '') + '<p>' + L10('This is part of the full IF App. Create a free account (it takes a minute) to open it — you also get the first two units of every course and 7 days of full access.') + '</p>' +
+        '<div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><a class="btn gold" href="' + JOIN + '">' + L10('Create a free account') + '</a><a class="btn ghost" href="/me/#/login?next=' + encodeURIComponent('/app/#/play/' + it.id) + '">' + esc(t('signin')) + '</a></div>' +
+        '<p class="note">🎟 ' + L10('Have a guest pass from IF Academy?') + ' <a href="/pass/">' + L10('Scan your QR code again or type your code') + '</a>: ' + L10('every game opens for 3 days.') + '</p>' +
+        '<p class="note">' + L10('Free without an account: the first unit of every course, the placement test, joining a class game (IF Live), the IELTS Centre and three vocabulary courses.') + '</p>' +
         '<a class="chip" href="#/' + (SEC[it.s] ? it.s : 'more') + '">← Back</a></div>';
       return;
     }
@@ -2405,6 +2445,7 @@
   function go(h) { if (location.hash === h) route(); else location.hash = h; }
   function route() {
     lzTurn++;
+    if (!meLoaded && !early) return;   // the page's own loading screen stays until the account is known (no old menu, no raw catalogue)
     try { speechSynthesis.cancel(); } catch (e) {}
     ixcClose();
     actPlayEnd();
@@ -2491,8 +2532,9 @@
     if (/[?&]embed=1/.test(location.search)) { document.body.classList.add('embed'); document.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && a.getAttribute('href').charAt(0) !== '#') a.target = '_top'; }); }
     ART = window.IF_ARTICLES || null;
     prepCourses(); if (window.IFX_BUILD) return;   // scripts/app-split.mjs only needs the finished courses
-    frame(); route(); oneSwitch();
-    var asked = Date.now(), ok = await loadMe(); meLoaded = true; showMe(asked); lzAhead();
+    /* The page's own loading screen stays until the account is known, but not for ever: on a slow line the app is drawn after 4 seconds without it. */
+    var asked = Date.now(), late = setTimeout(function () { early = true; frame(); route(); }, 4000);
+    oneSwitch(); var ok = await loadMe(); clearTimeout(late); meLoaded = true; showMe(asked); lzAhead();
     if (!ok) meAgain(15000);
   });
 })();

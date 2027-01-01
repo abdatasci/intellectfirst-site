@@ -1,0 +1,38 @@
+@essay|Essays|Technology
+T|Nostalgia was once a diagnosis. In 1688 a Swiss physician coined the word for the malady of soldiers who pined for their mountains, and prescribed leeches, opium and a return to the Alps. We have since demoted it from disease to mood, though anyone who has scrolled through old photographs at two in the morning may feel the doctor had a point.
+c2-r-0001|2|What is the writer’s closing suggestion?|Nostalgia can still feel like an illness.|Old photographs should be deleted.|Leeches were an effective cure.
+c2-r-0002|2|In what sense was nostalgia “demoted”?|It’s no longer considered a medical condition.|It affects fewer people.|It’s now thought to be more serious.
+T|There is a particular kind of politeness that is really a form of contempt: the smile of the official who has already decided, the “how can I help?” of the voice that cannot. Rudeness at least concedes that you are there.
+c2-r-0003|3|Why does the writer partly prefer rudeness?|It acknowledges the other person.|It saves time.|It’s more common.
+c2-r-0004|2|What is wrong with the politeness described?|It hides indifference.|It’s too elaborate.|It’s only used by friends.
+T|To call a novel “relatable” is to praise a window for being a mirror. We already know what we look like. The books that altered me were written by people with whom I had, on the face of it, nothing whatever in common.
+c2-r-0005|2|What does the writer value in fiction?|Encounters with unfamiliar lives|Characters like the reader|Beautiful descriptions of houses
+c2-r-0006|3|What do “window” and “mirror” stand for?|Seeing others and seeing yourself|Truth and lies|Old books and new books
+T|The case for keeping a diary is usually made on behalf of the future self, who will one day be grateful. This gets it backwards. My diaries are unreadable, and I have never reread them; it is the writing, not the record, that does the work.
+c2-r-0007|2|Why does the writer keep a diary?|Because the act of writing helps|To remember events later|To publish it one day
+@science|Science and society|Nature & environment
+T|When wolves were returned to a national park, the rivers, it was claimed, changed course: fewer deer, more willows, firmer banks. It is a beautiful story, and it has been viewed forty million times. Ecologists who have measured the willows are less enchanted.
+c2-r-0008|2|What do the ecologists think of the story?|The evidence doesn’t fully support it.|It should be seen by more people.|The wolves should be removed.
+c2-r-0009|3|What does the writer imply about beautiful stories?|They spread more easily than careful findings.|They are always false.|They are popular with ecologists.
+T|Medieval Europeans, we are told, believed the Earth was flat. They did not; any educated person of the period could have told you otherwise. The myth was largely an invention of the nineteenth century, which found it flattering to have such foolish ancestors.
+c2-r-0010|2|According to the writer, why was the myth attractive?|It made modern people feel superior.|It was supported by maps.|It helped sailors.
+T|A language dies, on average, every few weeks, though “dies” is a curiously passive verb for something that so often happens in classrooms, by order, one rapped knuckle at a time.
+c2-r-0011|3|What is the writer’s point about the word “dies”?|It hides the fact that languages are often deliberately suppressed.|It exaggerates the problem.|It should only be used for people.
+c2-r-0012|2|What does “one rapped knuckle at a time” refer to?|Children punished for using their language|Teachers knocking on doors|Slow progress in learning
+@fiction|Fiction|Family & friends
+T|Father believed in thrift the way other men believe in God: publicly, and with an eye on the neighbours. We ate by candlelight, not for romance but for the electricity bill, and when he died we found eleven thousand pounds in a drawer marked “string”.
+c2-r-0013|2|What does the narrator suggest about the father’s thrift?|It was partly for show.|It was forced on him by poverty.|It made him romantic.
+c2-r-0014|3|What effect does the final detail have?|Comic: he had been hiding real wealth.|Tragic: he had nothing at all.|Frightening: he was a criminal.
+T|“I’m sure you did your best,” said Aunt Constance, examining the cake from several angles, as one might a car that has been in an accident.
+c2-r-0015|2|What does Aunt Constance think of the cake?|It’s a disaster.|It’s a masterpiece.|It’s too expensive.
+c2-r-0016|2|How does the narrator show this?|Through a comparison|Through her exact words|Through the taste of the cake
+T|She had rehearsed the speech so often that when at last he stood there, dripping, on the mat, the words came out with all the warmth of a railway announcement. He nodded as if a train had been cancelled, and went back out into the rain.
+c2-r-0017|2|Why did the speech fail?|Over-preparation had made it sound cold.|She forgot what to say.|He interrupted her.
+c2-r-0018|3|What does the image of the cancelled train convey?|His resigned disappointment|His hurry to leave|His love of travel
+@crit|Reviews and criticism|Films, music & art
+T|The restaurant describes its cuisine as “a conversation between land and sea”. On the evidence of my starter, the two are no longer on speaking terms.
+c2-r-0019|2|What is the critic’s opinion of the starter?|The ingredients didn’t work together.|It was served in silence.|It was the best dish.
+T|It would be unkind to say that the sequel has been made purely for money, and I am not an unkind man; I shall say only that I could find no other reason, and that I looked.
+c2-r-0020|2|What is the reviewer really saying?|The film was made only for profit.|The film has several good reasons to exist.|The reviewer liked the sequel.
+T|As a pianist he is flawless, and therein lies the trouble. One leaves the hall as one leaves a jeweller’s: dazzled, a little cold, and with no wish to hum anything.
+c2-r-0021|2|What does the critic find missing?|Emotion|Technique|Volume

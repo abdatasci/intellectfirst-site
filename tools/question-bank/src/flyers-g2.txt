@@ -1,0 +1,126 @@
+@perf2|have done|Mixed
+flyers-g-0046|1|She has ___ her homework. It’s in her bag.|done|did|do
+flyers-g-0047|2|I’ve never ___ sushi. Is it nice?|eaten|ate|eat
+flyers-g-0048|2|Have you ever ___ a wolf?|seen|saw|see
+flyers-g-0050|2|“Have you finished?” “No, not ___.”|yet|already|just
+flyers-g-0051|2|We’ve ___ in this flat since I was a baby.|lived|living|live
+flyers-g-0052|2|My friends haven’t ___ yet. The party starts at six.|arrived|arrive|arriving
+flyers-g-0053|2|I’ve already ___ that book. It’s great!|read|reading|to read
+flyers-g-0054|2|___ Dad washed the car?|Has|Have|Did
+flyers-g-0055|2|They’ve ___ all the biscuits! The box is empty.|eaten|eat|eating
+flyers-g-0056|2|How long ___ you known Harry?|have|did|are
+flyers-g-0057|2|I’ve ___ my key. Can you help me look for it?|lost|lose|losing
+flyers-g-0058|2|Have you ___ been to Italy?|ever|yet|never not
+flyers-g-0059|2|I ___ my best friend three years ago, on the first day of school.|met|have met|meet
+flyers-g-0060|2|She ___ a letter to the king last week.|wrote|has written|writes
+flyers-g-0061|2|Oh no! Someone has ___ my bike!|stolen|stole|steal
+@future2|Future|Travel
+flyers-g-0063|2|Don’t worry. I ___ help you with that heavy bag.|’ll|did|am
+flyers-g-0064|2|___ you be at home tomorrow afternoon?|Will|Do|Are
+flyers-g-0065|2|We’re ___ to have a test on Friday. The teacher told us.|going|will|go
+flyers-g-0066|2|In a hundred years, people ___ on other planets.|may live|may lives|may to live
+flyers-g-0067|2|If it ___ tomorrow, we’ll stay at home.|rains|will rain|rained
+flyers-g-0068|2|If you don’t hurry, you ___ the bus.|’ll miss|missed|missing
+flyers-g-0069|2|If you mix blue and yellow, you ___ green.|get|got|getting
+flyers-g-0070|2|I’ll phone you when I ___ home.|get|will get|got
+flyers-g-0071|2|What will you do if you ___ the prize?|win|will win|won it
+flyers-g-0072|2|I ___ go to the party. I’m not sure.|might|must to|am
+flyers-g-0073|2|It’s late. ___ I phone Mum?|Shall|Will to|Do
+flyers-g-0074|2|Look out! You ___ going to fall!|’re|’ll|do
+@pastc2|was doing|Daily life
+flyers-g-0075|2|I was ___ my bike when I saw the accident.|riding|rode|ride
+flyers-g-0076|2|We ___ watching a film when the lights went out.|were|was|are
+flyers-g-0077|2|What were you ___ when I phoned?|doing|did|do
+flyers-g-0078|2|It ___ snowing when we got up this morning.|was|were|is
+flyers-g-0079|2|Dad fell asleep ___ he was reading.|while|during|because of
+flyers-g-0080|2|She ___ her arm while she was playing tennis.|hurt|was hurting|hurts
+flyers-g-0081|2|They weren’t ___ to the teacher, so they didn’t know what to do.|listening|listened|listen
+flyers-g-0082|2|The sun was shining, and the birds ___.|were singing|sang it|sings
+flyers-g-0083|2|He was running to school ___ he dropped his lunch.|when|during|so
+flyers-g-0084|2|A long time ago, people ___ in caves.|lived|were live|have lived
+@shall2|should, could, may|School & study
+flyers-g-0085|2|It’s cold. You ___ wear a hat.|should|shouldn’t|don’t
+flyers-g-0086|2|You ___ to finish your vegetables before you leave the table.|have|must|should
+flyers-g-0087|2|You ___ bring any food. There’ll be lots at the party.|don’t have to|must to|has to
+flyers-g-0088|2|Could you ___ me the salt, please?|pass|passing|to pass
+flyers-g-0089|2|I ___ swim when I was five, but I can now.|couldn’t|can’t|mustn’t
+flyers-g-0090|2|You mustn’t ___ photos in this museum.|take|to take|taking
+flyers-g-0091|2|We ___ to wear a uniform at my old school.|had|must|should
+flyers-g-0092|2|What ___ I do? I’ve got a terrible toothache!|should|am|have
+flyers-g-0093|2|Whose bag is this? It ___ be Emma’s. She’s got one like that.|could|can to|has
+@quest2|Questions and tags|Family & friends
+flyers-g-0094|2|“You can swim, ___ you?”|can’t|don’t|aren’t
+flyers-g-0095|2|“They live in Rome, ___ they?”|don’t|aren’t|can’t
+flyers-g-0096|2|“He isn’t your brother, ___ he?”|is|isn’t|does
+flyers-g-0097|2|“You went to the match, ___ you?”|didn’t|don’t|weren’t
+flyers-g-0098|2|“She’s got a pet snake, ___ she?”|hasn’t|isn’t|doesn’t
+flyers-g-0099|2|How ___ do you weigh?|much|many|heavy
+flyers-g-0100|2|How ___ are you? One metre fifty?|tall|long|big of
+flyers-g-0101|2|How ___ is this river? Can I stand in it?|deep|wide of|tall
+flyers-g-0103|2|Who ___ this picture? It’s beautiful!|painted|did paint|paint
+flyers-g-0104|2|Do you know where ___?|the museum is|is the museum|the museum
+flyers-g-0105|2|Why ___ you come to school yesterday?|didn’t|don’t|weren’t
+flyers-g-0106|2|What’s your new house ___?|like|look|as
+@pass|is made, was made|Mixed
+flyers-g-0107|2|Honey ___ made by bees.|is|are|has
+flyers-g-0108|2|This castle ___ built 800 years ago.|was|is|were
+flyers-g-0109|2|These shoes are ___ in Italy.|made|make|making
+flyers-g-0110|2|The film was ___ by a very famous actor.|watched|watching|watch
+flyers-g-0111|2|English is ___ in Australia.|spoken|spoke|speaks
+flyers-g-0112|2|The windows ___ broken last night.|were|was|are
+flyers-g-0113|2|The dog was ___ Rex by its first family.|called|calling|call
+@comp3|Comparing|Mixed
+flyers-g-0114|2|My phone was ___ expensive than yours.|less|least|fewer
+flyers-g-0115|2|This is the most ___ place in the world!|beautiful|beautifuler|beauty
+flyers-g-0116|2|Gold is not ___ cheap as silver.|as|so much|more
+flyers-g-0117|2|She plays the violin ___ than her teacher!|better|best|more good
+flyers-g-0118|2|The weather is getting ___ and hotter.|hotter|hot|the hottest
+flyers-g-0119|2|He is the ___ friend I’ve ever had.|best|better|good
+flyers-g-0120|2|Holly is the same age ___ me.|as|than|like as
+flyers-g-0121|2|My bike is different ___ yours.|from|as|of
+flyers-g-0122|2|There are ___ people here today than yesterday. It’s almost empty.|fewer|few|more
+flyers-g-0123|2|This exercise is too difficult. Is there an ___ one?|easier|easy|easiest
+@mix2|More grammar|Mixed
+flyers-g-0124|2|I’d like something ___, please. I’m very hot.|cold to drink|to drink cold|drink cold
+flyers-g-0125|2|My uncle ___ to play the guitar when he was young, but he doesn’t now.|used|use|was
+flyers-g-0126|2|He made me ___ with his funny face.|laugh|to laugh|laughing
+flyers-g-0127|2|I ran because I ___ want to be late.|didn’t|don’t|wasn’t
+flyers-g-0128|2|She put on her coat ___ went outside.|and|or|if
+flyers-g-0129|2|You can’t go out ___ you finish your homework.|until|because|so
+flyers-g-0130|2|It was such ___ day that we went to the beach.|a lovely|lovely|so lovely
+flyers-g-0131|2|He asked me ___ quiet.|to be|be|being
+flyers-g-0132|2|Do you enjoy ___ stories?|writing|to write|write
+flyers-g-0135|2|Is there ___ interesting on TV tonight?|anything|nothing|anyone
+flyers-g-0136|2|I looked ___, but I couldn’t find my glasses.|everywhere|nowhere|somewhere else’s
+flyers-g-0137|2|___ in my class likes our new teacher.|Everybody|Every|All people of
+flyers-g-0138|2|There’s ___ at home. The lights are off.|nobody|anybody|no
+flyers-g-0139|2|We haven’t got ___ time. Hurry!|much|many|a few
+flyers-g-0140|2|There are a ___ apples in the bowl. Take one.|few|little|lot
+flyers-g-0141|2|There’s a ___ milk left. It’s enough for your tea.|little|few|many
+flyers-g-0142|2|“I can’t ski.” “___ can I.”|Neither|So|Also
+flyers-g-0143|2|The twins often help ___ other.|each|every|both
+flyers-g-0144|2|She taught ___ to play the piano. She didn’t have a teacher.|herself|her|hers
+flyers-g-0145|2|Be careful with that knife. Don’t cut ___!|yourself|you|your
+flyers-g-0146|2|I’m interested ___ dinosaurs.|in|on|about of
+flyers-g-0147|2|This story is ___ a brave little mouse.|about|of the|for
+flyers-g-0148|2|He’s waiting ___ his sister at the bus stop.|for|to|on to
+flyers-g-0149|2|The road goes ___ the mountain. It’s dark inside!|through|over|above
+flyers-g-0150|2|We walked ___ the river to the next village. The water was always on our left.|along|across|through
+flyers-g-0151|2|The cat jumped ___ the table and landed on the floor.|off|onto|into
+flyers-g-0153|2|Sit ___ Emma and me. There’s a place in the middle.|between|behind|among of
+flyers-g-0154|2|Our plane leaves ___ Friday morning.|on|in|at
+flyers-g-0155|2|I was born ___ 2016.|in|on|at
+flyers-g-0157|2|The man ___ lives next door has got a parrot.|who|which|where
+flyers-g-0158|2|That’s the hotel ___ we stayed last summer.|where|which|who
+flyers-g-0159|2|That’s the boy ___ sister is an actor.|whose|who|who’s
+flyers-g-0160|2|Is this the book ___ you were looking for?|that|who|what
+flyers-g-0161|2|He shut the door ___, and the baby woke up.|loudly|loud of|quiet
+flyers-g-0162|2|I was so tired ___ I went to bed at seven.|that|than|because
+flyers-g-0163|2|___ you like a biscuit?|Would|Do|Are
+flyers-g-0164|2|It ___ like chocolate, but it’s made of soap!|looks|sees|watches
+flyers-g-0165|2|There was a lot ___ noise in the street last night.|of|for|from
+flyers-g-0166|2|Please turn the music ___. I’m trying to sleep.|down|up|over
+flyers-g-0167|2|Pick ___ your coat. It’s on the floor.|up|on|over
+flyers-g-0168|2|I get ___ well with my cousins. We’re good friends.|on|off|up
+flyers-g-0169|2|What’s the matter ___ your foot?|with|at|for
+flyers-g-0170|2|She looks ___ her mum. They’ve got the same nose.|like|as|for a

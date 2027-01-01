@@ -1,0 +1,69 @@
+@polite|Polite requests|Daily life
+a2-c-0001|1|You want your colleague to close the door. What is the polite way?|Could you close the door, please?|Close it!|Do you close doors?
+a2-c-0002|2|“Would you mind waiting for a moment?” It’s no problem.|Not at all.|Yes, I would.|I’m not waiting.
+a2-c-0003|2|“Is it OK if I leave early today?” The boss agrees.|Sure, go ahead.|No, you’re early.|I’m leaving.
+a2-c-0004|2|You bump into someone on the bus. What do you say?|I’m so sorry! Are you all right?|Watch out! Move!|It doesn’t matter to you.
+a2-c-0005|2|“Sorry to bother you.”|No problem. How can I help?|Yes, you are sorry.|Never mind me.
+a2-c-0006|2|You need help with a heavy bag. What do you say to a stranger?|Excuse me, could you give me a hand?|Excuse me, could you give me your hands?|Take my bag now, please.
+@advice|Advice|Health & sport
+a2-c-0007|2|“I can’t sleep at night.” Give advice.|You shouldn’t drink coffee in the evening.|You should sleep in the night.|You must be late.
+a2-c-0008|2|“I’ve lost my bank card!”|You should phone the bank now.|You should pay by card.|You should find a bank to buy.
+a2-c-0009|2|“My tooth has hurt for three days.”|Why don’t you see a dentist?|Why do you hurt it?|Did you see it on TV?
+a2-c-0010|2|“I don’t know what to give my mum for her birthday.”|How about a scarf?|What about she likes?|Give her the birthday.
+a2-c-0011|2|“I’m always late for work.”|Maybe you should get up earlier.|Maybe you should work late.|Maybe it was early.
+a2-c-0012|2|“If I were you, I’d take the train.” What does the speaker think?|The train is a good idea.|You are on the train.|The speaker took the train.
+@travel|At the airport and hotel|Travel
+a2-c-0013|2|Hotel guest: “The air conditioning isn’t working.” What do you say at reception?|I’m sorry. I’ll send someone up now.|I’m sorry. It’s working hard.|Yes, it’s very cool.
+a2-c-0014|2|“Did you pack your bags yourself?”|Yes, I did.|Yes, they’re myself.|No, I’m not packing.
+a2-c-0015|2|You want to leave the hotel and pay. What do you say?|I’d like to check out, please.|I’d like to check in, please.|I’d like to check it, please.
+a2-c-0016|2|“Is breakfast included?” What does the guest want to know?|If breakfast is in the price|If breakfast is good|When breakfast starts
+a2-c-0017|2|You missed your bus. What do you ask at the ticket office?|When’s the next one?|When was the last one?|Why is the bus?
+a2-c-0018|2|“Could I have a wake-up call at six?” What does the guest want?|Someone to phone at six|Someone to visit at six|To call home at six
+a2-c-0019|2|Announcement: “Flight 208 is now boarding at gate 9.” What should you do?|Go to gate 9|Wait at home|Buy a ticket for 9 o’clock
+@social|Everyday conversation|Family & friends
+a2-c-0020|2|“How’s it going?”|Not bad, thanks. And you?|I’m going by bus.|It’s going home.
+a2-c-0021|2|“Long time no see!”|I know! It’s been ages!|No, I can see you.|It’s a long time.
+a2-c-0022|2|“I’m afraid I can’t come.” What does the speaker mean?|They are sorry, but they can’t come.|They are scared of coming.|They will come later.
+a2-c-0023|2|“Help yourself to some cake.” What can you do?|Take some cake|Make a cake|Help to cook
+a2-c-0024|2|“I’m getting married!”|Congratulations! When’s the big day?|What a shame!|Get well soon!
+a2-c-0025|2|“Do you fancy a coffee?”|Yes, that sounds great.|Yes, I’m fancy.|No, it’s not a costume.
+a2-c-0026|2|“My grandmother has died.”|I’m so sorry to hear that.|That’s a pity, never mind.|Good luck with that.
+a2-c-0027|2|“Give my love to your parents.”|Thanks, I will.|You’re welcome to love.|They gave it.
+a2-c-0028|2|“Guess what! I got the job!”|That’s fantastic news!|I guess it’s a what.|Oh no, poor you!
+a2-c-0029|2|“Shall I turn the TV down?” It’s too loud for you.|Yes, please. That would be great.|No, turn it up.|Yes, I’m watching it.
+@shops|Problems in shops|Shopping & money
+a2-c-0030|2|“I’m afraid we’ve sold out of size 40.” Can you buy size 40 there now?|No, there aren’t any left.|Yes, it’s in the sale.|Yes, but it’s expensive.
+a2-c-0031|2|You want to return a shirt. The assistant asks: “Do you have the receipt?”|Yes, here it is.|Yes, it’s blue.|No, I received it.
+a2-c-0032|2|“Would you like to pay by card or in cash?”|By card, please.|Yes, please.|It’s forty euros.
+a2-c-0033|2|“It doesn’t suit you.” What does your friend mean?|It doesn’t look good on you.|It’s the wrong size.|It isn’t a suit.
+a2-c-0034|2|“It doesn’t fit me.” What’s the problem?|The size is wrong.|The colour is wrong.|The price is wrong.
+a2-c-0035|2|“That comes to €34.50.” What does the assistant tell you?|How much to pay|When the shop closes|Where to go
+@opinions|Agreeing and disagreeing|Films, music & art
+a2-c-0036|2|“I think this painting is amazing.” You don’t agree. What’s polite?|Really? I’m not so sure.|You’re wrong.|Nonsense!
+a2-c-0037|2|“I can’t stand horror films.” What does the speaker feel?|They hate them.|They love them.|They watch them sitting down.
+a2-c-0038|2|“I’d rather stay in tonight.” What does the speaker want?|To stay at home|To go out|To sleep in a hotel
+a2-c-0039|2|“It’s up to you.” What does it mean?|You can decide.|You must go up.|You are right.
+a2-c-0040|2|“I’m not keen on fish.” What does the speaker mean?|They don’t like fish very much.|They can’t catch fish.|They love fish.
+@phone|Phone and online|Technology
+a2-c-0041|2|“The line is busy.” What do you do?|Try again later|Speak louder|Wait at the bus stop
+a2-c-0042|2|“Sorry, you’ve got the wrong number.”|Oh, sorry to bother you.|What’s the right answer?|It’s number seven.
+a2-c-0043|2|“I’ll put you through to the manager.” What happens next?|You speak to the manager.|You become the manager.|You visit the office.
+a2-c-0044|2|“You’re breaking up. I can’t hear you.” What’s the problem?|The phone connection is bad.|The phone is on the floor.|The friendship is over.
+a2-c-0045|2|Text: “Running 10 mins late. Order me a tea?” What should you do?|Order a tea and wait|Go home in ten minutes|Run to the café
+@directions|Directions|Cities & places
+a2-c-0046|2|“You can’t miss it.” What does the person mean about the building?|It’s easy to see.|You must not be late.|It’s closed.
+a2-c-0047|2|“Take the second turning on the right.” Which street do you take?|Not the first right, the next one|The first right|The second left
+a2-c-0048|2|“It’s within walking distance.” Do you need a taxi?|No, it’s near.|Yes, it’s far.|Yes, there’s no path.
+a2-c-0049|2|“Go past the school and it’s opposite the park.” Where is it?|Across the street from the park|Inside the school|Behind the school
+@mission|Mission clues: the lost painting|Cities & places
+M|heist
+a2-c-0050|2|Guide: “There used to be a door behind this curtain, but they built a wall.” What’s behind the curtain now?|A wall|A door~The door was there in the past.|A window~Nobody talks about a window.
+a2-c-0051|2|Guard: “I’ve worked here since 2015, and I’ve never seen that key before.” What do we know?|The key is new to him.|He lost the key in 2015.~2015 is when he started work.|He uses the key every day.~He has never seen it before.
+a2-c-0052|2|Café owner: “He was in a hurry. He didn’t even finish his soup.” What did the man do?|He left quickly.|He ordered more soup.~He didn’t finish the first one.|He waited a long time.~A person in a hurry doesn’t wait.
+a2-c-0053|2|Note: “If the light is green, go in. If it isn’t, wait for me in the garden.” The light is red. What do you do?|Wait in the garden|Go in~You go in only if it’s green.|Go home~The note says to wait.
+a2-c-0054|2|Painter: “This one’s a copy. The real one is a bit smaller.” Which painting is real?|The smaller one|The bigger one~The real one is smaller, she says.|Both of them~One is a copy.
+a2-c-0055|2|Driver: “I was cleaning the van when two people ran past me towards the river.” Where did the people go?|In the direction of the river|Into the van~They ran past the driver.|Away from the river~“Towards” means in that direction.
+a2-c-0056|2|Tourist: “I took a photo of the hall at noon. The frame was already empty.” When did the painting disappear?|Before noon|After noon~At noon it was already gone.|At night, after the photo~The photo shows an empty frame.
+a2-c-0057|3|Shop assistant: “She was going to buy the red umbrella, but in the end she took the black one.” What are you looking for?|A black umbrella|A red umbrella~That was her first plan.|Two umbrellas~She bought only one.
+a2-c-0058|3|Caretaker: “Everyone except Nadia has a key to the attic.” Who can’t open the attic?|Nadia|Everyone~Everyone except Nadia can open it.|The caretaker~The caretaker is one of “everyone”.
+a2-c-0059|3|Message: “Don’t come by car. The bridge is closed until Thursday.” Today is Tuesday. What is true?|Cars can’t use the bridge today.|The bridge opened on Monday.~It’s closed until Thursday.|You can drive over it tomorrow.~Tomorrow is Wednesday. It’s still closed.

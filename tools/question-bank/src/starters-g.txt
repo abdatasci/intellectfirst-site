@@ -1,0 +1,39 @@
+@be|I am, you are|Family & friends
+starters-g-0001|1|I ___ six years old.|am|is|are
+starters-g-0002|1|She ___ my mum.|is|am|are
+starters-g-0003|1|They ___ my toys.|are|is|am
+starters-g-0004|1|It ___ a big dog.|is|are|am
+starters-g-0005|2|We ___ in the garden.|are|is|am
+starters-g-0006|2|“Are you happy?” “Yes, I ___.”|am|are|is
+@have|have got|Mixed
+starters-g-0007|1|I ___ got a blue bike.|have|has|am
+starters-g-0008|1|He ___ got a new ball.|has|have|is
+starters-g-0009|2|“Have you got a cat?” “No, I ___.”|haven’t|hasn’t|don’t
+starters-g-0010|2|The monkey ___ got a long tail.|has|have|is
+@can|can|Health & sport
+starters-g-0011|1|A fish can ___.|swim|swims|swimming
+starters-g-0012|2|“Can you ride a horse?” “No, I ___.”|can’t|am not|haven’t
+starters-g-0013|2|A bird ___ fly.|can|is|has
+@prep|in, on, under|Daily life
+starters-g-0014|1|The doll is ___ the box. I can’t see her. Open the box!|in|on|under
+starters-g-0015|1|The book is on ___ table.|the|a the|an
+starters-g-0016|2|The ball is ___ the chair, on the floor.|under|in|on
+starters-g-0017|2|The lamp is ___ the desk. It’s next to my pen.|on|in|under
+starters-g-0018|2|The girl is sitting ___ her mum and her dad.|between|in|on
+@now|now|Daily life
+starters-g-0019|1|Look! The boy is ___.|running|run|runs
+starters-g-0020|2|The girl is ___ a picture.|drawing|draw|draws
+starters-g-0022|2|The dog is ___ on the bed.|sleeping|sleep|sleeps
+starters-g-0023|2|They ___ playing football.|are|is|am
+@this|this, these, a, an|Mixed
+starters-g-0024|1|This is ___ apple.|an|a|two
+starters-g-0025|1|___ is my hand.|This|These|Those
+starters-g-0026|2|___ are my shoes.|These|This|That
+starters-g-0027|2|I’ve got two ___.|dogs|dog|a dog
+starters-g-0028|2|There ___ three birds in the tree.|are|is|am
+starters-g-0029|2|This is my sister. ___ name is Lucy.|Her|His|Its
+starters-g-0030|2|This is my brother. ___ name is Sam.|His|Her|My
+starters-g-0031|2|I like bananas, but I ___ like onions.|don’t|not|isn’t
+starters-g-0032|2|“Do you like milk?” “Yes, I ___.”|do|am|like
+starters-g-0033|2|“Whose bag is this?” “It’s ___.”|mine|my|me
+starters-g-0034|2|Let’s ___ a game!|play|plays|playing

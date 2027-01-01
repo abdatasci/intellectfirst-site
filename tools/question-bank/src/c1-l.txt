@@ -1,0 +1,14 @@
+@recorded|Recorded in the IF audio library|Travel
+A|game.if-world.delayed-delegation.brief.aigerim.3fd2cf1ce2|Good afternoon. You're hosting the Okafor delegation, three people bound for Lisbon. Their flight's been disrupted, so catch the announcement and be at the right gate to meet Ms Okafor. A word of warning: she's had a trying day.
+c1-l-0001|2|What does the speaker warn the listener about?|Ms Okafor may be in a bad mood.|The delegation may be late.|Ms Okafor dislikes flying.
+A|game.if-world.delayed-delegation.ngozi.ngozi.6b2563655f|Ah, our host, finally. We've been left standing here for the best part of an hour without a word from anyone, and I'm due on a call with my board at four. I have to say, this falls some way short of what we were led to expect.
+c1-l-0002|3|How does Ms Okafor express her disappointment?|Politely but pointedly|With open rage|With a joke
+A|game.if-world.delayed-delegation.hotel.lucia.d3a4ce2cbb|Hotel Saryarka, Lucía Ferrer speaking. A meeting room at such short notice? Let's see what we can do. I'm afraid the forecourt's being resurfaced, so there's no stopping at the front. If you come round to the courtyard at the rear, I'll be waiting for you.
+c1-l-0003|2|Why can’t the driver stop at the front of the hotel?|The surface outside is being replaced.|The entrance is for guests only.|It’s full of delivery vans.
+A|game.if-world.delayed-delegation.finish.ngozi.34c9bc49be|I'll be honest, I had my doubts an hour ago, but you've handled this impeccably. I shall make a point of telling your manager so.
+c1-l-0004|2|What does the speaker intend to do?|Praise the listener to the manager|Complain to the manager|Apply for the manager’s job
+A|game.if-world.delayed-delegation.price.lucia.f9c6adba3b|As it happens, there's one room free until six. The difficulty is that we only let it by the day, and the day rate is four hundred euros.
+c1-l-0005|2|What does “let it by the day” mean here?|Rent it for whole days only|Allow people in during daylight|Leave it empty all day
+@waiting|Scripts that still need a recording|Daily life
+S|woman|I’m not saying the figures are wrong. I’m saying that, if I were a shareholder, I’d want to know who added them up.
+c1-l-0006|3|What is she implying?|She doubts the figures.|She is a shareholder.|She added them up herself.

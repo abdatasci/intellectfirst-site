@@ -1,0 +1,111 @@
+@inv|Inversion and fronting|Mixed
+c2-g-0001|2|Little ___ they realise that the worst was still to come.|did|had|were
+c2-g-0002|3|Into the room ___ a man none of us had ever seen.|strode|did stride|he strode
+c2-g-0003|3|Not for one moment ___ that she would accept.|did I imagine|I imagined|had imagined I
+c2-g-0004|3|So convincing ___ that even the experts were taken in.|was the forgery|the forgery was|the forgery it was
+c2-g-0005|2|Try ___ I might, I couldn’t place his accent.|as|so|however
+c2-g-0006|3|Gone ___ the days when a letter took a month to arrive.|are|have|is
+c2-g-0007|3|Attached to the letter ___ two photographs of the house.|were|was|there
+c2-g-0008|3|At no point ___ informed of the risks.|were the patients|the patients were|have been the patients
+c2-g-0009|2|Only after the funeral ___ the truth emerge.|did|was|had
+c2-g-0010|3|Strange ___ it may seem, I rather miss the noise.|though|if|however
+@subj|Subjunctive and unreal past|Work & jobs
+c2-g-0011|3|I move that the meeting ___ adjourned.|be|is|will be
+c2-g-0012|3|Had she but ___, we would have waited.|asked|ask|been asking
+c2-g-0013|2|Would that it ___ so simple!|were|is|has been
+c2-g-0014|3|If ___ he had listened to his instincts!|only|just|ever
+c2-g-0015|3|Come what ___, I shall be there.|may|will|might be
+c2-g-0016|2|___ me to interrupt, but the car is waiting.|Forgive|Forgiving|To forgive
+c2-g-0017|2|The court ordered that the documents ___ destroyed.|be|to be|are being
+c2-g-0018|3|It’s about time someone ___ him a few home truths.|told|tells|has told
+c2-g-0019|3|Suffice it ___ that they are no longer on speaking terms.|to say|say|saying
+@cond|Conditionals and concession|Mixed
+c2-g-0020|3|___ to be asked, I would give the same answer.|Were I|Was I|If I
+c2-g-0021|3|Even had he ___, no one would have believed him.|confessed|confess|confessing
+c2-g-0022|2|I’ll finish this if it ___ me.|kills|will kill|would kill
+c2-g-0023|3|For ___ his faults, he was a generous man.|all|every|any
+c2-g-0024|2|Granted, it’s expensive, ___ it will last a lifetime.|but|although of|unless
+c2-g-0025|3|Much ___ I’d like to help, my hands are tied.|as|though if|so
+c2-g-0026|3|Whether or ___ you approve is neither here nor there.|not|no|never
+c2-g-0027|3|He’ll go far, ___ he learns to listen.|provided|lest|unless that
+c2-g-0028|3|She whispered, ___ she wake the child.|lest|unless|so that
+c2-g-0029|2|No matter ___ hard he tries, he can’t whistle.|how|what|as
+@modal|Shades of modality|Feelings
+c2-g-0030|2|You ___ think he’d at least say thank you!|’d|’ll had|must to
+c2-g-0031|3|He ___ insist on singing, even though nobody wants to hear it.|will|shall|has
+c2-g-0032|3|Try the drawer; it ___ just be there.|might|must have|need
+c2-g-0033|2|I ___ say you’re tired after that drive.|dare|might be|need
+c2-g-0034|3|She needn’t ___ so rude about it.|have been|be been|been
+c2-g-0035|3|Who ___ I bump into but my old headmaster!|should|must|can
+c2-g-0036|2|There’s no way he ___ have known about it.|could|must|needn’t
+c2-g-0037|3|Rather than ___ he was wrong, he left the room.|admit|admitted|to admitting
+@pass|Impersonal and passive|Technology
+c2-g-0038|3|The matter is not ___ lightly.|to be taken|to take|being take
+c2-g-0039|3|There having ___ no objections, the plan was approved.|been|being|be
+c2-g-0040|2|He is not to be ___ with when he’s in that mood.|trifled|trifling|trifle
+c2-g-0041|3|The village is ___ to have been abandoned overnight.|rumoured|rumouring|rumour
+c2-g-0042|3|Several questions remain ___.|to be answered|being answered|answering
+c2-g-0043|2|She doesn’t take kindly to ___ kept waiting.|being|be|have been
+@part|Non-finite and verbless clauses|Travel
+c2-g-0044|3|There ___ nothing more to say, we parted.|being|was|having
+c2-g-0045|2|___ with a choice between the two, I’d take the train.|Faced|Facing|Having face
+c2-g-0046|3|Though ___ in years, she had a sharp mind.|advanced|advancing|advance
+c2-g-0047|3|The deal ___, they went out to celebrate.|signed|was signed|signing
+c2-g-0048|3|Not ___ been invited, he stood outside looking in.|having|have|being
+c2-g-0049|2|He sat there, arms ___, refusing to speak.|folded|folding|were folded
+c2-g-0050|3|What ___ the rain and the traffic, we nearly missed the ceremony.|with|by|of
+@ref|Reference and ellipsis|Family & friends
+c2-g-0051|3|His manner was ___ of a man who had nothing to lose.|that|one|the
+c2-g-0052|2|If you must smoke, ___ so outside.|do|make|be
+c2-g-0053|3|She’s cleverer than ___ gives her credit for.|anyone|no one|someone else’s
+c2-g-0054|3|The results were as good as could ___.|be expected|have expect|expect
+c2-g-0055|3|He asked me to lie for him, which I had no intention ___.|of doing|to do|doing it
+c2-g-0056|2|They said it couldn’t be done, and ___ it proved.|so|such|as
+c2-g-0057|3|The more fool ___ for believing him.|you|yours|yourself of
+@emph|Emphasis and structure|Films, music & art
+c2-g-0058|3|It is not so much the money ___ the principle.|as|than|but rather than
+c2-g-0059|2|He’s a poet first and a politician ___.|second|two|the next
+c2-g-0060|3|___ with it! We haven’t got all day.|Out|Take|Say
+c2-g-0061|2|She did nothing ___ complain from start to finish.|but|than|only
+c2-g-0062|3|He was nothing ___ than a common thief.|more|other|rather
+c2-g-0063|2|I couldn’t ___ less what they think.|care|matter|bother
+c2-g-0064|3|That is ___ to say he’s dishonest, only careless.|not|never|no
+c2-g-0065|3|So ___ for the promise of an early night!|much|many|far
+c2-g-0066|2|He is anything ___ stupid.|but|than|except of
+@prep|Prepositions in fixed phrases|Mixed
+O|in|on|at|of|for|to|with|by|under|beyond|beneath
+c2-g-0067|2|Such behaviour is ___ contempt.|beneath|!in
+c2-g-0068|2|He acted ___ the impression that he had permission.|under
+c2-g-0069|2|The view was beautiful ___ words.|beyond
+c2-g-0070|2|She won ___ virtue of sheer persistence.|by
+c2-g-0071|2|The two brothers were ___ loggerheads for years.|at
+c2-g-0072|2|I’d like it done ___ the discretion of the board.|at|in|by
+c2-g-0073|2|He’s ___ the running for the top job.|in
+c2-g-0074|2|They’re very much ___ cahoots with the developers.|in|on|at
+c2-g-0075|2|She took exception ___ his remark.|to
+c2-g-0076|2|He’s well versed ___ maritime law.|in
+c2-g-0077|2|The decision was taken ___ haste and regretted at leisure.|in
+c2-g-0078|2|He came ___ a whisker of winning.|within|under|by
+c2-g-0079|2|The film is loosely based ___ his childhood.|on
+c2-g-0080|2|I’m not averse ___ a little risk.|to
+c2-g-0081|2|It’s a book ___ great learning and little humour.|of
+c2-g-0082|2|The town is steeped ___ history.|in
+c2-g-0083|2|The proposal met ___ stony silence.|with
+c2-g-0084|2|He was dismissed ___ the grounds of misconduct.|on
+c2-g-0085|2|I wouldn’t put it ___ him to have read our emails.|past|over|behind
+c2-g-0086|2|She’s head and shoulders ___ the rest of the class.|above|below|on
+@nouns|Noun phrases and complementation|School & study
+c2-g-0087|3|The ___ that he lied is beside the point.|fact|truth of|thing
+c2-g-0088|3|There’s no ___ what she’ll do next.|knowing|know|knowledge
+c2-g-0089|2|It’s no mean ___ to climb that in winter.|feat|feet|deed of
+c2-g-0090|3|There’s little to be ___ by shouting.|gained|gaining|gain
+c2-g-0091|2|It goes ___ saying that you’re welcome.|without|by|with no
+c2-g-0092|3|I take it ___ you’ve met.|that|for|as
+c2-g-0093|3|He made no secret of ___ wanted the job.|the fact that he|that he|he
+@tense|Aspect and time|Travel
+c2-g-0094|3|I ___ to have told you sooner, but the moment never came.|was going|had gone|would go
+c2-g-0095|3|She ___ no sooner recovered than she was back at work.|had|has|did
+c2-g-0096|3|That was the year he ___ his first great novel, though nobody knew it yet.|was to write|is to write|has written
+c2-g-0097|3|I’d no sooner trust him ___ a fox in a henhouse.|than|as|like
+c2-g-0098|2|Not since the war ___ so many people left their homes.|have|did|had there
+c2-g-0099|3|They’ll have ___ the news by now, I should think.|heard|hear|been heard

@@ -1,0 +1,21 @@
+@read|Stories, facts and messages|Mixed
+T|Holly wanted to be an astronaut, so she built a rocket from boxes in the garden. Her little brother sat inside. “Five, four, three, two, one …” Nothing happened, of course. But when she opened the door, her brother said, “The moon was wonderful!”
+flyers-r-0001|2|What was the rocket made of?|Boxes|Metal|Wood
+flyers-r-0002|2|What was special about her brother’s answer?|He was pretending with her.|He really went to the moon.|He was angry with her.
+T|Hi George, football practice is at 4.30 today, not 5.00, because the coach has a meeting. Bring your blue shirt, because we’re having our team photo taken! Oliver
+flyers-r-0003|2|Why does George need his blue shirt?|For a photo|For a meeting|For a match
+flyers-r-0004|1|What time is practice today?|4.30|5.00|5.30
+T|Camels don’t keep water in their humps. The humps are full of fat, and a camel can live on it when there’s no food. A thirsty camel can drink a hundred litres of water in about ten minutes!
+flyers-r-0005|2|What is in a camel’s hump?|Fat|Water|Milk
+flyers-r-0006|2|When does the hump help a camel?|When it can’t find food|When it’s raining|When it’s asleep
+T|Sarah heard a strange noise in the tent at midnight. She turned on her torch. A hedgehog was eating the last chocolate biscuit! “Good evening,” said Sarah. The hedgehog looked at her and took the biscuit outside.
+flyers-r-0007|2|What was making the noise?|An animal eating|The wind|Sarah’s friend
+flyers-r-0008|2|What did the hedgehog do at the end?|It left with the biscuit.|It went to sleep.|It bit Sarah.
+T|Long ago there was a king who loved gold. One day he said, “I want everything I touch to become gold!” His wish came true. He touched his chair, and it was gold. He touched his bread, and it was gold too. Soon the king was very hungry.
+flyers-r-0009|2|Why was the king hungry?|His food became gold.|He had no money.|He didn’t like bread.
+flyers-r-0010|2|What does the story teach us?|Be careful what you wish for.|Always eat breakfast.|Gold chairs are comfortable.
+T|The school museum trip is on Thursday 12th May. The bus leaves at 8.45, so please be at school by 8.30. Bring a packed lunch and a waterproof jacket. You don’t need any money, because the tickets are free.
+flyers-r-0011|2|What mustn’t the children forget?|Their lunch|Their money|Their tickets
+flyers-r-0012|1|When does the bus leave?|8.45|8.30|12.00
+T|Harry entered a snowman competition with his grandfather. The other snowmen were bigger, but theirs was the only one with a mobile phone in its hand and sunglasses on its nose. The judges laughed so much that they gave it first prize.
+flyers-r-0013|2|Why did their snowman win?|It was the funniest.|It was the biggest.|It was the first one.

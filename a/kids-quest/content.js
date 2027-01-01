@@ -70,7 +70,7 @@ window.KQ_LANDS = [
       { t: 'There are two ___ in the tree.', a: 'balloons', o: ['balloons', 'balloon', 'ball'] },
       { t: 'The robot ___ walk.', a: 'can\'t', o: ['can\'t', 'isn\'t', 'don\'t'] },
       { t: 'Bolt can jump very ___.', a: 'high', o: ['high', 'tall', 'big'] },
-      { t: 'Whose kite is ___?', a: 'this', o: ['this', 'it', 'is'] },
+      { t: 'Whose kite is ___?', a: 'this', o: ['this', 'these', 'they'] },
       { t: 'The teddy is ___ the box.', a: 'in', o: ['in', 'at', 'of'] },
       { t: 'I want to ___ the drum.', a: 'play', o: ['play', 'make', 'do'] },
       { t: 'The train is ___ than the car.', a: 'longer', o: ['longer', 'long', 'longest'] },
@@ -111,7 +111,7 @@ window.KQ_LANDS = [
     ],
     mine: [
       { type: 'pic', pic: 'scarf', opts: ['scarf', 'hat', 'coat'] },
-      { type: 'listen', say: 'cloud', opts: ['snow', 'rain', 'cloud'] },
+      { type: 'listen', say: 'cloud', opts: ['snow', 'hat', 'cloud'] },
       { type: 'gap', t: 'Put ___ your hat.', pic: 'hat', opts: ['on', 'up', 'at'] },
       { type: 'gap', t: 'It\'s ___ today.', pic: 'rain', opts: ['raining', 'rain', 'rains'] },
       { type: 'order', words: ['I', 'am', 'very', 'cold', 'today.'] },

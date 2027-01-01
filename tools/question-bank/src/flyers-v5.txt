@@ -1,0 +1,13 @@
+@more5|Even more words|Mixed
+flyers-v-0260|2|You use this to see in the dark when you’re camping.|a torch|a spoon|a comb
+flyers-v-0261|2|You sleep in this when you go camping.|a tent|a drawer|a cave
+flyers-v-0262|2|A story about something that really happened is a ___ story.|true|funny|magic
+flyers-v-0263|2|Before an actor goes on ___, she’s always nervous.|stage|page|board
+flyers-v-0264|2|Our group is going to sing two songs in the school ___.|concert|kitchen|library
+flyers-v-0265|2|The king and queen live in this.|a palace|a factory|a garage
+flyers-v-0266|2|This person has many adventures in a film and saves people.|a hero|a thief|a waiter
+flyers-v-0267|2|You’re 1.60 m tall, and I’m 1.50 m. You’re ten ___ taller.|centimetres|kilometres|kilos
+flyers-v-0268|2|A thousand grams is a ___.|kilo|metre|litre
+flyers-v-0269|2|A thousand metres is a ___.|kilometre|centimetre|kilo
+flyers-v-0270|2|Half of a hundred is ___.|fifty|five|fifteen
+flyers-v-0271|2|This animal looks like a horse, but it’s smaller and has got long ears.|a donkey|a wolf|a swan

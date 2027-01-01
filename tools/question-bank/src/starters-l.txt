@@ -1,0 +1,48 @@
+# Two questions about each published Young Learners recording (listen/audio/yl-starters-N-11.mp3). Scripts: app/courses/yl-starters.js.
+@school|At school|School & study
+P|yl-starters-1-11|17.9|Lucy: Hello! I’m Lucy. What’s your name? Tom: Hi Lucy! I’m Tom. Look, this is my new bag. Lucy: Wow! It’s green. What’s this? Tom: It’s my pencil. And this is my ruler. Lucy: I’ve got a book and three crayons.
+starters-l-0001|1|What’s the girl’s name?|Lucy|Anna|Kim
+starters-l-0002|1|How many crayons has the girl got?|Three|Two|Five
+@colours|Colours and shapes|Mixed
+P|yl-starters-2-11|15.2|Tom: Look, Lucy! I’ve got a red circle. Lucy: Nice! My square is blue. Tom: What’s that? Is it a triangle? Lucy: Yes, it is. It’s a green triangle. And this is a yellow star.
+starters-l-0003|1|What colour is the circle?|Red|Blue|Green
+starters-l-0004|1|Which shape is yellow?|The star|The triangle|The square
+@family|Family|Family & friends
+P|yl-starters-3-11|15.5|Lucy: Who’s this, Tom? Tom: This is my grandpa. He’s funny! Lucy: And who’s this? Tom: That’s my sister, Anna. She’s seven. And this is our baby brother. Lucy: Oh, he’s small!
+starters-l-0005|1|Who is funny?|Grandpa|Anna|The baby
+@pets|Pets|Nature & environment
+P|yl-starters-4-11|17.2|Tom: Hello! I’m Tom. I’ve got a cat. Its name is Pickle. It’s orange! Lucy: I haven’t got a cat. I’ve got a fish. It’s very small. Tom: My grandma has got a dog and two ducks. Lucy: Look! A bird in the tree!
+starters-l-0007|1|What’s Pickle?|A cat|A fish|A dog
+starters-l-0008|1|How many ducks has Grandma got?|Two|One|Three
+@body|My body|Health & sport
+P|yl-starters-5-11|15.8|Lucy: Let’s draw a monster! It’s got a big green head. Tom: OK. How many eyes? Lucy: Three eyes! And a very big mouth. Tom: Has it got a nose? Lucy: No, it hasn’t. But it’s got four long arms!
+starters-l-0009|1|How many eyes has the monster got?|Three|Two|Four
+starters-l-0010|1|What hasn’t the monster got?|A nose|A mouth|A head
+@clothes|Clothes|Shopping & money
+P|yl-starters-6-11|16.7|Tom: Lucy, what are you wearing to the party? Lucy: I’m wearing my new purple dress and white shoes. Tom: I’m wearing a blue T-shirt and black trousers. Lucy: And a hat? Tom: Yes! A big funny hat!
+starters-l-0011|1|What colour is the girl’s dress?|Purple|White|Blue
+starters-l-0012|1|What’s funny?|The boy’s hat|The girl’s shoes|The boy’s T-shirt
+@food|Food and drink|Food & drink
+P|yl-starters-7-11|16.5|Lucy: I’m hungry! I’ve got a banana and an apple. Tom: I’ve got bread and an egg. I don’t like carrots! Lucy: Do you like cake? Tom: Yes, I do! And I love ice cream! Lucy: Can I have some milk, please?
+starters-l-0013|1|What doesn’t the boy like?|Carrots|Cake|Ice cream
+starters-l-0014|1|What does the girl want to drink?|Milk|Water|Juice
+@toys|Toys|Shopping & money
+P|yl-starters-8-11|15.6|Lucy: Wow! Look at all the toys! Tom: I like the robot. It can talk! Lucy: Have you got a kite, Tom? Tom: No, I haven’t. But I’ve got a train. Lucy: I want the brown teddy. It’s so soft!
+starters-l-0015|1|Which toy can talk?|The robot|The teddy|The train
+starters-l-0016|1|Which toy does the girl want?|The teddy|The kite|The robot
+@home|My house|Daily life
+P|yl-starters-9-11|15.8|Tom: Mum! Where’s Pickle? Mum: Is he on your bed? Tom: No, he isn’t. Is he under the sofa? Mum: No… Look! He’s in the bath! Tom: Pickle! You funny cat!
+starters-l-0017|1|Where’s the cat?|In the bath|On the bed|Under the sofa
+starters-l-0018|1|What’s the cat’s name?|Pickle|Spot|Star
+@places|Things that go|Travel
+P|yl-starters-10-11|17.6|Lucy: Mum, how do we go to Grandpa’s house? Mum: We go by train, and then by bus. Lucy: Look! A helicopter in the sky! Mum: And there’s Grandpa with his green jeep! Lucy: Hello, Grandpa! Can we go in the boat on the lake?
+starters-l-0019|1|What’s in the sky?|A helicopter|A plane|A bird
+starters-l-0020|1|What colour is Grandpa’s car?|Green|Red|Blue
+@nature|At the lake|Nature & environment
+P|yl-starters-11-11|18.3|Tom: It’s sunny today! What can you see, Lucy? Lucy: I can see a frog! It’s on a big flower. Tom: And I can see two ducks in the water. Lucy: Look, I’ve got three shells! Tom: Oh no, a big grey cloud. Let’s go home!
+starters-l-0021|1|What’s on the flower?|A frog|A duck|A bee
+starters-l-0022|1|Why are they going home?|There’s a grey cloud.|They’re hungry.|It’s night.
+@can|can|Health & sport
+P|yl-starters-12-11|18.0|Tom: Hello! I’m Tom. I can play football and I can run very fast! Lucy: I’m Lucy. I can’t sing, but I can dance! Tom: Can you draw, Lucy? Lucy: Yes, I can! Look, this is my picture of a horse. Tom: Wow! Well done!
+starters-l-0023|1|What can’t Lucy do?|Sing|Dance|Draw
+starters-l-0024|1|What’s in Lucy’s picture?|A horse|A dog|A house

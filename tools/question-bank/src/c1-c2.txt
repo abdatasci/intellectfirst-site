@@ -1,0 +1,30 @@
+@everyday|Advanced everyday English|Cities & places
+c1-c-0040|2|“I’m running on empty.” What does your colleague need?|A rest|A faster car|A new job
+c1-c-0041|2|“It’s a bit of a grey area.” What does the lawyer mean?|The rules aren’t clear.|The place is ugly.|The answer is certainly no.
+c1-c-0042|2|“Would it kill you to help?” How does the speaker feel?|Irritated|Frightened|Thankful
+c1-c-0043|2|“It costs next to nothing.” How much is it?|It’s very cheap.|It’s free.|It’s very expensive.
+c1-c-0044|2|“That rings a bell.” What does the speaker mean?|It sounds familiar.|The phone is ringing.|It’s time to go.
+c1-c-0045|2|“Over my dead body!” What is the speaker’s answer?|Absolutely not|Yes, when I’m gone|Perhaps
+c1-c-0046|2|“You can say that again!” What should you do?|Nothing; the speaker agrees with you.|Repeat your sentence.|Speak more clearly.
+c1-c-0047|2|“I’ll make it up to you.” Why might someone say this?|They have let you down.|They want to do your make-up.|They have invented a story.
+c1-c-0048|2|“He’s got a short fuse.” What should you be careful about?|Making him angry|His electricity|His height
+c1-c-0049|2|“She can’t see the wood for the trees.” What’s her problem?|She’s lost in the details.|She needs glasses.|She’s lost in a forest.
+c1-c-0050|2|“They’re living beyond their means.” What are they doing?|Spending more than they earn|Living far away|Being cruel
+c1-c-0051|2|“It’s all Greek to me.” What does the speaker mean?|I don’t understand it at all.|I love Greek food.|I come from Greece.
+c1-c-0052|2|“Fancy meeting you here!” How does the speaker feel?|Surprised|Annoyed|Overdressed
+c1-c-0053|2|“I’m having second thoughts.” What might the speaker do?|Change their mind|Think faster|Agree twice
+@writing|Formal writing|School & study
+c1-c-0054|2|Which opening suits an academic essay?|This essay examines the causes of urban growth.|I’m gonna tell you about cities.|Cities, right? They’re massive.
+c1-c-0055|2|Which phrase introduces a contrasting argument?|On the other hand,|In addition,|For instance,
+c1-c-0056|2|Which sentence is the most cautious?|The results suggest a possible link.|The results prove it.|The results are obviously right.
+c1-c-0057|2|Which phrase would you use to conclude a formal report?|In conclusion,|Anyway, that’s it,|To kick off,
+c1-c-0058|2|Which is the best formal version of “kids these days are lazy”?|Some argue that young people today lack motivation.|Children nowadays are well lazy.|Everyone knows the youth is lazy.
+c1-c-0059|2|“I look forward to hearing from you at your earliest convenience.” What does the writer want?|A quick reply|A convenient phone|An early meeting
+c1-c-0060|2|“I’ll pencil you in for Thursday.” How fixed is the meeting?|It may still change.|It’s final.|It’s cancelled.
+c1-c-0061|2|“She’s a dab hand at pastry.” What is she?|Very skilled|Very clumsy|Very hungry
+c1-c-0062|2|“I’m not made of money, you know.” What is the parent refusing to do?|Pay for something|Work harder|Lend a coat
+c1-c-0063|2|“We’re spoilt for choice.” What’s the situation?|There are lots of good options.|All the food has gone bad.|The children behave badly.
+c1-c-0064|2|“That’s a tall order.” What does the speaker think of the request?|It’s difficult to fulfil.|It’s for a tall person.|It’s expensive food.
+c1-c-0065|2|“Mum’s the word!” What should you do?|Keep it secret|Call your mother|Say it louder
+c1-c-0066|2|“I’m at the end of my tether.” How does the speaker feel?|Unable to take any more|Relaxed|Close to home
+c1-c-0067|2|“It’s a case of the blind leading the blind.” What’s the criticism?|The person helping knows no more than the others.|Nobody can see the road.|The leader is very wise.

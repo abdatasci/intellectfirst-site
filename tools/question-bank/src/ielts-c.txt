@@ -1,0 +1,16 @@
+@speaking|IELTS Speaking|School & study
+ielts-c-0001|2|Examiner: “Do you work or are you a student?” Which answer is best?|I’m a student. I’m in my second year of law, and I’m really enjoying it.|Student.|Yes.
+ielts-c-0002|2|Examiner: “Do you like cooking?” Which answer develops the idea best?|Yes, mainly because it helps me relax after work. Last night I made soup.|Yes, I do. Cooking is cooking.|No. Next question?
+ielts-c-0003|2|You didn’t understand the examiner’s question. What should you say?|Sorry, could you repeat the question, please?|What?|I don’t like this question.
+ielts-c-0004|2|Part 2: you have one minute before you speak. What should you do?|Write a few key words|Write full sentences|Ask the examiner for ideas
+ielts-c-0005|2|Examiner: “Why do you think people travel more today?” Which answer suits Part 3 best?|One reason is that flights have become more affordable, so even students can go abroad.|I went to Turkey last year.|Because yes.
+ielts-c-0006|2|You can’t remember the word “kettle”. What’s the best thing to do?|Explain it: “the thing you boil water in”|Stop speaking|Say it in your own language
+ielts-c-0007|2|You notice you made a mistake: “She go, sorry, …”|she goes|she going|she gone
+@writing|IELTS Writing|School & study
+ielts-c-0008|2|Task 1: which sentence is a good overview?|Overall, car use rose while bus travel declined.|In 2004 the figure was 31%.|I think cars are better than buses.
+ielts-c-0009|2|Task 1: what should you NOT include?|Your own opinion|The main trends|Comparisons
+ielts-c-0010|2|Task 2: which sentence states a clear position?|I firmly believe that museums should be free.|Museums are buildings with old things.|Some people go to museums.
+ielts-c-0011|2|Which sentence is in the right style for Task 2?|A large number of young people are unemployed.|Loads of kids can’t get a job.|Tons of guys have no work, you know?
+ielts-c-0012|2|Which is the best topic sentence for a paragraph on cost?|The main drawback of space travel is its enormous expense.|Space is very big.|For example, a rocket costs a lot.
+ielts-c-0013|2|What’s the best way to support an argument in Task 2?|Give a reason and a specific example|Repeat it in capital letters|Use a joke
+ielts-c-0014|2|Your Task 2 essay has 190 words. What’s the problem?|It’s under the 250-word minimum.|It’s too long.|There’s no problem.

@@ -1,0 +1,52 @@
+@notices|Notices|Cities & places
+T|Library members can borrow up to six books for three weeks. If you bring them back late, you pay 20p a day for each book.
+a2-r-0001|2|You bring back two books, one day late. How much do you pay?|40p|20p|60p
+a2-r-0002|1|How long can you keep a book?|Three weeks|Six weeks|A day
+T|LOST PROPERTY OFFICE. We keep things for three months. After that, we give them to charity. Bring some ID when you collect your things.
+a2-r-0003|2|You lost a hat five months ago. Where is it now, probably?|With a charity|In the office|At the police station
+a2-r-0004|1|What do you need to bring?|Something with your name and photo|Some money|A bag
+T|Due to bad weather, the 9.15 ferry is cancelled. Passengers can use the same ticket on the 11.30 ferry or get their money back at the ticket office.
+a2-r-0005|2|What can a passenger with a 9.15 ticket do?|Travel at 11.30|Travel at 9.15|Buy a second ticket
+a2-r-0006|2|Why isn’t the ferry leaving at 9.15?|The weather is bad.|There are no passengers.|The ferry is broken.
+@messages|Emails and posts|Work & jobs
+T|Hi all, the lift will be out of use on Thursday while engineers check it. If you have heavy boxes to move, please do it before then. Sorry for the trouble! Greg
+a2-r-0007|2|When should people move heavy boxes?|By Wednesday|On Thursday|After Thursday
+a2-r-0008|1|Why can’t people use the lift?|Someone is checking it.|It’s full of boxes.|It’s too old.
+T|I sold my car last year and bought a bike. I’m fitter, and I save about €150 a month. The only problem is rain. My advice? Buy a good jacket before you buy a good bike!
+a2-r-0009|2|What does the writer think you should buy first?|A jacket|A bike|A car
+a2-r-0010|2|What doesn’t the writer like?|Cycling in the rain|Spending money on the bus|Getting fit
+T|For sale: child’s bed, two years old, in good condition. My son is too tall for it now! €45, or €60 with the mattress. You need to collect it from my flat (third floor, no lift).
+a2-r-0011|2|Why is the bed for sale?|The boy has grown.|The bed is broken.|The family needs money.
+a2-r-0012|2|What will be difficult for the buyer?|Carrying it down the stairs|Finding a mattress|Paying by card
+@stories|Stories|Travel
+T|When Rosa got to the hotel, the receptionist couldn’t find her booking. Rosa showed him the email on her phone. He read it and smiled. “You’ve got the right hotel,” he said, “but the wrong month.”
+a2-r-0013|2|What was the problem?|She came in the wrong month.|She went to the wrong hotel.|She lost her phone.
+a2-r-0014|2|How did the receptionist find out?|He read her email.|He called his boss.|He looked at her passport.
+T|My grandfather planted an apple tree on the day I was born. When I was ten, we made our first apple cake together. He isn’t with us any more, but every September I still bake that cake.
+a2-r-0015|2|How old is the tree?|The same age as the writer|Ten years older than the writer|As old as the grandfather
+a2-r-0016|3|Why does the writer make the cake every year?|To remember her grandfather|To sell it in September|To win a competition
+T|Two friends were walking in the mountains when thick fog came down. They couldn’t see the path. They remembered that water always runs downhill, so they followed a small river. After three hours they saw the lights of a village.
+a2-r-0017|2|Why did they follow the river?|To get down the mountain|To find fish|To drink clean water
+a2-r-0018|1|What made the walk difficult?|Fog|Snow|A wild animal
+T|Ali forgot his lunch again, so his dad drove to school with it. He gave the box to the first teacher he saw. At one o’clock, Ali was still hungry, and the new science teacher was telling everybody about his wonderful free sandwich.
+a2-r-0019|3|What happened to Ali’s lunch?|A teacher ate it.|Ali left it on the bus.|His dad ate it.
+a2-r-0020|2|What was the teacher’s mistake?|He thought the food was for him.|He forgot his own lunch.|He drove to the wrong school.
+@facts|Facts|Nature & environment
+T|Octopuses have three hearts and blue blood. They can change colour in less than a second to hide from other animals. Most of them live for only one or two years.
+a2-r-0021|2|Why do octopuses change colour?|So other animals can’t see them|Because they are cold|To find other octopuses
+a2-r-0022|1|How many hearts does an octopus have?|Three|One|Eight
+T|The first alarm clock could only ring at four in the morning. An American, Levi Hutchins, made it in 1787 because he had to get up early for work. He never tried to sell it.
+a2-r-0023|2|What was the problem with the clock?|You couldn’t change the time of the alarm.|It was too expensive.|It didn’t make any noise.
+a2-r-0024|2|Why did Hutchins make it?|For himself|To become rich|For a friend
+T|Tea bags were a mistake. In 1908 Thomas Sullivan sent people small silk bags with tea inside, so they could try it. He wanted them to open the bags, but many people put the whole bag in hot water. They loved it!
+a2-r-0025|2|What did Sullivan want people to do?|Open the bags|Put the bags in water|Send the bags back
+a2-r-0026|2|What were the first bags made of?|Silk|Paper|Plastic
+T|In Finland, many children start school at seven, later than in most countries. They have short school days and lots of breaks outside, even in winter. Their exam results are often very good.
+a2-r-0027|2|What is different about Finnish schools?|Children start later.|There are no breaks.|Children can’t go out in winter.
+@people|People|Work & jobs
+T|Hana is a dog walker in Prague. She walks eight dogs at the same time, three times a day. “People think it’s easy,” she says, “but I walk 25 kilometres a day and I work in all weather. The best part? My colleagues are always happy to see me!”
+a2-r-0028|3|Who are Hana’s “colleagues”?|The dogs|Other dog walkers|The owners
+a2-r-0029|2|What do people get wrong about her job?|They think it isn’t hard.|They think it’s dangerous.|They think she has one dog.
+T|Marco left school at sixteen and worked in his uncle’s garage. At thirty he started evening classes, and at thirty-six he became a teacher. Now he teaches maths to teenagers who don’t like school. “I understand them,” he says.
+a2-r-0030|2|Why does Marco understand his students?|He didn’t stay at school himself.|He’s the same age.|He’s their uncle.
+a2-r-0031|1|What was Marco’s first job?|Working in a garage|Teaching maths|Evening classes

@@ -1,0 +1,75 @@
+@restaurant|In a restaurant|Food & drink
+a1-c-0001|1|Waiter: “Are you ready to order?” You need more time.|Can we have another minute, please?|Yes, the chicken, please.|We’re ready now.
+a1-c-0002|2|“How would you like your steak?”|Well done, please.|Very quickly, please.|With my friend, please.
+a1-c-0003|2|You don’t eat meat. What do you ask?|Do you have anything vegetarian?|Do you have any chicken?|Is the meat fresh?
+a1-c-0004|2|“Would you like a dessert?” You are full.|No, thanks. That was delicious.|Yes, please. The chocolate cake.|No, I don’t like restaurants.
+a1-c-0005|2|The waiter brings the wrong food. What do you say?|Sorry, I ordered the fish.|Sorry, I am the fish.|Sorry, the fish is wrong day.
+a1-c-0006|2|You want a table for tonight. What do you say on the phone?|I’d like to book a table for two.|I’d like to buy a table for two.|I’d like to read a table.
+@travel|Tickets and travel|Travel
+a1-c-0007|1|“Single or return?” You are coming back tomorrow.|Return, please.|Single, please.|Neither, thanks.
+a1-c-0008|2|You want to know about the next train. What do you ask?|What time is the next train to Oxford?|How long is the train?|Who is the next train?
+a1-c-0009|2|“Which platform is it?”|Number six.|Ten euros.|At six o’clock.
+a1-c-0010|2|“How long does it take?”|About forty minutes.|About forty kilometres.|About forty euros.
+a1-c-0011|2|At the airport: “Window or aisle?” You love looking out of the plane.|Window, please.|Aisle, please.|I don’t mind.
+a1-c-0012|2|“Do you have any bags to check in?”|Just this one.|Just this person.|Yes, it’s blue eyes.
+a1-c-0013|2|Taxi driver: “Where to?”|The Grand Hotel, please.|From the airport, thanks.|It’s two o’clock.
+@health|At the doctor’s|Health & sport
+a1-c-0014|1|“What’s the matter?”|I’ve got a headache.|I’m a doctor.|It’s nothing to eat.
+a1-c-0015|2|“How long have you had this cough?”|For three days.|Three days later.|It’s very long.
+a1-c-0016|2|“Take one of these twice a day.” When can you take them?|In the morning and in the evening|Two in the morning|Every two days
+a1-c-0017|2|Your friend says: “I’ve got a terrible cold.”|Oh no! Get well soon.|Congratulations!|Put on a coat, it’s hot.
+a1-c-0018|2|“Does it hurt here?” You feel nothing.|No, not at all.|Yes, a lot.|It’s here.
+@invites|Invitations|Holidays & celebrations
+a1-c-0019|1|“Would you like to come to my party?” You want to go.|I’d love to!|I’m afraid I can’t.|I don’t like it.
+a1-c-0020|2|“Do you want to play tennis on Sunday?” You’re busy.|I’m sorry, I can’t. Maybe next week?|Sure, what time?|Yes, I play tennis.
+a1-c-0021|2|“Shall we meet at seven?” It’s too early for you.|Can we make it half past seven?|Can we make it half past six?|Seven is perfect.
+a1-c-0022|2|You arrive at your friend’s party with a present. What do you say?|Here, this is for you!|Here, is this for me?|Take it from here!
+a1-c-0023|2|“I passed my driving test!”|Congratulations!|What a pity!|Good luck!
+a1-c-0024|2|“I have an important exam tomorrow.”|Good luck!|Well done!|Happy birthday!
+a1-c-0025|2|“We lost the match.”|Oh, what a pity!|That’s great!|You’re welcome.
+@help|Asking for help|Daily life
+a1-c-0026|1|You can’t open a bottle. What do you ask?|Could you open this for me, please?|Could I open this for you?|Do you open bottles?
+a1-c-0027|2|“Can I borrow your dictionary?” You need it now.|Sorry, I’m using it.|Sure, here you are.|I borrowed it.
+a1-c-0028|2|“Do you mind if I open the window?” It’s OK for you.|No, not at all.|Yes, I mind.|No, you can’t.
+a1-c-0029|2|“Could you say that more slowly?” What does the person want?|You to speak slowly|You to speak louder|You to stop speaking
+a1-c-0030|2|“Let me help you with that suitcase.”|That’s very kind, thank you.|It’s my suitcase, not yours.|You’re welcome.
+@shops|Shopping|Shopping & money
+a1-c-0031|2|You want to try on some trousers. What do you ask?|Where are the changing rooms?|Where are the bedrooms?|Can I change my trousers, please?
+a1-c-0032|2|“These shoes are too tight.” What do you need?|A bigger size|A smaller size|A different colour
+a1-c-0033|2|You bought a lamp yesterday, and it doesn’t work. What do you say?|I’d like to return this lamp.|I’d like another light.|This lamp is returning.
+a1-c-0034|2|“Do you have this in black?”|Let me check for you.|Yes, black is a colour.|It’s for you.
+a1-c-0035|2|“Is that everything?” You also want some stamps.|No, I need some stamps too.|Yes, that’s all.|Everything is expensive.
+@opinions|What do you think?|Films, music & art
+a1-c-0036|2|“What was the film like?”|It was really funny.|I like films.|It was at eight o’clock.
+a1-c-0037|2|“I didn’t like that song.” You feel the same.|Me neither.|Me too.|So do I.
+a1-c-0038|2|“I love Italian food.” You feel the same.|Me too.|Me neither.|I don’t.
+a1-c-0039|2|“What’s he like?”|He’s friendly and funny.|He likes pizza.|He’s fine, thanks.|=What’s he like? asks about his character, not about what he enjoys.
+a1-c-0040|2|“What does she look like?”|She’s tall with dark hair.|She’s very kind.|She looks at the sea.
+a1-c-0041|2|“How was your weekend?”|Great! We went to the mountains.|It’s on Saturday.|Fine, and you are?
+@mission|Mission clues: the gallery|Cities & places
+M|heist
+a1-c-0042|2|Guard: “The gallery closes in a quarter of an hour.” It’s 5.45 now. When does it close?|6.00|5.30~That was fifteen minutes ago.|6.15~That is half an hour from now.
+a1-c-0043|2|Cleaner: “I saw a man with a beard. He was carrying something long and thin.” What was he carrying, maybe?|A rolled picture|A round plate~A plate is not long and thin.|A big box~A big box is not thin.
+a1-c-0044|2|Note: “Not the first door. Not the last one. Take the door in the middle.” There are three doors. Which one do you open?|The second|The first~The note says: not the first door.|The third~The third door is the last one.
+a1-c-0045|2|Waiter: “She left before I brought the coffee.” What happened first?|She left.|The coffee came.~She left before the coffee came.|She drank the coffee.~She wasn’t there when it came.
+a1-c-0046|2|Guide: “The statue is older than the vase, but the clock is the oldest.” Which thing is the newest?|The vase|The clock~The clock is the oldest.|The statue~The statue is older than the vase.
+a1-c-0047|2|Message: “Meet me outside the museum shop. I’ll have a yellow bag.” How will you know the person?|By the yellow bag|By the yellow coat~Only the bag is yellow.|By the museum map~The message says nothing about a map.
+a1-c-0048|2|Taxi driver: “I took him to the port, not to the airport.” Where did the man go?|To the port|To the airport~The driver says: not to the airport.|To the taxi office~The driver only talks about the port.
+a1-c-0049|2|Sign: “Staff only behind this door.” Who can go in?|People who work here|All visitors~“Staff only” means no visitors.|Visitors with a ticket~A ticket is not enough. It’s for staff.
+a1-c-0050|3|Boy: “I usually sit here after school, but yesterday I was ill.” Was the boy here yesterday?|No, because he was ill.|Yes, after school.~That is what he usually does.|Yes, but he was tired.~He says he was ill, not tired.
+a1-c-0051|3|Old man: “The painting was here on Monday and it wasn’t here on Wednesday morning.” When did it go?|On Monday night or Tuesday|On Wednesday evening~It wasn’t here on Wednesday morning.|On Sunday~It was still here on Monday.
+@smalltalk|Small talk|Family & friends
+a1-c-0052|2|“What do you do?”|I’m a nurse.|I’m doing my homework.|I do well, thanks.
+a1-c-0053|2|“Do you have any brothers or sisters?”|Yes, one of each.|Yes, I have parents.|No, she’s my sister.
+a1-c-0054|2|“What do you do in your free time?”|I read and I play the piano.|It’s free, thanks.|I have time at six.
+a1-c-0055|2|“Where are you staying?”|At my friend’s flat.|For two weeks.|By plane.
+a1-c-0056|2|“How long are you here for?”|Until Sunday.|It’s ten metres.|Since I’m here.
+a1-c-0057|2|“It was nice to meet you.”|You too. Goodbye!|How do you do?|Yes, it was me.
+a1-c-0058|2|“Lovely weather today, isn’t it?”|Yes, it’s so warm!|No, I’m not lovely.|It’s Thursday.
+a1-c-0059|2|“Do you come here often?”|About once a month.|About a kilometre.|I came by bus.
+@phone|On the phone|Technology
+a1-c-0060|2|“Can I speak to Mr Ali, please?” He isn’t there.|I’m sorry, he’s out. Can I take a message?|Speaking!|No, he can’t speak.
+a1-c-0061|2|“Who’s calling, please?”|It’s Marta from the bank.|I’m calling a taxi.|My phone is calling.
+a1-c-0062|2|“Hold on a minute, please.” What do you do?|Wait|Speak|End the call
+a1-c-0063|2|You can’t hear your friend on the phone. What do you say?|Sorry, can you speak up?|Sorry, can you stand up?|Sorry, can you look up?
+a1-c-0064|2|“I’ll call you back later.” Who is going to phone?|The speaker|You|Nobody
