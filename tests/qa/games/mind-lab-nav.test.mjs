@@ -42,17 +42,24 @@ for(const search of ['', '?kids=1', '?track=ielts']) {
    assert.equal(JSON.stringify(T.todays()),JSON.stringify(T.todays()));
    assert.equal(new Set(T.todays().map(x=>x.sk)).size,3);
    assert.ok(q.el('#view').innerHTML.includes('Start workout'));
+   assert.ok(q.el('#view').innerHTML.includes('ml-home-hero') && q.el('#view').innerHTML.includes('ml-orbit'));
+   assert.equal((q.el('#view').innerHTML.match(/ml-game-medallion/g)||[]).length,3);
    for(const sc of T.sections()){
      q.location.hash='#/games/'+sc[0];T.route();
      assert.ok(sc[3].every(id=>q.el('#view').innerHTML.includes('/'+id+'"')));
+     assert.equal((q.el('#view').innerHTML.match(/ml-game-medallion/g)||[]).length,sc[3].length);
    }
    q.location.hash='#/games';T.route();assert.ok(q.el('#view').innerHTML.includes('Search title or skill'));
+   assert.equal((q.el('#view').innerHTML.match(/ml-cat-icon/g)||[]).length,7);
    for(const game of T.ALL()){
      assert.equal(game.t,labels[game.id]);
      assert.ok(typeof game.g.legacyTitle==='string' && game.g.legacyTitle.length>0);
      assert.ok(q.el('#view').innerHTML.includes(game.g.legacyTitle.toLowerCase()));
    }
    q.location.hash='#/progress';T.route();assert.ok(q.el('#view').innerHTML.includes('Skill ratings'));
+   assert.equal((q.el('#view').innerHTML.match(/aria-label="[^"]+: No round"/g)||[]).length,7);
+   assert.equal((q.el('#view').innerHTML.match(/ml-rating-icon/g)||[]).length,7);
+   assert.ok(q.el('#view').innerHTML.includes('Not practised'));
    q.location.hash='#/settings';T.route();assert.equal(q.el('#mlsettings').hidden,false);
    q.location.hash='#/arcade';T.route();assert.ok(q.el('#view').innerHTML.includes('Arcade challenges'));
    q.location.hash='#/play/signal';T.route();assert.ok(q.el('#ar').innerHTML.includes('Ready to start'));
@@ -61,3 +68,9 @@ for(const search of ['', '?kids=1', '?track=ielts']) {
    assert.ok(Object.keys(q.storage).every(k=>k===(search.includes('kids=1')?'ifml.kids.v1':'ifml.v1')));
  });
 }
+
+test('Core palette pairs meet WCAG AA contrast minimum for regular text', () => {
+  function lum(hex){const c=hex.match(/.{2}/g).map(x=>parseInt(x,16)/255).map(v=>v<0.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+  const pairs=[['f7f9ff','101B32'],['c2cee5','1c2b47'],['14223a','e8b94f'],['ffe0a2','304769'],['14213a','f1f5fb'],['174c35','dcf7e9'],['702b36','ffe5e8'],['173b6d','e5f2ff'],['13335f','d2e7ff']];
+  for(const [a,b] of pairs){const l=[lum(a),lum(b)].sort((x,y)=>y-x);assert.ok((l[0]+.05)/(l[1]+.05)>=4.5,a+' on '+b);}
+});
