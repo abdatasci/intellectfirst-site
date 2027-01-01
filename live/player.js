@@ -36,10 +36,11 @@
   }
   async function vJoin(err) {
     var name = S.name || await prefill();
-    show('<form class="join" id="f" novalidate><h1>Join the game</h1><p>Enter the PIN on your teacher\'s screen.</p>' +
-      '<input class="field pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN" value="' + esc(S.pin) + '" aria-label="Game PIN">' +
-      '<input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="' + esc(name) + '" aria-label="Your name">' +
-      '<button class="btn big" type="submit">Join</button><div class="err" id="err">' + esc(err || '') + '</div>' +
+    document.body.classList.remove('light');
+    show('<form class="join" id="f" novalidate><div class="join-kicker">IF Multiplayer · formerly IF Live</div><h1>Join a class game</h1><p>Enter the six-digit room code or scan the teacher’s QR code.</p>' +
+      '<label class="join-label" for="pin">Room code</label><input class="field pin" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN" value="' + esc(S.pin) + '" aria-label="Game PIN">' +
+      '<label class="join-label" for="nm">Your name</label><input class="field" id="nm" maxlength="24" autocomplete="given-name" placeholder="Your name" value="' + esc(name) + '" aria-label="Your name">' +
+      '<button class="btn big" type="submit">Join game</button><div class="err" id="err">' + esc(err || '') + '</div>' +
       '<p style="margin-top:26px;color:rgba(255,255,255,.75)">No game PIN?</p><button type="button" class="btn ghost" id="solo" style="margin-top:8px">✨ Practise General English on my own</button></form>');
     $('#solo').onclick = vPractice; teachBar();
     $(S.pin ? '#nm' : '#pin').focus();
@@ -59,6 +60,11 @@
       var first = r.token;
       S.bus = await L.connect({ pin: pin, clientId: r.pid, token: async function () { if (first) { var t = first; first = null; return t; } return (await L.api('join', { pin: pin, pid: S.pid })).token; } });
       S.bus.sub('h', onHost);
+      S.bus.onState(function (state) {
+        var label = $('#live-connection'); if (!label) return;
+        label.hidden = ['disconnected', 'suspended', 'failed', 'connecting'].indexOf(state) < 0;
+        label.textContent = state === 'failed' ? 'Connection unavailable — reload this room to retry.' : 'Reconnecting… trying the same room.';
+      });
       hello();
       history.replaceState(null, '', '?pin=' + pin + (L.local ? '&bus=local' : ''));
       meChip(); vWait();
@@ -97,6 +103,7 @@
     if (name === 'ev') return onEvent(d);
     if (name !== 'st') return;
     var prev = S.st; S.st = d; d.at = Date.now();
+    updateStanding();
     if (d.roster && d.roster[S.pid]) S.team = d.roster[S.pid][1];
     meChip();
     if (d.phase === 'lobby') return vWait();
@@ -106,10 +113,32 @@
     if (d.phase === 'match') return vMatch(prev);
     if (d.phase === 'end') { L.ls.set(raceKey(), null); S.busy = false; return vEnd(); }
   }
+  function updateStanding() {
+    var el = $('#live-standing'), d = S.st;
+    if (!el) return;
+    var active = d && ['q', 'race', 'match', 'reveal', 'board', 'end'].indexOf(d.phase) >= 0;
+    var y = active && d.you && d.you[S.pid];
+    var team = y && d.teams && d.teams.length && d.tboard && d.tboard.length ? d.tboard[0] : null;
+    var lead = y && d.board && d.board.length ? d.board[0] : null;
+    el.hidden = !y || !lead;
+    if (el.hidden) return;
+    var m = L.mode(d.mode), score = m.power ? L.fmtN(lead[1]) + ' ' + m.cur : lead[1] + ' points';
+    var text = 'Your rank: ' + ordinal(y[1]) + ' · ' + (team ? 'Leading team: ' + team[0] : 'Leader: ' + lead[0] + ' · ' + score);
+    if (el.textContent !== text) el.textContent = text;
+  }
+
   function teamTag() { var t = S.team; return t >= 0 && S.st && S.st.teams && S.st.teams.length ? '<div class="teamtag" style="background:' + L.HEX[t] + '">' + esc(S.st.teams[t]) + '</div>' : ''; }
   function vWait(msg) {
     var inRoom = S.st && S.st.roster && S.st.roster[S.pid];
-    show('<div class="wait"><div class="pulse"></div><h2>' + (inRoom ? 'You\'re in!' : 'Connecting…') + '</h2><p>' + esc(msg || (inRoom ? 'See your name on the screen? The game starts soon.' : 'Joining game ' + S.pin)) + '</p>' + teamTag() + '<p style="margin-top:22px"><button class="btn ghost sm" id="snd">' + (L.sfx.off ? '🔇 Sound off' : '🔊 Sound on') + '</button></p></div>');
+    var inLobby = inRoom && S.st.phase === 'lobby', ready = inLobby && !!inRoom[2];
+    show('<div class="wait"><div class="pulse"></div><h2>' + (inRoom ? 'You\'re in!' : 'Connecting…') + '</h2><p>' + esc(msg || (inRoom ? 'See your name on the screen? The game starts soon.' : 'Joining game ' + S.pin)) + '</p>' + teamTag() + (inLobby ? '<div class="ready-panel"><p>' + (ready ? 'Ready! Waiting for the host.' : 'Tap ready when you are set.') + '</p><button class="btn big" id="ready" aria-pressed="' + ready + '">' + (ready ? '✓ Ready · undo' : 'I’m ready') + '</button></div>' : '') + '<p style="margin-top:22px"><button class="btn ghost sm" id="snd">' + (L.sfx.off ? '🔇 Sound off' : '🔊 Sound on') + '</button></p></div>');
+    var readyBtn = $('#ready');
+    if (readyBtn) readyBtn.onclick = function () {
+      if (!S.bus || !S.st || S.st.phase !== 'lobby') return;
+      readyBtn.disabled = true; readyBtn.textContent = 'Sending…';
+      S.bus.pub('p', 'ready', { pid: S.pid, ready: !ready });
+      setTimeout(function () { if (readyBtn.isConnected) { readyBtn.disabled = false; readyBtn.textContent = ready ? '✓ Ready · undo' : 'I’m ready'; } }, 1500);
+    };
     $('#snd').onclick = function () { L.sfx.off = !L.sfx.off; L.ls.set('live.mute', L.sfx.off || null); this.textContent = L.sfx.off ? '🔇 Sound off' : '🔊 Sound on'; if (!L.sfx.off) L.sfx('ok'); };
   }
 
@@ -489,6 +518,7 @@
   /* ---------- solo practice: General English, AI-written ---------- */
   var P = Object.assign({ level: 'B1', focus: 'mix', topic: '', count: 10 }, L.ls.get('live.practice') || {}), BANKS = null;
   function vPractice() {
+    var standing = $('#live-standing'); if (standing) standing.hidden = true;
     document.body.classList.add('light');
     show('<div class="join" style="max-width:560px;text-align:left"><h1 style="text-align:center;color:var(--navy)">Practise English</h1><p style="text-align:center;color:var(--muted)">Choose your level and a topic. AI writes new questions for you every time.</p><div id="pf"></div>' +
       '<button class="btn navy big" id="pgo" style="margin-top:20px">Start</button><div class="err" id="perr" style="color:var(--bad)"></div><p style="text-align:center;margin-top:16px"><button class="linkbtn" id="pback">📱 Your teacher is running a class game? Join with the PIN</button></p></div>');
@@ -543,5 +573,5 @@
   if (!S.pin) { var last = String(L.ls.get('live.last') || '').split('|'); if (last[0] && Date.now() - +last[1] < 3 * 3600e3) S.pin = last[0]; }
   if (S.pin && L.ls.get('live.p.' + S.pin) && L.ls.get('live.name')) { show('<div class="wait"><div class="pulse"></div><h2>Rejoining…</h2></div>'); vJoin().then(function () { join(S.pin, L.ls.get('live.name')); }); }
   else if (S.pin) vJoin();
-  else vPractice();   // students choose and play straight away; joining a teacher's game with a PIN is one tap away
+  else vJoin();   // multiplayer entry; solo practice remains available via the button and ?practice
 })();
