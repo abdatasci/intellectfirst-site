@@ -1642,82 +1642,90 @@
  },
  "ge-b1-9c": {
   "type": "video",
-  "yt": "juWYhMoDTN0",
-  "url": "https://www.youtube.com/watch?v=juWYhMoDTN0",
-  "src": "TED-Ed on YouTube · 7 minutes",
-  "title": "A glimpse of teenage life in ancient Rome",
-  "intro": "An animated video about one day in the life of a 17-year-old boy in Rome almost 2,000 years ago.",
+  "ok": 1,
+  "yt": "KtWlmbDsx-U",
+  "url": "https://www.youtube.com/watch?v=KtWlmbDsx-U",
+  "series": "BBC Ideas",
+  "cl": [
+   [
+    0,
+    48
+   ],
+   [
+    184,
+    221
+   ],
+   [
+    240,
+    273
+   ]
+  ],
+  "src": "BBC Ideas on YouTube · British English · parts 0:00 to 0:48, 3:04 to 3:41, 4:00 to 4:33",
+  "title": "Why do we have so much stuff?",
+  "intro": "She bought it a year ago. She has never worn it. Why do we buy things that we don’t need?",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the video about?",
+    "q": "What is the film about?",
     "o": [
-     "how Rome was built",
-     "Roman wars in England",
-     "a day in the life of a teenager in ancient Rome"
+     "why we buy so many things",
+     "how to wash old clothes",
+     "a famous shop in London"
     ],
-    "a": 2
+    "a": 0
    }
   ],
   "ex": [
    {
     "t": "mc",
-    "q": "How old is Lucius?",
+    "q": "One woman has clothes that she’s never …",
     "o": [
-     "25",
-     "17",
-     "15"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "In his neighbourhood, there were often…",
-    "o": [
-     "fires",
-     "floods",
-     "earthquakes"
+     "worn",
+     "liked"
     ],
     "a": 0
    },
    {
-    "t": "tf",
-    "q": "In ancient Rome, about half of all children died before they became adults.",
-    "a": true
-   },
-   {
     "t": "mc",
-    "q": "Which languages can Lucius read and write?",
+    "q": "One’s been on its hanger for over a …",
     "o": [
-     "only Latin",
-     "Latin and Greek",
-     "Latin and Arabic"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "His father taught him to run, swim and…",
-    "o": [
-     "cook",
-     "sing",
-     "fight"
-    ],
-    "a": 2
-   },
-   {
-    "t": "mc",
-    "q": "Later in the day, the family goes to…",
-    "o": [
-     "the baths",
-     "the theatre",
-     "the beach"
+     "year",
+     "week"
     ],
     "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "“This is what’s going to make me ….”",
+    "o": [
+     "happy",
+     "rich"
+    ],
+    "a": 0
+   },
+   {
+    "t": "gap",
+    "q": "Grandmothers used to be more ___ with money.",
+    "a": [
+     "careful",
+     "frugal"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The youngest ones tried different styles of ___.",
+    "a": [
+     "cooking"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "One shopper now wants half of her clothes to come from ___ shops.",
+    "a": [
+     "vintage"
+    ]
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b1-10c": {
   "type": "video",
@@ -1800,75 +1808,89 @@
  },
  "ge-b1-11c": {
   "type": "video",
-  "yt": "RaGUW1d0w8g",
-  "url": "https://www.youtube.com/watch?v=RaGUW1d0w8g",
-  "src": "TED-Ed on YouTube · 4 minutes",
-  "title": "An athlete uses physics to shatter world records",
-  "intro": "How did one high jumper change his sport by jumping backwards?",
+  "ok": 1,
+  "yt": "gfnyMyCZjqA",
+  "url": "https://www.youtube.com/watch?v=gfnyMyCZjqA",
+  "series": "BBC Learning English",
+  "cl": [
+   [
+    91,
+    128
+   ],
+   [
+    141,
+    178
+   ],
+   [
+    178,
+    212
+   ]
+  ],
+  "src": "BBC Learning English · 6 Minute English on YouTube · British English · parts 1:31 to 2:08, 2:21 to 2:58, 2:58 to 3:32",
+  "title": "Is gaming a sport?",
+  "intro": "Kyle is thirteen. He is very good at something, and he never has to stand up for it.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the video about?",
+    "q": "What does the programme discuss?",
     "o": [
-     "a new way of doing the high jump and the science behind it",
-     "the history of the Olympics",
-     "how to train for athletics"
+     "how to buy a computer",
+     "whether video games are a sport",
+     "why football is popular"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
    {
     "t": "mc",
-    "q": "At what age did Dick Fosbury start the high jump?",
+    "q": "Some people want to see eSports in the …",
     "o": [
-     "21",
-     "16",
-     "10"
+     "Olympic Games",
+     "school timetable"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Kyle says that he’s played video games …",
+    "o": [
+     "for a year",
+     "all his life"
     ],
     "a": 1
    },
    {
     "t": "mc",
-    "q": "Fosbury jumped with his ___ towards the bar.",
+    "q": "Kyle thinks that he could become a …",
     "o": [
-     "side",
-     "back",
-     "face"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "Where were the 1968 Olympics?",
-    "o": [
-     "Tokyo",
-     "Mexico",
-     "Rome"
+     "coach",
+     "professional"
     ],
     "a": 1
    },
    {
     "t": "gap",
-    "q": "Fosbury won gold with a jump of ___ metres.",
+    "q": "A professional is somebody who’s ___ for it.",
     "a": [
-     "2.24",
-     "2,24"
+     "paid"
     ]
    },
    {
-    "t": "tf",
-    "q": "Your centre of mass can be outside your body.",
-    "a": true
+    "t": "gap",
+    "q": "George Yao’s team plays ___ against other teams.",
+    "a": [
+     "matches"
+    ]
    },
    {
-    "t": "tf",
-    "q": "By the next Olympics, almost nobody used the Fosbury Flop.",
-    "a": false
+    "t": "gap",
+    "q": "George says that eSports is now a whole ___.",
+    "a": [
+     "industry"
+    ]
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b1-12c": {
   "type": "podcast",
@@ -1950,169 +1972,170 @@
  },
  "ge-b2-1c": {
   "type": "video",
-  "yt": "wr6fQ4KpbRM",
-  "url": "https://www.youtube.com/watch?v=wr6fQ4KpbRM",
-  "title": "Why is it so hard to break a bad habit?",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "intro": "A short animated video about how habits form in the brain, and what really helps to change them.",
+  "ok": 1,
+  "yt": "GnTIKh5w0j8",
+  "url": "https://www.youtube.com/watch?v=GnTIKh5w0j8",
+  "series": "BBC Ideas",
+  "src": "BBC Ideas on YouTube · British English · 4 minutes",
+  "title": "Five tips to get a new habit to stick",
+  "intro": "A doctor explains why new habits are so easy to start and so hard to keep.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the main message of the video?",
+    "q": "What is the doctor’s main message?",
     "o": [
-     "Most habits are harmful, so we should try to remove all of them.",
-     "Habits are loops of cue, behaviour and reward, so changing your surroundings and routine works better than good intentions.",
-     "Only strong willpower can break a bad habit."
+     "Some people are simply born with more discipline than others.",
+     "A habit is a loop in the brain, so changing one takes a clear reason, a plan and time.",
+     "You will only keep a healthy habit if a professional checks on you."
     ],
     "a": 1
    }
   ],
   "ex": [
    {
-    "t": "mc",
-    "q": "How do scientists define a habit?",
-    "o": [
-     "A behaviour done regularly and triggered without thinking by a place, time or feeling",
-     "Anything you do every day on purpose",
-     "A behaviour you learned as a child"
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "Which brain chemical links the behaviour with the reward?",
-    "o": [
-     "melatonin",
-     "adrenaline",
-     "dopamine"
-    ],
-    "a": 2
-   },
-   {
-    "t": "tf",
-    "q": "One study found that people spend more than 40% of their day on repeated behaviours.",
-    "a": true
-   },
-   {
-    "t": "tf",
-    "q": "The video says that good intentions alone usually lead to lasting change.",
-    "a": false
-   },
-   {
-    "t": "mc",
-    "q": "In the 2005 study, when did students’ habits change most?",
-    "o": [
-     "during exam periods",
-     "after they moved to a new university",
-     "in the summer holidays"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "What can a nail-biter keep on the desk, according to habit reversal training?",
-    "o": [
-     "a bowl of salt",
-     "a pair of gloves",
-     "a fidget toy"
-    ],
-    "a": 2
+    "t": "gap",
+    "q": "The doctor first missed a night of flossing on day ___.",
+    "a": [
+     "three",
+     "3"
+    ]
    },
    {
     "t": "gap",
-    "q": "Breaking a habit takes time, so be ___ with yourself.",
+    "q": "The loop has three parts: cue, routine behaviour and ___.",
     "a": [
-     "patient",
-     "kind"
+     "reward",
+     "a reward"
     ]
-   }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
- },
- "ge-b2-2c": {
-  "type": "video",
-  "yt": "xg5y6Ao7VE4",
-  "url": "https://www.youtube.com/watch?v=xg5y6Ao7VE4",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "How do you know what's true?",
-  "intro": "Why do people who see the same event tell such different stories about it? This video explains the 'Rashomon effect'.",
-  "gist": [
+   },
    {
-    "t": "mc",
-    "q": "What is the main idea?",
-    "o": [
-     "Japanese films are about crime.",
-     "People can give different but believable accounts of the same event.",
-     "Eyewitnesses always tell the truth."
-    ],
-    "a": 1
-   }
-  ],
-  "ex": [
+    "t": "gap",
+    "q": "The brain chemical linked to pleasure is ___.",
+    "a": [
+     "dopamine"
+    ]
+   },
    {
-    "t": "mc",
-    "q": "The story 'In a Grove' is about…",
-    "o": [
-     "a dead samurai and different witnesses",
-     "a lost child",
-     "a famous film director"
-    ],
-    "a": 0
+    "t": "gap",
+    "q": "You should try to improve by ___ per cent each day.",
+    "a": [
+     "one",
+     "1"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "On average, a new habit takes ___ days.",
+    "a": [
+     "66",
+     "sixty-six"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The hardest habits took ___ days.",
+    "a": [
+     "254"
+    ]
    },
    {
     "t": "mc",
-    "q": "Who made the film 'Rashomon' in 1950?",
+    "q": "Which of these is one of the doctor’s tips?",
     "o": [
-     "Akira Kurosawa",
-     "a group of scientists",
-     "Ryūnosuke Akutagawa"
-    ],
-    "a": 0
-   },
-   {
-    "t": "tf",
-    "q": "The film tells the audience clearly who the killer is.",
-    "a": false
-   },
-   {
-    "t": "mc",
-    "q": "'Egocentric bias' makes us remember our own actions…",
-    "o": [
-     "more positively",
-     "exactly as they happened",
-     "more negatively"
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "Two anthropologists visited the same Mexican village and…",
-    "o": [
-     "never published their work",
-     "agreed about everything",
-     "described the people very differently"
+     "Change everything at once.",
+     "Keep your new habit a secret.",
+     "Make a plan."
     ],
     "a": 2
    },
    {
+    "t": "tf",
+    "q": "She says that changing a habit takes a lot of self-awareness and effort.",
+    "a": true
+   }
+  ]
+ },
+ "ge-b2-2c": {
+  "type": "video",
+  "ok": 1,
+  "yt": "cSKGa_7XJkg",
+  "url": "https://www.youtube.com/watch?v=cSKGa_7XJkg",
+  "series": "TED-Ed",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "How false news can spread",
+  "intro": "How can one false report look like five true ones?",
+  "gist": [
+   {
     "t": "mc",
-    "q": "After the 2015 summit, news reports…",
+    "q": "What is the video’s main message?",
     "o": [
-     "were all positive",
-     "varied enormously",
-     "were all negative"
+     "When reports copy one another, a false story can seem to have been confirmed.",
+     "News was always checked properly before the internet.",
+     "False stories are spread mainly by people who want to do harm."
     ],
-    "a": 1
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "“A lie can travel halfway around the ___…”",
+    "a": [
+     "world"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "News about news forms a kind of ___.",
+    "a": [
+     "loop",
+     "circle"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The false paper on vaccines came out in the year ___.",
+    "a": [
+     "1998"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "A study about teenagers looked at computer ___.",
+    "a": [
+     "games"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "That study has been cited more than ___ times.",
+    "a": [
+     "400"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The advice: find the ___ source.",
+    "a": [
+     "original"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "In the famous saying, what is the truth still putting on?",
+    "o": [
+     "its shoes",
+     "its coat",
+     "its glasses"
+    ],
+    "a": 0
    },
    {
     "t": "tf",
-    "q": "Remembering an event can change the memory.",
-    "a": true
+    "q": "The speaker is sure who was the first to say it.",
+    "a": false
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-3c": {
   "type": "video",
@@ -2192,324 +2215,362 @@
  },
  "ge-b2-4c": {
   "type": "video",
-  "yt": "yg16u_bzjPE",
-  "url": "https://www.youtube.com/watch?v=yg16u_bzjPE",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "Would you sacrifice one person to save five?",
-  "intro": "The famous 'trolley problem': what would you do when there are no good choices?",
+  "ok": 1,
+  "yt": "liyXmIQOTLs",
+  "url": "https://www.youtube.com/watch?v=liyXmIQOTLs",
+  "series": "BBC Ideas",
+  "cl": [
+   [
+    47,
+    112
+   ],
+   [
+    116,
+    156
+   ]
+  ],
+  "src": "BBC Ideas on YouTube · British English · parts 0:47 to 1:52, 1:56 to 2:36",
+  "title": "What do lucky people do differently?",
+  "intro": "Are some people born lucky? A psychologist studied luck for ten years.",
   "gist": [
    {
     "t": "mc",
-    "q": "What does the trolley problem show?",
+    "q": "What is the main idea?",
     "o": [
-     "Trains are dangerous.",
-     "Most people make no decision.",
-     "Our moral choices depend on more than logic."
+     "Lucky people think and behave differently.",
+     "Luck only depends on where you were born.",
+     "You can learn how to win the lottery."
     ],
-    "a": 2
+    "a": 0
    }
   ],
   "ex": [
    {
-    "t": "mc",
-    "q": "Who created the dilemma in 1967?",
-    "o": [
-     "a psychologist in Japan",
-     "the philosopher Philippa Foot",
-     "a train driver"
-    ],
-    "a": 1
+    "t": "gap",
+    "q": "In the newspaper test, people had to count the ___.",
+    "a": [
+     "photos",
+     "photographs",
+     "pictures"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The “unlucky” people needed about two ___.",
+    "a": [
+     "minutes"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Lucky people expect the best, and they ___ their intuition.",
+    "a": [
+     "trust"
+    ]
    },
    {
     "t": "mc",
-    "q": "How many people say it's OK to pull the switch?",
+    "q": "If you train hard, you’re more likely to win.",
     "o": [
-     "about 90%",
-     "about 10%",
-     "about 50%"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "How many say it's OK to push the large man off the bridge?",
+    "q": "Lucky people win more money in lotteries.",
     "o": [
-     "about 90%",
-     "about 50%",
-     "about 10%"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 2
    },
    {
     "t": "mc",
-    "q": "Utilitarianism says the right choice is the one that…",
+    "q": "If somebody isn’t successful, it’s always their own fault.",
     "o": [
-     "follows the law",
-     "helps the greatest number of people",
-     "feels right"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 1
-   },
-   {
-    "t": "tf",
-    "q": "People who watch a comedy clip first are more likely to push the man.",
-    "a": true
-   },
-   {
-    "t": "mc",
-    "q": "Why does this matter today?",
-    "o": [
-     "Driverless cars and drones may have to make similar choices.",
-     "Philosophers need jobs.",
-     "Trains are more common now."
-    ],
-    "a": 0
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-5c": {
   "type": "video",
-  "yt": "WiTgn5QH_HU",
-  "url": "https://www.youtube.com/watch?v=WiTgn5QH_HU",
-  "src": "TED-Ed on YouTube · 4 minutes",
-  "title": "Why do we feel nostalgia?",
-  "intro": "Nostalgia was once seen as an illness. Today we know it can be good for us. This video explains why.",
+  "ok": 1,
+  "yt": "hmnW6F3-KqE",
+  "url": "https://www.youtube.com/watch?v=hmnW6F3-KqE",
+  "series": "BBC Learning English",
+  "cl": [
+   [
+    108,
+    167
+   ],
+   [
+    202,
+    250
+   ]
+  ],
+  "src": "BBC Learning English · 6 Minute English on YouTube · British English · parts 1:48 to 2:47, 3:22 to 4:10",
+  "title": "Is there anything good about shame?",
+  "intro": "Shame feels terrible. Could it ever be useful? Two experts think so.",
   "gist": [
    {
     "t": "mc",
     "q": "What is the main idea?",
     "o": [
-     "Only Swiss people feel nostalgia.",
-     "Nostalgia was once seen as a disease, but it can actually help us.",
-     "Nostalgia is a dangerous mental illness."
+     "The right amount of shame can be useful.",
+     "Nobody should ever feel shame.",
+     "Politicians feel more shame than others."
     ],
-    "a": 1
+    "a": 0
    }
   ],
   "ex": [
    {
     "t": "mc",
-    "q": "Johannes Hofer first noticed nostalgia in…",
+    "q": "Too much shame …",
     "o": [
-     "French writers",
-     "sailors",
-     "Swiss soldiers serving abroad"
-    ],
-    "a": 2
-   },
-   {
-    "t": "mc",
-    "q": "The word comes from Greek words for…",
-    "o": [
-     "homecoming and pain",
-     "memory and joy",
-     "old and new"
-    ],
-    "a": 0
-   },
-   {
-    "t": "tf",
-    "q": "Some doctors thought cowbells caused nostalgia.",
-    "a": true
-   },
-   {
-    "t": "mc",
-    "q": "What brought back Marcel Proust's childhood memories?",
-    "o": [
-     "the taste of a cake",
-     "a song",
-     "a photograph"
+     "makes us helpless",
+     "makes us brave"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "Studies show that nostalgia can increase…",
+    "q": "The right amount can …",
     "o": [
-     "loneliness",
-     "self-esteem and feeling connected to others",
-     "stress"
+     "change what people do",
+     "make people laugh"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "On social media, shaming is always very …",
+    "o": [
+     "public",
+     "polite"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "To a “Teflon” politician, criticism doesn’t stick.",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Tiffany finds a “Teflon” politician funny.",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 1
    },
    {
     "t": "mc",
-    "q": "Who uses nostalgia today as a powerful technique?",
+    "q": "Teflon politicians win more elections.",
     "o": [
-     "advertisers",
-     "doctors",
-     "teachers"
+     "True",
+     "False",
+     "Not mentioned"
     ],
-    "a": 0
+    "a": 2
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-6c": {
   "type": "video",
-  "yt": "B9XYtPqWLB4",
-  "url": "https://www.youtube.com/watch?v=B9XYtPqWLB4",
-  "src": "TED-Ed on YouTube · 4 minutes",
-  "title": "Frida Kahlo: The woman behind the legend",
-  "intro": "The life and art of the Mexican painter Frida Kahlo, and the stories behind her famous self-portraits.",
+  "ok": 1,
+  "yt": "Oq2bnLC_DXU",
+  "url": "https://www.youtube.com/watch?v=Oq2bnLC_DXU",
+  "series": "BBC Learning English",
+  "cl": [
+   [
+    110,
+    153
+   ],
+   [
+    207,
+    246
+   ]
+  ],
+  "src": "BBC Learning English · 6 Minute English on YouTube · British English · parts 1:50 to 2:33, 3:27 to 4:06",
+  "title": "Are artistic brains different?",
+  "intro": "Do artists see the world differently? A scientist and a painter don’t agree.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the video mainly about?",
+    "q": "What is the question?",
     "o": [
-     "how to paint a self-portrait",
-     "how Kahlo's life shaped her art",
-     "the history of Mexican cinema"
+     "Why are some paintings so expensive?",
+     "Should children study art at school?",
+     "Are artists different, or can anybody learn to draw?"
     ],
-    "a": 1
+    "a": 2
    }
   ],
   "ex": [
    {
     "t": "gap",
-    "q": "Kahlo had a terrible bus accident in ___.",
+    "q": "The scientist measured how artists’ ___ move.",
     "a": [
-     "1925"
+     "eyes"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Artists make ___ movements.",
+    "a": [
+     "bigger",
+     "larger"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "They look at each point for a ___ time.",
+    "a": [
+     "shorter"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "They quickly get the ___ of the picture.",
+    "a": [
+     "gist"
     ]
    },
    {
     "t": "mc",
-    "q": "How did she paint while she was recovering?",
+    "q": "At first, one of the painter’s students couldn’t draw at all.",
     "o": [
-     "with her left hand",
-     "with a special easel attached to her bed",
-     "in a hospital art class"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "What first made her famous?",
-    "o": [
-     "her self-portraits",
-     "her sculptures",
-     "her landscapes"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "Who was her partner?",
+    "q": "It took him a year to get better.",
     "o": [
-     "a doctor",
-     "the painter Diego Rivera",
-     "a Surrealist poet"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 1
    },
    {
-    "t": "tf",
-    "q": "Kahlo and Rivera divorced and then married again.",
-    "a": true
+    "t": "mc",
+    "q": "Mike, the painter, sells most of his pictures in Europe.",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned"
+    ],
+    "a": 2
    },
    {
     "t": "mc",
-    "q": "Unlike the Surrealists, Kahlo used dreamlike images to show…",
+    "q": "The space between your eyes is as wide as one eye.",
     "o": [
-     "the unconscious mind",
-     "politics only",
-     "her body and life experiences"
+     "True",
+     "False",
+     "Not mentioned"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ "ge-b2-7c": {
+  "type": "video",
+  "ok": 1,
+  "yt": "8NS4CbBJQ84",
+  "url": "https://www.youtube.com/watch?v=8NS4CbBJQ84",
+  "series": "TED-Ed",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "The world’s most mysterious book",
+  "intro": "It has been studied for a hundred years, and it still hasn’t said a word.",
+  "gist": [
+   {
+    "t": "mc",
+    "q": "Why is the book famous?",
+    "o": [
+     "Nobody has been able to read it.",
+     "It is the oldest book in the world.",
+     "It was written by a king."
+    ],
+    "a": 0
+   }
+  ],
+  "ex": [
+   {
+    "t": "gap",
+    "q": "The book has about ___ pages.",
+    "a": [
+     "240"
+    ]
+   },
+   {
+    "t": "mc",
+    "q": "When was it made?",
+    "o": [
+     "in the early 12th century",
+     "in the early 19th century",
+     "in the early 15th century"
     ],
     "a": 2
    },
    {
     "t": "gap",
-    "q": "She died in 1954 at the age of ___.",
+    "q": "Mr Voynich bought it in ___.",
     "a": [
-     "47",
-     "forty-seven"
+     "1912"
     ]
-   }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
- },
- "ge-b2-7c": {
-  "type": "video",
-  "yt": "z03FQGlGgo0",
-  "url": "https://www.youtube.com/watch?v=z03FQGlGgo0",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "The power of the placebo effect",
-  "intro": "Why can a fake pill make people feel better? A short video about the strange 'placebo effect'.",
-  "gist": [
+   },
    {
     "t": "mc",
-    "q": "What is the main idea?",
+    "q": "Where is the book today?",
     "o": [
-     "Doctors should always use placebos.",
-     "All painkillers are fake.",
-     "Fake treatments can sometimes make people feel better."
+     "in a museum in Rome",
+     "in a private house in London",
+     "in a library at Yale"
     ],
     "a": 2
+   },
+   {
+    "t": "mc",
+    "q": "Which of these is one of the theories?",
+    "o": [
+     "It is written in a code.",
+     "It is a cookbook by a famous chef.",
+     "It was printed as a joke last century."
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Can anybody read it today?",
+    "o": [
+     "No, only a few words have been suggested.",
+     "Yes, the whole book has been translated.",
+     "Yes, but only the last page."
+    ],
+    "a": 0
    }
-  ],
-  "ex": [
-   {
-    "t": "mc",
-    "q": "What was 'Trivaricaine'?",
-    "o": [
-     "a type of sugar",
-     "a fake painkiller",
-     "a new real drug"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "'Placebo' means ___ in Latin.",
-    "o": [
-     "I shall heal",
-     "I shall please",
-     "fake medicine"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "By the 1950s, placebos were used to…",
-    "o": [
-     "replace surgery",
-     "test new drugs in trials",
-     "cure serious diseases"
-    ],
-    "a": 1
-   },
-   {
-    "t": "tf",
-    "q": "Today it is more common to compare a new drug with an existing drug.",
-    "a": true
-   },
-   {
-    "t": "mc",
-    "q": "Placebos can cause measurable changes in…",
-    "o": [
-     "height",
-     "blood pressure and heart rate",
-     "eyesight"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "What is one danger of placebos?",
-    "o": [
-     "They are very expensive.",
-     "They are always addictive.",
-     "People may miss treatments that really work."
-    ],
-    "a": 2
-   }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-8c": {
   "type": "video",
@@ -2591,239 +2652,277 @@
  },
  "ge-b2-9c": {
   "type": "video",
-  "yt": "II5h6uJPvvs",
-  "url": "https://www.youtube.com/watch?v=II5h6uJPvvs",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "How to get motivated even when you don't feel like it",
-  "intro": "Where does motivation come from, and how can you keep going when it disappears?",
+  "ok": 1,
+  "yt": "D9jZMLm72a8",
+  "url": "https://www.youtube.com/watch?v=D9jZMLm72a8",
+  "series": "BBC Learning English",
+  "cl": [
+   [
+    134,
+    192
+   ],
+   [
+    228,
+    270
+   ]
+  ],
+  "src": "BBC Learning English · 6 Minute English on YouTube · British English · parts 2:14 to 3:12, 3:48 to 4:30",
+  "title": "Who does the housework?",
+  "intro": "Around the world, women do about three hours more unpaid work a day than men, says the UN.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the main message?",
+    "q": "What is the programme about?",
     "o": [
-     "Money is the best motivator.",
-     "Enjoying the activity itself keeps us going longer than rewards do.",
-     "Motivation can't be changed."
+     "how to clean a house faster",
+     "how families share the work at home",
+     "the cost of a cleaner"
     ],
     "a": 1
    }
   ],
   "ex": [
    {
-    "t": "mc",
-    "q": "Intrinsic motivation is when you do something because…",
-    "o": [
-     "your boss tells you to",
-     "you enjoy it or find it meaningful",
-     "you get paid"
-    ],
-    "a": 1
+    "t": "gap",
+    "q": "The men on Rote are traditionally farmers or ___.",
+    "a": [
+     "fishermen"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The chores take a long time, because there’s no running ___.",
+    "a": [
+     "water"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The women on Rote also help in the ___.",
+    "a": [
+     "fields",
+     "field"
+    ]
    },
    {
     "t": "mc",
-    "q": "Going to the dentist is an example of ___ motivation.",
+    "q": "The project in Croatia works with fathers and their sons.",
     "o": [
-     "extrinsic",
-     "no",
-     "intrinsic"
+     "True",
+     "False",
+     "Not mentioned"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "The mothers get more time for work, hobbies or rest.",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 0
    },
    {
-    "t": "tf",
-    "q": "The 2017 study found that people focused on results kept their resolutions best.",
-    "a": false
-   },
-   {
     "t": "mc",
-    "q": "You are more likely to keep exercising if you…",
+    "q": "When men do more, women nag more.",
     "o": [
-     "only think about your muscles",
-     "choose classes you enjoy",
-     "exercise alone"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "Military cadets with both kinds of motivation were…",
-    "o": [
-     "the same as the others",
-     "the most successful",
-     "less motivated overall"
-    ],
-    "a": 2
-   },
-   {
-    "t": "mc",
-    "q": "Extrinsic rewards help most when a task is…",
-    "o": [
-     "boring",
-     "already fun",
-     "very short"
-    ],
-    "a": 0
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-10c": {
   "type": "video",
-  "yt": "BIP0lYrdirI",
-  "url": "https://www.youtube.com/watch?v=BIP0lYrdirI",
-  "src": "TED-Ed on YouTube · 4 minutes",
-  "title": "Rosalind Franklin: DNA's unsung hero",
-  "intro": "The true story of the scientist whose work made the discovery of the structure of DNA possible.",
+  "ok": 1,
+  "yt": "bLkvQrqkVCI",
+  "url": "https://www.youtube.com/watch?v=bLkvQrqkVCI",
+  "series": "BBC Learning English",
+  "cl": [
+   [
+    84,
+    117
+   ],
+   [
+    129,
+    159
+   ],
+   [
+    240,
+    278
+   ]
+  ],
+  "src": "BBC Learning English · 6 Minute English on YouTube · British English · parts 1:24 to 1:57, 2:09 to 2:39, 4:00 to 4:38",
+  "title": "Discoveries of the deep sea",
+  "intro": "At the bottom of the sea, it is black, icy and almost empty. Then the camera finds something.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the main message?",
+    "q": "What is the programme about?",
     "o": [
-     "Franklin's contribution to the discovery of DNA was much bigger than people thought.",
-     "Watson and Crick did all the work alone.",
-     "Franklin won the Nobel Prize."
+     "a ship that was lost at sea",
+     "life in a place where nobody expected it",
+     "how to become a diver"
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
    {
     "t": "gap",
-    "q": "Franklin was born in London in ___.",
+    "q": "No ___ reaches the bottom, so it’s completely dark.",
     "a": [
-     "1920"
+     "sunlight",
+     "light"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "The weight of the water creates massive amounts of ___.",
+    "a": [
+     "pressure"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Vents are hot, volcanic ___. They’re very hard to find.",
+    "a": [
+     "springs"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Around a vent, there’s suddenly ___ everywhere.",
+    "a": [
+     "life"
     ]
    },
    {
     "t": "mc",
-    "q": "Her research on coal helped to make better…",
+    "q": "When were the vents discovered?",
     "o": [
-     "batteries",
-     "gas masks",
-     "medicines"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "What was 'Photo 51'?",
-    "o": [
-     "a picture of a virus",
-     "a photo of Franklin",
-     "the most famous x-ray image of DNA"
+     "150 years ago",
+     "last year",
+     "in the 1970s"
     ],
     "a": 2
    },
    {
     "t": "mc",
-    "q": "How did Watson and Crick see the photo?",
+    "q": "What was believed about the deep sea 150 years ago?",
     "o": [
-     "Franklin sent it to them.",
-     "Maurice Wilkins showed it to them without her knowing.",
-     "They found it in a journal."
+     "It was full of monsters.",
+     "There was no life there.",
+     "It was warm."
     ],
     "a": 1
    },
    {
-    "t": "tf",
-    "q": "The journal published Franklin's paper first.",
-    "a": false
-   },
-   {
-    "t": "tf",
-    "q": "Franklin knew before she died that Watson and Crick had seen her photo.",
-    "a": false
-   },
-   {
     "t": "gap",
-    "q": "Watson, Crick and Wilkins won the Nobel Prize in ___.",
+    "q": "People have only explored the deep sea for about ___ years.",
     "a": [
-     "1962"
+     "150"
     ]
+   },
+   {
+    "t": "tf",
+    "q": "The scientist believes that there is much more to discover.",
+    "a": true
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-11c": {
   "type": "video",
-  "yt": "58jHhNzUHm4",
-  "url": "https://www.youtube.com/watch?v=58jHhNzUHm4",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "How can you change someone's mind?",
-  "intro": "Why do arguments sometimes change people's minds, and sometimes make them believe the opposite even more?",
+  "ok": 1,
+  "yt": "rWHGKGS7zSc",
+  "url": "https://www.youtube.com/watch?v=rWHGKGS7zSc",
+  "series": "BBC Learning English",
+  "cl": [
+   [
+    113,
+    167
+   ],
+   [
+    172,
+    199
+   ],
+   [
+    212,
+    237
+   ]
+  ],
+  "src": "BBC Learning English · 6 Minute English on YouTube · British English · parts 1:53 to 2:47, 2:52 to 3:19, 3:32 to 3:57",
+  "title": "How to disagree better",
+  "intro": "Is it good to disagree? A therapist and a former politician explain how it is done.",
   "gist": [
    {
     "t": "mc",
-    "q": "According to the video, a convincing argument depends on…",
+    "q": "What is the main idea?",
     "o": [
-     "speaking loudly and confidently",
-     "what the audience believes, who they trust and what they value",
-     "having more facts than the other person"
+     "Disagreeing is useful if you do it with respect.",
+     "Good friends never disagree.",
+     "You should always look for a compromise."
     ],
-    "a": 1
+    "a": 0
    }
   ],
   "ex": [
    {
-    "t": "mc",
-    "q": "In the dinner party puzzle, most people's first answer is…",
-    "o": [
-     "impossible to check",
-     "right",
-     "wrong"
-    ],
-    "a": 2
+    "t": "gap",
+    "q": "In a battle, one person wants to be on ___ of the other.",
+    "a": [
+     "top"
+    ]
    },
    {
-    "t": "tf",
-    "q": "When they heard the explanation, most people changed their minds.",
-    "a": true
+    "t": "gap",
+    "q": "“I don’t accept your ___ of view” is still all right. “You’re worth less than I am” isn’t.",
+    "a": [
+     "point"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Speak truthfully, and ___ carefully.",
+    "a": [
+     "listen"
+    ]
    },
    {
     "t": "mc",
-    "q": "In the 2005 study, some people who read that no weapons were found…",
+    "q": "The man was a politician for about twenty years.",
     "o": [
-     "became even more sure of their original view",
-     "stopped reading the news",
-     "changed their minds at once"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "Gödel's proof was accepted because it…",
+    "q": "He lost good friends because of politics.",
     "o": [
-     "came from a famous professor",
-     "was very short",
-     "used ideas everyone in the field already agreed on"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 2
    },
    {
     "t": "mc",
-    "q": "In the climate study, what made people accept the facts?",
+    "q": "Being polite is more important than justice and truth.",
     "o": [
-     "pressure from friends",
-     "a funny video",
-     "data from a trusted official source"
-    ],
-    "a": 2
-   },
-   {
-    "t": "mc",
-    "q": "Liberals were more convinced by arguments about…",
-    "o": [
-     "loyalty",
-     "fairness",
-     "money"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 1
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-b2-12c": {
   "type": "video",
@@ -2990,87 +3089,90 @@
  },
  "ge-c1-2c": {
   "type": "video",
-  "yt": "RzkD_rTEBYs",
-  "url": "https://www.youtube.com/watch?v=RzkD_rTEBYs",
-  "src": "TED-Ed on YouTube · 6 minutes",
-  "title": "How will AI change the world?",
-  "intro": "AI expert Stuart Russell explains why giving machines a fixed goal is dangerous, and what AI could mean for jobs.",
+  "ok": 1,
+  "yt": "p_kF_SDB0-c",
+  "url": "https://www.youtube.com/watch?v=p_kF_SDB0-c",
+  "series": "BBC World Service",
+  "cl": [
+   [
+    78,
+    135
+   ],
+   [
+    506,
+    581
+   ]
+  ],
+  "src": "BBC World Service on YouTube · British English · parts 1:18 to 2:15, 8:26 to 9:41",
+  "title": "How AI is changing the job market",
+  "intro": "You have sent your CV. Who reads it first? A reporter in New York explains what has changed.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is Russell's main concern about the way AI is built today?",
+    "q": "What is the main point?",
     "o": [
-     "AI is too expensive for most companies.",
-     "Systems are given a fixed objective and pursue it without regard for anything else.",
-     "Computers are not fast enough."
+     "AI is changing both entry-level jobs and the way we apply for them.",
+     "AI has made it easier for everybody to find work.",
+     "Companies have stopped using AI to choose people."
     ],
-    "a": 1
+    "a": 0
    }
   ],
   "ex": [
    {
+    "t": "gap",
+    "q": "Entry-level jobs are often administrative, digital and ___.",
+    "a": [
+     "repetitive"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Companies like the idea, because they want to cut ___.",
+    "a": [
+     "costs",
+     "cost"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "In jobs that are easy for AI, people aged 22 to 25 have lost ___ per cent of the places.",
+    "a": [
+     "13",
+     "thirteen"
+    ]
+   },
+   {
     "t": "mc",
-    "q": "The coffee example shows that humans, unlike AI…",
+    "q": "By the time a person looks at your application, …",
     "o": [
-     "always follow orders exactly",
-     "take other things we care about into account",
-     "work faster"
+     "it’s been printed twice",
+     "a machine has already ranked it",
+     "the job’s gone"
     ],
     "a": 1
    },
    {
     "t": "mc",
-    "q": "What could happen if an AI fixed ocean acidification in the most efficient way?",
+    "q": "What do some AI programmes do with video interviews?",
     "o": [
-     "It might freeze the oceans.",
-     "It might stop working.",
-     "It might use up a quarter of the oxygen in the atmosphere."
-    ],
-    "a": 2
-   },
-   {
-    "t": "mc",
-    "q": "According to Russell, control over AI comes from the machine's…",
-    "o": [
-     "uncertainty about the true objective",
-     "speed",
-     "memory"
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "Which ancient thinker imagined machines replacing workers?",
-    "o": [
-     "Socrates",
-     "Aristotle",
-     "Plato"
+     "They delete them.",
+     "They score the answers.",
+     "They translate them."
     ],
     "a": 1
    },
    {
     "t": "mc",
-    "q": "Who coined the term 'technological unemployment' in 1930?",
+    "q": "What do the reporter’s friends do?",
     "o": [
-     "Keynes",
-     "Marx",
-     "Darwin"
-    ],
-    "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "In half-automated warehouses, what do humans still do?",
-    "o": [
-     "build the shelves",
-     "drive the robots",
-     "pick objects off the shelves"
+     "They write longer letters.",
+     "They phone the company.",
+     "They put the right keywords in the CV."
     ],
     "a": 2
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-c1-3c": {
   "type": "video",
@@ -3153,87 +3255,86 @@
  },
  "ge-c1-4c": {
   "type": "video",
-  "yt": "4UJTtk_2ly0",
-  "url": "https://www.youtube.com/watch?v=4UJTtk_2ly0",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "What Earth in 2125 could look like",
-  "intro": "An optimistic vision of three cities a hundred years from now, built with tools we already have.",
+  "ok": 1,
+  "yt": "mnb9OF_19Rg",
+  "url": "https://www.youtube.com/watch?v=mnb9OF_19Rg",
+  "series": "BBC Ideas",
+  "cl": [
+   [
+    67,
+    133
+   ],
+   [
+    200,
+    251
+   ]
+  ],
+  "src": "BBC Ideas on YouTube · British English · parts 1:07 to 2:13, 3:20 to 4:11",
+  "title": "The simple idea that could transform city life",
+  "intro": "A shop, a school, a doctor and a tree, fifteen minutes from your bed. It sounds simple. Is it?",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the main idea?",
+    "q": "Which sentence sums up the film?",
     "o": [
-     "Cities will disappear by 2125.",
-     "Technology will destroy nature.",
-     "A sustainable, positive future is achievable with today's tools."
+     "It is an idea that has already failed everywhere.",
+     "It is an attractive idea that is hard to carry out fairly.",
+     "It is a plan to make everybody drive less than fifteen minutes."
     ],
-    "a": 2
+    "a": 1
    }
   ],
   "ex": [
    {
+    "t": "gap",
+    "q": "Often, a city’s designed for the people who work there in the ___.",
+    "a": [
+     "daytime",
+     "day"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "In the 15-minute city, you can meet your basic ___ near your home.",
+    "a": [
+     "needs"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "People have called it a ___ to a local way of life.",
+    "a": [
+     "return"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "There’d be less traffic, and so less ___.",
+    "a": [
+     "pollution"
+    ]
+   },
+   {
     "t": "mc",
-    "q": "The visions are inspired by 'solarpunk', a movement that imagines…",
+    "q": "Why would it be so hard for many cities to change?",
     "o": [
-     "humans, nature and technology living in harmony",
-     "life on other planets",
-     "cities run only by robots"
+     "For fifty years, planners have kept shops, work and homes apart.",
+     "People don’t like walking.",
+     "There are too many trees."
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "In future Los Angeles, people pay for public transport by…",
+    "q": "What are the critics afraid of?",
     "o": [
-     "contributing skills such as gardening or entertainment",
-     "working for the city",
-     "paying with phones"
+     "Poorer people could be left in areas without jobs.",
+     "Rich people would move away.",
+     "Shops would have to close."
     ],
     "a": 0
-   },
-   {
-    "t": "mc",
-    "q": "In LA, old parking spaces have been turned into…",
-    "o": [
-     "new car parks",
-     "water-efficient farms",
-     "parks for dogs"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "How did Lagos protect itself from flooding?",
-    "o": [
-     "by moving the city",
-     "by building a huge wall",
-     "by restoring the wetlands"
-    ],
-    "a": 2
-   },
-   {
-    "t": "mc",
-    "q": "In São Paulo, what cleans the toxic soil?",
-    "o": [
-     "bacteria from the sea",
-     "mushrooms",
-     "bees"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "Which real city has urban farms on skyscrapers and in old prisons?",
-    "o": [
-     "Prague",
-     "Vancouver",
-     "Singapore"
-    ],
-    "a": 2
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-c1-5c": {
   "type": "video",
@@ -3482,82 +3583,91 @@
  },
  "ge-c1-8c": {
   "type": "video",
-  "yt": "Iu4OdhjnN4I",
-  "url": "https://www.youtube.com/watch?v=Iu4OdhjnN4I",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "Can you outsmart a troll (by thinking like one)?",
-  "intro": "A puzzle-style video: to protect a town from false information before an election, you first have to think like the people who spread it.",
+  "ok": 1,
+  "yt": "Mp4S896JXyU",
+  "url": "https://www.youtube.com/watch?v=Mp4S896JXyU",
+  "series": "BBC Ideas",
+  "cl": [
+   [
+    71,
+    138
+   ],
+   [
+    268,
+    300
+   ],
+   [
+    389,
+    406
+   ]
+  ],
+  "src": "BBC Ideas on YouTube · British English · parts 1:11 to 2:18, 4:28 to 5:00, 6:29 to 6:46",
+  "title": "A brief history of media panics",
+  "intro": "Every new medium has frightened somebody. The words are always the same.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the main idea?",
+    "q": "Which sentence sums up the film?",
     "o": [
-     "Social media should be banned before elections.",
-     "Understanding how disinformation is made helps protect people against it.",
-     "Young people never vote."
+     "Comic books were more harmful than social media.",
+     "Each new medium sets off the same kind of panic.",
+     "Parents today worry less than they used to."
     ],
     "a": 1
    }
   ],
   "ex": [
    {
-    "t": "mc",
-    "q": "In the 2019 study, people who played a game as a disinformation producer later…",
-    "o": [
-     "believed it more",
-     "stopped using social media",
-     "trusted disinformation much less"
-    ],
-    "a": 2
+    "t": "gap",
+    "q": "A new medium arrives, and people’s reactions are very ___.",
+    "a": [
+     "emotional"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Television and computer games were ___ in the same way as social media are today.",
+    "a": [
+     "described"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "There were bestsellers and official ___ about comic books.",
+    "a": [
+     "inquiries",
+     "inquiry"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Some comics were even ___ in public.",
+    "a": [
+     "burned",
+     "burnt"
+    ]
    },
    {
     "t": "mc",
-    "q": "'Confirmation bias' means people tend to believe information that…",
+    "q": "What’s the “third person effect”?",
     "o": [
-     "comes from experts",
-     "supports what they already think",
-     "is the newest"
+     "Three people have to agree before we believe a story.",
+     "We think that other people are influenced more than we are.",
+     "We trust strangers more than friends."
     ],
     "a": 1
    },
    {
     "t": "mc",
-    "q": "Instead of changing young voters' minds, Quo would probably try to…",
+    "q": "What does the professor say about being concerned?",
     "o": [
-     "ignore them",
-     "stop them from voting",
-     "pay them"
+     "It’s fine, because it shows that you take responsibility.",
+     "It’s the first step to a panic.",
+     "It’s only for parents."
     ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "Which false voting information is suggested?",
-    "o": [
-     "that only adults over 30 can vote",
-     "that you can vote by text or app, or on the wrong day",
-     "that voting is cancelled"
-    ],
-    "a": 1
-   },
-   {
-    "t": "tf",
-    "q": "Repeating false claims helps them stick in people's minds.",
-    "a": true
-   },
-   {
-    "t": "mc",
-    "q": "Why would the troll contact local journalists?",
-    "o": [
-     "To apologise",
-     "To get a job",
-     "Media coverage gives the rumours more legitimacy."
-    ],
-    "a": 2
+    "a": 0
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-c1-9c": {
   "type": "video",
@@ -3640,80 +3750,97 @@
  },
  "ge-c1-10c": {
   "type": "video",
-  "yt": "i60wwZDA1CI",
-  "url": "https://www.youtube.com/watch?v=i60wwZDA1CI",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "The method that can \"prove\" almost anything",
-  "intro": "How did researchers 'prove' that a song can make you younger? A video about p-values and how they can be misused.",
+  "ok": 1,
+  "yt": "eff7OOjOR3w",
+  "url": "https://www.youtube.com/watch?v=eff7OOjOR3w",
+  "series": "BBC Ideas",
+  "cl": [
+   [
+    82,
+    145
+   ],
+   [
+    198,
+    262
+   ]
+  ],
+  "src": "BBC Ideas on YouTube · British English · parts 1:22 to 2:25, 3:18 to 4:22",
+  "title": "Why getting things wrong is good for science",
+  "intro": "A giant turned into a dinosaur. Science changes its mind, and that is the good news.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the main point?",
+    "q": "Which sentence sums up the film?",
     "o": [
-     "Statistical methods can produce false results if they are misused, so studies should be planned in advance.",
-     "Music can really make people younger.",
-     "Scientists always lie about data."
+     "Scientists should never publish a mistake.",
+     "Being wrong is how science moves forward.",
+     "Old theories are usually better than new ones."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
    {
     "t": "mc",
-    "q": "Why did the researchers do the 2011 music study?",
+    "q": "Francis Bacon noticed that two coastlines looked alike.",
     "o": [
-     "to prove a real effect",
-     "to show how a statistical method can be misused",
-     "to sell music"
+     "True",
+     "False",
+     "Not mentioned"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "Bacon was right about the reason, but he couldn’t prove it.",
+    "o": [
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 1
    },
    {
-    "t": "gap",
-    "q": "In the tea experiment, there are ___ ways to sort the cups.",
-    "a": [
-     "70",
-     "seventy"
-    ]
-   },
-   {
     "t": "mc",
-    "q": "A p-value of .05 or below is usually called…",
+    "q": "Robert Plot became rich with his giant.",
     "o": [
-     "a null hypothesis",
-     "statistically significant",
-     "proof"
-    ],
-    "a": 1
-   },
-   {
-    "t": "tf",
-    "q": "A p-value tells us the probability that the research question is true.",
-    "a": false
-   },
-   {
-    "t": "mc",
-    "q": "'P-hacking' is like…",
-    "o": [
-     "checking your results twice",
-     "publishing every test",
-     "throwing darts until you hit the bullseye and only showing that throw"
+     "True",
+     "False",
+     "Not mentioned"
     ],
     "a": 2
    },
    {
     "t": "mc",
-    "q": "What is the suggested solution?",
+    "q": "Robert Plot’s bone came from a dinosaur.",
     "o": [
-     "pre-registering the plan before the experiment",
-     "banning p-values",
-     "using bigger groups only"
+     "True",
+     "False",
+     "Not mentioned"
+    ],
+    "a": 0
+   },
+   {
+    "t": "mc",
+    "q": "What did Shirley Strum get for her work at first?",
+    "o": [
+     "a prize",
+     "a telephone",
+     "a backlash"
+    ],
+    "a": 2
+   },
+   {
+    "t": "mc",
+    "q": "Why does the film talk about an old telephone?",
+    "o": [
+     "The new one wouldn’t exist without it.",
+     "Scientists still use it.",
+     "It was never wrong."
     ],
     "a": 0
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-c1-11c": {
   "type": "video",
@@ -4122,82 +4249,93 @@
  },
  "ge-c2-4c": {
   "type": "video",
-  "yt": "0rIjFCNay2Q",
-  "url": "https://www.youtube.com/watch?v=0rIjFCNay2Q",
-  "src": "TED-Ed on YouTube · 5 minutes",
-  "title": "How to enter flow state",
-  "intro": "What is 'flow', that feeling of total, effortless focus, and how can we find it more often?",
+  "ok": 1,
+  "yt": "sZPdqwMVCD0",
+  "url": "https://www.youtube.com/watch?v=sZPdqwMVCD0",
+  "series": "BBC World Service",
+  "cl": [
+   [
+    156,
+    256
+   ],
+   [
+    260,
+    324
+   ],
+   [
+    353,
+    382
+   ]
+  ],
+  "src": "BBC World Service on YouTube · British English · parts 2:36 to 4:16, 4:20 to 5:24, 5:53 to 6:22",
+  "title": "What the infinite scroll is doing to our brains",
+  "intro": "It is made for you, and it isn’t about you. A professor explains the feed that never ends.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the video mainly about?",
+    "q": "Which sentence sums up the argument?",
     "o": [
-     "how to stop using your phone",
-     "why meditation is better than work",
-     "what flow is and the conditions that make it more likely"
+     "Young people simply lack the discipline to stop scrolling.",
+     "The feed exploits us, and that is a problem for society, not only for the individual.",
+     "Personal feeds bring families closer together."
     ],
-    "a": 2
+    "a": 1
    }
   ],
   "ex": [
    {
-    "t": "mc",
-    "q": "People who experience flow more often report…",
-    "o": [
-     "less productivity",
-     "more stress",
-     "more positive emotions and creativity"
-    ],
-    "a": 2
+    "t": "gap",
+    "q": "Algorithms can prioritise hate, harm and ___.",
+    "a": [
+     "disinformation"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "Algorithms find our ___, and keep us there a little longer.",
+    "a": [
+     "vulnerabilities",
+     "vulnerability"
+    ]
+   },
+   {
+    "t": "gap",
+    "q": "A “you loop” can push us into ___ chambers.",
+    "a": [
+     "echo"
+    ]
    },
    {
     "t": "mc",
-    "q": "Psychologists describe flow as…",
+    "q": "Why’s a personal feed harder to discuss than a television programme?",
     "o": [
-     "an altered state of consciousness",
-     "a type of sleep",
-     "simple concentration"
-    ],
-    "a": 0
-   },
-   {
-    "t": "tf",
-    "q": "Scientists now fully understand why some activities produce flow.",
-    "a": false
-   },
-   {
-    "t": "mc",
-    "q": "If a task is too easy, you may…",
-    "o": [
-     "get bored or distracted",
-     "feel discouraged",
-     "enter flow quickly"
+     "We believe that it says something about us.",
+     "It’s shorter.",
+     "It’s in another language."
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "Tetris keeps players in flow by…",
+    "q": "Whose problem is it, according to the professor?",
     "o": [
-     "playing music",
-     "giving rewards",
-     "making the blocks fall faster as players improve"
+     "one that we all share, as a society",
+     "the individual’s",
+     "the parents’"
     ],
-    "a": 2
+    "a": 0
    },
    {
     "t": "mc",
-    "q": "Which is the final, perhaps frustrating, advice?",
+    "q": "What does she say about young people and social media?",
     "o": [
-     "Don't focus too much on reaching flow.",
-     "Always work in silence.",
-     "Only do tasks you enjoy."
+     "It often makes a natural state worse.",
+     "It’s the only cause of their anxiety.",
+     "It has no effect at all."
     ],
     "a": 0
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-c2-5c": {
   "type": "video",
@@ -4433,82 +4571,91 @@
  },
  "ge-c2-8c": {
   "type": "video",
-  "yt": "kfDvdYj0_fA",
-  "url": "https://www.youtube.com/watch?v=kfDvdYj0_fA",
-  "src": "TED-Ed on YouTube · 4 minutes",
-  "title": "The \"End of History\" Illusion",
-  "intro": "At every age, we believe we have mostly finished changing. Research suggests we are wrong.",
+  "ok": 1,
+  "yt": "NG7RTZQAIfA",
+  "url": "https://www.youtube.com/watch?v=NG7RTZQAIfA",
+  "series": "BBC Ideas",
+  "cl": [
+   [
+    44,
+    128
+   ],
+   [
+    199,
+    250
+   ]
+  ],
+  "src": "BBC Ideas on YouTube · British English · parts 0:44 to 2:08, 3:19 to 4:10",
+  "title": "How good are you at predicting the future?",
+  "intro": "284 experts made 28,000 predictions. Who got the future right?",
   "gist": [
    {
     "t": "mc",
-    "q": "What is the 'end of history illusion'?",
+    "q": "Which sentence sums up the film?",
     "o": [
-     "the fear that technology will end civilisation",
-     "the idea that history books are inaccurate",
-     "the belief that most of our personal change is already behind us"
+     "The more famous the expert, the better the prediction.",
+     "Flexible, modest thinkers predict better than confident experts.",
+     "Predicting the future is pure luck."
     ],
-    "a": 2
+    "a": 1
    }
   ],
   "ex": [
    {
     "t": "mc",
-    "q": "The illusion is named after Fukuyama's claim that…",
+    "q": "Who was better at predicting?",
     "o": [
-     "liberal democracy was the final form of government",
-     "history repeats itself",
-     "technology would replace politics"
+     "the hedgehogs",
+     "the foxes",
+     "nobody"
+    ],
+    "a": 1
+   },
+   {
+    "t": "mc",
+    "q": "What made no difference?",
+    "o": [
+     "whether the expert was an optimist or a pessimist",
+     "how the expert thought",
+     "how confident the expert was"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "How many people took part in the 2013 study?",
+    "q": "Where were the hedgehogs especially poor?",
     "o": [
-     "over 70,000",
-     "over 7,000",
-     "about 700"
+     "in the subjects that they knew best",
+     "in new subjects",
+     "in short predictions"
     ],
-    "a": 1
+    "a": 0
    },
    {
-    "t": "mc",
-    "q": "30-year-olds predicted they would still have the same ___ at 40.",
-    "o": [
-     "home",
-     "best friend",
-     "job"
-    ],
-    "a": 1
+    "t": "gap",
+    "q": "The best forecasters know which ___ they might have.",
+    "a": [
+     "biases",
+     "bias"
+    ]
    },
    {
-    "t": "tf",
-    "q": "Older people underestimated their capacity for change less than younger people.",
-    "a": false
+    "t": "gap",
+    "q": "They admit ___, and change their minds.",
+    "a": [
+     "errors",
+     "mistakes"
+    ]
    },
    {
-    "t": "mc",
-    "q": "People would pay about ___ more to see their current favourite musician in ten years.",
-    "o": [
-     "20%",
-     "60%",
-     "100%"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "What benefit of the illusion is mentioned?",
-    "o": [
-     "It improves memory.",
-     "It makes us happier at work.",
-     "It makes long-term planning possible."
-    ],
-    "a": 2
+    "t": "gap",
+    "q": "They don’t say what will happen. They only give ___.",
+    "a": [
+     "probabilities",
+     "probability"
+    ]
    }
-  ],
-  "ok": 1,
-  "series": "TED-Ed"
+  ]
  },
  "ge-c2-9c": {
   "type": "video",

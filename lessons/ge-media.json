@@ -370,15 +370,29 @@
 },
 "ge-b1-11c": {
 "video": {
-"title": "An athlete uses physics to shatter world records",
+"title": "Is gaming a sport?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "RaGUW1d0w8g",
-"src": "TED-Ed · YouTube",
-"ok": 1
+"yt": "gfnyMyCZjqA",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+91,
+128
+],
+[
+141,
+178
+],
+[
+178,
+212
+]
+]
 }
 },
 "ge-b1-12c": {
@@ -608,40 +622,84 @@
 },
 "ge-b1-9c": {
 "video": {
-"title": "A glimpse of teenage life in ancient Rome",
+"title": "Why do we have so much stuff?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "juWYhMoDTN0",
-"src": "TED-Ed · YouTube",
-"ok": 1
+"yt": "KtWlmbDsx-U",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+0,
+48
+],
+[
+184,
+221
+],
+[
+240,
+273
+]
+]
 }
 },
 "ge-b2-10c": {
 "video": {
-"title": "Rosalind Franklin: DNA's unsung hero",
+"title": "Discoveries of the deep sea",
 "slides": [
 9,
 10,
 11,
 12
 ],
-"yt": "BIP0lYrdirI",
-"ok": 1
+"yt": "bLkvQrqkVCI",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+84,
+117
+],
+[
+129,
+159
+],
+[
+240,
+278
+]
+]
 }
 },
 "ge-b2-11c": {
 "video": {
-"title": "How can you change someone's mind?",
+"title": "How to disagree better",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "58jHhNzUHm4",
-"ok": 1
+"yt": "rWHGKGS7zSc",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+113,
+167
+],
+[
+172,
+199
+],
+[
+212,
+237
+]
+]
 }
 },
 "ge-b2-12c": {
@@ -653,32 +711,35 @@
 10
 ],
 "yt": "CNbnLgetqHs",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-b2-1c": {
 "video": {
-"title": "Why is it so hard to break a bad habit?",
+"title": "Five tips to get a new habit to stick",
 "slides": [
 8,
 9,
 10,
 11
 ],
-"yt": "wr6fQ4KpbRM",
+"yt": "GnTIKh5w0j8",
+"src": "BBC Ideas · YouTube",
 "ok": 1
 }
 },
 "ge-b2-2c": {
 "video": {
-"title": "How do you know what's true?",
+"title": "How false news can spread",
 "slides": [
 8,
 9,
 10,
 11
 ],
-"yt": "xg5y6Ao7VE4",
+"yt": "cSKGa_7XJkg",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -691,55 +752,90 @@
 10
 ],
 "yt": "lN7Fmt1i5TI",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-b2-4c": {
 "video": {
-"title": "Would you sacrifice one person to save five?",
+"title": "What do lucky people do differently?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "yg16u_bzjPE",
-"ok": 1
+"yt": "liyXmIQOTLs",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+47,
+112
+],
+[
+116,
+156
+]
+]
 }
 },
 "ge-b2-5c": {
 "video": {
-"title": "Why do we feel nostalgia?",
+"title": "Is there anything good about shame?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "WiTgn5QH_HU",
-"ok": 1
+"yt": "hmnW6F3-KqE",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+108,
+167
+],
+[
+202,
+250
+]
+]
 }
 },
 "ge-b2-6c": {
 "video": {
-"title": "Frida Kahlo: The woman behind the legend",
+"title": "Are artistic brains different?",
 "slides": [
 7,
 8,
 9,
 10
 ],
-"yt": "B9XYtPqWLB4",
-"ok": 1
+"yt": "Oq2bnLC_DXU",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+110,
+153
+],
+[
+207,
+246
+]
+]
 }
 },
 "ge-b2-7c": {
 "video": {
-"title": "The power of the placebo effect",
+"title": "The world’s most mysterious book",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "z03FQGlGgo0",
+"yt": "8NS4CbBJQ84",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -752,31 +848,54 @@
 10
 ],
 "yt": "Ts3LIirgDbU",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-b2-9c": {
 "video": {
-"title": "How to get motivated even when you don't feel like it",
+"title": "Who does the housework?",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "II5h6uJPvvs",
-"ok": 1
+"yt": "D9jZMLm72a8",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+134,
+192
+],
+[
+228,
+270
+]
+]
 }
 },
 "ge-c1-10c": {
 "video": {
-"title": "The method that can \"prove\" almost anything",
+"title": "Why getting things wrong is good for science",
 "slides": [
 10,
 11,
 12
 ],
-"yt": "i60wwZDA1CI",
-"ok": 1
+"yt": "eff7OOjOR3w",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+82,
+145
+],
+[
+198,
+262
+]
+]
 }
 },
 "ge-c1-11c": {
@@ -788,6 +907,7 @@
 12
 ],
 "yt": "v5FL9VTBZzQ",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -800,6 +920,7 @@
 12
 ],
 "yt": "LxZkdQfgot8",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -813,19 +934,31 @@
 11
 ],
 "yt": "G3hXvByzLHs",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-c1-2c": {
 "video": {
-"title": "How will AI change the world?",
+"title": "How AI is changing the job market",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "RzkD_rTEBYs",
-"ok": 1
+"yt": "p_kF_SDB0-c",
+"src": "BBC World Service · YouTube",
+"ok": 1,
+"cl": [
+[
+78,
+135
+],
+[
+506,
+581
+]
+]
 }
 },
 "ge-c1-3c": {
@@ -837,19 +970,31 @@
 10
 ],
 "yt": "awhOrqGb-TU",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-c1-4c": {
 "video": {
-"title": "What Earth in 2125 could look like",
+"title": "The simple idea that could transform city life",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "4UJTtk_2ly0",
-"ok": 1
+"yt": "mnb9OF_19Rg",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+67,
+133
+],
+[
+200,
+251
+]
+]
 }
 },
 "ge-c1-5c": {
@@ -862,6 +1007,7 @@
 12
 ],
 "yt": "rEnf_CFoyv0",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -874,6 +1020,7 @@
 10
 ],
 "yt": "fNV7CsKI5m8",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -886,19 +1033,35 @@
 10
 ],
 "yt": "p7EsMIxcN5s",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-c1-8c": {
 "video": {
-"title": "Can you outsmart a troll (by thinking like one)?",
+"title": "A brief history of media panics",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "Iu4OdhjnN4I",
-"ok": 1
+"yt": "Mp4S896JXyU",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+71,
+138
+],
+[
+268,
+300
+],
+[
+389,
+406
+]
+]
 }
 },
 "ge-c1-9c": {
@@ -910,6 +1073,7 @@
 11
 ],
 "yt": "AESkozhaT4s",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -922,6 +1086,7 @@
 11
 ],
 "yt": "D-2p86FvqF4",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -935,6 +1100,7 @@
 13
 ],
 "yt": "JhxuP0AuRPA",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -961,6 +1127,7 @@
 12
 ],
 "yt": "PJJ_pRqvtCs",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -973,6 +1140,7 @@
 11
 ],
 "yt": "_Z_FOtfKyfo",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -985,19 +1153,35 @@
 10
 ],
 "yt": "RX-upJeSm7w",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-c2-4c": {
 "video": {
-"title": "How to enter flow state",
+"title": "What the infinite scroll is doing to our brains",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "0rIjFCNay2Q",
-"ok": 1
+"yt": "sZPdqwMVCD0",
+"src": "BBC World Service · YouTube",
+"ok": 1,
+"cl": [
+[
+156,
+256
+],
+[
+260,
+324
+],
+[
+353,
+382
+]
+]
 }
 },
 "ge-c2-5c": {
@@ -1009,6 +1193,7 @@
 10
 ],
 "yt": "Xu-QfE_1ksk",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -1021,6 +1206,7 @@
 11
 ],
 "yt": "jLOuMXnM5wk",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
@@ -1033,19 +1219,31 @@
 10
 ],
 "yt": "XJasV-itdoc",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 },
 "ge-c2-8c": {
 "video": {
-"title": "The \"End of History\" Illusion",
+"title": "How good are you at predicting the future?",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "kfDvdYj0_fA",
-"ok": 1
+"yt": "NG7RTZQAIfA",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+44,
+128
+],
+[
+199,
+250
+]
+]
 }
 },
 "ge-c2-9c": {
@@ -1057,6 +1255,7 @@
 12
 ],
 "yt": "c_Eutci7ack",
+"src": "TED-Ed · YouTube",
 "ok": 1
 }
 }
