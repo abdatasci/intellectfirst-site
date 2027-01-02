@@ -1,101 +1,4 @@
 {
- "a1-2-3": {
-  "title": "Descent vs. Ancestry",
-  "lead": "Where did your family come from? A teacher explains two words to a student from Uzbekistan: descent and ancestry.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/7229681.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2023/08/18/01000000-0aff-0242-a266-08db9ff707be.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "What is an ancestor?",
-   [
-    "a person from your family, a long time ago",
-    "a young cousin",
-    "a good friend"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Where does Karim live?",
-  "mc": [
-   [
-    "How old is Karim?",
-    [
-     "15",
-     "53",
-     "80"
-    ],
-    1
-   ],
-   [
-    "How long has Karim learned English?",
-    [
-     "for three weeks",
-     "for three years",
-     "for thirty years"
-    ],
-    1
-   ],
-   [
-    "The teacher is from …",
-    [
-     "Italy",
-     "Uzbekistan",
-     "the USA"
-    ],
-    2
-   ],
-   [
-    "Her great-grandfather was from …",
-    [
-     "Italy",
-     "Ireland",
-     "France"
-    ],
-    0
-   ],
-   [
-    "“Descent” is about your …",
-    [
-     "job",
-     "family",
-     "house"
-    ],
-    1
-   ],
-   [
-    "How do you send the teacher a question?",
-    [
-     "by email",
-     "by letter",
-     "by telephone"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Karim likes reading books.",
-    true,
-    "True"
-   ],
-   [
-    "“Ancestry” and “descent” have almost the same meaning.",
-    true,
-    "True"
-   ],
-   [
-    "The teacher can’t answer Karim’s question.",
-    false,
-    "False: she answers it"
-   ],
-   [
-    "Ancestors are your children.",
-    false,
-    "False: they are people in your family from the past"
-   ]
-  ]
- },
  "a1-3-3": {
   "title": "What Do Astronauts Eat in Space?",
   "lead": "There is no normal kitchen in space. NASA shows what astronauts eat, and how they prepare it.",
@@ -197,200 +100,6 @@
     "food for the space station now",
     "food for Mars",
     "comes from Earth again and again / must be good for five years or more"
-   ]
-  ]
- },
- "a1-4-3": {
-  "title": "Stand and Stay",
-  "lead": "“Please stand.” “Please stay here.” A student from Spain asks a teacher about two small words.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/6413977.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2022/01/26/22cf5d41-cf60-4575-9c88-295469158eb4.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "“Stand” and “stay” have …",
-   [
-    "the same meaning",
-    "different meanings",
-    "no meaning"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. What is the student’s name?",
-  "mc": [
-   [
-    "Where does Felix live?",
-    [
-     "in Spain",
-     "in Egypt",
-     "in the USA"
-    ],
-    0
-   ],
-   [
-    "When you stand, your weight is on your …",
-    [
-     "hands",
-     "back",
-     "feet"
-    ],
-    2
-   ],
-   [
-    "Why did the employee’s feet hurt?",
-    [
-     "She ran all day.",
-     "She stood most of the day.",
-     "She had bad shoes."
-    ],
-    1
-   ],
-   [
-    "What stands next to the path?",
-    [
-     "a streetlight",
-     "a horse",
-     "a car"
-    ],
-    0
-   ],
-   [
-    "Which word can you use in the place of “stay”?",
-    [
-     "start",
-     "sit",
-     "remain"
-    ],
-    2
-   ],
-   [
-    "Where did Mahmoud stay for a month?",
-    [
-     "at home",
-     "at a hotel",
-     "at a friend’s house"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "When you stand, you don’t move much.",
-    true,
-    "True"
-   ],
-   [
-    "“Stand” is only for people.",
-    false,
-    "False: a streetlight can stand, too"
-   ],
-   [
-    "You can say “Stay at home”.",
-    true,
-    "True"
-   ],
-   [
-    "Reyna and Alex are not friends now.",
-    false,
-    "False: they stayed friends"
-   ]
-  ]
- },
- "a1-5-2": {
-  "title": "West Virginia Candy Store Has Sweets from All Ages",
-  "lead": "Sweets from the past! Visit a shop in West Virginia, in the USA, with sweets that are hundreds of years old in style, and one very unusual snack.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4241836.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/02/08/7d478a69-953d-46d7-8c74-fb9b7a2941fe.mp3",
-  "src": "VOA Learning English",
-  "min": "3 min",
-  "g": [
-   "What unusual snack does the shop sell?",
-   [
-    "insects",
-    "flowers",
-    "cheese"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. “Candy” is the American word for sweets.",
-  "mc": [
-   [
-    "What did people in old Egypt eat?",
-    [
-     "ice cream",
-     "seeds with honey",
-     "lemon cake"
-    ],
-    1
-   ],
-   [
-    "How many products does the shop have?",
-    [
-     "40",
-     "400",
-     "4,000"
-    ],
-    1
-   ],
-   [
-    "In the past, people used sugar as …",
-    [
-     "medicine",
-     "soap",
-     "money"
-    ],
-    0
-   ],
-   [
-    "What did children chew in the 1800s?",
-    [
-     "paper",
-     "the root of a plant",
-     "bread"
-    ],
-    1
-   ],
-   [
-    "What do the ants taste like?",
-    [
-     "chocolate",
-     "honey",
-     "a little bitter, like lemon"
-    ],
-    2
-   ],
-   [
-    "When did people eat the small fruit and nut sweets?",
-    [
-     "when they played cards",
-     "when they were ill",
-     "before bed"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "The shop sells chocolate.",
-    true,
-    "True"
-   ],
-   [
-    "The shop’s owner is Bev.",
-    false,
-    "False: the owner is Susan Benjamin; Bev is a visitor"
-   ],
-   [
-    "Visitors can read about the history of the sweets.",
-    true,
-    "True"
-   ],
-   [
-    "The shop sells only new sweets.",
-    false,
-    "False: the sweets come from different times in history"
    ]
   ]
  },
@@ -498,491 +207,6 @@
    ]
   ]
  },
- "a1-2-2": {
-  "title": "Use Possessive Pronouns to Talk about Friends, Family",
-  "lead": "My brother, your mother, their father. This programme helps you to talk about your family and friends. Stop it and say your answers!",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/6785136.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2022/10/13/80470000-c0a8-0242-4acd-08daad1f5f55.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "“___ mother is very kind.” It is the mother of two boys. Which word is right?",
-   [
-    "his",
-    "her",
-    "their"
-   ],
-   2
-  ],
-  "ins": "Listen once. Check your guess. When the speaker says “Pause the audio”, stop and say your answer.",
-  "mc": [
-   [
-    "What is the programme about?",
-    [
-     "words for family and friends",
-     "food",
-     "a trip with friends"
-    ],
-    0
-   ],
-   [
-    "What does the boy say?",
-    [
-     "“My father is very old.”",
-     "“My father is very kind.”",
-     "“My father is very tall.”"
-    ],
-    1
-   ],
-   [
-    "“Our” is for …",
-    [
-     "one person",
-     "two or more people",
-     "animals only"
-    ],
-    1
-   ],
-   [
-    "Which pair is for one person?",
-    [
-     "his and her",
-     "their and our",
-     "our and his"
-    ],
-    0
-   ],
-   [
-    "What do you do after a question in the programme?",
-    [
-     "You stop and answer.",
-     "You write an email.",
-     "You start again."
-    ],
-    0
-   ],
-   [
-    "Who is older in the first exercise?",
-    [
-     "my sister",
-     "my brother",
-     "my cousin"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "“My” is for one person.",
-    true,
-    "True"
-   ],
-   [
-    "“His mother” and “her mother” are the same.",
-    false,
-    "False: “his” is for a man or a boy, “her” for a woman or a girl"
-   ],
-   [
-    "You can say “our boss”.",
-    true,
-    "True"
-   ],
-   [
-    "“Their” is for one girl.",
-    false,
-    "False: here it is for two or more people"
-   ]
-  ]
- },
- "a1-3-2": {
-  "title": "What an American Home Looks Like",
-  "lead": "Big houses, small houses, and a house that comes by post! A programme about homes in the USA. The first four minutes are enough.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4806136.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2019/02/27/73cfd7ab-a667-403f-9a1f-d08f64621644.mp3",
-  "src": "VOA Learning English",
-  "min": "10 min",
-  "g": [
-   "What did one company sell in a catalogue?",
-   [
-    "houses",
-    "horses",
-    "gardens"
-   ],
-   0
-  ],
-  "ins": "Listen to the first four minutes. Check your guess later with your teacher.",
-  "mc": [
-   [
-    "What shape are many “colonial” houses?",
-    [
-     "round",
-     "like a box",
-     "like a ship"
-    ],
-    1
-   ],
-   [
-    "Where is the front door?",
-    [
-     "in the middle",
-     "on the left",
-     "at the back"
-    ],
-    0
-   ],
-   [
-    "How many windows are there at the front?",
-    [
-     "one or two",
-     "five or seven",
-     "twenty"
-    ],
-    1
-   ],
-   [
-    "“Victorian” houses have the name of a …",
-    [
-     "city",
-     "queen",
-     "flower"
-    ],
-    1
-   ],
-   [
-    "How many floors has a Victorian house usually got?",
-    [
-     "one",
-     "two",
-     "three"
-    ],
-    2
-   ],
-   [
-    "What do some people say about Victorian houses? They look like …",
-    [
-     "doll’s houses",
-     "schools",
-     "trains"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "The two sides of a colonial house are usually the same.",
-    true,
-    "True"
-   ],
-   [
-    "The first colonial houses are from the 1960s.",
-    false,
-    "False: from the 1600s"
-   ],
-   [
-    "Some Victorian houses are pink, blue or yellow.",
-    true,
-    "True"
-   ],
-   [
-    "The two sides of a Victorian house are the same.",
-    false,
-    "False: they are different"
-   ]
-  ]
- },
- "a1-7-2": {
-  "title": "Ask a Teacher: Asking Someone About Their Job",
-  "lead": "“What are you?” is not a good question! A teacher answers Azra from Turkey: how do you ask people about their jobs?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4598657.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/10/04/182dae23-efde-4fce-b965-eb4cd13bf130.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "What is the friendly question in the USA?",
-   [
-    "What are you?",
-    "What do you do?",
-    "What is your job?"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Say the question with the teacher.",
-  "mc": [
-   [
-    "Who asks the question?",
-    [
-     "Azra",
-     "Anna",
-     "Alice"
-    ],
-    0
-   ],
-   [
-    "Where is Azra from?",
-    [
-     "the USA",
-     "Turkey",
-     "Spain"
-    ],
-    1
-   ],
-   [
-    "In the USA, people ask about jobs …",
-    [
-     "when they first meet",
-     "only at work",
-     "never"
-    ],
-    0
-   ],
-   [
-    "“What do you do for a living?” is about your …",
-    [
-     "home",
-     "free time",
-     "work"
-    ],
-    2
-   ],
-   [
-    "“What are you doing?” is about …",
-    [
-     "now",
-     "every day",
-     "last year"
-    ],
-    0
-   ],
-   [
-    "What does one speaker do?",
-    [
-     "He is a doctor.",
-     "He is a musician.",
-     "He is a cook."
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "Asking about jobs is normal in the USA.",
-    true,
-    "True"
-   ],
-   [
-    "It is polite in every country.",
-    false,
-    "False: in some cultures it isn’t, so be careful"
-   ],
-   [
-    "“What do you do?” sounds short when people say it fast.",
-    true,
-    "True"
-   ],
-   [
-    "After the answer, don’t ask more questions.",
-    false,
-    "False: it is good to ask one or two more"
-   ]
-  ]
- },
- "a1-8-2": {
-  "title": "Is It ‘by Train’ or ‘with Train’?",
-  "lead": "By train, on the train, in a taxi? A teacher helps Sajjad from Iran with small words for journeys.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/6221417.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2021/09/10/f86bf5a3-7e91-4674-bd5b-76955e555b2e.mp3",
-  "src": "VOA Learning English",
-  "min": "3 min",
-  "g": [
-   "Which is right?",
-   [
-    "I travel with train.",
-    "I travel by train.",
-    "I travel in train."
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which vehicles do you hear?",
-  "mc": [
-   [
-    "Where is Sajjad from?",
-    [
-     "Iran",
-     "India",
-     "Italy"
-    ],
-    0
-   ],
-   [
-    "Which is right for walking?",
-    [
-     "by foot",
-     "on foot",
-     "with foot"
-    ],
-    1
-   ],
-   [
-    "“I’m ___ the plane now.”",
-    [
-     "on",
-     "by",
-     "with"
-    ],
-    0
-   ],
-   [
-    "“I’m ___ a taxi.”",
-    [
-     "on",
-     "in",
-     "by"
-    ],
-    1
-   ],
-   [
-    "You can stand up in the bus. So you say …",
-    [
-     "in the bus",
-     "on the bus",
-     "with the bus"
-    ],
-    1
-   ],
-   [
-    "Which word do we never use for transport?",
-    [
-     "with",
-     "on",
-     "by"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "You can say “I go by car”.",
-    true,
-    "True"
-   ],
-   [
-    "You say “on a car”.",
-    false,
-    "False: you say “in a car”"
-   ],
-   [
-    "Buses and trains are public transport.",
-    true,
-    "True"
-   ],
-   [
-    "You can stand up in a car.",
-    false,
-    "False: you can only sit, so we use “in”"
-   ]
-  ]
- },
- "a1-10-2": {
-  "title": "Beach, Coast, Shore",
-  "lead": "The beach, the coast, the shore: are they the same? A teacher answers Doyeon from Korea.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/7989017.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2025/02/27/db73cb28-603f-4e9e-0328-08dd4a817621.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "Which word is for a wide area of land near the sea?",
-   [
-    "beach",
-    "coast",
-    "sand"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. What do people do on the beach in the examples?",
-  "mc": [
-   [
-    "Where is Doyeon from?",
-    [
-     "Korea",
-     "Japan",
-     "China"
-    ],
-    0
-   ],
-   [
-    "What is on a beach?",
-    [
-     "snow",
-     "sand and small stones",
-     "trees only"
-    ],
-    1
-   ],
-   [
-    "“They will vacation at the beach” means:",
-    [
-     "They will work there.",
-     "They will have a holiday there.",
-     "They will live there."
-    ],
-    1
-   ],
-   [
-    "What did she do on the beach?",
-    [
-     "She went for a walk.",
-     "She slept.",
-     "She cooked."
-    ],
-    0
-   ],
-   [
-    "What sport do they play on the beach?",
-    [
-     "tennis",
-     "golf",
-     "football"
-    ],
-    2
-   ],
-   [
-    "Her mother has lived on the coast for …",
-    [
-     "3 years",
-     "13 years",
-     "30 years"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "Ocean beaches are popular.",
-    true,
-    "True"
-   ],
-   [
-    "Florida has no beaches.",
-    false,
-    "False: it has many nice towns and beaches"
-   ],
-   [
-    "The coast of California is more than 1,300 kilometres long.",
-    true,
-    "True"
-   ],
-   [
-    "“Beach”, “coast” and “shore” mean the same.",
-    false,
-    "False: they are different"
-   ]
-  ]
- },
  "a2-2-3": {
   "title": "What is the difference between total sugars and added sugars?",
   "lead": "How much sugar is in your food, and who put it there? A short film from the US food agency explains the numbers on a food label.",
@@ -1084,683 +308,6 @@
     "a low percentage",
     "a high percentage",
     "a better choice / not much room for other good food"
-   ]
-  ]
- },
- "a2-3-2": {
-  "title": "The Shepherd",
-  "lead": "She grew up on a farm, and now she looks after sheep. A visit to the countryside with Rebecca, who gives each animal a name.",
-  "type": "video",
-  "yt": "u2JtZ3986WE",
-  "src": "Voice of America",
-  "min": "3 min",
-  "g": [
-   "What did she win at a festival?",
-   [
-    "a sheep",
-    "a horse",
-    "a machine for making wool thread"
-   ],
-   2
-  ],
-  "ins": "Watch once. Check your guess. Listen for the name of one animal: Zeus.",
-  "mc": [
-   [
-    "Where did she grow up?",
-    [
-     "in a city",
-     "on a farm",
-     "by the sea"
-    ],
-    1
-   ],
-   [
-    "How old was she when she first looked after animals?",
-    [
-     "five",
-     "ten",
-     "fifteen"
-    ],
-    0
-   ],
-   [
-    "How many horses did she get?",
-    [
-     "one",
-     "two",
-     "twelve"
-    ],
-    1
-   ],
-   [
-    "What did she quickly decide about the horses?",
-    [
-     "Two were enough.",
-     "She wanted more.",
-     "She didn’t like them."
-    ],
-    0
-   ],
-   [
-    "What does a shepherd do, in her opinion?",
-    [
-     "sells sheep",
-     "rides horses",
-     "watches the sheep and protects them"
-    ],
-    2
-   ],
-   [
-    "Why does she look at different kinds of sheep?",
-    [
-     "She wants good wool.",
-     "She wants big animals.",
-     "She wants cheap animals."
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "She was the youngest child in her family.",
-    true,
-    "True"
-   ],
-   [
-    "Sheep never get into trouble.",
-    false,
-    "False: they often do, she says"
-   ],
-   [
-    "Some of her sheep are almost like pets.",
-    true,
-    "True"
-   ],
-   [
-    "She throws the wool away.",
-    false,
-    "False: she makes things with it"
-   ]
-  ]
- },
- "a2-4-2": {
-  "title": "Ask a Teacher: Are You Laughing or Smiling?",
-  "lead": "Do you laugh or only smile when something embarrassing happens? A teacher explains the difference to Vicente.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4862360.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2019/04/04/4397c4c4-1dab-4296-aaf6-6fd22c0233b1.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "What is the big difference?",
-   [
-    "We laugh with a sound.",
-    "We smile with a sound.",
-    "We laugh only at home."
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Who asks the question?",
-  "mc": [
-   [
-    "What does Vicente want to know?",
-    [
-     "how to be funny",
-     "the difference between two verbs",
-     "a joke in English"
-    ],
-    1
-   ],
-   [
-    "What are people more likely to do when they are alone?",
-    [
-     "laugh",
-     "smile",
-     "cry"
-    ],
-    1
-   ],
-   [
-    "How do Americans often write the sound of laughing?",
-    [
-     "ha ha",
-     "oh oh",
-     "la la"
-    ],
-    0
-   ],
-   [
-    "When do we often laugh?",
-    [
-     "when we are tired",
-     "when something surprises us",
-     "when we are angry"
-    ],
-    1
-   ],
-   [
-    "“Laughter is contagious” means …",
-    [
-     "laughing is bad for you",
-     "one person laughs, and others start to laugh",
-     "nobody laughs"
-    ],
-    1
-   ],
-   [
-    "“Laughter is the best medicine” means …",
-    [
-     "you should see a doctor",
-     "medicine is funny",
-     "laughing makes you feel better"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "“Laugh” and “smile” can be verbs or nouns.",
-    true,
-    "True"
-   ],
-   [
-    "When you smile, you make a loud noise.",
-    false,
-    "False: you smile silently, with your mouth"
-   ],
-   [
-    "The speaker laughed at a comedian on TV.",
-    true,
-    "True"
-   ],
-   [
-    "The teacher says that laughing and smiling are the same.",
-    false,
-    "False: laughing is more social and has a sound"
-   ]
-  ]
- },
- "a2-5-2": {
-  "title": "Buy and Purchase",
-  "lead": "You buy a hamburger, but you purchase a home. Why has English got two words? A teacher answers Julio from Peru.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/5386777.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2020/04/22/4477f161-89b0-4748-a267-64fc3b48bf72.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "Which word sounds more formal?",
-   [
-    "buy",
-    "purchase",
-    "pay"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which language did “purchase” come from?",
-  "mc": [
-   [
-    "Where is Julio from?",
-    [
-     "Peru",
-     "Spain",
-     "France"
-    ],
-    0
-   ],
-   [
-    "Which word does the teacher choose for a hamburger?",
-    [
-     "buy",
-     "purchase",
-     "sell"
-    ],
-    0
-   ],
-   [
-    "Who came to England in the year 1066?",
-    [
-     "William, from France",
-     "a king from Germany",
-     "a queen from Spain"
-    ],
-    0
-   ],
-   [
-    "For 300 years, people in the government spoke …",
-    [
-     "English",
-     "French",
-     "German"
-    ],
-    1
-   ],
-   [
-    "How many French words came into English?",
-    [
-     "about 100",
-     "about 1,000",
-     "about 10,000"
-    ],
-    2
-   ],
-   [
-    "Which words are often shorter?",
-    [
-     "the old English words",
-     "the French words",
-     "the new words"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "“Buy” and “purchase” have the same meaning.",
-    true,
-    "True"
-   ],
-   [
-    "We use the French words for simple, everyday things.",
-    false,
-    "False: we use them in more formal situations"
-   ],
-   [
-    "“I will buy food for the party” is a good sentence.",
-    true,
-    "True"
-   ],
-   [
-    "“Purchase” is older in English than “buy”.",
-    false,
-    "False: “buy” is the old English word; “purchase” came from French"
-   ]
-  ]
- },
- "a2-6-2": {
-  "title": "The Different Ways to Use the Word ‘Work’",
-  "lead": "Work at, work for, work with, work under… A teacher explains small words that you need when you talk about your job.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/5774491.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2021/02/11/785cec2b-2fff-4897-ac65-c7f4fb694b17.mp3",
-  "src": "VOA Learning English",
-  "min": "3 min",
-  "g": [
-   "“I work under her.” What does it mean?",
-   [
-    "She is my boss.",
-    "I am her boss.",
-    "My office is downstairs."
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Where does Tien live?",
-  "mc": [
-   [
-    "Where is Tien from?",
-    [
-     "China",
-     "Vietnam",
-     "Japan"
-    ],
-    1
-   ],
-   [
-    "Where does Fred work?",
-    [
-     "at a restaurant",
-     "in a bank",
-     "at a school"
-    ],
-    0
-   ],
-   [
-    "“What do you do?” is a question about …",
-    [
-     "your hobby",
-     "your day",
-     "your job"
-    ],
-    2
-   ],
-   [
-    "“I work ___ the telecommunications industry.”",
-    [
-     "in",
-     "on",
-     "under"
-    ],
-    0
-   ],
-   [
-    "Who is Pamela Jackson?",
-    [
-     "the speaker’s boss",
-     "the teacher",
-     "Tien’s friend"
-    ],
-    0
-   ],
-   [
-    "What do you do when you “work out” a meaning?",
-    [
-     "You forget it.",
-     "You find it.",
-     "You write it."
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "“Work” can be a verb or a noun.",
-    true,
-    "True"
-   ],
-   [
-    "Fred is a customer at the restaurant.",
-    false,
-    "False: he has a job there"
-   ],
-   [
-    "Two people in the example worked on a project together.",
-    true,
-    "True"
-   ],
-   [
-    "You can use only one small word after “work”.",
-    false,
-    "False: there are many: at, in, for, with, under, on"
-   ]
-  ]
- },
- "a2-7-2": {
-  "title": "Words to Travel With, Part 2: Airports",
-  "lead": "Airports can be stressful, above all in a foreign language. Learn what the staff will ask you, and what you can say. The first five minutes are enough.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4697903.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/12/12/57384861-be09-4a1c-b005-b8686f39f423.mp3",
-  "src": "VOA Learning English",
-  "min": "7 min",
-  "g": [
-   "What do you get at check-in?",
-   [
-    "a boarding pass",
-    "a meal",
-    "a passport"
-   ],
-   0
-  ],
-  "ins": "Listen to the first five minutes. Check your guess. Say the answers with the speaker.",
-  "mc": [
-   [
-    "What does the speaker say about airports?",
-    [
-     "They are always fun.",
-     "They can be difficult places.",
-     "They are very quiet."
-    ],
-    1
-   ],
-   [
-    "What is an “ID”?",
-    [
-     "a ticket",
-     "for example, a passport",
-     "a small bag"
-    ],
-    1
-   ],
-   [
-    "How can you check in at many airports?",
-    [
-     "only online",
-     "by telephone",
-     "with a machine or with a person"
-    ],
-    2
-   ],
-   [
-    "“Please place your bag on the scale.” Why?",
-    [
-     "They want to know how heavy it is.",
-     "They want to open it.",
-     "They want to clean it."
-    ],
-    0
-   ],
-   [
-    "What is a “carry-on”?",
-    [
-     "a big suitcase",
-     "a bag that you keep with you on the plane",
-     "a shop at the airport"
-    ],
-    1
-   ],
-   [
-    "“Your bag is too big.” What do you have to do?",
-    [
-     "check it",
-     "throw it away",
-     "buy a new one"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "You can’t get on the plane without a boarding pass.",
-    true,
-    "True"
-   ],
-   [
-    "“Here you go” means “Go away”.",
-    false,
-    "False: you say it when you give somebody something"
-   ],
-   [
-    "At security, you have your documents ready.",
-    true,
-    "True"
-   ],
-   [
-    "You keep a checked bag with you on the plane.",
-    false,
-    "False: you give it to the staff"
-   ]
-  ]
- },
- "a2-8-2": {
-  "title": "Let’s Learn English Level 2 Lesson 19: Movie Night",
-  "lead": "Pete takes films very seriously. Anna loves films, popcorn and talking! Watch what happens in the cinema.",
-  "type": "video",
-  "yt": "-e3XRPYy-ig",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "What happens to Pete at the end?",
-   [
-    "He falls asleep.",
-    "He has to leave the cinema.",
-    "He buys more popcorn."
-   ],
-   1
-  ],
-  "ins": "Watch once. Check your guess. “Movie theater” is American English for “cinema”.",
-  "mc": [
-   [
-    "Who invited Anna to the cinema?",
-    [
-     "Pete",
-     "the professor",
-     "her boss"
-    ],
-    0
-   ],
-   [
-    "What does Pete ask Anna before the film?",
-    [
-     "“Do you like popcorn?”",
-     "“Do you talk during films?”",
-     "“Have you got the tickets?”"
-    ],
-    1
-   ],
-   [
-    "What does Anna drink?",
-    [
-     "water",
-     "coffee",
-     "a milkshake"
-    ],
-    2
-   ],
-   [
-    "What are “previews”?",
-    [
-     "short films about new films",
-     "tickets",
-     "seats"
-    ],
-    0
-   ],
-   [
-    "What does Anna lose under the seat?",
-    [
-     "her bag",
-     "her phone",
-     "her popcorn"
-    ],
-    1
-   ],
-   [
-    "What do the other people say to Pete?",
-    [
-     "“Shhh!”",
-     "“Hello!”",
-     "“Sorry!”"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Anna loves the smell of popcorn.",
-    true,
-    "True"
-   ],
-   [
-    "Anna opens her chocolate bar quietly.",
-    false,
-    "False: it makes a lot of noise, and Pete opens it for her"
-   ],
-   [
-    "“Would you mind not talking?” is a polite question.",
-    true,
-    "True"
-   ],
-   [
-    "The other people are angry with Anna.",
-    false,
-    "False: they are angry with Pete"
-   ]
-  ]
- },
- "a2-9-2": {
-  "title": "Researchers: Coastal Marine Life Found Living on Ocean Waste",
-  "lead": "Scientists looked at plastic rubbish in the middle of the Pacific Ocean. They found animals living on it.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/6374618.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2021/12/29/cf6d99d5-fe09-4689-8d54-8b09f7a432b0.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "What surprised the scientists most?",
-   [
-    "There was no plastic.",
-    "Animals from the coast lived far out at sea.",
-    "The water was warm."
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which ocean is the report about?",
-  "mc": [
-   [
-    "Where is the area with the rubbish?",
-    [
-     "between Hawaii and California",
-     "near Canada",
-     "between Europe and America"
-    ],
-    0
-   ],
-   [
-    "What is most of the rubbish?",
-    [
-     "glass",
-     "paper",
-     "plastic"
-    ],
-    2
-   ],
-   [
-    "Which things did they find?",
-    [
-     "bottles and toothbrushes",
-     "cars and bikes",
-     "books and toys"
-    ],
-    0
-   ],
-   [
-    "Which animals live on the plastic?",
-    [
-     "dogs",
-     "crabs",
-     "birds"
-    ],
-    1
-   ],
-   [
-    "What does Mary Crowley’s group do?",
-    [
-     "It takes rubbish out of the ocean.",
-     "It sells fish.",
-     "It makes plastic."
-    ],
-    0
-   ],
-   [
-    "Why are fishing nets so bad?",
-    [
-     "They are expensive.",
-     "They catch and kill sea animals.",
-     "They are heavy."
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "The scientists are from the USA and Canada.",
-    true,
-    "True"
-   ],
-   [
-    "The area is small.",
-    false,
-    "False: it is more than 1.5 million square kilometres"
-   ],
-   [
-    "Wind and water can change the size of the area.",
-    true,
-    "True"
-   ],
-   [
-    "The coastal animals can’t have babies there.",
-    false,
-    "False: they live well and have young"
    ]
   ]
  },
@@ -1868,200 +415,6 @@
    ]
   ]
  },
- "a2-10-2": {
-  "title": "Why Do Married Couples ‘Tie the Knot’?",
-  "lead": "Why do we say that two people “tie the knot” when they marry? The answer is in an old wedding tradition.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/7480124.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2024/02/08/01000000-0a00-0242-c078-08dc28f9807d.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "“To tie the knot” means …",
-   [
-    "to get married",
-    "to have an argument",
-    "to buy new shoes"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Who is getting married: Finn and Polly, or Finn and Anna?",
-  "mc": [
-   [
-    "What is a “knot”?",
-    [
-     "You make it with string or rope.",
-     "a wedding dress",
-     "a kind of cake"
-    ],
-    0
-   ],
-   [
-    "What happens in some old weddings?",
-    [
-     "The guests tie their shoes.",
-     "Somebody ties the couple’s hands together.",
-     "The couple cut a rope."
-    ],
-    1
-   ],
-   [
-    "What does this tradition show?",
-    [
-     "The two people belong together.",
-     "The couple is rich.",
-     "The party is over."
-    ],
-    0
-   ],
-   [
-    "When are knots bad?",
-    [
-     "when they are in your hair",
-     "when they are on a boat",
-     "when they are in a ribbon"
-    ],
-    0
-   ],
-   [
-    "Who uses knots a lot?",
-    [
-     "teachers",
-     "people who sail",
-     "drivers"
-    ],
-    1
-   ],
-   [
-    "How did the friend hear the news?",
-    [
-     "in an email",
-     "at a wedding",
-     "while they were bowling"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "The programme is for Valentine’s Day.",
-    true,
-    "True"
-   ],
-   [
-    "“Get hitched” is very formal.",
-    false,
-    "False: it is very informal"
-   ],
-   [
-    "Finn and Polly will marry next month.",
-    true,
-    "True"
-   ],
-   [
-    "In a marriage, you want the knot to open quickly.",
-    false,
-    "False: you want it to stay strong"
-   ]
-  ]
- },
- "b1-1-2": {
-  "title": "Good Breakfast Equals Good Grades",
-  "lead": "Does breakfast help you at school? A report looks at studies from Wales, the USA and Canada.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4562118.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/09/07/a2003535-7b4f-4451-a1fe-669cd8f3bcd5.mp3",
-  "src": "VOA Learning English",
-  "min": "7 min",
-  "g": [
-   "According to the study from Wales, pupils who ate a healthy breakfast were …",
-   [
-    "no different",
-    "twice as likely to do better than average",
-    "always late for school"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which three countries do you hear about?",
-  "mc": [
-   [
-    "Why do some people skip breakfast?",
-    [
-     "They aren’t hungry.",
-     "They want to save time.",
-     "It is too expensive."
-    ],
-    1
-   ],
-   [
-    "How many children did the researchers in Wales study?",
-    [
-     "500",
-     "5,000",
-     "50,000"
-    ],
-    1
-   ],
-   [
-    "What did unhealthy breakfasts, such as crisps or a doughnut, do?",
-    [
-     "They didn’t seem to help.",
-     "They helped in maths.",
-     "They made children ill."
-    ],
-    0
-   ],
-   [
-    "In the US study, pupils who had breakfast at school …",
-    [
-     "missed fewer days",
-     "went home earlier",
-     "ate less at lunch"
-    ],
-    0
-   ],
-   [
-    "In which subject did they do better?",
-    [
-     "English",
-     "maths",
-     "science"
-    ],
-    1
-   ],
-   [
-    "What happens as American pupils get older?",
-    [
-     "They all eat breakfast.",
-     "More of them skip it.",
-     "They eat it at school."
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "The report comes out when the new school year starts.",
-    true,
-    "True"
-   ],
-   [
-    "In the USA, most young children skip breakfast.",
-    false,
-    "False: only about 8 to 12 per cent"
-   ],
-   [
-    "The Canadian study looked at 42,000 students.",
-    true,
-    "True"
-   ],
-   [
-    "The Welsh researchers checked the grades on the same day.",
-    false,
-    "False: six to 18 months later"
-   ]
-  ]
- },
  "b1-1-3": {
   "title": "Shining a Light on the Body’s Internal Clock",
   "lead": "Why are you hungry or sleepy at the same time every day? A young scientist explains the clock in your brain.",
@@ -2163,302 +516,6 @@
     "the sun",
     "a screen at night",
     "keeps the clock right / can confuse the clock"
-   ]
-  ]
- },
- "b1-3-2": {
-  "title": "New York City: A New Spot for Whale-Watching",
-  "lead": "Skyscrapers and whales in one picture? After a century, whales are swimming close to New York again.",
-  "type": "video",
-  "cl": [
-   [
-    36,
-    168
-   ]
-  ],
-  "yt": "uOnrMNvb-g8",
-  "src": "Voice of America",
-  "min": "3 min",
-  "g": [
-   "Why have the whales come back?",
-   [
-    "The water is warmer.",
-    "The water is cleaner, and there is food.",
-    "People feed them."
-   ],
-   1
-  ],
-  "ins": "Watch once. Check your guess. How many kinds of whale are there near New York?",
-  "mc": [
-   [
-    "Who can help the scientists?",
-    [
-     "only people with a boat",
-     "anyone who takes a photo of a whale",
-     "only students"
-    ],
-    1
-   ],
-   [
-    "Why do they collect information about the whales?",
-    [
-     "so that boats can slow down",
-     "so that tourists pay more",
-     "so that they can catch them"
-    ],
-    0
-   ],
-   [
-    "How do experts recognise a whale?",
-    [
-     "by its voice",
-     "by its size",
-     "by its tail and fins"
-    ],
-    2
-   ],
-   [
-    "What do they compare a whale’s tail to?",
-    [
-     "a flag",
-     "a person’s fingerprint",
-     "a map"
-    ],
-    1
-   ],
-   [
-    "How many whales have they identified?",
-    [
-     "15",
-     "more than 105",
-     "1,050"
-    ],
-    1
-   ],
-   [
-    "How do scientists know which species are there?",
-    [
-     "They record their sounds under the water.",
-     "They follow them in planes.",
-     "They ask fishermen."
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "The whales remember the area because they find food there.",
-    true,
-    "True"
-   ],
-   [
-    "Whales must eat every day.",
-    false,
-    "False: they can live without food for up to eight months"
-   ],
-   [
-    "Some boats take tourists to see the whales.",
-    true,
-    "True"
-   ],
-   [
-    "The speaker is sad that the whales are back.",
-    false,
-    "False: he thinks it is fantastic"
-   ]
-  ],
-  "ok": 0
- },
- "b1-4-2": {
-  "title": "Immigrant from Laos Finds Success with Washington Restaurant",
-  "lead": "She started cooking when she was seven, in Laos. Today Seng Luangrath is a chef with her own restaurant in Washington.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4424272.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/06/04/5f31666f-ef54-417c-9e99-3e670f0243d6.mp3",
-  "src": "VOA Learning English",
-  "min": "6 min",
-  "g": [
-   "Who taught her to cook first?",
-   [
-    "a famous chef",
-    "her grandmother",
-    "her teacher"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which countries did she live in?",
-  "mc": [
-   [
-    "Why did she cook for her brothers and sisters?",
-    [
-     "Her mother was busy with work.",
-     "She wanted to earn money.",
-     "Nobody liked restaurants."
-    ],
-    0
-   ],
-   [
-    "Where did she learn different kinds of Lao cooking?",
-    [
-     "at a cooking school",
-     "in a refugee camp, from neighbours",
-     "from books"
-    ],
-    1
-   ],
-   [
-    "How old was she in the camp?",
-    [
-     "seven",
-     "twelve",
-     "twenty"
-    ],
-    1
-   ],
-   [
-    "What kind of restaurant did she work in first, near Washington?",
-    [
-     "Thai",
-     "Chinese",
-     "American"
-    ],
-    0
-   ],
-   [
-    "What did people in Washington know about Lao food in 2014?",
-    [
-     "almost nothing",
-     "quite a lot",
-     "that it was expensive"
-    ],
-    0
-   ],
-   [
-    "What does she have to do in her restaurant?",
-    [
-     "dance",
-     "speak Thai",
-     "teach Americans about the food and the country"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "She says that she puts her heart and soul into her cooking.",
-    true,
-    "True"
-   ],
-   [
-    "Her family left Laos for a holiday.",
-    false,
-    "False: they fled because life was very difficult after the war"
-   ],
-   [
-    "She was the oldest child.",
-    true,
-    "True"
-   ],
-   [
-    "Sticky rice is not important in Lao food.",
-    false,
-    "False: the Lao probably eat more of it than anyone else"
-   ]
-  ]
- },
- "b1-5-2": {
-  "title": "NASA HRP Twins Research Study with Craig Kundrot",
-  "lead": "One twin lived in space for a year, and his twin brother stayed on Earth. What can scientists learn from two people with the same genes?",
-  "type": "video",
-  "yt": "cnM_ZVvZA_o",
-  "src": "NASA",
-  "min": "2 min",
-  "g": [
-   "Who had the idea for the study?",
-   [
-    "a doctor",
-    "Scott, one of the twins",
-    "a newspaper"
-   ],
-   1
-  ],
-  "ins": "Watch once. Check your guess. What are the names of the twins?",
-  "mc": [
-   [
-    "Which twin went into space?",
-    [
-     "Scott",
-     "Mark",
-     "both of them"
-    ],
-    0
-   ],
-   [
-    "What did NASA realise?",
-    [
-     "that twins are dangerous",
-     "that this was a unique opportunity",
-     "that space is cold"
-    ],
-    1
-   ],
-   [
-    "What question does the speaker mention?",
-    [
-     "Are twins happier?",
-     "Do our genes or our environment make us who we are?",
-     "Is there life in space?"
-    ],
-    1
-   ],
-   [
-    "What is the same for both men?",
-    [
-     "their job",
-     "their genes",
-     "their location"
-    ],
-    1
-   ],
-   [
-    "Which tests did they do?",
-    [
-     "blood tests",
-     "eye tests only",
-     "driving tests"
-    ],
-    0
-   ],
-   [
-    "What lives in your gut and changes with time?",
-    [
-     "cells from space",
-     "bacteria",
-     "water"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "The study also looked at thinking and behaviour.",
-    true,
-    "True"
-   ],
-   [
-    "The scientists looked only at Scott.",
-    false,
-    "False: they compared him with Mark on Earth"
-   ],
-   [
-    "The scientists could notice very small changes in Scott.",
-    true,
-    "True"
-   ],
-   [
-    "The study is only useful for twins.",
-    false,
-    "False: it helps to understand how all humans react to spaceflight"
    ]
   ]
  },
@@ -2566,394 +623,6 @@
    ]
   ]
  },
- "b1-6-2": {
-  "title": "How to Order at an American Restaurant",
-  "lead": "“For here or to go?” Good manners and useful sentences for cafés and restaurants in the USA. The first five minutes are enough.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4745533.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2019/01/17/60ecb888-df4c-485f-b5f5-66dcdaae68ab.mp3",
-  "src": "VOA Learning English",
-  "min": "7 min",
-  "g": [
-   "What should you do first when you order?",
-   [
-    "say what you want",
-    "greet the person",
-    "show your money"
-   ],
-   1
-  ],
-  "ins": "Listen to the first five minutes. Check your guess. Where did the speaker live?",
-  "mc": [
-   [
-    "What was difficult for the speaker in Portugal?",
-    [
-     "ordering food",
-     "finding a flat",
-     "reading the signs"
-    ],
-    0
-   ],
-   [
-    "Why was it difficult?",
-    [
-     "The food was bad.",
-     "She was afraid that people would laugh.",
-     "The restaurants were closed."
-    ],
-    1
-   ],
-   [
-    "In the USA, “How’s it going?” is …",
-    [
-     "a question about your health",
-     "a friendly way to say hello",
-     "a question about your journey"
-    ],
-    1
-   ],
-   [
-    "“For here or to go?” is a question about …",
-    [
-     "where you will eat",
-     "how you will pay",
-     "how long you will stay"
-    ],
-    0
-   ],
-   [
-    "“Party of four?” means …",
-    [
-     "Is it your birthday?",
-     "Are there four of you?",
-     "Is it four o’clock?"
-    ],
-    1
-   ],
-   [
-    "When do you often need a reservation?",
-    [
-     "at a café with a counter",
-     "at a busy or formal restaurant",
-     "never"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "“I’ll have a medium tea, please” is a good way to order.",
-    true,
-    "True"
-   ],
-   [
-    "At a full-service restaurant, you order at the counter.",
-    false,
-    "False: a server comes to your table"
-   ],
-   [
-    "When you have a reservation, you give the name and the time.",
-    true,
-    "True"
-   ],
-   [
-    "“Will that be all?” means that the restaurant is closing.",
-    false,
-    "False: it means “Do you want anything else?”"
-   ]
-  ]
- },
- "b1-7-2": {
-  "title": "Robot Helps Sick Children Feel Less Lonely",
-  "lead": "Some children are ill for months and can’t go to school. A small robot can go there for them.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/3559737.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2016/10/20/c93360d6-c346-43ef-b4f7-79f3e4c462ad.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "Where does the robot sit?",
-   [
-    "at the child’s desk at school",
-    "next to the child’s bed",
-    "in the doctor’s office"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. What is the name of the robot?",
-  "mc": [
-   [
-    "Who is the robot for?",
-    [
-     "teachers",
-     "children with a long illness",
-     "old people"
-    ],
-    1
-   ],
-   [
-    "Who carries the robot from class to class?",
-    [
-     "the child’s school friends",
-     "a nurse",
-     "nobody, it walks"
-    ],
-    0
-   ],
-   [
-    "How does the child control the robot?",
-    [
-     "with a key",
-     "with a tablet or phone",
-     "by telephone calls to the school"
-    ],
-    1
-   ],
-   [
-    "What can the child do through the robot?",
-    [
-     "eat lunch",
-     "play football",
-     "hear the class and speak"
-    ],
-    2
-   ],
-   [
-    "Which country is the company from?",
-    [
-     "Norway",
-     "Japan",
-     "the USA"
-    ],
-    0
-   ],
-   [
-    "What is the company called?",
-    [
-     "No Isolation",
-     "New School",
-     "Class Friend"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Children who are ill for a long time can feel left out.",
-    true,
-    "True"
-   ],
-   [
-    "The robot breaks if it falls off the desk.",
-    false,
-    "False: it is strong and can take a fall"
-   ],
-   [
-    "The robot has a camera, a microphone and speakers.",
-    true,
-    "True"
-   ],
-   [
-    "Water destroys the robot.",
-    false,
-    "False: it is water resistant"
-   ]
-  ]
- },
- "b1-9-2": {
-  "title": "Ancient Bones Reveal Ancient Diet, Lifestyle",
-  "lead": "What did people in Scandinavia eat ten thousand years ago, and how do we know? The answer was in their bones.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4596447.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/10/02/3160fa86-d979-45ec-9cc2-8ddf0771f245.mp3",
-  "src": "VOA Learning English",
-  "min": "2 min",
-  "g": [
-   "What did they eat most?",
-   [
-    "fish",
-    "deer",
-    "bread"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Which university did the research?",
-  "mc": [
-   [
-    "How many people’s bones did they test?",
-    [
-     "8",
-     "more than 80",
-     "800"
-    ],
-    1
-   ],
-   [
-    "What did the scientists study in the bones?",
-    [
-     "their colour",
-     "their chemistry",
-     "their weight"
-    ],
-    1
-   ],
-   [
-    "What does “You are what you eat” mean here?",
-    [
-     "Your bones show what you ate.",
-     "Eat what you like.",
-     "Fish is healthy."
-    ],
-    0
-   ],
-   [
-    "Which other sea animals did people eat?",
-    [
-     "seals and dolphins",
-     "whales and sharks",
-     "birds"
-    ],
-    0
-   ],
-   [
-    "What did earlier studies say about these people?",
-    [
-     "They grew plants.",
-     "They followed big animals from place to place.",
-     "They lived in cities."
-    ],
-    1
-   ],
-   [
-    "What do scientists believe now?",
-    [
-     "The people stayed in one place.",
-     "The people came from the south.",
-     "The people ate only plants."
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Fish was between 50 and 70 per cent of their food.",
-    true,
-    "True"
-   ],
-   [
-    "The bones showed that they ate a lot of deer.",
-    false,
-    "False: there was no sign of land animals"
-   ],
-   [
-    "The bones are between 7,500 and 10,500 years old.",
-    true,
-    "True"
-   ],
-   [
-    "The discovery changes nothing.",
-    false,
-    "False: people settled much earlier than researchers thought"
-   ]
-  ]
- },
- "b1p-5-2": {
-  "title": "Pets, Especially Dogs, Help During Quarantine",
-  "lead": "In 2020 millions of people had to stay at home. Who coped better, those with a pet or those without?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/5367802.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2020/04/10/af89be31-1381-42ea-852e-8d05dec68a5a.mp3",
-  "src": "VOA Learning English",
-  "min": "6 min",
-  "g": [
-   "Who liked it more when the owners stayed at home, according to the jokes online?",
-   [
-    "cats",
-    "dogs",
-    "fish"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. What does the speaker say about their own pet?",
-  "mc": [
-   [
-    "What did people use animals for before they became pets?",
-    [
-     "food and work",
-     "sport and music",
-     "travel only"
-    ],
-    0
-   ],
-   [
-    "How many American homes have a dog?",
-    [
-     "about 8 per cent",
-     "about 38 per cent",
-     "about 80 per cent"
-    ],
-    1
-   ],
-   [
-    "What is the speaker’s cat like?",
-    [
-     "It loves exercise.",
-     "It follows people everywhere.",
-     "It sleeps a lot and isn’t very affectionate."
-    ],
-    2
-   ],
-   [
-    "What can dogs help to control?",
-    [
-     "heart rate and blood pressure",
-     "body temperature",
-     "eyesight"
-    ],
-    0
-   ],
-   [
-    "How should you stroke a dog so that you both relax?",
-    [
-     "quickly",
-     "softly and slowly",
-     "only on the head"
-    ],
-    1
-   ],
-   [
-    "What does “through thick and thin” mean?",
-    [
-     "when you gain weight",
-     "only in good times",
-     "in good times and bad times"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "Pets can give their owners a sense of purpose.",
-    true,
-    "True"
-   ],
-   [
-    "Dogs probably became pets before cats.",
-    true,
-    "True"
-   ],
-   [
-    "Looking after a pet is no work at all.",
-    false,
-    "False: there is work, but it can be good for us"
-   ],
-   [
-    "The expert thinks that worrying at home is good for us.",
-    false,
-    "False: it is better to put our energy into something positive"
-   ]
-  ]
- },
  "b1p-5-3": {
   "title": "Crazy Engineering: Gecko Gripper",
   "lead": "How do you make things stick in space? Engineers at NASA found the answer on the foot of a small animal.",
@@ -3058,302 +727,6 @@
    ]
   ]
  },
- "b1p-6-2": {
-  "title": "How Do I Continue a Conversation in English?",
-  "lead": "You start talking in English, and after two sentences it stops. A teacher answers a listener’s question.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/5240355.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2020/01/10/40adeb50-c35d-4eeb-b3c7-cf994ff904e3.mp3",
-  "src": "VOA Learning English",
-  "min": "3 min",
-  "g": [
-   "What does the teacher say comes first?",
-   [
-    "perfect pronunciation",
-    "listening carefully",
-    "learning new words"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Write down one piece of advice that you need.",
-  "mc": [
-   [
-    "Why do the listener’s conversations end quickly?",
-    [
-     "The colleagues are rude.",
-     "The listener gets nervous.",
-     "There is no time."
-    ],
-    1
-   ],
-   [
-    "Your friend says, “I’ve just been to Canada.” What is a good reply?",
-    [
-     "“I see.”",
-     "“Oh.”",
-     "“Where did you go?”"
-    ],
-    2
-   ],
-   [
-    "Which questions should you avoid?",
-    [
-     "questions with a yes or no answer",
-     "questions with “how”",
-     "questions about travel"
-    ],
-    0
-   ],
-   [
-    "What is a better answer than “No, I haven’t”?",
-    [
-     "“Why do you ask?”",
-     "“No, but I plan to see it soon. How about you?”",
-     "“No, never.”"
-    ],
-    1
-   ],
-   [
-    "What should you do if your pronunciation is different?",
-    [
-     "Speak slowly and clearly.",
-     "Write your message.",
-     "Stop talking."
-    ],
-    0
-   ],
-   [
-    "Who should you speak to when you travel?",
-    [
-     "only teachers",
-     "only other tourists",
-     "someone who doesn’t look too busy"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "A follow-up question can begin with “where” or “how”.",
-    true,
-    "True"
-   ],
-   [
-    "A short “yes” is the best answer to a friend’s question.",
-    false,
-    "False: try to give a longer answer"
-   ],
-   [
-    "The teacher says that you need to be brave.",
-    true,
-    "True"
-   ],
-   [
-    "The teacher can answer every question from listeners.",
-    false,
-    "False: there are too many"
-   ]
-  ]
- },
- "b1p-8-2": {
-  "title": "Refill stores tackling problem of single-use plastic packaging",
-  "lead": "A supermarket with everything except bags, boxes and bottles. Would you shop there?",
-  "type": "video",
-  "yt": "4mwfBi6j2SY",
-  "src": "Voice of America",
-  "min": "3 min",
-  "g": [
-   "What do customers have to bring to this shop?",
-   [
-    "their own trolley",
-    "their own containers",
-    "a membership card"
-   ],
-   1
-  ],
-  "ins": "Watch once. Check your guess. How do customers pay for cooking oil?",
-  "mc": [
-   [
-    "How do you pay for the goods?",
-    [
-     "by weight",
-     "by the bottle",
-     "by the hour"
-    ],
-    0
-   ],
-   [
-    "Why did the owner open the shop?",
-    [
-     "She wanted to sell cheap food.",
-     "She was tired of seeing so much rubbish.",
-     "She lost her job."
-    ],
-    1
-   ],
-   [
-    "How much plastic waste is recycled in the USA, according to Greenpeace?",
-    [
-     "60 per cent",
-     "16 per cent",
-     "6 per cent"
-    ],
-    2
-   ],
-   [
-    "How many containers has the shop refilled in three years?",
-    [
-     "21,000",
-     "2,100",
-     "210,000"
-    ],
-    0
-   ],
-   [
-    "What is the cleaning tablet made from?",
-    [
-     "lemons",
-     "sea salt",
-     "used cooking oil"
-    ],
-    2
-   ],
-   [
-    "What saves almost 500 items a year?",
-    [
-     "a straw that you can use again",
-     "a bigger bag",
-     "a glass bottle"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "One customer says that shopping there feels good.",
-    true,
-    "True"
-   ],
-   [
-    "It is always as easy as shopping in a normal supermarket.",
-    false,
-    "False: it may not be so easy at first"
-   ],
-   [
-    "The second shop makes some of its own products.",
-    true,
-    "True"
-   ],
-   [
-    "The number of these shops in the USA is falling.",
-    false,
-    "False: there are about 1,300, and the number is growing"
-   ]
-  ]
- },
- "b1p-10-2": {
-  "title": "Penguins in Peril",
-  "lead": "Penguins live on land and in the sea. That makes them a good sign of what is going wrong in both.",
-  "type": "video",
-  "cl": [
-   [
-    15,
-    150
-   ]
-  ],
-  "yt": "NR_gLKy5jwY",
-  "src": "Voice of America",
-  "min": "2 min",
-  "g": [
-   "What is happening to the penguins in this part of Argentina?",
-   [
-    "There are too many of them.",
-    "There are fewer and fewer.",
-    "They are moving to the city."
-   ],
-   1
-  ],
-  "ins": "Watch once. Check your guess. Which two countries do you hear about?",
-  "mc": [
-   [
-    "How long has Dee Boersma studied penguins?",
-    [
-     "three years",
-     "thirteen years",
-     "more than thirty years"
-    ],
-    2
-   ],
-   [
-    "How many pairs were there in the 1960s to 1980s?",
-    [
-     "200,000",
-     "400,000",
-     "4 million"
-    ],
-    1
-   ],
-   [
-    "Which of these is a cause of the problem?",
-    [
-     "oil pollution",
-     "larger whales",
-     "new diseases in Argentina"
-    ],
-    0
-   ],
-   [
-    "What surprised officials near Rio de Janeiro?",
-    [
-     "Penguins were building nests.",
-     "Tourists were feeding penguins.",
-     "Hundreds of penguins arrived on the beaches."
-    ],
-    2
-   ],
-   [
-    "What carried the penguins north?",
-    [
-     "ships",
-     "stronger currents",
-     "strong winds"
-    ],
-    1
-   ],
-   [
-    "What does Dee Boersma want?",
-    [
-     "an international organisation to study penguins",
-     "a large zoo",
-     "a ban on tourists everywhere"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Fishing is one of the pressures on penguins.",
-    true,
-    "True"
-   ],
-   [
-    "The penguins had swum through dirty water.",
-    true,
-    "True"
-   ],
-   [
-    "The water near Rio is what the penguins are used to.",
-    false,
-    "False: it is a very different place for them"
-   ],
-   [
-    "The scientist thinks we look after the oceans well.",
-    false,
-    "False: we are doing a poor job"
-   ]
-  ],
-  "ok": 0
- },
  "b1p-10-3": {
   "title": "About NASA Mathematician Katherine Johnson",
   "lead": "Before NASA trusted machines, it trusted a woman with a pencil. She helped people reach the Moon and come home.",
@@ -3455,103 +828,6 @@
     "1918",
     "2020",
     "she was born / she died, aged 101"
-   ]
-  ]
- },
- "b1p-11-2": {
-  "title": "Saying ‘No’ Politely",
-  "lead": "Somebody offers you coffee, asks for your bike or invites you to dinner. How do you say no nicely?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/5701876.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2020/12/16/32f530f3-9da2-4bf5-b8d1-115e9cca9c79.mp3",
-  "src": "VOA Learning English",
-  "min": "3 min",
-  "g": [
-   "Which is the simplest polite answer?",
-   [
-    "“I don’t want it.”",
-    "“No, thank you.”",
-    "“Maybe.”"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. How many different situations do you hear?",
-  "mc": [
-   [
-    "What does Ryan want to know?",
-    [
-     "how to order coffee",
-     "how to invite people",
-     "how to say no politely"
-    ],
-    2
-   ],
-   [
-    "What does “Not now, but I might have some later” do?",
-    [
-     "It leaves the door open.",
-     "It ends the conversation.",
-     "It criticises the teacher."
-    ],
-    0
-   ],
-   [
-    "“Thanks, I’m fine.” What does it mean on a plane?",
-    [
-     "I feel well.",
-     "I don’t want any coffee.",
-     "I’d like some coffee."
-    ],
-    1
-   ],
-   [
-    "When is it harder to say no?",
-    [
-     "when you are on a plane",
-     "when you are in a shop",
-     "when a friend asks for a favour"
-    ],
-    2
-   ],
-   [
-    "What do people usually do when they can’t help a friend?",
-    [
-     "They explain why.",
-     "They say nothing.",
-     "They offer money."
-    ],
-    0
-   ],
-   [
-    "“I wish I could, but I have other plans.” What don’t you need to do?",
-    [
-     "say sorry",
-     "give details",
-     "smile"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "A polite answer doesn’t always include the word “no”.",
-    true,
-    "True"
-   ],
-   [
-    "Americans are usually afraid to say no.",
-    false,
-    "False: most speak directly"
-   ],
-   [
-    "Ryan needs his bike to get to work.",
-    true,
-    "True"
-   ],
-   [
-    "“I wish I could” means yes.",
-    false,
-    "False: it is a polite way to refuse an invitation"
    ]
   ]
  },
@@ -3659,782 +935,6 @@
    ]
   ]
  },
- "b2-2-2": {
-  "title": "Misinformation or Disinformation",
-  "lead": "A dictionary chose “misinformation” as its word of the year. Why that word, and not “disinformation”?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4674697.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/11/26/59bdca21-ec76-45bf-bd0d-da13a12ff776.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "What is the main difference between the two words?",
-   [
-    "how many people believe the story",
-    "what the writer or speaker intends",
-    "how long the story is"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Write one key phrase for each word.",
-  "mc": [
-   [
-    "What did Oxford Dictionaries choose in the same year?",
-    [
-     "“identity”",
-     "“fake”",
-     "“toxic”"
-    ],
-    2
-   ],
-   [
-    "What do people who spread misinformation often believe?",
-    [
-     "that the information is true",
-     "that nobody will read it",
-     "that they will earn money"
-    ],
-    0
-   ],
-   [
-    "Someone changes a photo and shares it to mislead people. What is this?",
-    [
-     "misinformation",
-     "disinformation",
-     "a joke"
-    ],
-    1
-   ],
-   [
-    "Why did the dictionary prefer “misinformation”?",
-    [
-     "It is easier to spell.",
-     "It is a new word.",
-     "It makes us look at our own behaviour."
-    ],
-    2
-   ],
-   [
-    "How old is the word “misinformation”?",
-    [
-     "about 50 years",
-     "more than 400 years",
-     "about 150 years"
-    ],
-    1
-   ],
-   [
-    "What does Liz McMillan hope the word will give people?",
-    [
-     "a fighting chance against false stories",
-     "a reason to stop reading",
-     "a better vocabulary test score"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "“Disinformation” lets you point a finger at someone else.",
-    true,
-    "True"
-   ],
-   [
-    "Social media sites carried wrong voting times before an election.",
-    true,
-    "True"
-   ],
-   [
-    "Everyone agrees on the difference between the two words.",
-    false,
-    "False: many people mix them up"
-   ],
-   [
-    "In 2016 the dictionary chose “complicit”.",
-    false,
-    "False: it chose “xenophobia”; “complicit” came in 2017"
-   ]
-  ]
- },
- "b2-3-2": {
-  "title": "Millennials in Asia Discover Liberating Side of Remote Work",
-  "lead": "Long journeys, long hours and strict bosses: for some young people in Asia, working from home changed all that.",
-  "type": "video",
-  "yt": "NzBNei9jH38",
-  "src": "Voice of America",
-  "min": "2 min",
-  "g": [
-   "What did many young workers gain when they stopped going to the office?",
-   [
-    "higher salaries",
-    "an hour or two of extra time",
-    "more holidays"
-   ],
-   1
-  ],
-  "ins": "Watch once. Check your guess. How many of the speakers prefer the office?",
-  "mc": [
-   [
-    "Why did working from home make such a difference in these countries?",
-    [
-     "The internet is faster there.",
-     "Journeys and working hours are among the longest in the world.",
-     "Offices are very small there."
-    ],
-    1
-   ],
-   [
-    "What did one worker lack before?",
-    [
-     "sleep",
-     "friends",
-     "money"
-    ],
-    0
-   ],
-   [
-    "What is strong in traditional offices, according to one speaker?",
-    [
-     "team spirit",
-     "respect for age and position",
-     "the use of technology"
-    ],
-    1
-   ],
-   [
-    "How does the speaker describe talking to the boss in Korea?",
-    [
-     "quick and friendly",
-     "always by email",
-     "through someone in the middle"
-    ],
-    2
-   ],
-   [
-    "What is the problem for the speaker who doesn’t like it?",
-    [
-     "They can’t concentrate.",
-     "They feel lonely.",
-     "Their flat is cold."
-    ],
-    0
-   ],
-   [
-    "What does the reporter conclude?",
-    [
-     "Offices will close for ever.",
-     "Everyone is happier now.",
-     "Remote work is here to stay for a while."
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "One speaker used the time to walk a dog.",
-    true,
-    "True"
-   ],
-   [
-    "In the USA it is usually impossible to speak to your boss.",
-    false,
-    "False: you can almost always go and talk to them"
-   ],
-   [
-    "The television and the fridge are a problem for one speaker.",
-    true,
-    "True"
-   ],
-   [
-    "All the young people in the report agree.",
-    false,
-    "False: they have different opinions"
-   ]
-  ],
-  "ok": 0
- },
- "b2-3-3": {
-  "title": "Which Is Better for Your Career: Specializing or Generalizing?",
-  "lead": "Do you know a lot about one thing, or a little about everything? An expert explains what each type means for your career.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4629047.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/10/25/c34507ea-ed85-4a8e-b847-4a5db8f8d92b.mp3",
-  "src": "VOA Learning English",
-  "min": "8 min",
-  "g": [
-   "Who usually earns more, according to the expert?",
-   [
-    "generalists",
-    "specialists",
-    "There is no difference."
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which example from a restaurant do you hear?",
-  "mc": [
-   [
-    "Why does she compare a sushi restaurant with one that sells everything?",
-    [
-     "to recommend Japanese food",
-     "to show that specialists offer quality at a higher price",
-     "to show that people eat out too much"
-    ],
-    1
-   ],
-   [
-    "When can it be better to be a generalist?",
-    [
-     "in a boom",
-     "in a recession",
-     "in a large company"
-    ],
-    1
-   ],
-   [
-    "What matters more than the industry?",
-    [
-     "the size of the organisation",
-     "the boss’s age",
-     "the country"
-    ],
-    0
-   ],
-   [
-    "What does “wear many hats” mean at work?",
-    [
-     "change jobs often",
-     "dress well",
-     "do many different tasks"
-    ],
-    2
-   ],
-   [
-    "What should you be sure of before you specialise?",
-    [
-     "that you can work from home",
-     "that your friends agree",
-     "that you really like the subject"
-    ],
-    2
-   ],
-   [
-    "What is a “T-shaped” career?",
-    [
-     "a career that starts at the top",
-     "broad general skills with deep knowledge in one area",
-     "a job with two bosses"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "Start-ups often need people with a broad set of skills.",
-    true,
-    "True"
-   ],
-   [
-    "“Stay in your lane” means do your own job and nothing else.",
-    true,
-    "True"
-   ],
-   [
-    "The expert thinks that everybody should specialise when they are young.",
-    false,
-    "False: it may be easier to be a generalist first and specialise later"
-   ],
-   [
-    "A mix of both is the worst solution.",
-    false,
-    "False: it may be the best answer"
-   ]
-  ]
- },
- "b2-4-3": {
-  "title": "New Handbook Highlights Ways to Develop Tech Ethically",
-  "lead": "Should we build something just because we can? Some of the people who make artificial intelligence asked for help with that question.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/7175046.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2023/07/10/01000000-c0a8-0242-5fa3-08db8196a8cd.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "Who started the conversation about this handbook?",
-   [
-    "politicians",
-    "school teachers",
-    "people who work in the technology industry"
-   ],
-   2
-  ],
-  "ins": "Listen once. Check your guess. Which two organisations created the handbook together?",
-  "mc": [
-   [
-    "What was the problem, according to the technology leaders?",
-    [
-     "There was no money.",
-     "There was no system for making such decisions.",
-     "The public was not interested."
-    ],
-    1
-   ],
-   [
-    "How did they describe artificial intelligence?",
-    [
-     "amazing but also frightening",
-     "boring but useful",
-     "cheap and simple"
-    ],
-    0
-   ],
-   [
-    "Why did it make sense to involve the Vatican?",
-    [
-     "It makes computers.",
-     "It wrote the first rules.",
-     "Technology companies work internationally, and so does the Church."
-    ],
-    2
-   ],
-   [
-    "Why did the writers feel that the work was more urgent?",
-    [
-     "The use of AI had suddenly increased.",
-     "A company had closed.",
-     "A law had changed."
-    ],
-    0
-   ],
-   [
-    "Who is the handbook for?",
-    [
-     "only Catholics",
-     "anyone who runs a technology company",
-     "only university students"
-    ],
-    1
-   ],
-   [
-    "What did the head of one AI company call for?",
-    [
-     "an end to AI",
-     "lower prices",
-     "a new agency to regulate powerful systems"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "Father McGuire worked with technology before he became a priest.",
-    true,
-    "True"
-   ],
-   [
-    "A meeting in Rome brought together technology leaders and experts on robots.",
-    true,
-    "True"
-   ],
-   [
-    "The handbook was written in a few weeks.",
-    false,
-    "False: it had been in the works for a few years"
-   ],
-   [
-    "The style of the handbook is strange to business leaders.",
-    false,
-    "False: it is written in a way that they know"
-   ]
-  ]
- },
- "b2-5-3": {
-  "title": "Exiled Artist Uses Art to Save Memories of Syria",
-  "lead": "He can’t go home, so he builds his home again, a few centimetres high. An artist explains what memories are for.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4357171.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/04/20/da52fd57-64c5-443e-820b-86bfeddeefb2.mp3",
-  "src": "VOA Learning English",
-  "min": "5 min",
-  "g": [
-   "What did the artist record before the war?",
-   [
-    "the sounds of everyday life",
-    "speeches by politicians",
-    "his own songs"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Write down two sounds that he recorded.",
-  "mc": [
-   [
-    "What is a diorama?",
-    [
-     "a large photograph",
-     "a small model of a scene",
-     "a kind of diary"
-    ],
-    1
-   ],
-   [
-    "What does he use to make his models?",
-    [
-     "paper and paint",
-     "only computer pictures",
-     "pieces of metal, wood and stone"
-    ],
-    2
-   ],
-   [
-    "What did finding the old recordings give him?",
-    [
-     "a new purpose in life",
-     "a job in Syria",
-     "a reason to forget"
-    ],
-    0
-   ],
-   [
-    "What is his other profession?",
-    [
-     "a doctor",
-     "an architect",
-     "a taxi driver"
-    ],
-    1
-   ],
-   [
-    "What does he say about understanding refugees?",
-    [
-     "Only refugees can understand.",
-     "You need to read a lot.",
-     "You don’t have to be a refugee to understand their feelings."
-    ],
-    2
-   ],
-   [
-    "What does he believe an artist should bring to people?",
-    [
-     "hope",
-     "money",
-     "news"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "His work shows life in Syria both before and during the war.",
-    true,
-    "True"
-   ],
-   [
-    "He first came to the USA as a student.",
-    true,
-    "True"
-   ],
-   [
-    "He could travel home as often as he liked.",
-    false,
-    "False: it took him several years to go back"
-   ],
-   [
-    "He only tells the stories of refugees from one religion.",
-    false,
-    "False: he wants to speak for people of all religions and backgrounds"
-   ]
-  ]
- },
- "b2-6-2": {
-  "title": "Belgium’s Museum of Africa Tries to Fight Images of Colonialism",
-  "lead": "A museum built to celebrate an empire wants to tell a different story. Can it do that in the same building?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4763913.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2019/01/30/336f90ad-e030-4565-b898-ddb75c647775.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "Why was the museum first built?",
-   [
-    "to teach African languages",
-    "to show the power and riches of an empire",
-    "to return objects to Africa"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which two people disagree, and about what?",
-  "mc": [
-   [
-    "How long was the museum closed?",
-    [
-     "one year",
-     "five years",
-     "a hundred years"
-    ],
-    1
-   ],
-   [
-    "What does the director want the museum to show today?",
-    [
-     "modern Africa and a critical view of the past",
-     "only works of art",
-     "the life of the king"
-    ],
-    0
-   ],
-   [
-    "Where are the old statues of Africans now?",
-    [
-     "in the entrance hall",
-     "back in Africa",
-     "in an underground room"
-    ],
-    2
-   ],
-   [
-    "What happened to more than 250 Congolese people there?",
-    [
-     "They worked as guides.",
-     "They were shown to visitors as if in a zoo.",
-     "They built the museum."
-    ],
-    1
-   ],
-   [
-    "What does Mireille-Tsheusi Robert say is missing in Belgium?",
-    [
-     "a real museum of colonisation",
-     "a museum of modern art",
-     "a school for guides"
-    ],
-    0
-   ],
-   [
-    "What does the director call “not normal”?",
-    [
-     "that visitors pay",
-     "that the building is old",
-     "that 80 per cent of African art is in Europe"
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "New labels explain where objects came from.",
-    true,
-    "True"
-   ],
-   [
-    "The king wanted to raise money for mines and rubber.",
-    true,
-    "True"
-   ],
-   [
-    "The critic thinks the museum has gone too far.",
-    false,
-    "False: she says it has not gone far enough"
-   ],
-   [
-    "The director refuses to discuss returning objects.",
-    false,
-    "False: he is open to returning stolen goods"
-   ]
-  ]
- },
- "b2-7-2": {
-  "title": "Lucky Foods for the Lunar New Year",
-  "lead": "A soup that gives you a long life, a fish that you mustn’t finish: what do people in Asia eat for luck, and why?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4255423.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/02/15/101c459c-35e2-4bf2-9db3-1e68ddb1dfda.mp3",
-  "src": "VOA Learning English",
-  "min": "6 min",
-  "g": [
-   "Why must you leave some of the fish on the plate?",
-   [
-    "to thank the cook",
-    "so that your riches continue all year",
-    "because too much is unhealthy"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which five foods do you hear about?",
-  "mc": [
-   [
-    "Why are fried spring rolls a symbol of wealth?",
-    [
-     "They are expensive.",
-     "They look like pieces of gold.",
-     "They contain coins."
-    ],
-    1
-   ],
-   [
-    "What makes the Vietnamese rice special at Tet?",
-    [
-     "its red colour",
-     "its square shape",
-     "its salty taste"
-    ],
-    0
-   ],
-   [
-    "“How many bowls of this soup have you eaten?” What is the Korean speaker really asking?",
-    [
-     "Are you hungry?",
-     "Can you cook?",
-     "How old are you?"
-    ],
-    2
-   ],
-   [
-    "Why is radish cake lucky in Taiwan?",
-    [
-     "It is round like money.",
-     "It takes a year to make.",
-     "The word for “radish” sounds like “good fortune”."
-    ],
-    2
-   ],
-   [
-    "Which other food is lucky because of its sound?",
-    [
-     "the sticky rice",
-     "the fish",
-     "the soup"
-    ],
-    1
-   ],
-   [
-    "What do the round rice cakes look like?",
-    [
-     "old Korean money",
-     "the full moon",
-     "a family table"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Different countries have different names for the same holiday.",
-    true,
-    "True"
-   ],
-   [
-    "The colour red stands for luck in many Asian cultures.",
-    true,
-    "True"
-   ],
-   [
-    "You can only find radish cake at New Year.",
-    false,
-    "False: it is sold all year, but it is lucky at New Year"
-   ],
-   [
-    "The holiday is only about food.",
-    false,
-    "False: also family, cleaning, festivals and more"
-   ]
-  ]
- },
- "b2-7-3": {
-  "title": "One Method for Controlling Emotions, Stress",
-  "lead": "Can a small change in grammar calm you down? A psychologist says yes, and he tries it on himself in planes.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4073959.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2017/10/20/4cd4cc5a-7828-43c2-969a-2a059bd40e9e.mp3",
-  "src": "VOA Learning English",
-  "min": "10 min",
-  "g": [
-   "What does the psychologist suggest?",
-   [
-    "breathing through the nose",
-    "talking to yourself as “he” or “she”",
-    "writing a letter to a friend"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. What is Jason Moser afraid of?",
-  "mc": [
-   [
-    "Why does using your own name help?",
-    [
-     "You remember who you are.",
-     "It puts some distance between you and your feelings.",
-     "Other people can hear you."
-    ],
-    1
-   ],
-   [
-    "What is third-person self-talk like, according to him?",
-    [
-     "giving advice to somebody else",
-     "telling a story to a child",
-     "praying"
-    ],
-    0
-   ],
-   [
-    "Should you do it aloud?",
-    [
-     "Yes, as loudly as possible.",
-     "Only in a car.",
-     "No, silently in your head."
-    ],
-    2
-   ],
-   [
-    "What frustrated him in his work with patients?",
-    [
-     "They came late.",
-     "They found most strategies too difficult to use.",
-     "They didn’t like him."
-    ],
-    1
-   ],
-   [
-    "What did people do in the first study?",
-    [
-     "They flew in a plane.",
-     "They ran for an hour.",
-     "They looked at disturbing pictures."
-    ],
-    2
-   ],
-   [
-    "What was surprising about the results?",
-    [
-     "The method worked with no extra effort in the brain.",
-     "It worked only for women.",
-     "It took a year to work."
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "The word “Jason” can refer to other people, but “I” can’t.",
-    true,
-    "True"
-   ],
-   [
-    "In the second study, people thought about painful memories.",
-    true,
-    "True"
-   ],
-   [
-    "He tells patients with depression simply to think differently.",
-    false,
-    "False: he says that isn’t enough, because it takes great effort"
-   ],
-   [
-    "The two studies used the same technology.",
-    false,
-    "False: one used EEG and the other fMRI"
-   ]
-  ]
- },
  "b2-8-3": {
   "title": "NASA Scientists Trek to the South Pole",
   "lead": "Two scientists are going to drive round the South Pole on a route that nobody has measured. But first, they have to pack.",
@@ -4539,103 +1039,6 @@
    ]
   ]
  },
- "b2-9-2": {
-  "title": "Deadline: A Common Word from the Civil War",
-  "lead": "You have one every week. But why is there “dead” in “deadline”? The answer takes us back to a prison.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/3870976.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2017/05/26/f205beee-75ad-4805-86fa-148c9e36d995.mp3",
-  "src": "VOA Learning English",
-  "min": "8 min",
-  "g": [
-   "Where does the word “deadline” come from?",
-   [
-    "a line that prisoners were not allowed to cross",
-    "the last page of a newspaper",
-    "a line in a school book"
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. Write down one expression with “deadline”.",
-  "mc": [
-   [
-    "During which war was the word first used?",
-    [
-     "the First World War",
-     "the American Civil War",
-     "the Vietnam War"
-    ],
-    1
-   ],
-   [
-    "What happened to prisoners who touched the line?",
-    [
-     "They paid a fine.",
-     "They were sent home.",
-     "Guards could shoot them."
-    ],
-    2
-   ],
-   [
-    "Which business gave the word its modern meaning?",
-    [
-     "newspapers",
-     "railways",
-     "banks"
-    ],
-    0
-   ],
-   [
-    "What is a “tight” deadline?",
-    [
-     "one that can be moved",
-     "one that gives you very little time",
-     "one that is written down"
-    ],
-    1
-   ],
-   [
-    "“I’ve got a deadline hanging over my head.” How does this person feel?",
-    [
-     "proud",
-     "relaxed",
-     "worried"
-    ],
-    2
-   ],
-   [
-    "Who would call themselves “deadline-driven”?",
-    [
-     "someone who works well under pressure",
-     "someone who drives to work",
-     "someone who is always late"
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "Memorial Day began after the American Civil War.",
-    true,
-    "True"
-   ],
-   [
-    "One speaker in the dialogue has never missed a deadline in five years.",
-    true,
-    "True"
-   ],
-   [
-    "Nobody was punished for what happened in the prison.",
-    false,
-    "False: its commander was tried and executed"
-   ],
-   [
-    "The presenter used to know why “dead” and “line” were put together.",
-    false,
-    "False: she had never thought about it"
-   ]
-  ]
- },
  "b2-10-3": {
   "title": "NASA Hidden Figure Dorothy J. Vaughan",
   "lead": "She led a team of women who did the calculations for flight, in a country that kept them in a separate room.",
@@ -4737,303 +1140,6 @@
     "Neil Armstrong",
     "Dorothy Vaughan",
     "made the famous “small step” / helped to make it possible"
-   ]
-  ]
- },
- "b2-12-2": {
-  "title": "Happily Ever After: Settings, Actions, and Lessons in Fairy Tales",
-  "lead": "Castles, ogres and jumping over a fire: a lesson about fairy tales, and why some of them don’t end happily.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/6952246.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2023/02/07/09320000-0a00-0242-8478-08db09458f47.mp3",
-  "src": "VOA Learning English",
-  "min": "9 min",
-  "g": [
-   "What does the Snow Maiden do at the end of her story?",
-   [
-    "She disappears into a thin cloud.",
-    "She marries a prince.",
-    "She moves to a castle."
-   ],
-   0
-  ],
-  "ins": "Listen once. Check your guess. How many different fairy tales do you hear about?",
-  "mc": [
-   [
-    "What does the “setting” of a story tell you?",
-    [
-     "who the hero is",
-     "where it takes place",
-     "how it ends"
-    ],
-    1
-   ],
-   [
-    "How does the cat beat the ogre?",
-    [
-     "He tricks him into becoming a mouse.",
-     "He locks him in the hall.",
-     "He runs away with his boots."
-    ],
-    0
-   ],
-   [
-    "Which three colours introduce Snow White?",
-    [
-     "gold, green and blue",
-     "white, black and red",
-     "silver, white and brown"
-    ],
-    1
-   ],
-   [
-    "What do verbs and adverbs such as “grew very rapidly” show?",
-    [
-     "the moral",
-     "the setting",
-     "the action"
-    ],
-    2
-   ],
-   [
-    "What is the moral of the two mice?",
-    [
-     "Always visit your family.",
-     "A simple life in peace is better than luxury with fear.",
-     "Dogs are dangerous."
-    ],
-    1
-   ],
-   [
-    "What makes a fable different?",
-    [
-     "It is always long.",
-     "It is a true story.",
-     "Animals behave like people and teach a lesson."
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "Things in fairy tales often happen three times.",
-    true,
-    "True"
-   ],
-   [
-    "The Snow Maiden is sad when spring comes.",
-    true,
-    "True"
-   ],
-   [
-    "Every fairy tale teaches a lesson.",
-    false,
-    "False: many do, but not all"
-   ],
-   [
-    "All fairy tales end with a wedding.",
-    false,
-    "False: some end sadly"
-   ]
-  ]
- },
- "b2-12-3": {
-  "title": "‘Pecos Bill,’ An American Folk Tale",
-  "lead": "Raised by coyotes, friend of a mountain lion, rider of a tornado. How much of this story will you believe?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4773695.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2015/01/14/21c08e78-1526-4663-9d9f-1c4d164bbd42.mp3",
-  "src": "VOA Learning English",
-  "min": "15 min",
-  "g": [
-   "What is a “tall tale”?",
-   [
-    "a story about a giant",
-    "a story full of exaggeration",
-    "a story with a sad ending"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Note three things that could never be true.",
-  "mc": [
-   [
-    "Why did Bill’s father want to move?",
-    [
-     "Neighbours were coming to live 80 kilometres away.",
-     "The house had burned down.",
-     "He wanted to be a cowboy."
-    ],
-    0
-   ],
-   [
-    "How did Bill get lost?",
-    [
-     "He ran away.",
-     "He was stolen.",
-     "He fell out of the wagon."
-    ],
-    2
-   ],
-   [
-    "How does the cowboy prove that Bill is not a coyote?",
-    [
-     "Bill can speak.",
-     "Bill has no tail.",
-     "Bill has no fleas."
-    ],
-    1
-   ],
-   [
-    "What did Bill use the tornado for?",
-    [
-     "to bring rain to the dry land",
-     "to win a race",
-     "to find his family"
-    ],
-    0
-   ],
-   [
-    "What did the storm leave behind, according to the story?",
-    [
-     "a river",
-     "a new town",
-     "Death Valley"
-    ],
-    2
-   ],
-   [
-    "Why did his horse have the name Widow Maker?",
-    [
-     "It belonged to a widow.",
-     "Every other rider was killed.",
-     "It was very old."
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "Bill spent 17 years with the animals.",
-    true,
-    "True"
-   ],
-   [
-    "Cowboys are supposed to have invented the story.",
-    true,
-    "True"
-   ],
-   [
-    "Pecos Bill was a real person.",
-    false,
-    "False: he represents the spirit of the settlers"
-   ],
-   [
-    "Sue listened to Bill’s advice on their wedding day.",
-    false,
-    "False: she rode the horse, and it threw her over the moon"
-   ]
-  ]
- },
- "c1-2-2": {
-  "title": "Test Your World With Two Science Terms",
-  "lead": "Two expressions left the laboratory and moved into everyday English. One sorts things into groups; the other proves their worth.",
-  "type": "podcast",
-  "cl": [
-   [
-    0,
-    348
-   ]
-  ],
-  "page": "https://learningenglish.voanews.com/a/5560796.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2020/08/27/e5bd913b-795f-4a2c-b765-90b47e52f372.mp3",
-  "src": "VOA Learning English",
-  "min": "6 min",
-  "g": [
-   "Which test shows whether something is genuinely good or true?",
-   [
-    "the litmus test",
-    "the acid test",
-    "both, in the same way"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Note one everyday example of each test.",
-  "mc": [
-   [
-    "What does litmus paper show in a laboratory?",
-    [
-     "how strong a metal is",
-     "whether a solution is an acid or a base",
-     "how old a liquid is"
-    ],
-    1
-   ],
-   [
-    "Where does litmus come from?",
-    [
-     "a small plant on rocks and trees",
-     "a kind of fish",
-     "a mineral in the sea"
-    ],
-    0
-   ],
-   [
-    "What is the presenter’s friend’s litmus test for a new partner?",
-    [
-     "his job",
-     "his taste in food",
-     "her dog"
-    ],
-    2
-   ],
-   [
-    "Why was beating the champions an acid test for the team?",
-    [
-     "It proved how good they were.",
-     "It decided who could join the team.",
-     "It was their first match."
-    ],
-    0
-   ],
-   [
-    "What is the real test of a restaurant that looks nice?",
-    [
-     "its prices",
-     "whether people will eat the food",
-     "its location"
-    ],
-    1
-   ],
-   [
-    "Why isn’t the dog an acid test?",
-    [
-     "Dogs make mistakes.",
-     "She has had too many relationships.",
-     "The man never claimed to be perfect, so nothing about him is being proved."
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "Scientists were already using litmus hundreds of years ago.",
-    true,
-    "True"
-   ],
-   [
-    "A litmus test sorts things into categories.",
-    true,
-    "True"
-   ],
-   [
-    "A man who fails the friend’s test would be a bad partner for anyone.",
-    false,
-    "False: he might be perfect for somebody who doesn’t like dogs"
-   ],
-   [
-    "“Acid test” is used only in chemistry.",
-    false,
-    "False: it is also a job, a match or a difficult situation that proves quality"
    ]
   ]
  },
@@ -5245,498 +1351,917 @@
    ]
   ]
  },
- "c1-5-2": {
-  "title": "Small Talk May Make Us Happier",
-  "lead": "“Nice weather, isn’t it?” Is small talk a waste of breath, or the door to everything else? Two studies have an answer.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/3982130.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2017/08/11/1acf7105-6e23-44de-9142-d9c3130eddee.mp3",
-  "src": "VOA Learning English",
-  "min": "7 min",
-  "g": [
-   "Who felt happier in the studies?",
-   [
-    "people who sat in silence",
-    "people who chatted with strangers",
-    "There was no difference."
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Note where each of the two studies took place.",
-  "mc": [
-   [
-    "Why does the presenter defend small talk?",
-    [
-     "It fills awkward silences.",
-     "It can lead to deeper conversations.",
-     "It is a sign of good education."
-    ],
-    1
-   ],
-   [
-    "How can a chat about a colleague’s child help?",
-    [
-     "It builds empathy and better relations at work.",
-     "It shortens the working day.",
-     "It helps you get promoted."
-    ],
-    0
-   ],
-   [
-    "What had Chicago commuters said they wanted?",
-    [
-     "cheaper tickets",
-     "more chances to talk",
-     "quiet carriages"
-    ],
-    2
-   ],
-   [
-    "Which question does the presenter prefer?",
-    [
-     "“Do you like summer?”",
-     "“What do you like or dislike about summer?”",
-     "“Isn’t summer great?”"
-    ],
-    1
-   ],
-   [
-    "What does “become a student” mean here?",
-    [
-     "Let the other person teach you something.",
-     "Take a course in conversation.",
-     "Ask for advice about your studies."
-    ],
-    0
-   ],
-   [
-    "Why shouldn’t you start with “What do you do?”",
-    [
-     "It is too long.",
-     "It is grammatically wrong.",
-     "Some people don’t like their job or don’t want to discuss it."
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "Talking to a cashier was enough to improve people’s mood.",
-    true,
-    "True"
-   ],
-   [
-    "Too many questions can make a chat feel like an interview.",
-    true,
-    "True"
-   ],
-   [
-    "You should open with a deep topic such as politics.",
-    false,
-    "False: that would be awkward with a stranger"
-   ],
-   [
-    "Good small talk is a gift that can’t be learned.",
-    false,
-    "False: it takes practice, like anything"
-   ]
-  ]
- },
- "c1-6-2": {
-  "title": "One Hour of Exercise a Day Fights Damage of Sitting",
-  "lead": "Eight hours in a chair: can one hour on your feet make up for it? A large study says yes, with conditions.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/3459254.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2016/08/10/977015ba-0044-4306-a19d-700f0bfe7e54.mp3",
-  "src": "VOA Learning English",
-  "min": "4 min",
-  "g": [
-   "Who did better in the study?",
-   [
-    "people who sat less but never exercised",
-    "people who sat for eight hours but exercised enough",
-    "Both groups were the same."
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Write down two figures, and say what they refer to.",
-  "mc": [
-   [
-    "What is a lack of activity compared to?",
-    [
-     "drinking",
-     "smoking",
-     "poor sleep"
-    ],
-    1
-   ],
-   [
-    "How many deaths a year is it linked to?",
-    [
-     "about 5.3 million",
-     "about 53,000",
-     "about 530 million"
-    ],
-    0
-   ],
-   [
-    "What does the US health agency advise, besides 150 minutes of aerobic exercise a week?",
-    [
-     "a daily swim",
-     "more sleep",
-     "two hours of strengthening your muscles"
-    ],
-    2
-   ],
-   [
-    "What kind of research was this?",
-    [
-     "an experiment with office chairs",
-     "an analysis of 13 earlier studies",
-     "interviews with doctors"
-    ],
-    1
-   ],
-   [
-    "What does the lead writer admit about people with office jobs?",
-    [
-     "They are lazy.",
-     "They should change jobs.",
-     "They often have no way to avoid sitting."
-    ],
-    2
-   ],
-   [
-    "What is his message?",
-    [
-     "The risks can be reduced or even removed without a gym.",
-     "Only sport can save you.",
-     "Standing desks are the solution."
-    ],
-    0
-   ]
-  ],
-  "tf": [
-   [
-    "He suggests cycling to work or walking in the middle of the day.",
-    true,
-    "True"
-   ],
-   [
-    "Diseases caused by inactivity cost billions every year.",
-    true,
-    "True"
-   ],
-   [
-    "If you can’t do a full hour, there is no point in starting.",
-    false,
-    "False: some exercise every day still reduces the risk"
-   ],
-   [
-    "Everyone in the study was equally active.",
-    false,
-    "False: from under 5 minutes to 75 minutes a day"
-   ]
-  ]
- },
- "c1-8-2": {
-  "title": "Staying Safe in Hot Temperatures",
-  "lead": "Heatwaves kill more people than most storms, yet almost every death is preventable. What should you know before the next one?",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/5947328.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2021/06/30/0022123d-c8a7-405d-af97-b6a8aa7d110e.mp3",
-  "src": "VOA Learning English",
-  "min": "7 min",
-  "g": [
-   "When does a heatwave become especially dangerous?",
-   [
-    "at midday",
-    "when the nights stay hot",
-    "when it rains"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Note the difference between heat exhaustion and heat stroke.",
-  "mc": [
-   [
-    "Why is humid heat worse?",
-    [
-     "We drink less.",
-     "Sweat dries slowly, so the body can’t cool down.",
-     "The sun is stronger."
-    ],
-    1
-   ],
-   [
-    "Which of these can weaken your cooling system?",
-    [
-     "salt and spices",
-     "cold milk",
-     "alcohol, caffeine and sugar"
-    ],
-    2
-   ],
-   [
-    "Who is most at risk?",
-    [
-     "people over 65 and children under two",
-     "teenagers",
-     "athletes"
-    ],
-    0
-   ],
-   [
-    "What is typical of heat exhaustion?",
-    [
-     "hot, dry skin",
-     "cold, damp skin and heavy sweating",
-     "a temperature above 39.4°C"
-    ],
-    1
-   ],
-   [
-    "What should you do about heat stroke?",
-    [
-     "Get medical help immediately.",
-     "Sleep for an hour.",
-     "Eat something sweet."
-    ],
-    0
-   ],
-   [
-    "Why shouldn’t you use the oven on a very hot day?",
-    [
-     "It wastes money.",
-     "Food goes bad.",
-     "It makes you and your home hotter."
-    ],
-    2
-   ]
-  ],
-  "tf": [
-   [
-    "More than 70,000 people died in Europe in the summer of 2003.",
-    true,
-    "True"
-   ],
-   [
-    "You should drink even if you aren’t thirsty.",
-    true,
-    "True"
-   ],
-   [
-    "Healthy adults don’t need to check on others.",
-    false,
-    "False: check on friends and neighbours, and ask someone to check on you"
-   ],
-   [
-    "It is fine to leave a pet in the car for a short time.",
-    false,
-    "False: never leave children or pets in a car"
-   ]
-  ]
- },
- "c1-9-2": {
-  "title": "DC’s National Arboretum a Quieter Place to Enjoy Cherry Blossoms",
-  "lead": "A million people crowd round the famous trees. A few kilometres away there are a thousand more, and you can hear the birds.",
-  "type": "podcast",
-  "page": "https://learningenglish.voanews.com/a/4342830.html",
-  "mp3": "https://voa-audio.voanews.eu/vle/2018/04/11/116b0d1c-d5ab-44ef-8ca8-9350cd131268.mp3",
-  "src": "VOA Learning English",
-  "min": "7 min",
-  "g": [
-   "What is the main purpose of the garden in the report?",
-   [
-    "to sell plants",
-    "research and conservation",
-    "to hold concerts"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. What can people in Washington “count on”?",
-  "mc": [
-   [
-    "What is the Tidal Basin like at the height of the season?",
-    [
-     "quiet and green",
-     "closed to visitors",
-     "full of colour and full of people"
-    ],
-    2
-   ],
-   [
-    "What does the research team want to do?",
-    [
-     "use more species than the few familiar ones",
-     "plant only one perfect kind",
-     "make the trees flower all year"
-    ],
-    0
-   ],
-   [
-    "How do they create a hybrid?",
-    [
-     "They cut two trees and join them.",
-     "They put pollen from one plant on another.",
-     "They change the soil."
-    ],
-    1
-   ],
-   [
-    "What happens to the very best new trees?",
-    [
-     "They stay in the laboratory.",
-     "They are sent to Japan.",
-     "They get a name and are released to the public."
-    ],
-    2
-   ],
-   [
-    "Why does the director love two of the “weeping” trees?",
-    [
-     "They are huge, and their flowers don’t last long.",
-     "She planted them herself.",
-     "They flower in winter."
-    ],
-    0
-   ],
-   [
-    "Where did the original trees of 1912 come from?",
-    [
-     "China",
-     "Japan",
-     "Spain"
-    ],
-    1
-   ]
-  ],
-  "tf": [
-   [
-    "Scientists have copied some of the original trees.",
-    true,
-    "True"
-   ],
-   [
-    "Two visitors came straight from the airport.",
-    true,
-    "True"
-   ],
-   [
-    "The Spanish family preferred the famous place in the centre.",
-    false,
-    "False: they preferred the garden, with nature all around"
-   ],
-   [
-    "The trees don’t flower after a hard winter.",
-    false,
-    "False: they flower every year, whatever happens"
-   ]
-  ]
- },
- "c1-10-2": {
-  "title": "Americans’ Favorite Poems",
-  "lead": "A poet laureate asked thousands of people which poem they loved. Listen to how the project began, and to two of the answers.",
-  "type": "podcast",
+ "a1-7-3": {
+  "title": "How I beat stage fright",
+  "lead": "Joe Kowan writes songs, but he is scared of singing for people. Then he has a funny idea: he writes a song about his fear!",
+  "type": "video",
+  "yt": "lq_BVyou38s",
+  "src": "TED · Joe Kowan",
+  "min": "8 min",
   "cl": [
    [
     0,
-    180
+    54
    ],
    [
-    430,
-    675
-   ]
-  ],
-  "page": "https://learningenglish.voanews.com/a/1881877.html",
-  "mp3": "https://voa-audio.voanews.eu/lere/2014/04/02/61409cc7-be2d-4d6a-a77a-7dc34af07b3b.mp3",
-  "src": "VOA Learning English",
-  "min": "15 min",
-  "g": [
-   "Why did Robert Pinsky start the project?",
-   [
-    "to sell his own poems",
-    "to find out which poems people liked best",
-    "to choose the next poet laureate"
-   ],
-   1
-  ],
-  "ins": "Listen once. Check your guess. Which of the two poems would you choose, and why?",
-  "mc": [
-   [
-    "Why was April chosen as the month of poetry?",
-    [
-     "because of a line by T. S. Eliot",
-     "because Frost was born in April",
-     "because schools are closed"
-    ],
-    0
+    163,
+    182
    ],
    [
-    "What did a festival in Miami do with poems?",
-    [
-     "It translated them.",
-     "It dropped them from planes and put them on buses.",
-     "It painted them on houses."
-    ],
-    1
-   ],
-   [
-    "How many poems did Pinsky choose for the book?",
-    [
-     "five",
-     "200",
-     "several thousand"
-    ],
-    1
-   ],
-   [
-    "What does the traveller in Frost’s poem do?",
-    [
-     "He turns back.",
-     "He tries both roads.",
-     "He takes the road that fewer people have used."
-    ],
-    2
-   ],
-   [
-    "In Hughes’s poem, what does the mother compare her life to?",
-    [
-     "a road in a wood",
-     "a staircase with tacks, splinters and bare boards",
-     "a river"
-    ],
-    1
-   ],
-   [
-    "What does she want her son to do?",
-    [
-     "keep climbing and not give up",
-     "find an easier life",
-     "come home"
-    ],
-    0
+    295,
+    335
    ]
   ],
   "tf": [
    [
-    "The book also contains poems from other countries.",
+    "Joe’s problem is big.",
     true,
-    "True"
+    "True: “not just a little bit, it’s a big bit”"
    ],
    [
-    "Frost’s traveller knows that he will probably never come back.",
+    "Joe starts to write songs when he is a child.",
+    false,
+    "False: he is 27"
+   ],
+   [
+    "There are 2,000 people at his first show.",
+    false,
+    "False: about 20 people"
+   ],
+   [
+    "Joe writes a song about stage fright.",
     true,
-    "True"
+    "True: and he sings it on the TED stage"
+   ]
+  ],
+  "ins": "Watch the three parts. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What does Joe write?",
+    [
+     "songs",
+     "books",
+     "letters"
+    ],
+    0
    ],
    [
-    "The mother says that her life has been easy.",
-    false,
-    "False: it has been “no crystal stair”"
+    "Who does he first play his songs for?",
+    [
+     "his school",
+     "only himself",
+     "a big theatre"
+    ],
+    1
    ],
    [
-    "Langston Hughes wrote only poetry.",
+    "When does he decide to sing for people?",
+    [
+     "the week of his 30th birthday",
+     "on holiday",
+     "on the first day of school"
+    ],
+    0
+   ],
+   [
+    "How do the people there look?",
+    [
+     "happy",
+     "sleepy",
+     "angry"
+    ],
+    2
+   ],
+   [
+    "How often does Joe go back?",
+    [
+     "every day",
+     "every week",
+     "every year"
+    ],
+    1
+   ],
+   [
+    "What can you hear in his song?",
+    [
+     "Stage fright is real.",
+     "Singing is easy.",
+     "He isn’t scared."
+    ],
+    0
+   ]
+  ],
+  "pairs": [
+   [
+    "27",
+    "30",
+    "he starts to write songs / he sings for people for the first time"
+   ],
+   [
+    "alone at home",
+    "in front of 20 people",
+    "he can play his songs / he is very scared"
+   ],
+   [
+    "week after week",
+    "the new song",
+    "it doesn’t get better / it helps him to start"
+   ]
+  ]
+ },
+ "a2-10-3": {
+  "title": "One second every day",
+  "lead": "Cesar Kuriyama hates forgetting things. So he films one second of every day. Small moments become a film of his life.",
+  "type": "video",
+  "yt": "7uN4I1wEOXE",
+  "src": "TED · Cesar Kuriyama",
+  "min": "8 min",
+  "cl": [
+   [
+    43,
+    146
+   ],
+   [
+    200,
+    241
+   ]
+  ],
+  "tf": [
+   [
+    "Cesar records one minute every day.",
     false,
-    "False: he also wrote novels, stories and plays"
+    "Myth: only one second"
+   ],
+   [
+    "He started when he turned 30.",
+    true,
+    "Fact: and he wants to go on for the rest of his life"
+   ],
+   [
+    "He wants to forget the past.",
+    false,
+    "Myth: he hates not remembering"
+   ],
+   [
+    "One second can help you to remember a whole day.",
+    true,
+    "Fact: it brings back the rest of the day"
+   ]
+  ],
+  "ins": "Watch the two parts. Don’t write. Then check your answers to Myth or fact?",
+  "mc": [
+   [
+    "Why did Cesar start this project?",
+    [
+     "He hates forgetting what he did.",
+     "He wants to be famous.",
+     "He has a new camera."
+    ],
+    0
+   ],
+   [
+    "How did he feel the first time he forgot to film?",
+    [
+     "It hurt him.",
+     "He laughed.",
+     "He didn’t notice."
+    ],
+    0
+   ],
+   [
+    "How long will the film of his 30s be?",
+    [
+     "one minute",
+     "one day",
+     "one hour"
+    ],
+    2
+   ],
+   [
+    "How does the project change his days?",
+    [
+     "He sleeps more.",
+     "He tries to do something interesting.",
+     "He stays at home."
+    ],
+    1
+   ],
+   [
+    "What does he hate at concerts?",
+    [
+     "loud music",
+     "expensive tickets",
+     "people who film the whole show"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "age 40",
+    "age 80",
+    "a one-hour film of his 30s / a five-hour film of 50 years"
+   ],
+   [
+    "a boring day",
+    "an interesting day",
+    "easy to forget the video / something good to film"
+   ],
+   [
+    "one second",
+    "the whole concert",
+    "enough to remember it / then you don’t enjoy the show"
+   ]
+  ]
+ },
+ "b1p-1-3": {
+  "title": "The surprising benefits of exercising with friends",
+  "lead": "Rowing hurts. Why does it hurt less when a friend is rowing next to you, or shouting your name?",
+  "type": "video",
+  "yt": "9WceU6hpuME",
+  "src": "BBC Ideas",
+  "min": "5 min",
+  "cl": [
+   [
+    18,
+    37
+   ],
+   [
+    70,
+    106
+   ],
+   [
+    156,
+    181
+   ]
+  ],
+  "tf": [
+   [
+    "Friends can help you to keep going when you are tired.",
+    true,
+    "Fact: people who felt supported got tired less quickly"
+   ],
+   [
+    "People enjoy rowing alone more than rowing together.",
+    false,
+    "Myth: one of them calls it “miserable”"
+   ],
+   [
+    "Doing something hard together can bring people closer.",
+    true,
+    "Fact: teams that helped each other felt closer"
+   ],
+   [
+    "The good feeling is gone the next morning.",
+    false,
+    "Myth: they still felt better a week later"
+   ]
+  ],
+  "ins": "Watch the three parts without writing. Then check your Myth or fact answers.",
+  "mc": [
+   [
+    "What do friends shout from behind?",
+    [
+     "Slow down!",
+     "Come on, you can finish it!",
+     "You can sleep later!"
+    ],
+    1
+   ],
+   [
+    "How long did the twenty-five teenagers have to row?",
+    [
+     "for ten minutes",
+     "until the music stopped",
+     "as long as they could"
+    ],
+    2
+   ],
+   [
+    "What was different about those who felt supported?",
+    [
+     "They got tired less quickly.",
+     "They rowed in silence.",
+     "They always came first."
+    ],
+    0
+   ],
+   [
+    "How does one rower describe rowing alone?",
+    [
+     "relaxing",
+     "miserable",
+     "exciting"
+    ],
+    1
+   ],
+   [
+    "What did more than fifty teams of teenagers do?",
+    [
+     "They went fifty miles in two days.",
+     "They played fifty matches.",
+     "They rowed across a lake."
+    ],
+    0
+   ],
+   [
+    "Which teams felt closer at the end?",
+    [
+     "the fastest ones",
+     "the smallest ones",
+     "the ones that helped each other"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "25 teenagers",
+    "more than 50 teams",
+    "rowed for as long as they could / went fifty miles in two days"
+   ],
+   [
+    "alone",
+    "with support",
+    "miserable / tired less quickly"
+   ],
+   [
+    "at the end",
+    "a week later",
+    "felt closer to each other / still felt better"
+   ]
+  ]
+ },
+ "b1p-7-3": {
+  "title": "5 reasons why you should sleep more",
+  "lead": "Your memory, your exam and a famous rock song: what does your head do while you are asleep?",
+  "type": "video",
+  "yt": "NdGtpitysAw",
+  "src": "BBC Ideas",
+  "min": "4 min",
+  "cl": [
+   [
+    1,
+    36
+   ],
+   [
+    42,
+    91
+   ]
+  ],
+  "tf": [
+   [
+    "Sleep helps you to remember what you learn.",
+    true,
+    "True: it is good for your memory"
+   ],
+   [
+    "You only need sleep after you have learned something.",
+    false,
+    "False: you need it before and after"
+   ],
+   [
+    "It’s a good idea to study all night before an exam.",
+    false,
+    "False: your brain can’t take in new things"
+   ],
+   [
+    "A famous song was written after a night’s sleep.",
+    true,
+    "True: Keith Richards of the Rolling Stones"
+   ]
+  ],
+  "ins": "Watch the two parts without writing. Then check your predictions.",
+  "mc": [
+   [
+    "Which part of your life does the first part of the film talk about?",
+    [
+     "learning",
+     "eating",
+     "sport"
+    ],
+    0
+   ],
+   [
+    "What should your head be like before you learn something?",
+    [
+     "a full cupboard",
+     "a dry sponge",
+     "a clean window"
+    ],
+    1
+   ],
+   [
+    "What does the film tell students not to do?",
+    [
+     "drink water",
+     "study with friends",
+     "stay awake all night before an exam"
+    ],
+    2
+   ],
+   [
+    "What did Keith Richards do before he went to sleep?",
+    [
+     "He started a tape recorder.",
+     "He watched a film.",
+     "He wrote a letter."
+    ],
+    0
+   ],
+   [
+    "What did he find at the start of the tape in the morning?",
+    [
+     "a friend’s message",
+     "the beginning of “Satisfaction”",
+     "nothing"
+    ],
+    1
+   ],
+   [
+    "What was on the rest of the tape?",
+    [
+     "a second song",
+     "street noise",
+     "his own snoring"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "before learning",
+    "after learning",
+    "sleep makes your head ready / sleep keeps what you have learned"
+   ],
+   [
+    "a dry sponge",
+    "a tired brain",
+    "takes in a lot / can’t take in much more"
+   ],
+   [
+    "the start of the tape",
+    "the rest of the tape",
+    "a famous song / forty-three minutes of snoring"
+   ]
+  ]
+ },
+ "b2-1-3": {
+  "title": "A simple way to break a bad habit",
+  "lead": "A psychiatrist told smokers to go ahead and smoke, on one condition. Why did that help them to stop?",
+  "type": "video",
+  "yt": "-moW9jvvMr4",
+  "src": "TED · Judson Brewer",
+  "min": "9 min",
+  "cl": [
+   [
+    57,
+    161
+   ],
+   [
+    193,
+    261
+   ],
+   [
+    383,
+    410
+   ],
+   [
+    426,
+    439
+   ]
+  ],
+  "tf": [
+   [
+    "Our brains learn a habit in three steps.",
+    true,
+    "Fact: trigger, behaviour, reward"
+   ],
+   [
+    "The best way to stop is to force yourself.",
+    false,
+    "Myth: most of the smokers had already tried that and failed"
+   ],
+   [
+    "The smokers in the study were told not to smoke.",
+    false,
+    "Myth: they were told to smoke and be curious about it"
+   ],
+   [
+    "Cravings are made of feelings in the body that come and go.",
+    true,
+    "Fact: tightness, tension, restlessness"
+   ]
+  ],
+  "ins": "Watch the four parts without writing. Then check your Myth or fact answers.",
+  "mc": [
+   [
+    "Why did this way of learning develop in the first place?",
+    [
+     "to help us remember where food is",
+     "to help us fall asleep",
+     "to help us make friends"
+    ],
+    0
+   ],
+   [
+    "What new trigger does our “creative brain” add?",
+    [
+     "loud noises",
+     "feeling bad",
+     "bright colours"
+    ],
+    1
+   ],
+   [
+    "Why might a teenager start smoking, in his example?",
+    [
+     "because it is cheap",
+     "because a doctor said so",
+     "to look cool"
+    ],
+    2
+   ],
+   [
+    "What did his team tell the smokers to do?",
+    [
+     "throw their cigarettes away",
+     "smoke, and be really curious about it",
+     "pay for every cigarette"
+    ],
+    1
+   ],
+   [
+    "What did one woman notice?",
+    [
+     "It smelled of cheese and tasted of chemicals.",
+     "It helped her to relax.",
+     "It tasted better than before."
+    ],
+    0
+   ],
+   [
+    "What does curiosity do to a craving?",
+    [
+     "It makes it stronger.",
+     "It hides it for a day.",
+     "It breaks it into small pieces that we can manage."
+    ],
+    2
+   ]
+  ]
+ },
+ "b2-11-3": {
+  "title": "How to disagree productively and find common ground",
+  "lead": "As a child, Julia Dhar loved arguing so much that her parents sent her somewhere else to do it. She became a world debating champion.",
+  "type": "video",
+  "yt": "phgjouv0BUA",
+  "src": "TED · Julia Dhar",
+  "min": "15 min",
+  "cl": [
+   [
+    64,
+    145
+   ],
+   [
+    228,
+    298
+   ],
+   [
+    382,
+    428
+   ],
+   [
+    555,
+    635
+   ]
+  ],
+  "tf": [
+   [
+    "The best debaters start with the point they disagree on most.",
+    false,
+    "Myth: they start by finding common ground"
+   ],
+   [
+    "In a formal debate, people can’t choose their side.",
+    true,
+    "Fact: so attacking the person makes no sense"
+   ],
+   [
+    "Arguing against your own opinion can be useful.",
+    true,
+    "Fact: you can imagine yourself in the other person’s shoes"
+   ],
+   [
+    "Good debaters never think that they might be wrong.",
+    false,
+    "Myth: she calls it “the humility of uncertainty”"
+   ]
+  ],
+  "ins": "Watch the four parts without writing. Then check your Myth or fact answers.",
+  "mc": [
+   [
+    "Why did her parents choose a debate team?",
+    [
+     "so that she could win prizes",
+     "so that she could argue somewhere else",
+     "so that she would speak more"
+    ],
+    1
+   ],
+   [
+    "What mistake did she make in her first debate?",
+    [
+     "She attacked the person, not the idea.",
+     "She forgot her speech.",
+     "She agreed with everybody."
+    ],
+    0
+   ],
+   [
+    "What is the foundation of debate?",
+    [
+     "speaking loudly",
+     "telling a good story",
+     "responding to the other side’s claim"
+    ],
+    2
+   ],
+   [
+    "What is “shared reality”?",
+    [
+     "something that both sides can agree on",
+     "a film that everybody has seen",
+     "a rule about time"
+    ],
+    0
+   ],
+   [
+    "Which version of the other side’s idea should you answer?",
+    [
+     "the weakest one",
+     "the clearest and least personal one",
+     "the funniest one"
+    ],
+    1
+   ],
+   [
+    "Why is it so hard to disagree well?",
+    [
+     "We don’t have enough time.",
+     "We don’t know enough words.",
+     "We become attached to our own ideas."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "ideas",
+    "identity",
+    "what a good debater answers / what a good debater leaves alone"
+   ],
+   [
+    "pontificating",
+    "debating",
+    "talking without an answer from the other side / claim and response"
+   ],
+   [
+    "being sure",
+    "the humility of uncertainty",
+    "our ideas own us / we accept that we might be wrong"
+   ]
+  ]
+ },
+ "c1-1-3": {
+  "title": "Do we think differently in different languages?",
+  "lead": "Some speakers swear that they become a different person in another language. What does the science really say?",
+  "type": "video",
+  "yt": "XINQvKbqzq0",
+  "src": "BBC Ideas",
+  "min": "5 min",
+  "cl": [
+   [
+    58,
+    115
+   ],
+   [
+    136,
+    191
+   ]
+  ],
+  "tf": [
+   [
+    "Some people feel more assertive in one of their languages.",
+    true,
+    "Fact: one speaker says this about Dutch"
+   ],
+   [
+    "Every language has separate words for green and blue.",
+    false,
+    "Myth: Himba, for example, has one word for both"
+   ],
+   [
+    "The gender of a noun may influence how people describe the thing.",
+    true,
+    "Fact: the bridge example"
+   ],
+   [
+    "All of us find the same colours equally easy to recognise.",
+    false,
+    "Myth: it may depend on the words that our language gives us"
+   ]
+  ],
+  "ins": "Watch the two parts without writing. Then check your predictions.",
+  "mc": [
+   [
+    "Which sentence best summarises the two parts?",
+    [
+     "Translation is always impossible.",
+     "The languages we speak may shape what we notice and how we describe it.",
+     "Some languages are better for thinking than others."
+    ],
+    1
+   ],
+   [
+    "How does one speaker feel in German?",
+    [
+     "more grounded and closer to their emotions",
+     "quieter and less confident",
+     "faster and funnier"
+    ],
+    0
+   ],
+   [
+    "Why does another speaker feel more assertive in Dutch?",
+    [
+     "because they learned it at work",
+     "because it has fewer words",
+     "because you get straight to the point"
+    ],
+    2
+   ],
+   [
+    "Where is Himba spoken?",
+    [
+     "in Nepal",
+     "in Namibia",
+     "in New Zealand"
+    ],
+    1
+   ],
+   [
+    "What did people have to do in the colour experiment?",
+    [
+     "find a colour again after thirty seconds",
+     "mix two colours",
+     "name ten colours in a minute"
+    ],
+    0
+   ],
+   [
+    "Why was it easy for the Himba speakers?",
+    [
+     "They had practised for weeks.",
+     "They had more time.",
+     "The colour is central to their language."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "a bridge as “she”",
+    "a bridge as “he”",
+    "described as useful or powerful / described as big and strong"
+   ],
+   [
+    "German",
+    "Dutch",
+    "grounded, closer to one’s emotions / assertive, straight to the point"
+   ],
+   [
+    "Himba speakers",
+    "English speakers",
+    "found the colour easily / found it hard"
+   ]
+  ]
+ },
+ "c1-5-3": {
+  "title": "How Gen Z and TikTok are changing the way we speak",
+  "lead": "A word is cool until your mother uses it. How does slang move, who is left out, and what does the algorithm have to do with it?",
+  "type": "video",
+  "yt": "p-N3-Q8WyfU",
+  "src": "BBC World Service · The Global Story",
+  "min": "27 min",
+  "cl": [
+   [
+    203,
+    273
+   ],
+   [
+    319,
+    384
+   ],
+   [
+    755,
+    797
+   ]
+  ],
+  "tf": [
+   [
+    "Groups often drop a word when outsiders start to use it.",
+    true,
+    "Fact: they soon find another one"
+   ],
+   [
+    "New words only began to travel with the internet.",
+    false,
+    "Myth: a trader could bring them to a remote village"
+   ],
+   [
+    "In the past, slang could differ even within one country.",
+    true,
+    "Fact: from one part to another"
+   ],
+   [
+    "Your voice goes up at the end of a sentence only when you are unsure.",
+    false,
+    "Myth: it can also suggest that there is more to come"
+   ]
+  ],
+  "ins": "Watch the three parts without writing. Then check your predictions.",
+  "mc": [
+   [
+    "Which sentence best summarises the three parts?",
+    [
+     "Young people have stopped using real words.",
+     "Slang has always marked who belongs, but online it spreads faster and sounds more alike.",
+     "Slang is a problem that schools should solve."
+    ],
+    1
+   ],
+   [
+    "What can’t anybody explain to one of the speakers?",
+    [
+     "what “skibidi” means",
+     "how to open the app",
+     "why his children are quiet"
+    ],
+    0
+   ],
+   [
+    "What is slang for, above all?",
+    [
+     "saving time",
+     "being rude to teachers",
+     "showing who is in the group"
+    ],
+    2
+   ],
+   [
+    "How did new words reach remote villages?",
+    [
+     "through the radio",
+     "sometimes with a trader",
+     "in school books"
+    ],
+    1
+   ],
+   [
+    "Why does rising intonation work well in short videos?",
+    [
+     "It feels engaging and keeps people watching.",
+     "It is easier to translate.",
+     "It makes the video louder."
+    ],
+    0
+   ],
+   [
+    "What does the creator gain if people watch to the end?",
+    [
+     "a longer film",
+     "fewer comments",
+     "The algorithm shows the video to more people."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "the in-group",
+    "outsiders",
+    "know what the word means / make it uncool when they use it"
+   ],
+   [
+    "a trader",
+    "an algorithm",
+    "how words travelled slowly / what spreads them in days"
+   ],
+   [
+    "slang in the past",
+    "slang online",
+    "different from place to place / more and more the same everywhere"
    ]
   ]
  }

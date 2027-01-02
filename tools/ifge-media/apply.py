@@ -1,5 +1,6 @@
-"""Cleared films and podcasts for the earlier adult lessons (ifge-a1 to ifge-c1), 1 Jan 2027.
-build.py and booklet.py call apply(UNITS, PREFIX) after loading a course. lessons.json holds, for each of the 87 lessons,
+"""Films and podcasts of the earlier adult lessons (ifge-a1 to ifge-c1). Director, 2 Jan 2027: varied, high-quality official material, British English
+first (BBC Learning English, BBC Ideas, BBC World Service, TED, TED-Ed, NASA and other agencies), no mass use of VOA; only the publisher's own player or page.
+build.py and booklet.py call apply(UNITS, PREFIX) after loading a course. lessons.json holds, for each lesson with a new item,
 the film or podcast and the new tasks; T holds new titles and topics; E holds the sentences elsewhere in a lesson that
 spoke about the old BBC / TED-Ed item. Every replacement must be found, otherwise the build stops. Lesson ids never change.
 An item with "ok": 0 (pictures not confirmed as the publisher's own) opens on the publisher's page instead of playing inside.
@@ -10,73 +11,50 @@ D = json.load(open(os.path.join(HERE, 'lessons.json')))
 SERIES = 'VOA Learning English'
 # lessons that keep their TED-Ed film and its tasks (director, 1 Jan 2027: quality first, not mostly VOA). TED's policy puts TED-Ed films on YouTube
 # under YouTube's standard terms, so they play in YouTube's own player, unchanged, with the publisher's link beside them.
-KEEP = set('''a1-1-3 a1-6-3 a1-7-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-5-3 a2-6-3 a2-7-3 a2-8-3 a2-10-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b1p-1-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-7-3 b1p-8-3 b1p-9-3 b1p-12-3 b2-1-3 b2-2-3 b2-6-3 b2-9-3 b2-11-3 c1-1-3 c1-4-3 c1-5-3 c1-6-3 c1-7-3 c1-8-3 c1-9-3 c1-10-3'''.split())
+KEEP = set('''a1-1-3 a1-2-3 a1-4-3 a1-6-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-5-3 a2-6-3 a2-7-3 a2-8-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b2-2-3 b2-3-3 b2-4-3 b2-5-3 b2-6-3 b2-7-3 b2-9-3 b2-12-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-8-3 b1p-9-3 b1p-12-3 c1-4-3 c1-6-3 c1-7-3 c1-8-3 c1-9-3 c1-10-3'''.split())
+# the BBC podcast lessons: the same episode on BBC Learning English's own YouTube channel, so it plays inside the lesson in YouTube's player.
+# A BBC podcast that is not in this list opens on the BBC's own page.
+BBC = json.load(open(os.path.join(HERE, 'bbc-youtube.json')))
 
 # id: (new title or None, new topic in the tags or None)
 T = {
- 'a1-2-3': ('Where does your family come from?', 'family history'), 'a1-3-3': ('Food in space', 'food and the kitchen'), 'a1-4-3': (None, 'standing, staying and moving'),
- 'a1-7-2': ('What’s your job?', None), 
- 'a2-2-3': ('Hidden sugar', None), 
- 'a2-5-2': ('Buying things', 'shopping'), 
- 'b1-5-3': ('Every drop counts', 'water'), 'b1-9-2': (None, 'people of the distant past'),
- 'b1p-5-3': ('What makes it stick?', None), 'b1p-6-2': ('Keep talking', 'conversation at the table and after it'),
- 'b1p-10-2': ('Black, white and in danger', 'penguins and the sea'), 'b1p-10-3': ('The woman behind the Moon landing', 'a great mathematician'),
+ 'a1-3-3': ('Food in space', 'food and the kitchen'),
+ 'a1-7-3': (None, 'stage fright'),
+ 'a2-10-3': (None, 'memories'),
+ 'a2-2-3': ('Hidden sugar', None),
+ 'b1-5-3': ('Every drop counts', 'water'),
+ 'b1p-1-3': (None, 'how friends help us'),
+ 'b1p-10-3': ('The woman behind the Moon landing', 'a great mathematician'),
  'b1p-11-3': ('Your brain under construction', 'the teenage brain'),
- 'b2-3-3': (None, 'specialists and generalists'), 'b2-4-3': (None, 'technology and ethics'),
- 'b2-5-3': ('Homesick: building a lost home', 'art, home and memory'), 'b2-6-2': (None, None), 'b2-7-2': ('Lucky food', None), 'b2-7-3': ('Mind over matter', 'the mind, the body and belief'),
- 'b2-8-3': ('Journey to the South Pole', 'an expedition today'), 'b2-9-2': (None, None), 'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
- 'b2-12-3': ('Taller than the truth', 'an American tall tale'),
- 'c1-2-3': ('Pictures of numbers', 'charts, maps and data'), 'c1-3-3': (None, 'income scams'), 'c1-9-2': ('A quieter city', None),
+ 'b1p-5-3': ('What makes it stick?', None),
+ 'b1p-7-3': ('Sleep on it', 'sleep, memory and learning'),
+ 'b2-1-3': (None, 'curiosity and bad habits'),
+ 'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
+ 'b2-11-3': (None, 'finding common ground'),
+ 'b2-8-3': ('Journey to the South Pole', 'an expedition today'),
+ 'c1-1-3': (None, 'languages and thinking'),
+ 'c1-2-3': ('Pictures of numbers', 'charts, maps and data'),
+ 'c1-3-3': (None, 'income scams'),
+ 'c1-5-3': ('Mum, please don’t say that', 'slang and the internet'),
 }
 
 # numbers in the film or podcast (b2)
 N = {
- 'b2-4-3': [['June 28', 'the day the handbook came out'], ['about 10 years', 'how long ago the discussions became more serious'],
-            ['2019', 'the year the programme was officially created'], ['about 270', 'people who joined the meeting in Rome']],
- 'b2-6-2': [['1910', 'the year the museum opened'], ['$73 million', 'the cost of the changes'], ['more than 250', 'Congolese people who were shown to visitors there'], ['80%', 'the part of African art that is in Europe, according to the director']],
- 'b2-7-3': [['4', 'emotions named at the start: fear, anger, hate and sadness'], ['2', 'studies, each with a different kind of brain imaging'],
-            ['first person', '“I”: how we usually talk to ourselves'], ['third person', 'your own name, “he” or “she”: how the psychologist talks to himself']],
- 'b2-8-3': [['88° South', 'the line that the scientists will follow'], ['750', 'kilometres: the whole drive there and back'], ['10,000', 'feet: the height of the South Pole above the sea'], ['about 1,000', 'beds at McMurdo Station']],
+ 'b2-1-3': [['3', 'steps of a habit: trigger, behaviour, reward'], ['6', 'how many times, on average, the smokers had tried to stop before'], ['twice', 'how much better the training worked than the best therapy at the time'], ['2', 'unhealthy habits he names as leading causes of illness and death']],
  'b2-10-3': [['1943', 'the year she began her career as a “human computer”'], ['1949', 'when she was promoted to lead her unit'], ['1958', 'when the organisation became NASA'], ['one small step', 'Neil Armstrong’s words on the Moon, which we hear in the film']],
+ 'b2-8-3': [['88° South', 'the line that the scientists will follow'], ['750', 'kilometres: the whole drive there and back'], ['10,000', 'feet: the height of the South Pole above the sea'], ['about 1,000', 'beds at McMurdo Station']],
 }
 
 # id: [(old text, new text), …] in the blocks and homework that are not media tasks
 E = {
- 'a1-4-3': [('The change in Seattle started ___ 2016.', 'My English course started ___ 2026.')],
- 'a1-5-2': [('Neil ___ like rocket.', 'Nick ___ like rocket.')],
- 'b1-1-3': [('When did Siffre go into the cave?', 'When did the alarm go off?'), ('Who went into the cave? (not Who did go)', 'Who went to bed late? (not Who did go)'),
-            ('When ___ Michel Siffre go into the cave?', 'When ___ you go to bed last night?'), ('Who ___ the experiment in 1962? (do)', 'Who ___ this experiment last year? (do)'),
-            ('What ___ our body clock? Light and food. (control)', 'What ___ our body clock? A tiny part of the brain. (control)'), ('How ___ did he stay underground?', 'How ___ did you sleep on Sunday? Nine hours.'),
-            ('Would you like to take part in an experiment like Siffre’s?', 'Would you like to spend a week without clocks, phones or daylight? Why or why not?')],
- 'b1-5-2': [('What do you think about the story of the “Jim Twins”?', 'What makes us who we are: our genes or the place where we grow up?')],
+ 'b1-1-3': [('When did Siffre go into the cave?', 'When did the alarm go off?'), ('Who went into the cave? (not Who did go)', 'Who went to bed late? (not Who did go)'), ('When ___ Michel Siffre go into the cave?', 'When ___ you go to bed last night?'), ('Who ___ the experiment in 1962? (do)', 'Who ___ this experiment last year? (do)'), ('What ___ our body clock? Light and food. (control)', 'What ___ our body clock? A tiny part of the brain. (control)'), ('How ___ did he stay underground?', 'How ___ did you sleep on Sunday? Nine hours.'), ('Would you like to take part in an experiment like Siffre’s?', 'Would you like to spend a week without clocks, phones or daylight? Why or why not?')],
  'b1-5-3': [('and our bodies lose two to three litres every day.', 'and we all need a lot of it: an astronaut uses nearly four litres every day, and the space station cleans and uses almost all of it again.')],
- 'b1-9-2': [('Do you think the Silurian hypothesis is possible?', 'What could scientists learn about you from your bones and your rubbish?')],
- 'b1p-10-2': [('Becca, whose favourite animal is the panda, asked the question.', 'Bella, whose favourite animal is the panda, asked the question.'), ('Which fact from the podcast was most interesting?', 'Which fact from the film worried you most?')],
  'b1p-10-3': [('What do you know about Marie Curie?', 'What do you know about the people who sent the first astronauts to the Moon?'), ('What do you think made Marie Curie so successful?', 'What do you think made Katherine Johnson so successful?')],
  'b1p-11-3': [('Scientists say the teenage brain finds time with friends especially rewarding, so shared hobbies are a great way to build friendships.', 'Scientists say the brain keeps developing until our mid-twenties and that everyday experiences can change it, so new hobbies are good for you and for your friendships.')],
- 'b2-4-3': [('Would you pull the switch? Would you push the man? Why is it different?', 'Should technology companies build something just because they can? Who should say no?'),
-            ('Are thought experiments like this useful, or just games?', 'Should religious leaders and philosophers advise technology companies? Why or why not?'),
-            ('I wouldn’t push him unless there was no other way.', 'I wouldn’t use it unless there was no other way.'), ('Suppose you were on the bridge. What would you do?', 'Suppose a machine could read your mind. What would you do?')],
- 'b2-7-3': [('Have you heard of the placebo effect? What do you know about it?', 'A placebo is a fake treatment, yet some people feel better after one. How is that possible?'),
-            ('How much can the mind influence the body?', 'How much can the way we talk to ourselves change how we feel?')],
- 'b2-8-3': [('What made Amundsen’s team successful?', 'What makes an expedition successful?'), ('Was Amundsen’s decision to keep his plan secret fair?', 'Should governments pay for expeditions to places where nobody lives?'),
-            ('Why do you think Amundsen’s team succeeded?', 'The scientists say “better safe than sorry”. When is it right to be that careful, and when is it too much?'),
-            ('Retell the race to the South Pole in eight sentences, using a different reporting verb in each.', 'Report a real expedition or a difficult journey in eight sentences, using a different reporting verb in each.')],
- 'b2-10-3': [('What do you know about DNA?', 'Before machines, people did all the calculations for planes and rockets. Who do you think they were?'),
-             ('You took an important photo in your lab but your name was left out of the story for years.', 'You did the calculations for a famous flight but your name was left out of the story for years.'),
-             ('Was it right for Wilkins to show Photo 51 without asking her?', 'Dorothy Vaughan spoke up for the women in her team. Is that part of every leader’s job?'),
-             ('Why is it important for young women to hear stories like Franklin’s?', 'Why is it important for young people to hear stories like Dorothy Vaughan’s?'),
-             ('Without being asked, he showed the photo.', 'Without being asked, she helped the others.')],
- 'b2-12-3': [('A theatre group is putting on the myth of Orpheus for teenagers and wants to change one thing.', 'A theatre group is putting on the story of Pecos Bill for teenagers and wants to change one thing.'),
-             ('tell it from Eurydice’s point of view', 'tell it from Sue’s point of view'),
-             ('Why do you think Orpheus looked back? Would you have done the same?', 'Why do people enjoy stories that they know can’t be true?'), ('Is the myth mostly about love, trust or temptation?', 'What does the story tell us about the people who first told it?'),
-             ('Why do you think artists keep retelling this myth?', 'When does a small exaggeration become a lie?'), ('I think he looked back because…', 'I think people enjoy them because…'), ('If I had been him, I would…', 'If I had been Bill, I would…'),
-             ('He was about to reach the daylight when he turned.', 'She was about to get on the horse when he warned her.'), ('He promised that he would not look back.', 'He promised that he would help them.')],
- 'c1-5-2': [('The radio presenter in today’s podcast says that the real skill of conversation is not talking but listening.', 'The advice in today’s podcast is to “become a student”: let the other person teach you something.')],
- 'c1-8-2': [('Why do you think the white paint has been so successful?', 'Whose job is it to check on older people during a heatwave: families, neighbours or the council?'),
-            ('A housing trust in India has used this method in poor neighbourhoods, where it can lower room temperatures by up to four degrees. Because the trust pays most of the cost, even the poorest families can afford it, and a similar scheme could work here.', 'Light surfaces send back much of the sun’s heat, so the rooms below stay cooler. The work is quick and cheap, and volunteers could help to do it.'),
-            ('so that older and low-income residents have somewhere cool to spend the hottest hours.', 'so that older and low-income residents have somewhere cool to spend the hottest hours. This could save lives: according to a recent podcast, more than 70,000 people died in the European heatwave of 2003, and people over 65 are most at risk.')],
- 'c1-9-2': [('Would added sounds really help in a noisy park, or would they annoy people?', 'Should every city have a quiet garden where noise is not allowed? Who would follow the rule?')],
+ 'b1p-7-3': [('Did you know that in 1965 a seventeen-year-old student stayed awake for eleven days? By the second day, his eyes had stopped focusing properly.', 'Did you know that one of the most famous rock songs ever started during a night’s sleep? Keith Richards heard it on his tape recorder the next morning.'), ('Most of us will never try anything like that, but many teenagers still don’t get enough sleep. We need about ten hours a night, but how many of us really get that?', 'Most of us will never write a hit in bed, but we all learn better when we sleep well. So why do so many students stay awake all night before an exam?'), ('While we sleep, the brain cleans away waste that builds up during the day. If we don’t sleep enough, we feel moody and we can’t concentrate in class.', 'Before a lesson, your head should be like a dry sponge. If you don’t sleep enough, it can’t take in anything new, and you feel moody in class.')],
+ 'b2-1-3': [('The video says intentions alone often fail. Why do you think that is?', 'The speaker says that forcing yourself often fails. Why do you think that is?')],
+ 'b2-10-3': [('What do you know about DNA?', 'Before machines, people did all the calculations for planes and rockets. Who do you think they were?'), ('You took an important photo in your lab but your name was left out of the story for years.', 'You did the calculations for a famous flight but your name was left out of the story for years.'), ('Was it right for Wilkins to show Photo 51 without asking her?', 'Dorothy Vaughan spoke up for the women in her team. Is that part of every leader’s job?'), ('Why is it important for young women to hear stories like Franklin’s?', 'Why is it important for young people to hear stories like Dorothy Vaughan’s?'), ('Without being asked, he showed the photo.', 'Without being asked, she helped the others.')],
+ 'b2-8-3': [('What made Amundsen’s team successful?', 'What makes an expedition successful?'), ('Was Amundsen’s decision to keep his plan secret fair?', 'Should governments pay for expeditions to places where nobody lives?'), ('Why do you think Amundsen’s team succeeded?', 'The scientists say “better safe than sorry”. When is it right to be that careful, and when is it too much?'), ('Retell the race to the South Pole in eight sentences, using a different reporting verb in each.', 'Report a real expedition or a difficult journey in eight sentences, using a different reporting verb in each.')],
 }
 NAMES = [(r'\bNeil\b', 'Nick'), (r'\bBeth\b', 'Bella'), (r'\bGeorgie\b', 'Gina'), (r'\bBecca\b', 'Bella'), (r'\bPhil\b(?! (?:Hearing|Desforges))', 'Paul')]
 
@@ -173,4 +151,5 @@ def apply(units, prefix):
         for les in M.LESSONS:
             lid = f'{lv}-{les["id"]}'
             if lid in D: lesson(les, lid, lv)
+            elif lid in BBC: y = BBC[lid]; les['media'].update(yt=y, bbc=1, url='https://www.youtube.com/watch?v=' + y, short='youtube.com/watch?v=' + y)
             elif lid in KEEP: les['media'].update(ok=1, aid='w', src=les['media']['src'] if 'YouTube' in les['media']['src'] else les['media']['src'] + ' · YouTube')

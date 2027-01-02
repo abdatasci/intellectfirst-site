@@ -686,7 +686,7 @@ def app_course():
                                 'series': md.get('series', '6 Minute English'), 'intro': md['src'] + '. Listen once for the main idea, then again for the questions.',
                                 'ex': tf + mc + les.get('app_ex', [])})
             else:
-                lessons.append({'id': n + ('l' if md['type'] == 'podcast' else 'w'), 'type': 'video', 'title': f'{n} {"Podcast" if md["type"] == "podcast" else "Video"}: {md["title"]}', 'yt': md['yt'],
+                lessons.append({'id': n + ('l' if md['type'] == 'podcast' else 'w'), 'type': 'video', 'title': f'{n} {"Podcast" if md["type"] == "podcast" else "Video"}: {md["title"]}', 'yt': md['yt'], **({'ok': 1} if md.get('bbc') else {}),
                                 **({'src': 'BBC Learning English on YouTube · the BBC page has the transcript'} if md['type'] == 'podcast' else {}),
                                 'intro': md['src'] + '. ' + ('Listen once for the main idea, then again for the questions.' if md['type'] == 'podcast' else 'Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.'),
                                 'ex': tf + mc + les.get('app_ex', [])})
@@ -771,7 +771,7 @@ def main():
             elif md['type'] == 'podcast' and not md.get('yt'):
                 m['podcast'] = {'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}), 'slides': M['video'], 'title': md['title'], 'series': md.get('series', '6 Minute English')}
             elif md['type'] in ('video', 'podcast'):
-                m['video'] = {'yt': md['yt'], 'slides': M['video'], 'title': md['title'], 'src': 'BBC Learning English · YouTube' if md['type'] == 'podcast' else 'TED-Ed · YouTube'}
+                m['video'] = {'yt': md['yt'], 'slides': M['video'], 'title': md['title'], 'src': 'BBC Learning English · YouTube' if md['type'] == 'podcast' else 'TED-Ed · YouTube', **({'ok': 1} if md.get('bbc') else {})}
             else:
                 m['article'] = {'url': md['url'], 'slides': M['article'], 'title': md['title']}
             if M.get('words'): m['words'] = M['words']

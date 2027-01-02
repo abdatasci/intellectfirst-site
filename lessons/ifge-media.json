@@ -46,13 +46,14 @@
 ]
 },
 "ifge-c1-1-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
+"video": {
+"yt": "QdE63sYqwd8",
 "slides": [
 7
 ],
 "title": "Why are we all so stressed?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -91,13 +92,23 @@
 },
 "ifge-c1-1-3": {
 "video": {
-"yt": "MMmOLN5zBLY",
-"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
+"yt": "XINQvKbqzq0",
+"src": "BBC Ideas · YouTube",
 "slides": [
 7
 ],
-"title": "The benefits of a bilingual brain",
-"ok": 1
+"title": "Do we think differently in different languages?",
+"ok": 1,
+"cl": [
+[
+58,
+115
+],
+[
+136,
+191
+]
+]
 },
 "words": [
 [
@@ -180,22 +191,14 @@
 ]
 },
 "ifge-c1-2-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5560796.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/08/27/e5bd913b-795f-4a2c-b765-90b47e52f372.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "obpKWRcXezA",
 "slides": [
 7
 ],
-"title": "Test Your World With Two Science Terms",
-"ok": 1,
-"cl": [
-[
-0,
-348
-]
-]
+"title": "Restoring trust in science",
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -323,13 +326,14 @@
 ]
 },
 "ifge-c1-3-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
+"video": {
+"yt": "Dk8AAU_UdVk",
 "slides": [
 7
 ],
 "title": "Nudges: The secrets of persuasion",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -457,13 +461,14 @@
 ]
 },
 "ifge-c1-4-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
+"video": {
+"yt": "s1HxJVusR2w",
 "slides": [
 7
 ],
 "title": "What is the future of work?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -591,15 +596,13 @@
 ]
 },
 "ifge-c1-5-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/3982130.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2017/08/11/1acf7105-6e23-44de-9142-d9c3130eddee.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "xGhbhWUqL-w",
 "slides": [
 7
 ],
-"title": "Small Talk May Make Us Happier",
+"title": "The art of conversation",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -639,13 +642,27 @@
 },
 "ifge-c1-5-3": {
 "video": {
-"yt": "gCfzeONu3Mo",
-"src": "TED-Ed · Katherine Hampsten · YouTube · 5 min",
+"yt": "p-N3-Q8WyfU",
+"src": "BBC World Service · The Global Story · YouTube",
 "slides": [
 7
 ],
-"title": "How miscommunication happens (and how to avoid it)",
-"ok": 1
+"title": "How Gen Z and TikTok are changing the way we speak",
+"ok": 1,
+"cl": [
+[
+203,
+273
+],
+[
+319,
+384
+],
+[
+755,
+797
+]
+]
 },
 "words": [
 [
@@ -728,15 +745,13 @@
 ]
 },
 "ifge-c1-6-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/3459254.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2016/08/10/977015ba-0044-4306-a19d-700f0bfe7e54.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "DsQMLrPdLf8",
 "slides": [
 7
 ],
-"title": "One Hour of Exercise a Day Fights Damage of Sitting",
+"title": "Why sitting is bad for health",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -865,13 +880,14 @@
 ]
 },
 "ifge-c1-7-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+"video": {
+"yt": "MXCrPmVuXjs",
 "slides": [
 7
 ],
 "title": "Would you like a robot companion?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -999,15 +1015,13 @@
 ]
 },
 "ifge-c1-8-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5947328.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2021/06/30/0022123d-c8a7-405d-af97-b6a8aa7d110e.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "ACG6qr4waWU",
 "slides": [
 7
 ],
-"title": "Staying Safe in Hot Temperatures",
+"title": "Heatwaves: can we adapt?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -1136,15 +1150,13 @@
 ]
 },
 "ifge-c1-9-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4342830.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/04/11/116b0d1c-d5ab-44ef-8ca8-9350cd131268.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "LZYCjqAOhEE",
 "slides": [
 7
 ],
-"title": "DC’s National Arboretum a Quieter Place to Enjoy Cherry Blossoms",
+"title": "Making cities feel quieter",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -1273,26 +1285,14 @@
 ]
 },
 "ifge-c1-10-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/1881877.html",
-"mp3": "https://voa-audio.voanews.eu/lere/2014/04/02/61409cc7-be2d-4d6a-a77a-7dc34af07b3b.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "Cq8v437OWyU",
 "slides": [
 7
 ],
-"title": "Americans’ Favorite Poems",
-"ok": 1,
-"cl": [
-[
-0,
-180
-],
-[
-430,
-675
-]
-]
+"title": "The power of poetry",
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -3022,7 +3022,8 @@
 7
 ],
 "title": "Is breakfast the most important meal of the day?",
-"src": "BBC Learning English · YouTube"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -3061,13 +3062,31 @@
 },
 "ifge-b2-1-3": {
 "video": {
-"yt": "wr6fQ4KpbRM",
-"src": "TED-Ed · Shannon Odell · YouTube · 5 min",
+"yt": "-moW9jvvMr4",
+"src": "TED · Judson Brewer · YouTube",
 "slides": [
 7
 ],
-"title": "Why is it so hard to break a bad habit?",
-"ok": 1
+"title": "A simple way to break a bad habit",
+"ok": 1,
+"cl": [
+[
+57,
+161
+],
+[
+193,
+261
+],
+[
+383,
+410
+],
+[
+426,
+439
+]
+]
 },
 "words": [
 [
@@ -3150,15 +3169,13 @@
 ]
 },
 "ifge-b2-2-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4674697.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/11/26/59bdca21-ec76-45bf-bd0d-da13a12ff776.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "AhoslePC6yI",
 "slides": [
 7
 ],
-"title": "Misinformation or Disinformation",
+"title": "Is this the era of distrust?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -3287,13 +3304,13 @@
 ]
 },
 "ifge-b2-3-2": {
-"video": {
-"yt": "NzBNei9jH38",
-"src": "Voice of America · YouTube",
+"podcast": {
+"page": "https://www.bbc.co.uk/learningenglish/english/features/work-in-the-future/251117",
 "slides": [
 7
 ],
-"title": "Millennials in Asia Discover Liberating Side of Remote Work"
+"title": "Work in the future: Should we work fewer hours?",
+"series": "Learning English for Work"
 },
 "words": [
 [
@@ -3331,15 +3348,13 @@
 ]
 },
 "ifge-b2-3-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4629047.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/10/25/c34507ea-ed85-4a8e-b847-4a5db8f8d92b.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "lN7Fmt1i5TI",
+"src": "TED-Ed · Merve Emre · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Which Is Better for Your Career: Specializing or Generalizing?",
+"title": "Do personality tests work?",
 "ok": 1
 },
 "words": [
@@ -3423,13 +3438,14 @@
 ]
 },
 "ifge-b2-4-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220908",
+"video": {
+"yt": "26PrgjTboVQ",
 "slides": [
 7
 ],
 "title": "Are you following your dreams?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -3467,15 +3483,13 @@
 ]
 },
 "ifge-b2-4-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/7175046.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2023/07/10/01000000-c0a8-0242-5fa3-08db8196a8cd.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "yg16u_bzjPE",
+"src": "TED-Ed · Eleanor Nelsen · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "New Handbook Highlights Ways to Develop Tech Ethically",
+"title": "Would you sacrifice one person to save five?",
 "ok": 1
 },
 "words": [
@@ -3603,15 +3617,13 @@
 ]
 },
 "ifge-b2-5-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4357171.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/04/20/da52fd57-64c5-443e-820b-86bfeddeefb2.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "WiTgn5QH_HU",
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
 "slides": [
 7
 ],
-"title": "Exiled Artist Uses Art to Save Memories of Syria",
+"title": "Why do we feel nostalgia?",
 "ok": 1
 },
 "words": [
@@ -3695,15 +3707,13 @@
 ]
 },
 "ifge-b2-6-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4763913.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2019/01/30/336f90ad-e030-4565-b898-ddb75c647775.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "ziimjZ-OrgU",
 "slides": [
 7
 ],
-"title": "Belgium’s Museum of Africa Tries to Fight Images of Colonialism",
+"title": "What’s the point of museums?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -3832,15 +3842,13 @@
 ]
 },
 "ifge-b2-7-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4255423.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/02/15/101c459c-35e2-4bf2-9db3-1e68ddb1dfda.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "uiSNeh10yPc",
 "slides": [
 7
 ],
-"title": "Lucky Foods for the Lunar New Year",
+"title": "Food superstitions",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -3879,15 +3887,13 @@
 ]
 },
 "ifge-b2-7-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4073959.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2017/10/20/4cd4cc5a-7828-43c2-969a-2a059bd40e9e.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "z03FQGlGgo0",
+"src": "TED-Ed · Emma Bryce · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "One Method for Controlling Emotions, Stress",
+"title": "The power of the placebo effect",
 "ok": 1
 },
 "words": [
@@ -3971,13 +3977,14 @@
 ]
 },
 "ifge-b2-8-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-190912",
+"video": {
+"yt": "UhR-Bn4UII0",
 "slides": [
 7
 ],
 "title": "Is tourism harmful?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -4105,15 +4112,13 @@
 ]
 },
 "ifge-b2-9-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/3870976.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2017/05/26/f205beee-75ad-4805-86fa-148c9e36d995.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "vP3VOKBcloo",
 "slides": [
 7
 ],
-"title": "Deadline: A Common Word from the Civil War",
+"title": "Why do we procrastinate?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -4376,13 +4381,14 @@
 ]
 },
 "ifge-b2-11-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260101",
+"video": {
+"yt": "oeoQU26Lx0A",
 "slides": [
 7
 ],
 "title": "Is it OK to disagree?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -4421,13 +4427,31 @@
 },
 "ifge-b2-11-3": {
 "video": {
-"yt": "58jHhNzUHm4",
-"src": "TED-Ed · Hugo Mercier · YouTube · 5 min",
+"yt": "phgjouv0BUA",
+"src": "TED · Julia Dhar · YouTube",
 "slides": [
 7
 ],
-"title": "How can you change someone’s mind?",
-"ok": 1
+"title": "How to disagree productively and find common ground",
+"ok": 1,
+"cl": [
+[
+64,
+145
+],
+[
+228,
+298
+],
+[
+382,
+428
+],
+[
+555,
+635
+]
+]
 },
 "words": [
 [
@@ -4510,15 +4534,13 @@
 ]
 },
 "ifge-b2-12-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/6952246.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2023/02/07/09320000-0a00-0242-8478-08db09458f47.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "Y7QvqbwRjLQ",
 "slides": [
 7
 ],
-"title": "Happily Ever After: Settings, Actions, and Lessons in Fairy Tales",
+"title": "What makes a good story?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -4557,15 +4579,13 @@
 ]
 },
 "ifge-b2-12-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4773695.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2015/01/14/21c08e78-1526-4663-9d9f-1c4d164bbd42.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "RhaepLsP5eg",
+"src": "TED-Ed · Brendan Pelsue · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "‘Pecos Bill,’ An American Folk Tale",
+"title": "The tragic myth of Orpheus and Eurydice",
 "ok": 1
 },
 "words": [
@@ -4694,13 +4714,27 @@
 },
 "ifge-b1p-1-3": {
 "video": {
-"yt": "kOVdiDUlNsg",
-"src": "TED-Ed · Iseult Gillespie · YouTube · 5 min",
+"yt": "9WceU6hpuME",
+"src": "BBC Ideas · YouTube",
 "slides": [
 7
 ],
-"title": "How some friendships last — and others don’t",
-"ok": 1
+"title": "The surprising benefits of exercising with friends",
+"ok": 1,
+"cl": [
+[
+18,
+37
+],
+[
+70,
+106
+],
+[
+156,
+181
+]
+]
 },
 "words": [
 [
@@ -5185,15 +5219,13 @@
 ]
 },
 "ifge-b1p-5-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5367802.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/04/10/af89be31-1381-42ea-852e-8d05dec68a5a.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "aq1snwtQUQ4",
 "slides": [
 7
 ],
-"title": "Pets, Especially Dogs, Help During Quarantine",
+"title": "Do our pets care about us?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -5322,15 +5354,13 @@
 ]
 },
 "ifge-b1p-6-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5240355.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/01/10/40adeb50-c35d-4eeb-b3c7-cf994ff904e3.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "xy27CfuFtJE",
 "slides": [
 7
 ],
-"title": "How Do I Continue a Conversation in English?",
+"title": "Talking at the table",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -5459,13 +5489,14 @@
 ]
 },
 "ifge-b1p-7-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-180322",
+"video": {
+"yt": "aMe78rHCzF0",
 "slides": [
 7
 ],
 "title": "Microadventures!",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -5504,13 +5535,23 @@
 },
 "ifge-b1p-7-3": {
 "video": {
-"yt": "dqONk48l5vY",
-"src": "TED-Ed · Claudia Aguirre · YouTube · 4 min",
+"yt": "NdGtpitysAw",
+"src": "BBC Ideas · YouTube",
 "slides": [
 7
 ],
-"title": "What would happen if you didn’t sleep?",
-"ok": 1
+"title": "5 reasons why you should sleep more",
+"ok": 1,
+"cl": [
+[
+1,
+36
+],
+[
+42,
+91
+]
+]
 },
 "words": [
 [
@@ -5594,12 +5635,12 @@
 },
 "ifge-b1p-8-2": {
 "video": {
-"yt": "4mwfBi6j2SY",
-"src": "Voice of America · YouTube",
+"yt": "mpxwlItsDA8",
 "slides": [
 7
 ],
-"title": "Refill stores tackling problem of single-use plastic packaging",
+"title": "Can we live without plastic?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -5728,13 +5769,14 @@
 ]
 },
 "ifge-b1p-9-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210624",
+"video": {
+"yt": "ObuDxIh89V8",
 "slides": [
 7
 ],
 "title": "Making old things last longer",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -5863,18 +5905,13 @@
 },
 "ifge-b1p-10-2": {
 "video": {
-"yt": "NR_gLKy5jwY",
-"src": "Voice of America · YouTube",
+"yt": "a5UADG2c0sw",
 "slides": [
 7
 ],
-"title": "Penguins in Peril",
-"cl": [
-[
-15,
-150
-]
-]
+"title": "Why are some animals black and white?",
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -6002,15 +6039,13 @@
 ]
 },
 "ifge-b1p-11-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5701876.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/12/16/32f530f3-9da2-4bf5-b8d1-115e9cca9c79.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "5wynL5ttotw",
 "slides": [
 7
 ],
-"title": "Saying ‘No’ Politely",
+"title": "How important is politeness?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -6139,13 +6174,14 @@
 ]
 },
 "ifge-b1p-12-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250502",
+"video": {
+"yt": "eK5Tsornvng",
 "slides": [
 7
 ],
 "title": "Real Easy English: Talking about mistakes",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -6273,15 +6309,13 @@
 ]
 },
 "ifge-b1-1-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4562118.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/09/07/a2003535-7b4f-4451-a1fe-669cd8f3bcd5.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "C830bmzNjDc",
 "slides": [
 7
 ],
-"title": "Good Breakfast Equals Good Grades",
+"title": "Is breakfast the most important meal of the day?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -6545,18 +6579,13 @@
 },
 "ifge-b1-3-2": {
 "video": {
-"yt": "uOnrMNvb-g8",
-"src": "Voice of America · YouTube",
+"yt": "wr-v6RJ594s",
 "slides": [
 7
 ],
-"title": "New York City: A New Spot for Whale-Watching",
-"cl": [
-[
-36,
-168
-]
-]
+"title": "Have you ever seen a whale?",
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -6684,15 +6713,13 @@
 ]
 },
 "ifge-b1-4-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4424272.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/06/04/5f31666f-ef54-417c-9e99-3e670f0243d6.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "nx2BboYL2Y0",
 "slides": [
 7
 ],
-"title": "Immigrant from Laos Finds Success with Washington Restaurant",
+"title": "Dreaming of being a chef",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -6822,12 +6849,12 @@
 },
 "ifge-b1-5-2": {
 "video": {
-"yt": "cnM_ZVvZA_o",
-"src": "NASA · YouTube",
+"yt": "CrwwsrWfYDk",
 "slides": [
 7
 ],
-"title": "NASA HRP Twins Research Study with Craig Kundrot",
+"title": "What’s it like to be a twin?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -6956,15 +6983,13 @@
 ]
 },
 "ifge-b1-6-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4745533.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2019/01/17/60ecb888-df4c-485f-b5f5-66dcdaae68ab.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "cGJCcidYYaY",
 "slides": [
 7
 ],
-"title": "How to Order at an American Restaurant",
+"title": "Do you have good dining etiquette?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -7093,15 +7118,13 @@
 ]
 },
 "ifge-b1-7-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/3559737.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2016/10/20/c93360d6-c346-43ef-b4f7-79f3e4c462ad.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "MXCrPmVuXjs",
 "slides": [
 7
 ],
-"title": "Robot Helps Sick Children Feel Less Lonely",
+"title": "Would you like a robot companion?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -7230,13 +7253,14 @@
 ]
 },
 "ifge-b1-8-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250710",
+"video": {
+"yt": "Z_ptQVVLFoo",
 "slides": [
 7
 ],
 "title": "Do you need to declutter your home?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -7364,15 +7388,13 @@
 ]
 },
 "ifge-b1-9-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4596447.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/10/02/3160fa86-d979-45ec-9cc2-8ddf0771f245.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "DJSvLo9dA9U",
 "slides": [
 7
 ],
-"title": "Ancient Bones Reveal Ancient Diet, Lifestyle",
+"title": "Did a civilisation exist on Earth before humans?",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -7501,13 +7523,14 @@
 ]
 },
 "ifge-b1-10-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250703",
+"video": {
+"yt": "eabT4z25qxE",
 "slides": [
 7
 ],
 "title": "How do you say sorry?",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -7635,13 +7658,14 @@
 ]
 },
 "ifge-a2-1-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260828",
+"video": {
+"yt": "q4JyFF46528",
 "slides": [
 7
 ],
 "title": "Talking about housework",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -7769,13 +7793,14 @@
 ]
 },
 "ifge-a2-2-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260911",
+"video": {
+"yt": "P3jsDVjil2o",
 "slides": [
 7
 ],
 "title": "Talking about desserts",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -7904,12 +7929,12 @@
 },
 "ifge-a2-3-2": {
 "video": {
-"yt": "u2JtZ3986WE",
-"src": "Voice of America · YouTube",
+"yt": "Z6pHAPhiQqM",
 "slides": [
 7
 ],
-"title": "The Shepherd",
+"title": "Talking about the countryside",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8038,15 +8063,13 @@
 ]
 },
 "ifge-a2-4-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4862360.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2019/04/04/4397c4c4-1dab-4296-aaf6-6fd22c0233b1.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "60DxmhYEyHI",
 "slides": [
 7
 ],
-"title": "Ask a Teacher: Are You Laughing or Smiling?",
+"title": "Talking about embarrassing moments",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8175,15 +8198,13 @@
 ]
 },
 "ifge-a2-5-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5386777.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/04/22/4477f161-89b0-4748-a267-64fc3b48bf72.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "fUGRyWAyAPA",
 "slides": [
 7
 ],
-"title": "Buy and Purchase",
+"title": "Talking about online shopping",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8312,15 +8333,13 @@
 ]
 },
 "ifge-a2-6-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/5774491.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2021/02/11/785cec2b-2fff-4897-ac65-c7f4fb694b17.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "HHLfkHkUc14",
 "slides": [
 7
 ],
-"title": "The Different Ways to Use the Word ‘Work’",
+"title": "Talking about hard jobs",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8449,15 +8468,13 @@
 ]
 },
 "ifge-a2-7-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/4697903.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/12/12/57384861-be09-4a1c-b005-b8686f39f423.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "0W6PymVdXVw",
 "slides": [
 7
 ],
-"title": "Words to Travel With, Part 2: Airports",
+"title": "Talking about airports",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8587,12 +8604,12 @@
 },
 "ifge-a2-8-2": {
 "video": {
-"yt": "-e3XRPYy-ig",
-"src": "VOA Learning English · YouTube",
+"yt": "I4G9TjlbdtM",
 "slides": [
 7
 ],
-"title": "Let’s Learn English Level 2 Lesson 19: Movie Night",
+"title": "Talking about the cinema",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8721,15 +8738,13 @@
 ]
 },
 "ifge-a2-9-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/6374618.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2021/12/29/cf6d99d5-fe09-4689-8d54-8b09f7a432b0.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "LMtpF7ZQqGA",
 "slides": [
 7
 ],
-"title": "Researchers: Coastal Marine Life Found Living on Ocean Waste",
+"title": "Talking about the ocean",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8858,15 +8873,13 @@
 ]
 },
 "ifge-a2-10-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/7480124.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2024/02/08/01000000-0a00-0242-c078-08dc28f9807d.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "z5H_dK2b7K0",
 "slides": [
 7
 ],
-"title": "Why Do Married Couples ‘Tie the Knot’?",
+"title": "Talking about weddings",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -8906,13 +8919,23 @@
 },
 "ifge-a2-10-3": {
 "video": {
-"yt": "WiTgn5QH_HU",
-"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
+"yt": "7uN4I1wEOXE",
+"src": "TED · Cesar Kuriyama · YouTube",
 "slides": [
 7
 ],
-"title": "Why do we feel nostalgia?",
-"ok": 1
+"title": "One second every day",
+"ok": 1,
+"cl": [
+[
+43,
+146
+],
+[
+200,
+241
+]
+]
 },
 "words": [
 [
@@ -9129,15 +9152,13 @@
 ]
 },
 "ifge-a1-2-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/6785136.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2022/10/13/80470000-c0a8-0242-4acd-08daad1f5f55.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "x72gP4HrU58",
 "slides": [
 7
 ],
-"title": "Use Possessive Pronouns to Talk about Friends, Family",
+"title": "Talking about family",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -9176,15 +9197,13 @@
 ]
 },
 "ifge-a1-2-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/7229681.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2023/08/18/01000000-0aff-0242-a266-08db9ff707be.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "YiydsMxOdM8",
+"src": "TED-Ed · Prosanta Chakrabarty · YouTube · 6 min",
 "slides": [
 7
 ],
-"title": "Descent vs. Ancestry",
+"title": "What can DNA tests really tell us about our ancestry?",
 "ok": 1
 },
 "words": [
@@ -9269,15 +9288,12 @@
 },
 "ifge-a1-3-2": {
 "podcast": {
-"page": "https://learningenglish.voanews.com/a/4806136.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2019/02/27/73cfd7ab-a667-403f-9a1f-d08f64621644.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250117",
 "slides": [
 7
 ],
-"title": "What an American Home Looks Like",
-"ok": 1
+"title": "Talking about your house",
+"series": "6 Minute English"
 },
 "words": [
 [
@@ -9405,13 +9421,14 @@
 ]
 },
 "ifge-a1-4-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240607",
+"video": {
+"yt": "sJ7sRSK2in4",
 "slides": [
 7
 ],
 "title": "Talking about routines",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -9449,15 +9466,13 @@
 ]
 },
 "ifge-a1-4-3": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/6413977.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2022/01/26/22cf5d41-cf60-4575-9c88-295469158eb4.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "wUEl8KrMz14",
+"src": "TED-Ed · Murat Dalkilinç · YouTube · 5 min",
 "slides": [
 7
 ],
-"title": "Stand and Stay",
+"title": "Why sitting is bad for you",
 "ok": 1
 },
 "words": [
@@ -9542,15 +9557,12 @@
 },
 "ifge-a1-5-2": {
 "podcast": {
-"page": "https://learningenglish.voanews.com/a/4241836.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/02/08/7d478a69-953d-46d7-8c74-fb9b7a2941fe.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250314",
 "slides": [
 7
 ],
-"title": "West Virginia Candy Store Has Sweets from All Ages",
-"ok": 1
+"title": "Talking about tastes",
+"series": "6 Minute English"
 },
 "words": [
 [
@@ -9813,15 +9825,12 @@
 },
 "ifge-a1-7-2": {
 "podcast": {
-"page": "https://learningenglish.voanews.com/a/4598657.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/10/04/182dae23-efde-4fce-b965-eb4cd13bf130.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240920",
 "slides": [
 7
 ],
-"title": "Ask a Teacher: Asking Someone About Their Job",
-"ok": 1
+"title": "Talking about family jobs",
+"series": "6 Minute English"
 },
 "words": [
 [
@@ -9860,13 +9869,27 @@
 },
 "ifge-a1-7-3": {
 "video": {
-"yt": "K93fMnFKwfI",
-"src": "TED-Ed · Mikael Cho · YouTube · 4 min",
+"yt": "lq_BVyou38s",
+"src": "TED · Joe Kowan · YouTube",
 "slides": [
 7
 ],
-"title": "The science of stage fright (and how to overcome it)",
-"ok": 1
+"title": "How I beat stage fright",
+"ok": 1,
+"cl": [
+[
+0,
+54
+],
+[
+163,
+182
+],
+[
+295,
+335
+]
+]
 },
 "words": [
 [
@@ -9949,15 +9972,13 @@
 ]
 },
 "ifge-a1-8-2": {
-"podcast": {
-"page": "https://learningenglish.voanews.com/a/6221417.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2021/09/10/f86bf5a3-7e91-4674-bd5b-76955e555b2e.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"video": {
+"yt": "JgB6-RWnV9M",
 "slides": [
 7
 ],
-"title": "Is It ‘by Train’ or ‘with Train’?",
+"title": "Talking about travel",
+"src": "BBC Learning English · YouTube",
 "ok": 1
 },
 "words": [
@@ -10086,13 +10107,14 @@
 ]
 },
 "ifge-a1-9-2": {
-"podcast": {
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/251226",
+"video": {
+"yt": "WGZFo81hvj0",
 "slides": [
 7
 ],
 "title": "Talking about your year",
-"series": "6 Minute English"
+"src": "BBC Learning English · YouTube",
+"ok": 1
 },
 "words": [
 [
@@ -10221,15 +10243,12 @@
 },
 "ifge-a1-10-2": {
 "podcast": {
-"page": "https://learningenglish.voanews.com/a/7989017.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2025/02/27/db73cb28-603f-4e9e-0328-08dd4a817621.mp3",
-"series": "VOA Learning English",
-"src": "VOA Learning English",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260529",
 "slides": [
 7
 ],
-"title": "Beach, Coast, Shore",
-"ok": 1
+"title": "Talking about the beach",
+"series": "6 Minute English"
 },
 "words": [
 [

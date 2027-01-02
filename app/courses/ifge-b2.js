@@ -25,7 +25,7 @@ IFX.course({
 "Discuss and decide · How could a workplace help people eat better? Talk about: free fruit every morning, a longer lunch break, a cooking class once a month, no vending machines, cheaper healthy meals in the canteen, a shared kitchen with a fridge.",
 "Discuss and decide · What is the best way to break the habit of checking your phone too often? Talk about: switch off notifications, leave the phone in another room, use an app that limits screen time, ask a friend to check on you, replace it with a new habit, like reading, a reward after a phone-free day.",
 "Advice line · A student podcast has a “habit helpline”. A listener calls in. Student A · the caller: You keep checking your phone in lessons, even when you don’t want to. You tend to do it when you’re bored or stressed. Describe the problem honestly.",
-"The video says intentions alone often fail. Why do you think that is?",
+"The speaker says that forcing yourself often fails. Why do you think that is?",
 "Should schools and workplaces teach people how habits work?",
 "Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates how bad habits work and one method to break them. Plan: Hook: a bad habit most people have; The habit loop: cue, action, reward; An example from real life; The method: change the cue or the place; Check question for the class."
 ],
@@ -322,6 +322,7 @@ IFX.course({
 "type": "video",
 "title": "1.2 Podcast: Is breakfast the most important meal of the day?",
 "yt": "C830bmzNjDc",
+"ok": 1,
 "src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 30 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
@@ -556,93 +557,111 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: Why is it so hard to break a bad habit?",
-"yt": "wr6fQ4KpbRM",
+"title": "1.3 Film: A simple way to break a bad habit",
+"yt": "-moW9jvvMr4",
 "ok": 1,
-"src": "TED-Ed · Shannon Odell · YouTube · 5 min",
-"intro": "TED-Ed · Shannon Odell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"cl": [
+[
+57,
+161
+],
+[
+193,
+261
+],
+[
+383,
+410
+],
+[
+426,
+439
+]
+],
+"src": "TED · Judson Brewer · YouTube",
+"intro": "TED · Judson Brewer · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "When a behaviour leads to a reward, the brain releases dopamine.",
+"q": "Our brains learn a habit in three steps.",
 "a": true,
-"why": "Fact: dopamine helps link the behaviour to the reward"
+"why": "Fact: trigger, behaviour, reward"
 },
 {
 "t": "tf",
-"q": "Good intentions are usually enough to change a habit.",
+"q": "The best way to stop is to force yourself.",
 "a": false,
-"why": "Myth: intentions alone often fail"
+"why": "Myth: most of the smokers had already tried that and failed"
 },
 {
 "t": "tf",
-"q": "Moving house or starting a new job can be a good time to change habits.",
+"q": "The smokers in the study were told not to smoke.",
+"a": false,
+"why": "Myth: they were told to smoke and be curious about it"
+},
+{
+"t": "tf",
+"q": "Cravings are made of feelings in the body that come and go.",
 "a": true,
-"why": "Fact: a new environment removes old cues"
-},
-{
-"t": "tf",
-"q": "Habits are a sign that your brain is lazy.",
-"a": false,
-"why": "Myth: habits save time and mental energy"
+"why": "Fact: tightness, tension, restlessness"
 },
 {
 "t": "mc",
-"q": "In the video’s example, what makes the person start biting their nails?",
+"q": "Why did this way of learning develop in the first place?",
 "o": [
-"a stressful email",
-"a boring film",
-"feeling hungry"
+"to help us remember where food is",
+"to help us fall asleep",
+"to help us make friends"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which three kinds of cue does the video mention?",
+"q": "What new trigger does our “creative brain” add?",
 "o": [
-"music, smells and colours",
-"location, time of day and emotional state",
-"friends, family and colleagues"
+"loud noises",
+"feeling bad",
+"bright colours"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why are habits useful, according to the video?",
+"q": "Why might a teenager start smoking, in his example?",
 "o": [
-"They make us more creative.",
-"They help us fall asleep.",
-"They save time and mental energy."
+"because it is cheap",
+"because a doctor said so",
+"to look cool"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "In the 2005 study, when did students’ habits change?",
+"q": "What did his team tell the smokers to do?",
 "o": [
-"during their exams",
-"after they moved to a different university",
-"when they got a part-time job"
+"throw their cigarettes away",
+"smoke, and be really curious about it",
+"pay for every cigarette"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "When was habit reversal training developed?",
+"q": "What did one woman notice?",
 "o": [
-"in the 1950s",
-"in the 1970s",
-"in the 2000s"
+"It smelled of cheese and tasted of chemicals.",
+"It helped her to relax.",
+"It tasted better than before."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What is the video’s final advice?",
+"q": "What does curiosity do to a craving?",
 "o": [
-"Change everything at once.",
-"Never reward yourself.",
-"Be patient and kind to yourself."
+"It makes it stronger.",
+"It hides it for a day.",
+"It breaks it into small pieces that we can manage."
 ],
 "a": 2
 }
@@ -1150,106 +1169,104 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
-"title": "2.2 Podcast: Misinformation or Disinformation",
-"page": "https://learningenglish.voanews.com/a/4674697.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/11/26/59bdca21-ec76-45bf-bd0d-da13a12ff776.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "2.2 Podcast: Is this the era of distrust?",
+"yt": "AhoslePC6yI",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 13 Aug 2020 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "“Disinformation” lets you point a finger at someone else.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "Social media sites carried wrong voting times before an election.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "Everyone agrees on the difference between the two words.",
+"q": "Rob guessed the correct answer to the quiz.",
 "a": false,
-"why": "Many people mix them up"
+"why": "False: he guessed $65 million"
 },
 {
 "t": "tf",
-"q": "In 2016 the dictionary chose “complicit”.",
+"q": "O’Neill thinks that the more trust there is, the better.",
 "a": false,
-"why": "It chose “xenophobia”; “complicit” came in 2017"
+"why": "False: trusting without judging is gullible"
+},
+{
+"t": "tf",
+"q": "David Edmonds presents The Big Idea on the BBC World Service.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Being honest only some of the time is not enough to be trustworthy.",
+"a": true,
+"why": "True: you need to be reliable every time"
 },
 {
 "t": "mc",
-"q": "What is the main difference between the two words?",
+"q": "In 2009, Bernie Madoff was sentenced to 150 years in prison for cheating investors. How much money did he take from them?",
 "o": [
-"how many people believe the story",
-"what the writer or speaker intends",
-"how long the story is"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did Oxford Dictionaries choose in the same year?",
-"o": [
-"“identity”",
-"“fake”",
-"“toxic”"
+"$6.5 million",
+"$65 million",
+"$65 billion"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What do people who spread misinformation often believe?",
+"q": "What has the coronavirus pandemic led to, according to Neil?",
 "o": [
-"that the information is true",
-"that nobody will read it",
-"that they will earn money"
+"an increase in misinformation, lies and conspiracy theories online",
+"fewer people using the internet",
+"more trust in scientists"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Someone changes a photo and shares it to mislead people. What is this?",
+"q": "Who is Onora O’Neill?",
 "o": [
-"misinformation",
-"disinformation",
-"a joke"
+"a journalist",
+"a philosopher",
+"a psychologist"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did the dictionary prefer “misinformation”?",
+"q": "According to O’Neill, what is the real problem?",
 "o": [
-"It is easier to spell.",
-"It is a new word.",
-"It makes us look at our own behaviour."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How old is the word “misinformation”?",
-"o": [
-"about 50 years",
-"more than 400 years",
-"about 150 years"
+"people who never trust anyone",
+"not trust itself, but trustworthiness",
+"the internet"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Liz McMillan hope the word will give people?",
+"q": "What does she say about trusting people without judging them?",
 "o": [
-"a fighting chance against false stories",
-"a reason to stop reading",
-"a better vocabulary test score"
+"It is the key to a happy society.",
+"It is probably not a virtue.",
+"It is always dangerous."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which of these is NOT one of her three ingredients of trustworthiness?",
+"o": [
+"honesty",
+"kindness",
+"competence"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does she call reliability “the boring one”?",
+"o": [
+"It just means being honest and competent every time.",
+"Nobody talks about it.",
+"It is the easiest one."
 ],
 "a": 0
 }
@@ -1991,103 +2008,103 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "video",
-"title": "3.2 Film: Millennials in Asia Discover Liberating Side of Remote Work",
-"yt": "NzBNei9jH38",
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"type": "podcast",
+"title": "3.2 Podcast: Work in the future: Should we work fewer hours?",
+"page": "https://www.bbc.co.uk/learningenglish/english/features/work-in-the-future/251117",
+"series": "Learning English for Work",
+"intro": "BBC Learning English · Learning English for Work · 17 Nov 2025 · 9 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "One speaker used the time to walk a dog.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "In the USA it is usually impossible to speak to your boss.",
+"q": "Pippa says freelancers don’t need to worry about their next job.",
 "a": false,
-"why": "You can almost always go and talk to them"
+"why": "False: they have to worry about finding the next job"
 },
 {
 "t": "tf",
-"q": "The television and the fridge are a problem for one speaker.",
+"q": "Chung says happy workers are productive workers.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "All the young people in the report agree.",
+"q": "Remote and hybrid working became widespread after the pandemic.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Chung found that women use flexibility to do less work overall.",
 "a": false,
-"why": "They have different opinions"
+"why": "False: to fit in more paid and unpaid work"
 },
 {
 "t": "mc",
-"q": "What did many young workers gain when they stopped going to the office?",
+"q": "In Professor Chung’s research in Europe, how much longer did people with flexible schedules often work each week?",
 "o": [
-"higher salaries",
-"an hour or two of extra time",
-"more holidays"
+"no extra time",
+"up to two hours more",
+"up to ten hours more"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did working from home make such a difference in these countries?",
+"q": "Who is Heejung Chung?",
 "o": [
-"The internet is faster there.",
-"Journeys and working hours are among the longest in the world.",
-"Offices are very small there."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did one worker lack before?",
-"o": [
-"sleep",
-"friends",
-"money"
+"a professor of work and employment in London",
+"a manager at the BBC",
+"a freelance journalist"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is strong in traditional offices, according to one speaker?",
+"q": "What does Phil say gives him the most flexibility?",
 "o": [
-"team spirit",
-"respect for age and position",
-"the use of technology"
+"a four-day week",
+"freelancing",
+"working from home"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does the speaker describe talking to the boss in Korea?",
+"q": "Which is an example of condensed hours?",
 "o": [
-"quick and friendly",
-"always by email",
-"through someone in the middle"
+"starting at 10 and finishing at 6",
+"some weeks of about 50 hours",
+"40 hours over four days"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the problem for the speaker who doesn’t like it?",
+"q": "Who do employers exclude when they don’t offer flexibility, according to Chung?",
 "o": [
-"They can’t concentrate.",
-"They feel lonely.",
-"Their flat is cold."
+"young graduates",
+"people with caring responsibilities, disabled people and older workers",
+"managers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is “the flexibility paradox”?",
+"o": [
+"People with flexibility often end up working more.",
+"Flexible workers earn less money.",
+"Nobody wants flexible work."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the reporter conclude?",
+"q": "What did four-day week trials in the UK, Ireland and Australia find?",
 "o": [
-"Offices will close for ever.",
-"Everyone is happier now.",
-"Remote work is here to stay for a while."
+"Most companies stopped early.",
+"Wellbeing fell.",
+"Most companies were happy, and productivity stayed the same or improved."
 ],
 "a": 2
 }
@@ -2222,106 +2239,94 @@ IFX.course({
 },
 {
 "id": "3.3w",
-"type": "podcast",
-"title": "3.3 Podcast: Which Is Better for Your Career: Specializing or Generalizing?",
-"page": "https://learningenglish.voanews.com/a/4629047.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/10/25/c34507ea-ed85-4a8e-b847-4a5db8f8d92b.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "3.3 Film: Do personality tests work?",
+"yt": "lN7Fmt1i5TI",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "TED-Ed · Merve Emre · YouTube · 5 min",
+"intro": "TED-Ed · Merve Emre · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Start-ups often need people with a broad set of skills.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "“Stay in your lane” means do your own job and nothing else.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "The expert thinks that everybody should specialise when they are young.",
+"q": "The Myers-Briggs test was created by two psychologists.",
 "a": false,
-"why": "It may be easier to be a generalist first and specialise later"
+"why": "Myth: by a mother and her daughter"
 },
 {
 "t": "tf",
-"q": "A mix of both is the worst solution.",
+"q": "Many people get a different result if they take the test again.",
+"a": true,
+"why": "Fact: nearly half, five weeks later"
+},
+{
+"t": "tf",
+"q": "The meaning of “introvert” has changed since Carl Jung.",
+"a": true,
+"why": "Fact: for Jung it meant sticking to your principles"
+},
+{
+"t": "tf",
+"q": "Personality tests can reliably predict how well you will do a job.",
 "a": false,
-"why": "It may be the best answer"
+"why": "Myth: the results don’t predict job performance"
 },
 {
 "t": "mc",
-"q": "Who usually earns more, according to the expert?",
+"q": "When was the Myers-Briggs Type Indicator developed?",
 "o": [
-"generalists",
-"specialists",
-"There is no difference."
+"1922",
+"1942",
+"1962"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does she compare a sushi restaurant with one that sells everything?",
+"q": "How many personality types does it use?",
 "o": [
-"to recommend Japanese food",
-"to show that specialists offer quality at a higher price",
-"to show that people eat out too much"
+"5",
+"12",
+"16"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the problem with tests where people describe themselves?",
+"o": [
+"They take too long.",
+"People may lie or give the answer they think is wanted.",
+"They cost too much."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "When can it be better to be a generalist?",
+"q": "What happened when people took the test again five weeks later?",
 "o": [
-"in a boom",
-"in a recession",
-"in a large company"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What matters more than the industry?",
-"o": [
-"the size of the organisation",
-"the boss’s age",
-"the country"
+"Nearly half got a different type.",
+"Almost nobody changed type.",
+"Everyone got the same type."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does “wear many hats” mean at work?",
+"q": "For Carl Jung, an introvert was someone who…",
 "o": [
-"change jobs often",
-"dress well",
-"do many different tasks"
+"is shy",
+"loves being alone",
+"sticks to their principles whatever happens"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What should you be sure of before you specialise?",
+"q": "According to research, when can our personality change?",
 "o": [
-"that you can work from home",
-"that your friends agree",
-"that you really like the subject"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is a “T-shaped” career?",
-"o": [
-"a career that starts at the top",
-"broad general skills with deep knowledge in one area",
-"a job with two bosses"
+"only in childhood",
+"for example during our school years or when we start work",
+"never"
 ],
 "a": 1
 }
@@ -2540,7 +2545,7 @@ IFX.course({
 "Discuss and decide · If you had one free year, which dream would you follow? Talk about: travel the world, learn a new skill, start a business, live in another country, volunteer for a charity, write a book.",
 "Discuss and decide · In an emergency, who should a driverless car protect first? Talk about: its passengers, children, the largest number of people, people following the rules, pedestrians, older people.",
 "Case study · A hospital has one bed left in intensive care. Two patients arrive at the same time. Student A · doctor 1: You think the bed should go to the patient most likely to survive, as long as the other one can be moved safely. Argue your rule.",
-"Should technology companies build something just because they can? Who should say no?",
+"Would you pull the switch? Would you push the man? Why is it different?",
 "Should a machine ever be allowed to decide who gets hurt?",
 "Debate opening · Team debate: 2-minute opening statements Motion: “Driverless cars will make our roads safer.” Team A for, Team B against. Plan: Your position in one sentence; Argument 1; Argument 2; A situation: what happens if…?; A strong final line."
 ],
@@ -2828,10 +2833,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: Are you following your dreams?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220908",
-"series": "6 Minute English",
+"yt": "26PrgjTboVQ",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 8 Sept 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3039,84 +3045,96 @@ IFX.course({
 },
 {
 "id": "4.3w",
-"type": "podcast",
-"title": "4.3 Podcast: New Handbook Highlights Ways to Develop Tech Ethically",
-"page": "https://learningenglish.voanews.com/a/7175046.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2023/07/10/01000000-c0a8-0242-5fa3-08db8196a8cd.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "4.3 Film: Would you sacrifice one person to save five?",
+"yt": "yg16u_bzjPE",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "TED-Ed · Eleanor Nelsen · YouTube · 5 min",
+"intro": "TED-Ed · Eleanor Nelsen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
-"t": "mc",
-"q": "Who started the conversation about this handbook?",
-"o": [
-"politicians",
-"school teachers",
-"people who work in the technology industry"
-],
-"a": 2
+"t": "tf",
+"q": "Most people say they would pull the switch.",
+"a": true,
+"why": "Fact: about 90% in one survey"
+},
+{
+"t": "tf",
+"q": "Most people say they would push a man off a bridge to save five.",
+"a": false,
+"why": "Myth: only about 10%"
+},
+{
+"t": "tf",
+"q": "The trolley problem was invented by a philosopher in the 1960s.",
+"a": true,
+"why": "Fact: Philippa Foot, 1967"
+},
+{
+"t": "tf",
+"q": "The dilemma has nothing to do with modern technology.",
+"a": false,
+"why": "Myth: driverless cars and drones face similar choices"
 },
 {
 "t": "mc",
-"q": "What was the problem, according to the technology leaders?",
+"q": "Who first described the trolley problem?",
 "o": [
-"There was no money.",
-"There was no system for making such decisions.",
-"The public was not interested."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How did they describe artificial intelligence?",
-"o": [
-"amazing but also frightening",
-"boring but useful",
-"cheap and simple"
+"Philippa Foot",
+"Eleanor Nelsen",
+"a train driver"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why did it make sense to involve the Vatican?",
+"q": "According to utilitarianism, the right action is the one that…",
 "o": [
-"It makes computers.",
-"It wrote the first rules.",
-"Technology companies work internationally, and so does the Church."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why did the writers feel that the work was more urgent?",
-"o": [
-"The use of AI had suddenly increased.",
-"A company had closed.",
-"A law had changed."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who is the handbook for?",
-"o": [
-"only Catholics",
-"anyone who runs a technology company",
-"only university students"
+"follows the law",
+"produces the greatest well-being for the most people",
+"feels right"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did the head of one AI company call for?",
+"q": "What is different in the footbridge version?",
 "o": [
-"an end to AI",
-"lower prices",
-"a new agency to regulate powerful systems"
+"There are ten workers.",
+"The trolley has no brakes.",
+"You have to push a man to stop the trolley."
 ],
 "a": 2
+},
+{
+"t": "mc",
+"q": "What happens in the brain in the footbridge version?",
+"o": [
+"There is a much stronger emotional response.",
+"Only the logical areas work.",
+"Nothing changes."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which people were more likely to approve of pushing the man?",
+"o": [
+"people who had just watched a comedy clip",
+"older people",
+"people in a hurry"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the dilemma matter more today?",
+"o": [
+"Trains are more dangerous now.",
+"Driverless cars and military drones may face similar decisions.",
+"Philosophers have finally solved it."
+],
+"a": 1
 }
 ]
 },
@@ -3124,7 +3142,7 @@ IFX.course({
 "id": "4.3g",
 "type": "grammar",
 "title": "4.3 Grammar: Other ways to make conditions",
-"rule": "<p><b>unless = if… not · otherwise = if not, then…:</b> I wouldn’t use it unless there was no other way., Hurry up, otherwise we’ll be late. — <i>A negative condition</i></p><p><b>as long as / provided (that):</b> I’d do it, as long as nobody got hurt., The cars are safe provided they are well programmed. — <i>Only if this is true</i></p><p><b>suppose / imagine / what if:</b> Suppose a machine could read your mind. What would you do?, What if the car had to choose? — <i>To start an imaginary situation</i></p>",
+"rule": "<p><b>unless = if… not · otherwise = if not, then…:</b> I wouldn’t push him unless there was no other way., Hurry up, otherwise we’ll be late. — <i>A negative condition</i></p><p><b>as long as / provided (that):</b> I’d do it, as long as nobody got hurt., The cars are safe provided they are well programmed. — <i>Only if this is true</i></p><p><b>suppose / imagine / what if:</b> Suppose you were on the bridge. What would you do?, What if the car had to choose? — <i>To start an imaginary situation</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -3863,108 +3881,96 @@ IFX.course({
 },
 {
 "id": "5.3w",
-"type": "podcast",
-"title": "5.3 Podcast: Exiled Artist Uses Art to Save Memories of Syria",
-"page": "https://learningenglish.voanews.com/a/4357171.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/04/20/da52fd57-64c5-443e-820b-86bfeddeefb2.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "5.3 Film: Why do we feel nostalgia?",
+"yt": "WiTgn5QH_HU",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
+"intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "His work shows life in Syria both before and during the war.",
+"q": "Nostalgia was once thought to be an illness.",
 "a": true,
-"why": ""
+"why": "Fact: in the late 1600s"
 },
 {
 "t": "tf",
-"q": "He first came to the USA as a student.",
+"q": "The word “nostalgia” comes from Latin.",
+"a": false,
+"why": "Myth: from two Greek words"
+},
+{
+"t": "tf",
+"q": "Feeling nostalgic usually makes people feel worse.",
+"a": false,
+"why": "Myth: it usually doesn’t"
+},
+{
+"t": "tf",
+"q": "Advertisers often use nostalgia to sell things.",
 "a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "He could travel home as often as he liked.",
-"a": false,
-"why": "It took him several years to go back"
-},
-{
-"t": "tf",
-"q": "He only tells the stories of refugees from one religion.",
-"a": false,
-"why": "He wants to speak for people of all religions and backgrounds"
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "What did the artist record before the war?",
+"q": "Who first described the illness?",
 "o": [
-"the sounds of everyday life",
-"speeches by politicians",
-"his own songs"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is a diorama?",
-"o": [
-"a large photograph",
-"a small model of a scene",
-"a kind of diary"
+"a Swiss general",
+"a medical student named Johannes Hofer",
+"a famous novelist"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does he use to make his models?",
+"q": "Who was affected?",
 "o": [
-"paper and paint",
-"only computer pictures",
-"pieces of metal, wood and stone"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What did finding the old recordings give him?",
-"o": [
-"a new purpose in life",
-"a job in Syria",
-"a reason to forget"
+"Swiss soldiers serving abroad",
+"children at boarding school",
+"sailors in the Arctic"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is his other profession?",
+"q": "What did some doctors blame for the illness?",
 "o": [
-"a doctor",
-"an architect",
-"a taxi driver"
+"cold weather",
+"bad food",
+"the constant sound of cowbells in the Alps"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did commanders ban?",
+"o": [
+"singing traditional Swiss songs",
+"writing letters home",
+"talking about the mountains"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "In the early 20th century, nostalgia was seen as…",
+"o": [
+"a sign of intelligence",
+"a mental condition similar to depression",
+"a kind of flu"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does he say about understanding refugees?",
+"q": "What do studies now show nostalgia can do?",
 "o": [
-"Only refugees can understand.",
-"You need to read a lot.",
-"You don’t have to be a refugee to understand their feelings."
+"make people forget the past",
+"raise self-esteem and make people more generous",
+"cause fever"
 ],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does he believe an artist should bring to people?",
-"o": [
-"hope",
-"money",
-"news"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -4478,84 +4484,82 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
-"title": "6.2 Podcast: Belgium’s Museum of Africa Tries to Fight Images of Colonialism",
-"page": "https://learningenglish.voanews.com/a/4763913.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2019/01/30/336f90ad-e030-4565-b898-ddb75c647775.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "6.2 Podcast: What’s the point of museums?",
+"yt": "ziimjZ-OrgU",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 20 Apr 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "mc",
-"q": "Why was the museum first built?",
+"q": "What was the name of the dinosaur model in the entrance hall of London’s Natural History Museum?",
 "o": [
-"to teach African languages",
-"to show the power and riches of an empire",
-"to return objects to Africa"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How long was the museum closed?",
-"o": [
-"one year",
-"five years",
-"a hundred years"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does the director want the museum to show today?",
-"o": [
-"modern Africa and a critical view of the past",
-"only works of art",
-"the life of the king"
+"Dippy the Diplodocus",
+"Terry the Pterodactyl",
+"Tyrone the Tyrannosaurus"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where are the old statues of Africans now?",
+"q": "What replaced the dinosaur in the museum’s entrance hall in 2017?",
 "o": [
-"in the entrance hall",
-"back in Africa",
-"in an underground room"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What happened to more than 250 Congolese people there?",
-"o": [
-"They worked as guides.",
-"They were shown to visitors as if in a zoo.",
-"They built the museum."
+"a model of a T. rex",
+"a blue whale skeleton",
+"an elephant"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Mireille-Tsheusi Robert say is missing in Belgium?",
+"q": "Which of these is mentioned as being in the British Museum?",
 "o": [
-"a real museum of colonisation",
-"a museum of modern art",
-"a school for guides"
+"the Rosetta Stone",
+"the Mona Lisa",
+"a Viking ship"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the director call “not normal”?",
+"q": "Who is Adam Kuper?",
 "o": [
-"that visitors pay",
-"that the building is old",
-"that 80 per cent of African art is in Europe"
+"a museum director",
+"an anthropologist who has written a book about museums",
+"a famous painter"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Kuper’s book argue about many artefacts?",
+"o": [
+"They are fakes.",
+"They were taken and should be returned.",
+"They should be sold."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to one old idea, why should European culture help others “move up”?",
+"o": [
+"because it was thought to be superior",
+"because it was the oldest",
+"because it was the richest"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What kind of exhibitions would Kuper like to see more of?",
+"o": [
+"permanent exhibitions about one country",
+"temporary exhibitions showing how cultures are connected",
+"online exhibitions only"
+],
+"a": 1
 }
 ]
 },
@@ -5282,106 +5286,104 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
-"title": "7.2 Podcast: Lucky Foods for the Lunar New Year",
-"page": "https://learningenglish.voanews.com/a/4255423.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/02/15/101c459c-35e2-4bf2-9db3-1e68ddb1dfda.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "7.2 Podcast: Food superstitions",
+"yt": "uiSNeh10yPc",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 10 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Different countries have different names for the same holiday.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "The colour red stands for luck in many Asian cultures.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "You can only find radish cake at New Year.",
+"q": "Sam guessed the quiz answer correctly.",
 "a": false,
-"why": "It is sold all year, but it is lucky at New Year"
+"why": "False: Sam said potatoes"
 },
 {
 "t": "tf",
-"q": "The holiday is only about food.",
+"q": "The tradition behind jack-o’-lanterns started with a Celtic festival in Ireland.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Both guests spoke to the BBC World Service programme The Food Chain.",
+"a": true,
+"why": "True: Tasha Marks and Jonty Rajagopalan"
+},
+{
+"t": "tf",
+"q": "Jonty Rajagopalan is a food historian.",
 "a": false,
-"why": "Also family, cleaning, festivals and more"
+"why": "False: she runs a tourist agency in Hyderabad"
 },
 {
 "t": "mc",
-"q": "Why must you leave some of the fish on the plate?",
+"q": "Before pumpkins, which vegetable did people in Ireland use to make scary faces to frighten ghosts?",
 "o": [
-"to thank the cook",
-"so that your riches continue all year",
-"because too much is unhealthy"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why are fried spring rolls a symbol of wealth?",
-"o": [
-"They are expensive.",
-"They look like pieces of gold.",
-"They contain coins."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What makes the Vietnamese rice special at Tet?",
-"o": [
-"its red colour",
-"its square shape",
-"its salty taste"
+"turnips",
+"potatoes",
+"squash"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "“How many bowls of this soup have you eaten?” What is the Korean speaker really asking?",
+"q": "What happens to Sam at the start?",
 "o": [
-"Are you hungry?",
-"Can you cook?",
-"How old are you?"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why is radish cake lucky in Taiwan?",
-"o": [
-"It is round like money.",
-"It takes a year to make.",
-"The word for “radish” sounds like “good fortune”."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which other food is lucky because of its sound?",
-"o": [
-"the sticky rice",
-"the fish",
-"the soup"
+"An egg falls on the floor.",
+"Some salt gets spilled.",
+"The toast gets burnt."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do the round rice cakes look like?",
+"q": "What does Rob tell Sam to do?",
 "o": [
-"old Korean money",
-"the full moon",
-"a family table"
+"throw salt over the left shoulder",
+"eat the salt",
+"make a wish"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do people carve faces into pumpkins at Halloween?",
+"o": [
+"to win prizes",
+"to frighten away evil spirits",
+"to make soup"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "According to food historian Tasha Marks, what was garlic believed to ward off?",
+"o": [
+"colds and flu",
+"vampires and the evil eye",
+"hungry animals"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where is the New Year chutney tradition from?",
+"o": [
+"Hyderabad, India",
+"Dublin, Ireland",
+"Mexico City"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does the chutney with different tastes represent?",
+"o": [
+"a year that will bring both good and bad things",
+"a good harvest",
+"a happy marriage"
 ],
 "a": 0
 }
@@ -5524,82 +5526,94 @@ IFX.course({
 },
 {
 "id": "7.3w",
-"type": "podcast",
-"title": "7.3 Podcast: One Method for Controlling Emotions, Stress",
-"page": "https://learningenglish.voanews.com/a/4073959.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2017/10/20/4cd4cc5a-7828-43c2-969a-2a059bd40e9e.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "7.3 Film: The power of the placebo effect",
+"yt": "z03FQGlGgo0",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "TED-Ed · Emma Bryce · YouTube · 5 min",
+"intro": "TED-Ed · Emma Bryce · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
+"t": "tf",
+"q": "A fake cream can make people feel less pain.",
+"a": true,
+"why": "Fact: the 1996 study"
+},
+{
+"t": "tf",
+"q": "The word “placebo” comes from Greek.",
+"a": false,
+"why": "Myth: Latin for “I shall please”"
+},
+{
+"t": "tf",
+"q": "Placebos can cause measurable changes in the body.",
+"a": true,
+"why": "Fact: blood pressure, heart rate"
+},
+{
+"t": "tf",
+"q": "The benefits of placebos always last forever.",
+"a": false,
+"why": "Myth: they often fade"
+},
+{
 "t": "mc",
-"q": "What does the psychologist suggest?",
+"q": "What was special about Trivaricaine?",
 "o": [
-"breathing through the nose",
-"talking to yourself as “he” or “she”",
-"writing a letter to a friend"
+"It was the strongest painkiller ever made.",
+"It wasn’t a painkiller at all.",
+"It only worked on fingers."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does using your own name help?",
+"q": "What does “placebo” mean in Latin?",
 "o": [
-"You remember who you are.",
-"It puts some distance between you and your feelings.",
-"Other people can hear you."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is third-person self-talk like, according to him?",
-"o": [
-"giving advice to somebody else",
-"telling a story to a child",
-"praying"
+"I shall please",
+"I will heal",
+"sugar"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Should you do it aloud?",
+"q": "Which of these forms did placebos take?",
 "o": [
-"Yes, as loudly as possible.",
-"Only in a car.",
-"No, silently in your head."
+"sugar pills, water injections and fake operations",
+"only coloured sweets",
+"herbal teas"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "What frustrated him in his work with patients?",
+"q": "Why were placebos used in drug trials?",
 "o": [
-"They came late.",
-"They found most strategies too difficult to use.",
-"They didn’t like him."
+"to save money",
+"to compare them with the new drug fairly",
+"to make patients sleep"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did people do in the first study?",
+"q": "Why are placebos used less in trials today?",
 "o": [
-"They flew in a plane.",
-"They ran for an hour.",
-"They looked at disturbing pictures."
+"They are too expensive.",
+"Because of ethical concerns.",
+"Nobody believes in them."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What was surprising about the results?",
+"q": "Which chemicals can placebos help release, according to the video?",
 "o": [
-"The method worked with no extra effort in the brain.",
-"It worked only for women.",
-"It took a year to work."
+"endorphins, which reduce pain",
+"vitamins",
+"sugar"
 ],
 "a": 0
 }
@@ -6110,10 +6124,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Is tourism harmful?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-190912",
-"series": "6 Minute English",
+"yt": "UhR-Bn4UII0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 12 Sep 2019 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6942,108 +6957,106 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
-"title": "9.2 Podcast: Deadline: A Common Word from the Civil War",
-"page": "https://learningenglish.voanews.com/a/3870976.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2017/05/26/f205beee-75ad-4805-86fa-148c9e36d995.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "9.2 Podcast: Why do we procrastinate?",
+"yt": "vP3VOKBcloo",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 16 Feb 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Memorial Day began after the American Civil War.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "One speaker in the dialogue has never missed a deadline in five years.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "Nobody was punished for what happened in the prison.",
+"q": "Sam guessed the quiz answer correctly.",
 "a": false,
-"why": "Its commander was tried and executed"
+"why": "False: Sam said 10%"
 },
 {
 "t": "tf",
-"q": "The presenter used to know why “dead” and “line” were put together.",
+"q": "Ella al-Shamahi presents a BBC Radio 4 programme.",
+"a": true,
+"why": "True: Why Do We Do That?"
+},
+{
+"t": "tf",
+"q": "Eshaan later decides his procrastination is mainly about time management.",
 "a": false,
-"why": "She had never thought about it"
+"why": "False: it’s more emotional"
+},
+{
+"t": "tf",
+"q": "Eshaan says he gets a kind of pleasure from doing things at the last minute.",
+"a": true,
+"why": "True: gratification"
 },
 {
 "t": "mc",
-"q": "Where does the word “deadline” come from?",
+"q": "According to research at DePaul University in Chicago, what percentage of people procrastinate so much that it disrupts their daily life?",
 "o": [
-"a line that prisoners were not allowed to cross",
-"the last page of a newspaper",
-"a line in a school book"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "During which war was the word first used?",
-"o": [
-"the First World War",
-"the American Civil War",
-"the Vietnam War"
+"10%",
+"20%",
+"30%"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happened to prisoners who touched the line?",
+"q": "What problem does Sam have at the start?",
 "o": [
-"They paid a fine.",
-"They were sent home.",
-"Guards could shoot them."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which business gave the word its modern meaning?",
-"o": [
-"newspapers",
-"railways",
-"banks"
+"He has a deadline and hasn’t finished his work.",
+"He has lost his notes.",
+"He is late for a meeting."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is a “tight” deadline?",
+"q": "According to Neil, people who procrastinate tend to have…",
 "o": [
-"one that can be moved",
-"one that gives you very little time",
-"one that is written down"
+"less stress and more money",
+"more stress and lower wellbeing",
+"better careers"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "“I’ve got a deadline hanging over my head.” How does this person feel?",
+"q": "Who is Eshaan Akbar?",
 "o": [
-"proud",
-"relaxed",
-"worried"
+"a psychologist",
+"a comedian",
+"a teacher"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "Who would call themselves “deadline-driven”?",
+"q": "What does Eshaan believe about himself at first?",
 "o": [
-"someone who works well under pressure",
-"someone who drives to work",
-"someone who is always late"
+"He works better under pressure.",
+"He never procrastinates.",
+"He hates deadlines."
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "How might our ancestors explain procrastination?",
+"o": [
+"They planned everything carefully.",
+"Acting on impulse helped them survive.",
+"They never had to work."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What advice does Neil give?",
+"o": [
+"Do everything at once.",
+"Break tasks into smaller stages and forgive yourself.",
+"Only work late at night."
+],
+"a": 1
 }
 ]
 },
@@ -8602,10 +8615,11 @@ IFX.course({
 },
 {
 "id": "11.2l",
-"type": "podcast",
+"type": "video",
 "title": "11.2 Podcast: Is it OK to disagree?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260101",
-"series": "6 Minute English",
+"yt": "oeoQU26Lx0A",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 1 Jan 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -8842,95 +8856,113 @@ IFX.course({
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Film: How can you change someone’s mind?",
-"yt": "58jHhNzUHm4",
+"title": "11.3 Film: How to disagree productively and find common ground",
+"yt": "phgjouv0BUA",
 "ok": 1,
-"src": "TED-Ed · Hugo Mercier · YouTube · 5 min",
-"intro": "TED-Ed · Hugo Mercier · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"cl": [
+[
+64,
+145
+],
+[
+228,
+298
+],
+[
+382,
+428
+],
+[
+555,
+635
+]
+],
+"src": "TED · Julia Dhar · YouTube",
+"intro": "TED · Julia Dhar · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Good facts always change people’s minds.",
+"q": "The best debaters start with the point they disagree on most.",
 "a": false,
-"why": "Myth: arguments can backfire"
+"why": "Myth: they start by finding common ground"
 },
 {
 "t": "tf",
-"q": "People often accept a correct answer once it is explained.",
+"q": "In a formal debate, people can’t choose their side.",
 "a": true,
-"why": "Fact: the dinner party puzzle"
+"why": "Fact: so attacking the person makes no sense"
 },
 {
 "t": "tf",
-"q": "Who an argument comes from can matter.",
+"q": "Arguing against your own opinion can be useful.",
 "a": true,
-"why": "Fact: trusted sources"
+"why": "Fact: you can imagine yourself in the other person’s shoes"
 },
 {
 "t": "tf",
-"q": "Talking to people who disagree is a waste of time.",
+"q": "Good debaters never think that they might be wrong.",
 "a": false,
-"why": "Myth: it can strengthen your arguments"
+"why": "Myth: she calls it “the humility of uncertainty”"
 },
 {
 "t": "mc",
-"q": "What is the correct answer to the dinner party puzzle?",
+"q": "Why did her parents choose a debate team?",
 "o": [
-"There is not enough information.",
-"Yes",
-"No"
+"so that she could win prizes",
+"so that she could argue somewhere else",
+"so that she would speak more"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do most people do when the puzzle is explained?",
+"q": "What mistake did she make in her first debate?",
 "o": [
-"They refuse to listen.",
-"They change their minds.",
-"They get angry."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What happened in the 2005 study when people read a correction?",
-"o": [
-"Everyone accepted it.",
-"Many became even more sure of their original view.",
-"Nobody read it."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why was Gödel’s 1931 proof accepted?",
-"o": [
-"It started from ideas the field already agreed on.",
-"He was very famous.",
-"It was very short."
+"She attacked the person, not the idea.",
+"She forgot her speech.",
+"She agreed with everybody."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which three things make arguments more convincing?",
+"q": "What is the foundation of debate?",
 "o": [
-"volume, speed and length",
-"the audience’s beliefs, trusted sources and values",
-"money, power and fame"
+"speaking loudly",
+"telling a good story",
+"responding to the other side’s claim"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is “shared reality”?",
+"o": [
+"something that both sides can agree on",
+"a film that everybody has seen",
+"a rule about time"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which version of the other side’s idea should you answer?",
+"o": [
+"the weakest one",
+"the clearest and least personal one",
+"the funniest one"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the video’s final advice?",
+"q": "Why is it so hard to disagree well?",
 "o": [
-"Never discuss difficult topics.",
-"Talk with people to find out what they believe and value.",
-"Use as many facts as possible."
+"We don’t have enough time.",
+"We don’t know enough words.",
+"We become attached to our own ideas."
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -9145,10 +9177,10 @@ IFX.course({
 "Role-play · Two storytellers take turns to build one story together. Start: “The phone had been ringing for an hour when…”. Student A · storyteller 1: Start the story and add a problem. Use the past perfect to explain what had happened before. Stop at an exciting moment and pass to your partner.",
 "Discuss and decide · What would make a storytelling week popular? Talk about: an evening of scary stories, a short film competition, a visit from a local writer, a podcast made by students, a comic-drawing workshop, a family story-sharing day.",
 "Pecha Kucha 6×20 · A Pecha Kucha talk: six slides, twenty seconds each Tell a short story (true or invented) using one of the classic plots: overcoming the monster, rags to riches, the journey… Plan: Slide 1: the hero and the world; Slide 2: the problem; Slides 3–4: what happens (what had happened before?); Slide 5: the turning point; Slide 6: the ending and which plot it is.",
-"Discuss and decide · How should the theatre group change the story? Talk about: a happy ending, tell it from Sue’s point of view, set it in a modern city, add a narrator who talks to the audience, turn it into a musical, let the audience vote on the ending.",
+"Discuss and decide · How should the theatre group change the story? Talk about: a happy ending, tell it from Eurydice’s point of view, set it in a modern city, add a narrator who talks to the audience, turn it into a musical, let the audience vote on the ending.",
 "Hot seat · A TV show interviews someone about the moment that changed their life. Student A · the guest: Invent your turning point: you were about to…, you were going to…, then everything changed. Tell the story with feeling.",
-"Why do people enjoy stories that they know can’t be true?",
-"What does the story tell us about the people who first told it?",
+"Why do you think Orpheus looked back? Would you have done the same?",
+"Is the myth mostly about love, trust or temptation?",
 "3-minute talk · A 3-minute talk Retell a myth, legend or famous story that everyone should know, and explain why it still matters. Plan: Hook: start at the most exciting moment; Who the characters are; What they were going to do, and what happened instead; The ending; Why it still matters today."
 ],
 "lessons": [
@@ -9432,108 +9464,106 @@ IFX.course({
 },
 {
 "id": "12.2l",
-"type": "podcast",
-"title": "12.2 Podcast: Happily Ever After: Settings, Actions, and Lessons in Fairy Tales",
-"page": "https://learningenglish.voanews.com/a/6952246.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2023/02/07/09320000-0a00-0242-8478-08db09458f47.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "12.2 Podcast: What makes a good story?",
+"yt": "Y7QvqbwRjLQ",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 21 Jan 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Things in fairy tales often happen three times.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "The Snow Maiden is sad when spring comes.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "Every fairy tale teaches a lesson.",
+"q": "Georgina answered the quiz question correctly.",
 "a": false,
-"why": "Many do, but not all"
+"why": "False: she chose Beauty and the Beast"
 },
 {
 "t": "tf",
-"q": "All fairy tales end with a wedding.",
+"q": "Beowulf is an Old English poem about a hero who fights monsters.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Newman’s top rule is to use lots of surprising details.",
 "a": false,
-"why": "Some end sadly"
+"why": "False: be easy to understand"
+},
+{
+"t": "tf",
+"q": "Dracula is given as an example of “defeating the monster”.",
+"a": true,
+"why": "True"
 },
 {
 "t": "mc",
-"q": "What does the Snow Maiden do at the end of her story?",
+"q": "Which of these is a “defeating the monster” story?",
 "o": [
-"She disappears into a thin cloud.",
-"She marries a prince.",
-"She moves to a castle."
+"Beowulf",
+"Beauty and the Beast",
+"Goldilocks and the Three Bears"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the “setting” of a story tell you?",
+"q": "Why does Neil stop his first story?",
 "o": [
-"who the hero is",
-"where it takes place",
-"how it ends"
+"He forgets the ending.",
+"Georgina says it is scaring her.",
+"The time is up."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does the cat beat the ogre?",
+"q": "According to the anthropologist, why do stories appeal to us?",
 "o": [
-"He tricks him into becoming a mouse.",
-"He locks him in the hall.",
-"He runs away with his boots."
+"They are short.",
+"They tap into universal fantasies and fears.",
+"They are always true."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is one example of a story that gives us moral satisfaction?",
+"o": [
+"A bad character is punished.",
+"Everyone becomes rich.",
+"The hero travels abroad."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which three colours introduce Snow White?",
+"q": "What is Sandra Newman’s book about?",
 "o": [
-"gold, green and blue",
-"white, black and red",
-"silver, white and brown"
+"famous folk tales",
+"common mistakes when writing novels",
+"the history of radio"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do verbs and adverbs such as “grew very rapidly” show?",
+"q": "How many classic plotlines do Newman and other academics identify?",
 "o": [
-"the moral",
-"the setting",
-"the action"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is the moral of the two mice?",
-"o": [
-"Always visit your family.",
-"A simple life in peace is better than luxury with fear.",
-"Dogs are dangerous."
+"three",
+"seven",
+"two hundred"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What makes a fable different?",
+"q": "Which plot does the Cinderella story show?",
 "o": [
-"It is always long.",
-"It is a true story.",
-"Animals behave like people and teach a lesson."
+"defeating the monster",
+"rags to riches",
+"tragedy"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -9666,106 +9696,94 @@ IFX.course({
 },
 {
 "id": "12.3w",
-"type": "podcast",
-"title": "12.3 Podcast: ‘Pecos Bill,’ An American Folk Tale",
-"page": "https://learningenglish.voanews.com/a/4773695.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2015/01/14/21c08e78-1526-4663-9d9f-1c4d164bbd42.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "12.3 Film: The tragic myth of Orpheus and Eurydice",
+"yt": "RhaepLsP5eg",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "TED-Ed · Brendan Pelsue · YouTube · 5 min",
+"intro": "TED-Ed · Brendan Pelsue · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Bill spent 17 years with the animals.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "Cowboys are supposed to have invented the story.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "Pecos Bill was a real person.",
+"q": "Orpheus was a famous soldier.",
 "a": false,
-"why": "He represents the spirit of the settlers"
+"why": "False: the greatest poet and musician"
 },
 {
 "t": "tf",
-"q": "Sue listened to Bill’s advice on their wedding day.",
+"q": "Eurydice died on her wedding day.",
+"a": true,
+"why": "True: a snake bit her"
+},
+{
+"t": "tf",
+"q": "Orpheus’s music helped him enter the land of the dead.",
+"a": true,
+"why": "True: Cerberus lay down and Charon took him free"
+},
+{
+"t": "tf",
+"q": "Orpheus brought Eurydice safely back to the world.",
 "a": false,
-"why": "She rode the horse, and it threw her over the moon"
+"why": "False: he looked back"
 },
 {
 "t": "mc",
-"q": "What is a “tall tale”?",
+"q": "Who was Eurydice?",
 "o": [
-"a story about a giant",
-"a story full of exaggeration",
-"a story with a sad ending"
+"a queen",
+"a wood nymph",
+"a musician"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why did Bill’s father want to move?",
+"q": "What did Orpheus play at the gates of the underworld?",
 "o": [
-"Neighbours were coming to live 80 kilometres away.",
-"The house had burned down.",
-"He wanted to be a cowboy."
+"a lyre",
+"a drum",
+"a flute"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did Bill get lost?",
+"q": "What did Charon do?",
 "o": [
-"He ran away.",
-"He was stolen.",
-"He fell out of the wagon."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How does the cowboy prove that Bill is not a coyote?",
-"o": [
-"Bill can speak.",
-"Bill has no tail.",
-"Bill has no fleas."
+"He stopped Orpheus.",
+"He took Orpheus across the River Styx for free.",
+"He sang with Orpheus."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did Bill use the tornado for?",
+"q": "What was the condition Hades and Persephone gave?",
 "o": [
-"to bring rain to the dry land",
-"to win a race",
-"to find his family"
+"Orpheus must not sing.",
+"Orpheus must not turn around until he was out.",
+"Orpheus must stay for a year."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why did Orpheus begin to worry on the way up?",
+"o": [
+"He heard no footsteps behind him.",
+"He was lost.",
+"The music stopped."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did the storm leave behind, according to the story?",
+"q": "What did Orpheus do after he lost Eurydice for the second time?",
 "o": [
-"a river",
-"a new town",
-"Death Valley"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why did his horse have the name Widow Maker?",
-"o": [
-"It belonged to a widow.",
-"Every other rider was killed.",
-"It was very old."
+"He married again.",
+"He swore never to love another woman.",
+"He stopped playing music."
 ],
 "a": 1
 }
@@ -9775,7 +9793,7 @@ IFX.course({
 "id": "12.3g",
 "type": "grammar",
 "title": "12.3 Grammar: The future in the past",
-"rule": "<p><b>was / were going to:</b> They were going to live happily ever after., I was going to call you, but I forgot. — <i>a plan, often one that did not happen</i></p><p><b>was / were about to:</b> She was about to get on the horse when he warned her., We were about to leave when it started to rain. — <i>something very near in the future</i></p><p><b>would:</b> He promised that he would help them., She knew she would never see him again. — <i>after promise, know, think, say…</i></p>",
+"rule": "<p><b>was / were going to:</b> They were going to live happily ever after., I was going to call you, but I forgot. — <i>a plan, often one that did not happen</i></p><p><b>was / were about to:</b> He was about to reach the daylight when he turned., We were about to leave when it started to rain. — <i>something very near in the future</i></p><p><b>would:</b> He promised that he would not look back., She knew she would never see him again. — <i>after promise, know, think, say…</i></p>",
 "ex": [
 {
 "t": "gap",

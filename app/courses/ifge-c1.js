@@ -309,10 +309,11 @@ IFX.course({
 },
 {
 "id": "1.2l",
-"type": "podcast",
+"type": "video",
 "title": "1.2 Podcast: Why are we all so stressed?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
-"series": "6 Minute English",
+"yt": "QdE63sYqwd8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 23 Apr 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -541,95 +542,105 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: The benefits of a bilingual brain",
-"yt": "MMmOLN5zBLY",
+"title": "1.3 Film: Do we think differently in different languages?",
+"yt": "XINQvKbqzq0",
 "ok": 1,
-"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
-"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"cl": [
+[
+58,
+115
+],
+[
+136,
+191
+]
+],
+"src": "BBC Ideas · YouTube",
+"intro": "BBC Ideas · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "A child who learns two languages at once will fall behind.",
-"a": false,
-"why": "Myth: an old view based on flawed studies"
-},
-{
-"t": "tf",
-"q": "Adults may decide more rationally in a second language.",
+"q": "Some people feel more assertive in one of their languages.",
 "a": true,
-"why": "Fact: there is less emotional bias"
+"why": "Fact: one speaker says this about Dutch"
 },
 {
 "t": "tf",
-"q": "Being bilingual makes you more intelligent.",
+"q": "Every language has separate words for green and blue.",
 "a": false,
-"why": "Myth: not smarter, but a healthier brain"
+"why": "Myth: Himba, for example, has one word for both"
 },
 {
 "t": "tf",
-"q": "Speaking two languages may delay dementia.",
+"q": "The gender of a noun may influence how people describe the thing.",
 "a": true,
-"why": "Fact: by as much as five years"
+"why": "Fact: the bridge example"
+},
+{
+"t": "tf",
+"q": "All of us find the same colours equally easy to recognise.",
+"a": false,
+"why": "Myth: it may depend on the words that our language gives us"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Which sentence best summarises the two parts?",
 "o": [
-"Only children can really learn a second language.",
-"Bilinguals are more intelligent than monolinguals.",
-"Bilingualism may not make you smarter, but it keeps the brain healthier and more active."
+"Translation is always impossible.",
+"The languages we speak may shape what we notice and how we describe it.",
+"Some languages are better for thinking than others."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does one speaker feel in German?",
+"o": [
+"more grounded and closer to their emotions",
+"quieter and less confident",
+"faster and funnier"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does another speaker feel more assertive in Dutch?",
+"o": [
+"because they learned it at work",
+"because it has fewer words",
+"because you get straight to the point"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which two skills are described as “active”?",
+"q": "Where is Himba spoken?",
 "o": [
-"speaking and writing",
-"listening and reading",
-"reading and writing"
+"in Nepal",
+"in Namibia",
+"in New Zealand"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did people have to do in the colour experiment?",
+"o": [
+"find a colour again after thirty seconds",
+"mix two colours",
+"name ten colours in a minute"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "A compound bilingual develops two languages with…",
+"q": "Why was it easy for the Himba speakers?",
 "o": [
-"two separate sets of concepts",
-"one set of concepts",
-"no grammar"
+"They had practised for weeks.",
+"They had more time.",
+"The colour is central to their language."
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A coordinate bilingual uses one language at school or work and the other…",
-"o": [
-"only in writing",
-"at home or with friends",
-"never"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A subordinate bilingual learns a second language by…",
-"o": [
-"filtering it through the first",
-"living abroad",
-"learning both at once"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why may children learn languages more easily?",
-"o": [
-"They are less shy.",
-"Their brains are more plastic.",
-"They have more free time."
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -1130,114 +1141,106 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
-"title": "2.2 Podcast: Test Your World With Two Science Terms",
-"page": "https://learningenglish.voanews.com/a/5560796.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/08/27/e5bd913b-795f-4a2c-b765-90b47e52f372.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "2.2 Podcast: Restoring trust in science",
+"yt": "obpKWRcXezA",
 "ok": 1,
-"cl": [
-[
-0,
-348
-]
-],
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 30 Jun 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Scientists were already using litmus hundreds of years ago.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "A litmus test sorts things into categories.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "A man who fails the friend’s test would be a bad partner for anyone.",
+"q": "Galileo was the first astronomer to say that the Earth goes round the Sun.",
 "a": false,
-"why": "He might be perfect for somebody who doesn’t like dogs"
+"why": "False: it was Copernicus, in 1543"
 },
 {
 "t": "tf",
-"q": "“Acid test” is used only in chemistry.",
+"q": "Objective truth is not affected by human opinion or emotion.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "The astronomer thinks memorising facts is the most important part of science.",
 "a": false,
-"why": "It is also a job, a match or a difficult situation that proves quality"
+"why": "False: knowing how to question things is"
+},
+{
+"t": "tf",
+"q": "Believing something strongly does not make it true.",
+"a": true,
+"why": "True"
 },
 {
 "t": "mc",
-"q": "Which test shows whether something is genuinely good or true?",
+"q": "Who was the first astronomer to have the correct idea that the Earth and the planets go round the Sun?",
 "o": [
-"the litmus test",
-"the acid test",
-"both, in the same way"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does litmus paper show in a laboratory?",
-"o": [
-"how strong a metal is",
-"whether a solution is an acid or a base",
-"how old a liquid is"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Where does litmus come from?",
-"o": [
-"a small plant on rocks and trees",
-"a kind of fish",
-"a mineral in the sea"
+"Nicolaus Copernicus",
+"Isaac Newton",
+"Galileo Galilei"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the presenter’s friend’s litmus test for a new partner?",
+"q": "Who is the scientist the programme hears from?",
 "o": [
-"his job",
-"his taste in food",
-"her dog"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Why was beating the champions an acid test for the team?",
-"o": [
-"It proved how good they were.",
-"It decided who could join the team.",
-"It was their first match."
+"Neil deGrasse Tyson",
+"Claudia Hammond",
+"Michelle Wong"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the real test of a restaurant that looks nice?",
+"q": "What is his “real mission”?",
 "o": [
-"its prices",
-"whether people will eat the food",
-"its location"
+"to sell more books",
+"to encourage scientific thinking among the public",
+"to train astronauts"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why isn’t the dog an acid test?",
+"q": "What happens in peer review?",
 "o": [
-"Dogs make mistakes.",
-"She has had too many relationships.",
-"The man never claimed to be perfect, so nothing about him is being proved."
+"Other scientists check that an experiment was done correctly.",
+"Students vote on the best experiment.",
+"The public pays for research."
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "What do other scientists often do to check a result?",
+"o": [
+"They interview the author.",
+"They repeat the experiment.",
+"They read the newspapers."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does he say about a result nobody else can reproduce?",
+"o": [
+"It is still a result.",
+"It is not a result.",
+"It should be published quickly."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How is science taught in schools, in his view?",
+"o": [
+"as a set of facts to memorise for exams",
+"through too many experiments",
+"mainly through films"
+],
+"a": 0
 }
 ]
 },
@@ -1960,10 +1963,11 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
+"type": "video",
 "title": "3.2 Podcast: Nudges: The secrets of persuasion",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
-"series": "6 Minute English",
+"yt": "Dk8AAU_UdVk",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 11 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -2781,10 +2785,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: What is the future of work?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
-"series": "6 Minute English",
+"yt": "s1HxJVusR2w",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 1 Feb 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3602,108 +3607,106 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
-"title": "5.2 Podcast: Small Talk May Make Us Happier",
-"page": "https://learningenglish.voanews.com/a/3982130.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2017/08/11/1acf7105-6e23-44de-9142-d9c3130eddee.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "5.2 Podcast: The art of conversation",
+"yt": "xGhbhWUqL-w",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 24 Nov 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Talking to a cashier was enough to improve people’s mood.",
+"q": "The record-breaking conversation took place in Latvia.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Too many questions can make a chat feel like an interview.",
+"q": "For the presenter, good conversation is mainly about speaking well.",
+"a": false,
+"why": "False: listening as much as speaking"
+},
+{
+"t": "tf",
+"q": "Tittle-tattle is kind talk about other people.",
+"a": false,
+"why": "False: it is usually unkind, disapproving or untrue"
+},
+{
+"t": "tf",
+"q": "If you talk over someone, you drown them out by talking more loudly.",
 "a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "You should open with a deep topic such as politics.",
-"a": false,
-"why": "That would be awkward with a stranger"
-},
-{
-"t": "tf",
-"q": "Good small talk is a gift that can’t be learned.",
-"a": false,
-"why": "It takes practice, like anything"
+"why": "True"
 },
 {
 "t": "mc",
-"q": "Who felt happier in the studies?",
+"q": "In 2012 a competition in Latvia broke the world record for the longest telephone conversation. How long did it last?",
 "o": [
-"people who sat in silence",
-"people who chatted with strangers",
-"There was no difference."
+"24 hours and 4 minutes",
+"54 hours and 4 minutes",
+"84 hours and 4 minutes"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why does the presenter defend small talk?",
+"q": "Who is the radio presenter the programme hears from?",
 "o": [
-"It fills awkward silences.",
-"It can lead to deeper conversations.",
-"It is a sign of good education."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How can a chat about a colleague’s child help?",
-"o": [
-"It builds empathy and better relations at work.",
-"It shortens the working day.",
-"It helps you get promoted."
+"Nihal Arthanayake",
+"Neil deGrasse Tyson",
+"Andrew Palmer"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What had Chicago commuters said they wanted?",
+"q": "What has social media encouraged us to do, in his view?",
 "o": [
-"cheaper tickets",
-"more chances to talk",
-"quiet carriages"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which question does the presenter prefer?",
-"o": [
-"“Do you like summer?”",
-"“What do you like or dislike about summer?”",
-"“Isn’t summer great?”"
+"listen more",
+"transmit more than we receive",
+"speak more politely"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does “become a student” mean here?",
+"q": "Who taught him the value of listening?",
 "o": [
-"Let the other person teach you something.",
-"Take a course in conversation.",
-"Ask for advice about your studies."
+"his teacher",
+"his mother, a nurse who loved talking to people",
+"his first boss"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "Why shouldn’t you start with “What do you do?”",
+"q": "Why was conversation a survival instinct for him at school?",
 "o": [
-"It is too long.",
-"It is grammatically wrong.",
-"Some people don’t like their job or don’t want to discuss it."
+"It helped him pass exams.",
+"It helped him make friends and feel protected.",
+"It helped him get a job."
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "What are the two kinds of listening he describes?",
+"o": [
+"fast and slow",
+"listening to reply and listening to understand",
+"polite and rude"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does listening to understand help to do?",
+"o": [
+"win arguments",
+"build bridges",
+"save time"
+],
+"a": 1
 }
 ]
 },
@@ -3837,95 +3840,109 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Film: How miscommunication happens (and how to avoid it)",
-"yt": "gCfzeONu3Mo",
+"title": "5.3 Film: How Gen Z and TikTok are changing the way we speak",
+"yt": "p-N3-Q8WyfU",
 "ok": 1,
-"src": "TED-Ed · Katherine Hampsten · YouTube · 5 min",
-"intro": "TED-Ed · Katherine Hampsten · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"cl": [
+[
+203,
+273
+],
+[
+319,
+384
+],
+[
+755,
+797
+]
+],
+"src": "BBC World Service · The Global Story · YouTube",
+"intro": "BBC World Service · The Global Story · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Communication is like throwing a ball to someone and walking away.",
-"a": false,
-"why": "Myth: that is the simplistic transmission model"
-},
-{
-"t": "tf",
-"q": "Speaking the same language in the same room guarantees understanding.",
-"a": false,
-"why": "Myth: even then, communication is complex"
-},
-{
-"t": "tf",
-"q": "Each person hears a message through their own experience.",
+"q": "Groups often drop a word when outsiders start to use it.",
 "a": true,
-"why": "Fact: our filters shift the meaning"
+"why": "Fact: they soon find another one"
 },
 {
 "t": "tf",
-"q": "Adding more people to a conversation makes it only slightly more complicated.",
+"q": "New words only began to travel with the internet.",
 "a": false,
-"why": "Myth: the complexity grows very quickly"
+"why": "Myth: a trader could bring them to a remote village"
+},
+{
+"t": "tf",
+"q": "In the past, slang could differ even within one country.",
+"a": true,
+"why": "Fact: from one part to another"
+},
+{
+"t": "tf",
+"q": "Your voice goes up at the end of a sentence only when you are unsure.",
+"a": false,
+"why": "Myth: it can also suggest that there is more to come"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Which sentence best summarises the three parts?",
 "o": [
-"Miscommunication is caused mainly by people who speak unclearly.",
-"Meaning is created together and filtered through each person’s experience, so we must listen actively.",
-"Face-to-face communication never goes wrong."
+"Young people have stopped using real words.",
+"Slang has always marked who belongs, but online it spreads faster and sounds more alike.",
+"Slang is a problem that schools should solve."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does the transmission model see communication?",
+"q": "What can’t anybody explain to one of the speakers?",
 "o": [
-"as a message moving directly from one person to another",
-"as a game played by many people",
-"as a conversation without words"
+"what “skibidi” means",
+"how to open the app",
+"why his children are quiet"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the transactional model compared to?",
+"q": "What is slang for, above all?",
 "o": [
-"a phone call",
-"a game of catch",
-"a letter"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the transactional model, how is meaning created?",
-"o": [
-"by the speaker alone",
-"by the listener alone",
-"together"
+"saving time",
+"being rude to teachers",
+"showing who is in the group"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the message compared to as it passes back and forth?",
+"q": "How did new words reach remote villages?",
 "o": [
-"a lump of clay",
-"a glass of water",
-"a stone"
+"through the radio",
+"sometimes with a trader",
+"in school books"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does rising intonation work well in short videos?",
+"o": [
+"It feels engaging and keeps people watching.",
+"It is easier to translate.",
+"It makes the video louder."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which distractions does the video mention?",
+"q": "What does the creator gain if people watch to the end?",
 "o": [
-"traffic or a growling stomach",
-"music and television",
-"bright lights"
+"a longer film",
+"fewer comments",
+"The algorithm shows the video to more people."
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -4426,108 +4443,106 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
-"title": "6.2 Podcast: One Hour of Exercise a Day Fights Damage of Sitting",
-"page": "https://learningenglish.voanews.com/a/3459254.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2016/08/10/977015ba-0044-4306-a19d-700f0bfe7e54.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "6.2 Podcast: Why sitting is bad for health",
+"yt": "DsQMLrPdLf8",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 4 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "He suggests cycling to work or walking in the middle of the day.",
+"q": "Nine hours of sitting is about 60% of our waking life.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Diseases caused by inactivity cost billions every year.",
+"q": "Our bodies were designed for long periods of sitting.",
+"a": false,
+"why": "False: they were not"
+},
+{
+"t": "tf",
+"q": "Sitting for too long can raise glucose and fat levels in the blood.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "If you can’t do a full hour, there is no point in starting.",
+"q": "Only a long gym session can undo the effects of sitting.",
 "a": false,
-"why": "Some exercise every day still reduces the risk"
-},
-{
-"t": "tf",
-"q": "Everyone in the study was equally active.",
-"a": false,
-"why": "From under 5 minutes to 75 minutes a day"
+"why": "False: a few minutes of movement helps"
 },
 {
 "t": "mc",
-"q": "Who did better in the study?",
+"q": "On average, how many hours a day do British adults spend sitting?",
 "o": [
-"people who sat less but never exercised",
-"people who sat for eight hours but exercised enough",
-"Both groups were the same."
+"7 hours",
+"9 hours",
+"12 hours"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is a lack of activity compared to?",
+"q": "Who is Charlotte Edwardson?",
 "o": [
-"drinking",
-"smoking",
-"poor sleep"
+"a doctor in London",
+"a professor of health and behaviour studies at Leicester University",
+"a fitness trainer"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many deaths a year is it linked to?",
+"q": "Why do we sit so much more than before, according to her?",
 "o": [
-"about 5.3 million",
-"about 53,000",
-"about 530 million"
+"Technology has removed a lot of everyday movement.",
+"People are lazier.",
+"Chairs are more comfortable."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the US health agency advise, besides 150 minutes of aerobic exercise a week?",
+"q": "What happens in the body when we sit?",
 "o": [
-"a daily swim",
-"more sleep",
-"two hours of strengthening your muscles"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What kind of research was this?",
-"o": [
-"an experiment with office chairs",
-"an analysis of 13 earlier studies",
-"interviews with doctors"
+"The big leg muscles work harder.",
+"The large leg and buttock muscles are less active and blood circulation falls.",
+"Our heart rate rises."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does the lead writer admit about people with office jobs?",
+"q": "About how much more energy does standing use than sitting?",
 "o": [
-"They are lazy.",
-"They should change jobs.",
-"They often have no way to avoid sitting."
+"about 20%",
+"about 50%",
+"about 92%"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "About how much more energy does walking use than sitting?",
+"o": [
+"about 20%",
+"about 50%",
+"about 92%"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is his message?",
+"q": "What is the advice at the end?",
 "o": [
-"The risks can be reduced or even removed without a gym.",
-"Only sport can save you.",
-"Standing desks are the solution."
+"go to the gym every day",
+"break up sitting of more than 30 minutes with a few minutes of movement",
+"stop sitting completely"
 ],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -5250,10 +5265,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Would you like a robot companion?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
-"series": "6 Minute English",
+"yt": "MXCrPmVuXjs",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5781,7 +5797,7 @@ IFX.course({
 "Hot seat · After a flood, a TV channel interviews a scientist who studies whether climate change made it worse. Student A · the scientist: Your team found that climate change made this rainfall about twice as likely. Explain clearly, avoid exaggerating and answer tricky questions calmly.",
 "Discuss and decide · How can the town prepare for extreme weather? Talk about: higher flood walls by the river, more trees and green roofs, cool rooms for older people in heatwaves, a text-message warning system, tanks to store rainwater, stronger rules for building near rivers.",
 "Explainer · Teach the class: a 3-minute mini-lesson Explain how scientists work out whether climate change made a particular flood or heatwave more likely. Plan: Hook: a recent extreme weather event; The idea: compare our world with a world without warming; How the numbers work: “twice as likely”; What this means for people; Check question for the class.",
-"Whose job is it to check on older people during a heatwave: families, neighbours or the council?",
+"Why do you think the white paint has been so successful?",
 "Should governments pay for homes to be made heat-resistant?",
 "Negotiation · A city has money to paint the roofs of 2,000 low-income homes white before summer. A council officer meets a residents’ leader. Student A · council officer: You can only do 2,000 homes this year. You want to start with the hottest districts. Explain the five-day heatwave plan.",
 "Discuss and decide · How can the neighbourhood stay cool? Talk about: white paint for every roof, trees along every street, air-conditioned rooms in public buildings, free water points, shorter working hours on hot afternoons, a heat-warning text service.",
@@ -6071,108 +6087,106 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
-"title": "8.2 Podcast: Staying Safe in Hot Temperatures",
-"page": "https://learningenglish.voanews.com/a/5947328.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2021/06/30/0022123d-c8a7-405d-af97-b6a8aa7d110e.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "8.2 Podcast: Heatwaves: can we adapt?",
+"yt": "ACG6qr4waWU",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 24 Aug 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "More than 70,000 people died in Europe in the summer of 2003.",
+"q": "People in India have been finding ways to keep homes cool for over 5,000 years.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "You should drink even if you aren’t thirsty.",
+"q": "The paint project started in Jodhpur.",
+"a": false,
+"why": "False: it started in Ahmedabad"
+},
+{
+"t": "tf",
+"q": "Before the paint, many families slept on their roofs at night.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Healthy adults don’t need to check on others.",
+"q": "The paint is the least successful idea the trust has tried.",
 "a": false,
-"why": "Check on friends and neighbours, and ask someone to check on you"
-},
-{
-"t": "tf",
-"q": "It is fine to leave a pet in the car for a short time.",
-"a": false,
-"why": "Never leave children or pets in a car"
+"why": "False: it is the most successful"
 },
 {
 "t": "mc",
-"q": "When does a heatwave become especially dangerous?",
+"q": "For thousands of years, people in India have used “jaali” to keep their homes cool. What is it?",
 "o": [
-"at midday",
-"when the nights stay hot",
-"when it rains"
+"a tall house designed to reduce sunlight",
+"a honeycomb pattern used in windows",
+"a system for spraying cool water"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why is humid heat worse?",
+"q": "What temperature was recorded in Uttar Pradesh in May 2022?",
 "o": [
-"We drink less.",
-"Sweat dries slowly, so the body can’t cool down.",
-"The sun is stronger."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which of these can weaken your cooling system?",
-"o": [
-"salt and spices",
-"cold milk",
-"alcohol, caffeine and sugar"
+"45 °C",
+"47.5 °C",
+"49.2 °C"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Who is most at risk?",
+"q": "Who does the Mahila Housing Trust help?",
 "o": [
-"people over 65 and children under two",
-"teenagers",
-"athletes"
+"poor women who want to make their homes heat-resistant",
+"farmers in the desert",
+"builders on construction sites"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is typical of heat exhaustion?",
+"q": "What makes the houses so hot?",
 "o": [
-"hot, dry skin",
-"cold, damp skin and heavy sweating",
-"a temperature above 39.4°C"
+"They are made of glass.",
+"They have no windows or ventilation, and tin roofs.",
+"They are built underground."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What should you do about heat stroke?",
+"q": "Why does the heat threaten families’ income?",
 "o": [
-"Get medical help immediately.",
-"Sleep for an hour.",
-"Eat something sweet."
+"Daily wage earners are not paid when they are too ill to work.",
+"Air conditioning is free.",
+"Shops close in summer."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why shouldn’t you use the oven on a very hot day?",
+"q": "How much can the white paint lower the temperature in a room?",
 "o": [
-"It wastes money.",
-"Food goes bad.",
-"It makes you and your home hotter."
+"up to 2 °C",
+"up to 4 °C",
+"up to 10 °C"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "How much of the price do families pay?",
+"o": [
+"nothing",
+"15 to 20%",
+"half"
+],
+"a": 1
 }
 ]
 },
@@ -6605,7 +6619,7 @@ IFX.course({
 "Role-play · A city lets young people decide how to spend €100,000. Two members of the youth council have different plans. Student A · youth council member: You want free Wi-Fi and phone charging points in every park. Let young people do their homework outside! Get your partner to support you.",
 "Discuss and decide · How should young people spend the money? Talk about: a skatepark, free Wi-Fi in parks, a music studio in the youth centre, safer bike lanes near schools, a homework café, outdoor sports equipment.",
 "Pitch · A 2-minute pitch: “Students decide!” Your city has given young people €1 million. Pitch one project and win the class vote. Plan: Hook: a problem young people face in your city; Your project in one sentence; Who it helps and how; Cost: how you will spend the money; The ask: why they should vote for you.",
-"Should every city have a quiet garden where noise is not allowed? Who would follow the rule?",
+"Would added sounds really help in a noisy park, or would they annoy people?",
 "Which sounds would you add to a place near you?",
 "Case study · Residents of a city square complain about noise from bars and traffic. The council wants a solution that keeps the square lively. Student A · resident: At night it sounds as if there’s a concert under your window. You can’t sleep and you feel ill. You want the bars to close at 10.",
 "Discuss and decide · How can the city sound better? Talk about: speakers playing nature sounds in parks, lower speed limits at night, quiet carriages on trains and buses, trees along busy roads, fines for noisy motorbikes, free earplugs for night workers.",
@@ -6895,106 +6909,104 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
-"title": "9.2 Podcast: DC’s National Arboretum a Quieter Place to Enjoy Cherry Blossoms",
-"page": "https://learningenglish.voanews.com/a/4342830.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2018/04/11/116b0d1c-d5ab-44ef-8ca8-9350cd131268.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "9.2 Podcast: Making cities feel quieter",
+"yt": "LZYCjqAOhEE",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Scientists have copied some of the original trees.",
+"q": "Loud noise has been linked to stress and anxiety.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Two visitors came straight from the airport.",
+"q": "Mumbai is one of the quietest cities in the world.",
+"a": false,
+"why": "False: one of the noisiest"
+},
+{
+"t": "tf",
+"q": "The Montreal park is close to busy roads.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The Spanish family preferred the famous place in the centre.",
+"q": "Soundscapes like this are only used in Canada.",
 "a": false,
-"why": "They preferred the garden, with nature all around"
-},
-{
-"t": "tf",
-"q": "The trees don’t flower after a hard winter.",
-"a": false,
-"why": "They flower every year, whatever happens"
+"why": "False: also in Tokyo and Barcelona"
 },
 {
 "t": "mc",
-"q": "What is the main purpose of the garden in the report?",
+"q": "Sound is measured in decibels. How loud is a whisper?",
 "o": [
-"to sell plants",
-"research and conservation",
-"to hold concerts"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is the Tidal Basin like at the height of the season?",
-"o": [
-"quiet and green",
-"closed to visitors",
-"full of colour and full of people"
+"3 decibels",
+"13 decibels",
+"30 decibels"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does the research team want to do?",
+"q": "About how many people around the world live in cities?",
 "o": [
-"use more species than the few familiar ones",
-"plant only one perfect kind",
-"make the trees flower all year"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How do they create a hybrid?",
-"o": [
-"They cut two trees and join them.",
-"They put pollen from one plant on another.",
-"They change the soil."
+"two billion",
+"four billion",
+"six billion"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happens to the very best new trees?",
+"q": "According to the WHO, how many people may have hearing loss by 2050?",
 "o": [
-"They stay in the laboratory.",
-"They are sent to Japan.",
-"They get a name and are released to the public."
+"about 250 million",
+"about 2.5 billion",
+"about 4 billion"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How loud does daytime noise in Mumbai regularly get?",
+"o": [
+"30 decibels",
+"50 decibels",
+"80 decibels"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Why does the director love two of the “weeping” trees?",
+"q": "Why did the woman from Mumbai find the noise hard to handle?",
 "o": [
-"They are huge, and their flowers don’t last long.",
-"She planted them herself.",
-"They flower in winter."
+"She had lived abroad for 12 years and got used to quieter places.",
+"She had hearing loss.",
+"She lived next to the airport."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where did the original trees of 1912 come from?",
+"q": "What inspired the sound artist?",
 "o": [
-"China",
-"Japan",
-"Spain"
+"birdsong in a forest",
+"ocean sounds on the Magdalen Islands",
+"music in Tokyo"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where were the speakers hidden in the Montreal park?",
+"o": [
+"in the trees",
+"in the flower beds",
+"under the benches"
 ],
 "a": 1
 }
@@ -7719,118 +7731,106 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
-"title": "10.2 Podcast: Americans’ Favorite Poems",
-"page": "https://learningenglish.voanews.com/a/1881877.html",
-"mp3": "https://voa-audio.voanews.eu/lere/2014/04/02/61409cc7-be2d-4d6a-a77a-7dc34af07b3b.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "10.2 Podcast: The power of poetry",
+"yt": "Cq8v437OWyU",
 "ok": 1,
-"cl": [
-[
-0,
-180
-],
-[
-430,
-675
-]
-],
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 4 Jun 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "The book also contains poems from other countries.",
+"q": "Maria believes open mic nights can lift your mood.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Frost’s traveller knows that he will probably never come back.",
+"q": "The Hot Poets perform at events such as the UN climate conference.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The mother says that her life has been easy.",
+"q": "The poet says scientists always explain their research clearly.",
 "a": false,
-"why": "It has been “no crystal stair”"
+"why": "False: jargon can make it impenetrable"
 },
 {
 "t": "tf",
-"q": "Langston Hughes wrote only poetry.",
+"q": "The poem about the study is completely serious.",
 "a": false,
-"why": "He also wrote novels, stories and plays"
+"why": "False: it is playful but critical"
 },
 {
 "t": "mc",
-"q": "Why did Robert Pinsky start the project?",
+"q": "Repeating the same first sound in several words, as in “the positive power of poetry”, is called…",
 "o": [
-"to sell his own poems",
-"to find out which poems people liked best",
-"to choose the next poet laureate"
+"assonance",
+"alliteration",
+"simile"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why was April chosen as the month of poetry?",
+"q": "Where did the reporter Maria read her poem?",
 "o": [
-"because of a line by T. S. Eliot",
-"because Frost was born in April",
-"because schools are closed"
+"on the radio",
+"at an open mic night",
+"at a wedding"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Who was her poem written for?",
+"o": [
+"her mother",
+"a close friend who had had a stroke",
+"her students"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do the Hot Poets do?",
+"o": [
+"They turn scientific research into poems and perform them.",
+"They write songs for films.",
+"They teach poetry in schools."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What did a festival in Miami do with poems?",
+"q": "What was the study behind the poet’s poem about?",
 "o": [
-"It translated them.",
-"It dropped them from planes and put them on buses.",
-"It painted them on houses."
+"space travel",
+"biodiversity",
+"artificial intelligence"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How many poems did Pinsky choose for the book?",
+"q": "What example of jargon is given?",
 "o": [
-"five",
-"200",
-"several thousand"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does the traveller in Frost’s poem do?",
-"o": [
-"He turns back.",
-"He tries both roads.",
-"He takes the road that fewer people have used."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "In Hughes’s poem, what does the mother compare her life to?",
-"o": [
-"a road in a wood",
-"a staircase with tacks, splinters and bare boards",
-"a river"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What does she want her son to do?",
-"o": [
-"keep climbing and not give up",
-"find an easier life",
-"come home"
+"“precipitation” for “rain”",
+"“velocity” for “speed”",
+"“illumination” for “light”"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "How did the scientist react to the poem?",
+"o": [
+"She found it confusing.",
+"It gave her goosebumps and said what she wished she could say.",
+"She asked for changes."
+],
+"a": 1
 }
 ]
 },

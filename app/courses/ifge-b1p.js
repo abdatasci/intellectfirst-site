@@ -546,95 +546,109 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: How some friendships last — and others don’t",
-"yt": "kOVdiDUlNsg",
+"title": "1.3 Film: The surprising benefits of exercising with friends",
+"yt": "9WceU6hpuME",
 "ok": 1,
-"src": "TED-Ed · Iseult Gillespie · YouTube · 5 min",
-"intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"cl": [
+[
+18,
+37
+],
+[
+70,
+106
+],
+[
+156,
+181
+]
+],
+"src": "BBC Ideas · YouTube",
+"intro": "BBC Ideas · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People usually think strangers like them more than they really do.",
-"a": false,
-"why": "Myth: the “liking gap” is the opposite"
-},
-{
-"t": "tf",
-"q": "A good friend can make a hill look less steep.",
+"q": "Friends can help you to keep going when you are tired.",
 "a": true,
-"why": "Fact: the 2008 study"
+"why": "Fact: people who felt supported got tired less quickly"
 },
 {
 "t": "tf",
-"q": "Long-distance friendships cannot stay strong.",
+"q": "People enjoy rowing alone more than rowing together.",
 "a": false,
-"why": "Myth: they can, with regular contact"
+"why": "Myth: one of them calls it “miserable”"
 },
 {
 "t": "tf",
-"q": "Talking openly is a good way to solve problems between friends.",
+"q": "Doing something hard together can bring people closer.",
 "a": true,
-"why": "Fact"
+"why": "Fact: teams that helped each other felt closer"
+},
+{
+"t": "tf",
+"q": "The good feeling is gone the next morning.",
+"a": false,
+"why": "Myth: they still felt better a week later"
 },
 {
 "t": "mc",
-"q": "In the 2008 study, what did people with a good friend think about the hill?",
+"q": "What do friends shout from behind?",
 "o": [
-"It was steeper.",
-"It was less steep.",
-"It was too dangerous."
+"Slow down!",
+"Come on, you can finish it!",
+"You can sleep later!"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the “liking gap”?",
+"q": "How long did the twenty-five teenagers have to row?",
 "o": [
-"We think strangers like us less than they actually do.",
-"We like old friends more than new ones.",
-"Friends like the same things."
+"for ten minutes",
+"until the music stopped",
+"as long as they could"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What was different about those who felt supported?",
+"o": [
+"They got tired less quickly.",
+"They rowed in silence.",
+"They always came first."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened to people who talked to one new person a day for a week?",
+"q": "How does one rower describe rowing alone?",
 "o": [
-"They felt more afraid.",
-"They felt less afraid of rejection and more confident.",
-"They stopped talking to old friends."
+"relaxing",
+"miserable",
+"exciting"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where can companionship start?",
+"q": "What did more than fifty teams of teenagers do?",
 "o": [
-"only online",
-"in the same class or on the same team",
-"only at work"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What helps to keep a friendship strong?",
-"o": [
-"being consistent",
-"meeting only once a year",
-"never disagreeing"
+"They went fifty miles in two days.",
+"They played fifty matches.",
+"They rowed across a lake."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the best way to deal with a problem between friends?",
+"q": "Which teams felt closer at the end?",
 "o": [
-"ignore it",
-"talk about it without judging",
-"ask other friends to decide"
+"the fastest ones",
+"the smallest ones",
+"the ones that helped each other"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -3625,108 +3639,106 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
-"title": "5.2 Podcast: Pets, Especially Dogs, Help During Quarantine",
-"page": "https://learningenglish.voanews.com/a/5367802.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/04/10/af89be31-1381-42ea-852e-8d05dec68a5a.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "5.2 Podcast: Do our pets care about us?",
+"yt": "aq1snwtQUQ4",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 10 Feb 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Pets can give their owners a sense of purpose.",
+"q": "Dogs come from ancient wolves, which lived in packs.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Dogs probably became pets before cats.",
+"q": "In the experiment, the cats ignored their owners completely.",
+"a": false,
+"why": "False: they paid close attention"
+},
+{
+"t": "tf",
+"q": "Some cats just carried on grooming.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Looking after a pet is no work at all.",
+"q": "Dr Hiestand thinks cats don’t feel human distress at all.",
 "a": false,
-"why": "There is work, but it can be good for us"
-},
-{
-"t": "tf",
-"q": "The expert thinks that worrying at home is good for us.",
-"a": false,
-"why": "It is better to put our energy into something positive"
+"why": "False: they show it differently"
 },
 {
 "t": "mc",
-"q": "Who liked it more when the owners stayed at home, according to the jokes online?",
+"q": "What kind of animal was the star of Skippy?",
 "o": [
-"cats",
-"dogs",
-"fish"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did people use animals for before they became pets?",
-"o": [
-"food and work",
-"sport and music",
-"travel only"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How many American homes have a dog?",
-"o": [
-"about 8 per cent",
-"about 38 per cent",
-"about 80 per cent"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What is the speaker’s cat like?",
-"o": [
-"It loves exercise.",
-"It follows people everywhere.",
-"It sleeps a lot and isn’t very affectionate."
+"a rabbit",
+"a frog",
+"a kangaroo"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What can dogs help to control?",
+"q": "What was Lassie?",
 "o": [
-"heart rate and blood pressure",
-"body temperature",
-"eyesight"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How should you stroke a dog so that you both relax?",
-"o": [
-"quickly",
-"softly and slowly",
-"only on the head"
+"a cat",
+"a collie dog",
+"a horse"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does “through thick and thin” mean?",
+"q": "How tall was Skippy, according to Sam?",
 "o": [
-"when you gain weight",
-"only in good times",
-"in good times and bad times"
+"about one metre",
+"over two metres",
+"over five metres"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Dr Karen Hiestand ask pet owners to do?",
+"o": [
+"pretend to be hurt",
+"hide from their pets",
+"give their pets new food"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did Adrian’s dog do?",
+"o": [
+"It barked loudly.",
+"It wagged its tail and yawned.",
+"It ran out of the room."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Adrian’s cat do?",
+"o": [
+"It went to sleep.",
+"It stayed on the windowsill and stared at him.",
+"It jumped on his lap."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where do cats come from, according to Dr Hiestand?",
+"o": [
+"wild cats that hunted alone",
+"animals that lived in large groups",
+"ancient wolves"
+],
+"a": 0
 }
 ]
 },
@@ -4459,108 +4471,106 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
-"title": "6.2 Podcast: How Do I Continue a Conversation in English?",
-"page": "https://learningenglish.voanews.com/a/5240355.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/01/10/40adeb50-c35d-4eeb-b3c7-cf994ff904e3.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "6.2 Podcast: Talking at the table",
+"yt": "xy27CfuFtJE",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 2 May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "A follow-up question can begin with “where” or “how”.",
-"a": true,
-"why": ""
-},
-{
-"t": "tf",
-"q": "A short “yes” is the best answer to a friend’s question.",
+"q": "“Children should be seen and not heard” is a modern saying.",
 "a": false,
-"why": "Try to give a longer answer"
+"why": "False: it is old-fashioned"
 },
 {
 "t": "tf",
-"q": "The teacher says that you need to be brave.",
+"q": "Ambreia’s children did not grow up with a separate adults’ table and kids’ table.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The teacher can answer every question from listeners.",
+"q": "Some relatives found the children’s questions a culture shock.",
+"a": true,
+"why": "True"
+},
+{
+"t": "tf",
+"q": "Philippa says we should always play the role our family gives us.",
 "a": false,
-"why": "There are too many"
+"why": "False: be yourself as much as possible"
 },
 {
 "t": "mc",
-"q": "What does the teacher say comes first?",
+"q": "How long did it take them?",
 "o": [
-"perfect pronunciation",
-"listening carefully",
-"learning new words"
+"25 seconds",
+"1 minute 5 seconds",
+"2 minutes 5 seconds"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why do the listener’s conversations end quickly?",
+"q": "What is often true about the dinner table, according to Beth?",
 "o": [
-"The colleagues are rude.",
-"The listener gets nervous.",
-"There is no time."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Your friend says, “I’ve just been to Canada.” What is a good reply?",
-"o": [
-"“I see.”",
-"“Oh.”",
-"“Where did you go?”"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Which questions should you avoid?",
-"o": [
-"questions with a yes or no answer",
-"questions with “how”",
-"questions about travel"
+"It is the only time the whole family is together.",
+"It is where families watch TV.",
+"It is the quietest place in the house."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is a better answer than “No, I haven’t”?",
+"q": "What is Philippa Perry’s job?",
 "o": [
-"“Why do you ask?”",
-"“No, but I plan to see it soon. How about you?”",
-"“No, never.”"
+"a chef",
+"a psychotherapist and author",
+"a teacher"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What should you do if your pronunciation is different?",
+"q": "What does Philippa say people do in groups?",
 "o": [
-"Speak slowly and clearly.",
-"Write your message.",
-"Stop talking."
+"They take on roles, like “the funny one”.",
+"They always argue.",
+"They never listen."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who should you speak to when you travel?",
+"q": "What is her advice about family labels?",
 "o": [
-"only teachers",
-"only other tourists",
-"someone who doesn’t look too busy"
+"Believe them completely.",
+"Take them with a pinch of salt and be yourself.",
+"Give everyone a new label."
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do Ambreia Meadows-Fernandez’s children do at the table?",
+"o": [
+"They eat in silence.",
+"They ask awkward questions.",
+"They sit at a separate kids’ table."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How do older relatives react, according to Ambreia?",
+"o": [
+"always badly",
+"a mixed bag, but mostly positive",
+"They never notice."
+],
+"a": 1
 }
 ]
 },
@@ -5298,10 +5308,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Microadventures!",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-180322",
-"series": "6 Minute English",
+"yt": "aMe78rHCzF0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 22 Mar 2018 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5535,95 +5546,105 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: What would happen if you didn’t sleep?",
-"yt": "dqONk48l5vY",
+"title": "7.3 Film: 5 reasons why you should sleep more",
+"yt": "NdGtpitysAw",
 "ok": 1,
-"src": "TED-Ed · Claudia Aguirre · YouTube · 4 min",
-"intro": "TED-Ed · Claudia Aguirre · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"cl": [
+[
+1,
+36
+],
+[
+42,
+91
+]
+],
+"src": "BBC Ideas · YouTube",
+"intro": "BBC Ideas · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "A student once stayed awake for 11 days.",
+"q": "Sleep helps you to remember what you learn.",
 "a": true,
-"why": "True: 264 hours in 1965"
+"why": "It is good for your memory"
 },
 {
 "t": "tf",
-"q": "Teenagers need less sleep than adults.",
+"q": "You only need sleep after you have learned something.",
 "a": false,
-"why": "False: about 10 hours, adults 7 to 8"
+"why": "You need it before and after"
 },
 {
 "t": "tf",
-"q": "The brain cleans itself mainly while we sleep.",
-"a": true,
-"why": "True: the glymphatic system"
+"q": "It’s a good idea to study all night before an exam.",
+"a": false,
+"why": "Your brain can’t take in new things"
 },
 {
 "t": "tf",
-"q": "Two thirds of US teenagers are regularly sleep-deprived.",
+"q": "A famous song was written after a night’s sleep.",
 "a": true,
-"why": "True: an estimated 66%"
+"why": "Keith Richards of the Rolling Stones"
 },
 {
 "t": "mc",
-"q": "How old was Randy Gardner in 1965?",
+"q": "Which part of your life does the first part of the film talk about?",
 "o": [
-"15",
-"17",
-"21"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What happened to Randy by the second day?",
-"o": [
-"His eyes stopped focusing.",
-"He fell asleep.",
-"He felt stronger."
+"learning",
+"eating",
+"sport"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did he feel by the third day?",
+"q": "What should your head be like before you learn something?",
 "o": [
-"calm and relaxed",
-"moody and uncoordinated",
-"very hungry"
+"a full cupboard",
+"a dry sponge",
+"a clean window"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How much sleep do adults need, according to the video?",
+"q": "What does the film tell students not to do?",
 "o": [
-"5 to 6 hours",
-"7 to 8 hours",
-"10 to 11 hours"
+"drink water",
+"study with friends",
+"stay awake all night before an exam"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did Keith Richards do before he went to sleep?",
+"o": [
+"He started a tape recorder.",
+"He watched a film.",
+"He wrote a letter."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did he find at the start of the tape in the morning?",
+"o": [
+"a friend’s message",
+"the beginning of “Satisfaction”",
+"nothing"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which chemicals build up and help us feel sleepy?",
+"q": "What was on the rest of the tape?",
 "o": [
-"adenosine and melatonin",
-"sugar and salt",
-"vitamin C and iron"
+"a second song",
+"street noise",
+"his own snoring"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the glymphatic system do?",
-"o": [
-"It clears waste from the brain.",
-"It controls our dreams.",
-"It wakes us up."
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -6130,105 +6151,105 @@ IFX.course({
 {
 "id": "8.2l",
 "type": "video",
-"title": "8.2 Film: Refill stores tackling problem of single-use plastic packaging",
-"yt": "4mwfBi6j2SY",
+"title": "8.2 Podcast: Can we live without plastic?",
+"yt": "mpxwlItsDA8",
 "ok": 1,
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 14 Dec 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "One customer says that shopping there feels good.",
+"q": "Plastic was invented to replace natural materials like wood, metal and glass.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "It is always as easy as shopping in a normal supermarket.",
-"a": false,
-"why": "It may not be so easy at first"
-},
-{
-"t": "tf",
-"q": "The second shop makes some of its own products.",
+"q": "Plastic is made from fossil fuels.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The number of these shops in the USA is falling.",
+"q": "Organisms that can eat plastic are very common in the sea.",
 "a": false,
-"why": "There are about 1,300, and the number is growing"
+"why": "False: they are few and far between"
+},
+{
+"t": "tf",
+"q": "Dr Mason’s research led to a ban on microbeads in the US.",
+"a": true,
+"why": "True"
 },
 {
 "t": "mc",
-"q": "What do customers have to bring to this shop?",
+"q": "Which item did plastic first replace?",
 "o": [
-"their own trolley",
-"their own containers",
-"a membership card"
+"snooker balls",
+"shopping bags",
+"hairbrushes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "When was the first plastic-moulding machine used?",
+"o": [
+"in 1872",
+"in 1950",
+"in 1990"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How much plastic waste enters the oceans every year?",
+"o": [
+"about 1 million tonnes",
+"about 11 million tonnes",
+"about 100 million tonnes"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How do you pay for the goods?",
+"q": "What part of plastic pollution comes from single-use plastic?",
 "o": [
-"by weight",
-"by the bottle",
-"by the hour"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why did the owner open the shop?",
-"o": [
-"She wanted to sell cheap food.",
-"She was tired of seeing so much rubbish.",
-"She lost her job."
+"about 10%",
+"about 40%",
+"about 90%"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How much plastic waste is recycled in the USA, according to Greenpeace?",
+"q": "What is Dr Sherri Mason’s job?",
 "o": [
-"60 per cent",
-"16 per cent",
-"6 per cent"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "How many containers has the shop refilled in three years?",
-"o": [
-"21,000",
-"2,100",
-"210,000"
+"a professor of chemistry",
+"a factory manager",
+"a journalist"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the cleaning tablet made from?",
+"q": "What happens to a paper bag at the side of the road?",
 "o": [
-"lemons",
-"sea salt",
-"used cooking oil"
+"It stays there for years.",
+"It decomposes within weeks.",
+"It turns into plastic."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "What saves almost 500 items a year?",
+"q": "What does Beth think is most important?",
 "o": [
-"a straw that you can use again",
-"a bigger bag",
-"a glass bottle"
+"recycling more",
+"producing less plastic",
+"burning plastic"
 ],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -6952,10 +6973,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Making old things last longer",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210624",
-"series": "6 Minute English",
+"yt": "ObuDxIh89V8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7483,7 +7505,7 @@ IFX.course({
 "Photo talk · Imagine a photo of a hand planting a small young tree in dark soil on the grass. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a river winding through a huge green forest, seen from the air. Describe it for one minute: who, where, what is happening, how they feel.",
 "Discuss and decide · How can we make the school greener? Talk about: plant trees in the playground, a vegetable garden, plants in every classroom, a roof garden, a bird and insect garden, a tree for every new student.",
-"Which fact from the film worried you most?",
+"Which fact from the podcast was most interesting?",
 "Would you like to be a scientist who studies animals? Why?",
 "Photo talk · Imagine a photo of two zebras running across green grass near a lake. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a giant panda sitting on the ground eating bamboo. Describe it for one minute: who, where, what is happening, how they feel.",
@@ -7775,110 +7797,105 @@ IFX.course({
 {
 "id": "10.2l",
 "type": "video",
-"title": "10.2 Film: Penguins in Peril",
-"yt": "NR_gLKy5jwY",
-"cl": [
-[
-15,
-150
-]
-],
-"src": "Voice of America · YouTube",
-"intro": "Voice of America · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.2 Podcast: Why are some animals black and white?",
+"yt": "a5UADG2c0sw",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 5 Mar 2026 · 7 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "Fishing is one of the pressures on penguins.",
+"q": "Giant pandas are easy to hide in snowy, rocky mountain forests.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The penguins had swum through dirty water.",
+"q": "Pandas stand out more on green grass, like in zoos.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "The water near Rio is what the penguins are used to.",
+"q": "Skunks use their colours to hide.",
 "a": false,
-"why": "It is a very different place for them"
+"why": "False: they warn others that they are dangerous"
 },
 {
 "t": "tf",
-"q": "The scientist thinks we look after the oceans well.",
+"q": "Scientists agree that there is one reason why animals are black and white.",
 "a": false,
-"why": "We are doing a poor job"
+"why": "False: there is a mix of reasons"
 },
 {
 "t": "mc",
-"q": "What is happening to the penguins in this part of Argentina?",
+"q": "Which scientific word describes colours that warn predators that an animal is dangerous or tastes bad?",
 "o": [
-"There are too many of them.",
-"There are fewer and fewer.",
-"They are moving to the city."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "How long has Dee Boersma studied penguins?",
-"o": [
-"three years",
-"thirteen years",
-"more than thirty years"
+"camouflage",
+"mimicry",
+"aposematism"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How many pairs were there in the 1960s to 1980s?",
+"q": "Which animals are named at the start of the podcast?",
 "o": [
-"200,000",
-"400,000",
-"4 million"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which of these is a cause of the problem?",
-"o": [
-"oil pollution",
-"larger whales",
-"new diseases in Argentina"
+"zebras, giant pandas and magpies",
+"cows, cats and dogs",
+"orcas, skunks and frogs"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What surprised officials near Rio de Janeiro?",
+"q": "What might zebras’ stripes protect them from?",
 "o": [
-"Penguins were building nests.",
-"Tourists were feeding penguins.",
-"Hundreds of penguins arrived on the beaches."
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What carried the penguins north?",
-"o": [
-"ships",
-"stronger currents",
-"strong winds"
+"the sun",
+"bites from flies",
+"lions"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Dee Boersma want?",
+"q": "How did Dr Martin How test his idea?",
 "o": [
-"an international organisation to study penguins",
-"a large zoo",
-"a ban on tourists everywhere"
+"He painted zebras.",
+"He covered horses in stripes.",
+"He watched zebras at night."
 ],
-"a": 0
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did he find?",
+"o": [
+"Only zebra stripes stopped flies.",
+"Almost every black-and-white pattern stopped flies.",
+"No patterns stopped flies."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How many panda photos did Professor Tim Caro look at?",
+"o": [
+"5",
+"15",
+"50"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does Hannah Rowland study?",
+"o": [
+"pandas",
+"penguins",
+"skunks"
+],
+"a": 1
 }
 ]
 },
@@ -7886,7 +7903,7 @@ IFX.course({
 "id": "10.2g",
 "type": "grammar",
 "title": "10.2 Grammar: Non-defining relative clauses",
-"rule": "<p><b>who (people):</b> Dr Martin How, who is a zoologist, tested the idea on horses. — <i>commas before and after</i></p><p><b>which (things and animals):</b> Pandas, which live in China, are hard to see in the snow. — <i>never that</i></p><p><b>where / whose:</b> Kenya, where I saw my first zebra, is beautiful., Bella, whose favourite animal is the panda, asked the question. — <i>extra information only</i></p>",
+"rule": "<p><b>who (people):</b> Dr Martin How, who is a zoologist, tested the idea on horses. — <i>commas before and after</i></p><p><b>which (things and animals):</b> Pandas, which live in China, are hard to see in the snow. — <i>never that</i></p><p><b>where / whose:</b> Kenya, where I saw my first zebra, is beautiful., Becca, whose favourite animal is the panda, asked the question. — <i>extra information only</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -8602,108 +8619,106 @@ IFX.course({
 },
 {
 "id": "11.2l",
-"type": "podcast",
-"title": "11.2 Podcast: Saying ‘No’ Politely",
-"page": "https://learningenglish.voanews.com/a/5701876.html",
-"mp3": "https://voa-audio.voanews.eu/vle/2020/12/16/32f530f3-9da2-4bf5-b8d1-115e9cca9c79.mp3",
-"series": "VOA Learning English",
+"type": "video",
+"title": "11.2 Podcast: How important is politeness?",
+"yt": "5wynL5ttotw",
 "ok": 1,
-"src": "VOA Learning English",
-"intro": "VOA Learning English. Listen once for the main idea, then again for the questions.",
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
+"intro": "BBC Learning English · 6 Minute English · 5 Jun 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
 "t": "tf",
-"q": "A polite answer doesn’t always include the word “no”.",
+"q": "Louise Mullany said politeness depends on how the listener understands the words.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "Americans are usually afraid to say no.",
+"q": "Her daughter was ten years old.",
 "a": false,
-"why": "Most speak directly"
+"why": "False: she was two"
 },
 {
 "t": "tf",
-"q": "Ryan needs his bike to get to work.",
+"q": "Her daughter ignored the cook at her nursery school.",
 "a": true,
-"why": ""
+"why": "True"
 },
 {
 "t": "tf",
-"q": "“I wish I could” means yes.",
+"q": "Louise was angry with her daughter and punished her.",
 "a": false,
-"why": "It is a polite way to refuse an invitation"
+"why": "False: she made excuses for her"
 },
 {
 "t": "mc",
-"q": "Which is the simplest polite answer?",
+"q": "Which British idiom reminds someone to be especially polite?",
 "o": [
-"“I don’t want it.”",
-"“No, thank you.”",
-"“Maybe.”"
+"mind your As and Bs",
+"mind your Ps and Qs",
+"mind your Xs and Ys"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What does Ryan want to know?",
+"q": "What reputation does Britain have, according to the podcast?",
 "o": [
-"how to order coffee",
-"how to invite people",
-"how to say no politely"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What does “Not now, but I might have some later” do?",
-"o": [
-"It leaves the door open.",
-"It ends the conversation.",
-"It criticises the teacher."
+"a polite place",
+"a noisy place",
+"an unfriendly place"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "“Thanks, I’m fine.” What does it mean on a plane?",
+"q": "Who is Michael Rosen?",
 "o": [
-"I feel well.",
-"I don’t want any coffee.",
-"I’d like some coffee."
+"a teacher",
+"a poet and children’s author",
+"a professor of English"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "When is it harder to say no?",
+"q": "What did a boy in the street call him?",
 "o": [
-"when you are on a plane",
-"when you are in a shop",
-"when a friend asks for a favour"
+"“Mister”",
+"“thingy”",
+"“sir”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How did Michael Rosen feel about it?",
+"o": [
+"insulted",
+"angry",
+"pleased"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What do people usually do when they can’t help a friend?",
+"q": "What does Professor Louise Mullany study?",
 "o": [
-"They explain why.",
-"They say nothing.",
-"They offer money."
+"the language of politeness",
+"children’s books",
+"British history"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "“I wish I could, but I have other plans.” What don’t you need to do?",
+"q": "Which answer did Neil choose in the quiz?",
 "o": [
-"say sorry",
-"give details",
-"smile"
+"a",
+"b",
+"c"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -9427,10 +9442,11 @@ IFX.course({
 },
 {
 "id": "12.2l",
-"type": "podcast",
+"type": "video",
 "title": "12.2 Podcast: Real Easy English: Talking about mistakes",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250502",
-"series": "6 Minute English",
+"yt": "eK5Tsornvng",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · 2 May 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
