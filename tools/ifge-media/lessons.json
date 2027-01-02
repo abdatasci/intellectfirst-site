@@ -1,0 +1,1818 @@
+{
+ "a1-3-3": {
+  "title": "What Do Astronauts Eat in Space?",
+  "lead": "There is no normal kitchen in space. NASA shows what astronauts eat, and how they prepare it.",
+  "type": "video",
+  "yt": "0nOlFG6XEpo",
+  "src": "NASA",
+  "min": "1 min",
+  "tf": [
+   [
+    "Astronauts can eat chocolate in space.",
+    true,
+    "True: chocolate, nuts and dried fruit are snacks"
+   ],
+   [
+    "Astronauts eat a lot of bread in space.",
+    false,
+    "False: bread makes crumbs, so they eat tortillas"
+   ],
+   [
+    "Astronauts can have fresh apples.",
+    true,
+    "True: but only a few"
+   ],
+   [
+    "Astronauts have no choice. They all eat the same food.",
+    false,
+    "False: they try the food first and say what they want"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What do they add to some food before they heat it?",
+    [
+     "milk",
+     "water",
+     "oil"
+    ],
+    1
+   ],
+   [
+    "What strong flavour do many astronauts love?",
+    [
+     "hot sauce",
+     "sugar",
+     "mint"
+    ],
+    0
+   ],
+   [
+    "Why don’t they eat normal bread?",
+    [
+     "It is very heavy.",
+     "It is expensive.",
+     "It makes crumbs."
+    ],
+    2
+   ],
+   [
+    "How long can you keep the tortillas?",
+    [
+     "18 days",
+     "up to 18 months",
+     "18 years"
+    ],
+    1
+   ],
+   [
+    "What do they make with tortillas?",
+    [
+     "tacos and pizzas",
+     "cakes",
+     "soup"
+    ],
+    0
+   ],
+   [
+    "Who tries the new food before it goes to space?",
+    [
+     "only doctors",
+     "nobody",
+     "people on Earth"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "bread",
+    "tortillas",
+    "makes crumbs / makes fewer crumbs and lasts a long time"
+   ],
+   [
+    "nuts and dried fruit",
+    "fresh apples and oranges",
+    "common snacks / there are only a few"
+   ],
+   [
+    "food for the space station now",
+    "food for Mars",
+    "comes from Earth again and again / must be good for five years or more"
+   ]
+  ]
+ },
+ "a1-5-3": {
+  "title": "Space is Spicier: Peppers Growing on Station",
+  "lead": "Chilli peppers in space? A NASA scientist tells us why astronauts grow them.",
+  "type": "video",
+  "yt": "F3_1xgCbORs",
+  "src": "NASA",
+  "min": "1 min",
+  "tf": [
+   [
+    "You can grow peppers on the space station.",
+    true,
+    "True: astronauts do it"
+   ],
+   [
+    "The plants grow in a big garden.",
+    false,
+    "False: in a box, about as big as a kitchen oven"
+   ],
+   [
+    "A pepper has more vitamin C than an orange.",
+    true,
+    "True: the scientist says so"
+   ],
+   [
+    "The peppers are ready in one week.",
+    false,
+    "False: in about three and a half months"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What is Matt’s job?",
+    [
+     "He is a cook.",
+     "He is a plant scientist.",
+     "He is an astronaut."
+    ],
+    1
+   ],
+   [
+    "What did the astronaut give the plants?",
+    [
+     "water",
+     "salt",
+     "milk"
+    ],
+    0
+   ],
+   [
+    "How many small plants are there?",
+    [
+     "8",
+     "48",
+     "480"
+    ],
+    1
+   ],
+   [
+    "Where do these peppers come from?",
+    [
+     "New Mexico, in the USA",
+     "Italy",
+     "India"
+    ],
+    0
+   ],
+   [
+    "Why did they choose these peppers?",
+    [
+     "They were cheap.",
+     "They are blue.",
+     "They have a good flavour and grow well."
+    ],
+    2
+   ],
+   [
+    "Where do the scientists want to send people?",
+    [
+     "to the Moon and Mars",
+     "to the Sun",
+     "to New Mexico"
+    ],
+    0
+   ]
+  ],
+  "pairs": [
+   [
+    "a kitchen oven",
+    "the plant box",
+    "is for cooking / is for growing plants, and is about the same size"
+   ],
+   [
+    "an orange",
+    "a pepper",
+    "has vitamin C / has even more vitamin C"
+   ],
+   [
+    "Matt",
+    "Shane",
+    "a scientist on Earth / an astronaut on the space station"
+   ]
+  ]
+ },
+ "a2-2-3": {
+  "title": "What is the difference between total sugars and added sugars?",
+  "lead": "How much sugar is in your food, and who put it there? A short film from the US food agency explains the numbers on a food label.",
+  "type": "video",
+  "yt": "POWuyPkHRls",
+  "src": "U.S. Food and Drug Administration",
+  "min": "1 min",
+  "tf": [
+   [
+    "There is sugar in milk and fruit.",
+    true,
+    "True: natural sugar"
+   ],
+   [
+    "“Added sugars” are the natural sugars in fruit.",
+    false,
+    "False: somebody puts them in when they make the food"
+   ],
+   [
+    "Honey and syrup count as added sugars.",
+    true,
+    "True: the speaker names both"
+   ],
+   [
+    "Food with a lot of added sugar gives you everything your body needs.",
+    false,
+    "False: it makes it harder to get the good things you need"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What does the film explain?",
+    [
+     "words on a food label",
+     "a recipe for cake",
+     "a new diet for children"
+    ],
+    0
+   ],
+   [
+    "“Total sugars” are …",
+    [
+     "only natural sugars",
+     "only added sugars",
+     "natural and added sugars together"
+    ],
+    2
+   ],
+   [
+    "When are sugars “added”?",
+    [
+     "when food is made in a factory",
+     "when fruit grows",
+     "when you wash food"
+    ],
+    0
+   ],
+   [
+    "Which of these is an added sugar?",
+    [
+     "the sugar in an apple",
+     "the sugar in a packet of table sugar",
+     "the sugar in plain milk"
+    ],
+    1
+   ],
+   [
+    "For which sugars does the label show a percentage for the day?",
+    [
+     "added sugars",
+     "total sugars",
+     "no sugars"
+    ],
+    0
+   ],
+   [
+    "What is the speaker’s advice?",
+    [
+     "Never eat sugar.",
+     "Choose food with a lower number for added sugars.",
+     "Drink more juice."
+    ],
+    1
+   ]
+  ],
+  "pairs": [
+   [
+    "the sugar in milk",
+    "the sugar in a cake",
+    "natural / added when people make it"
+   ],
+   [
+    "total sugars",
+    "added sugars",
+    "all the sugar together / only the sugar that somebody put in"
+   ],
+   [
+    "a low percentage",
+    "a high percentage",
+    "a better choice / not much room for other good food"
+   ]
+  ]
+ },
+ "a2-9-3": {
+  "title": "Stealth Octopus",
+  "lead": "Scientists look for life in the deep ocean, and then they see it: a small red octopus with “ears” like Dumbo the elephant.",
+  "type": "video",
+  "yt": "kLvqG1W5KMY",
+  "src": "NOAA Ocean Exploration",
+  "min": "2 min",
+  "tf": [
+   [
+    "This octopus is rare.",
+    true,
+    "True: a scientist says it is quite a rare species"
+   ],
+   [
+    "It lives near the beach.",
+    false,
+    "False: it lives in the deep ocean"
+   ],
+   [
+    "You can almost see through its body.",
+    true,
+    "True: it is transparent"
+   ],
+   [
+    "Red is easy to see in the deep ocean.",
+    false,
+    "False: there is no red light there, so red animals are almost invisible"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What do the scientists say when they see the octopus?",
+    [
+     "“Oh no!”",
+     "“We have a little octopus!”",
+     "“Let’s go home!”"
+    ],
+    1
+   ],
+   [
+    "What does the octopus move when it swims?",
+    [
+     "its “ears”",
+     "its tail",
+     "its eyes"
+    ],
+    0
+   ],
+   [
+    "What colour is it?",
+    [
+     "blue",
+     "red",
+     "green"
+    ],
+    1
+   ],
+   [
+    "What happens to red light in deep water?",
+    [
+     "It disappears.",
+     "It gets brighter.",
+     "It turns white."
+    ],
+    0
+   ],
+   [
+    "Why is it good to be transparent?",
+    [
+     "You swim faster.",
+     "You find food.",
+     "Other animals can’t see you."
+    ],
+    2
+   ],
+   [
+    "How do the scientists feel?",
+    [
+     "bored",
+     "excited",
+     "afraid"
+    ],
+    1
+   ]
+  ],
+  "pairs": [
+   [
+    "near the surface",
+    "in the deep ocean",
+    "you can see red / you can’t see red"
+   ],
+   [
+    "red",
+    "transparent",
+    "a colour that disappears in deep water / a body you can see through"
+   ],
+   [
+    "this octopus",
+    "a predator",
+    "hides / hunts for food"
+   ]
+  ]
+ },
+ "b1-1-3": {
+  "title": "Shining a Light on the Body’s Internal Clock",
+  "lead": "Why are you hungry or sleepy at the same time every day? A young scientist explains the clock in your brain.",
+  "type": "video",
+  "yt": "VXlY4REsS74",
+  "src": "National Institutes of Health (NIH)",
+  "min": "1 min",
+  "tf": [
+   [
+    "Your body runs in cycles of about 24 hours.",
+    true,
+    "True: they are called circadian rhythms"
+   ],
+   [
+    "The body clock is in the heart.",
+    false,
+    "False: it is in a tiny part of the brain"
+   ],
+   [
+    "The body clock gets information from your eyes.",
+    true,
+    "True: it notices light and darkness"
+   ],
+   [
+    "Light from a phone at night has no effect on it.",
+    false,
+    "False: artificial light can confuse it"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "Who is Michael?",
+    [
+     "a doctor in a hospital",
+     "a student who does research",
+     "a TV presenter"
+    ],
+    1
+   ],
+   [
+    "What examples does he give at the start?",
+    [
+     "feeling hungry or sleepy at the same time",
+     "waking up late",
+     "dreaming"
+    ],
+    0
+   ],
+   [
+    "Why does the body need to adjust its clock?",
+    [
+     "People travel a lot.",
+     "The length of the day changes with the seasons.",
+     "We get older."
+    ],
+    1
+   ],
+   [
+    "What is the job of this small part of the brain?",
+    [
+     "to match the body to the sun",
+     "to help us see colours",
+     "to make us dream"
+    ],
+    0
+   ],
+   [
+    "Which of these can confuse your body clock?",
+    [
+     "cold weather",
+     "working at night",
+     "eating fruit"
+    ],
+    1
+   ],
+   [
+    "What does his team hope to do?",
+    [
+     "build better phones",
+     "find treatments for people with problems",
+     "make people sleep less"
+    ],
+    1
+   ]
+  ],
+  "pairs": [
+   [
+    "summer",
+    "winter",
+    "long days / short days"
+   ],
+   [
+    "light",
+    "darkness",
+    "tells the brain that it is day / tells the brain that it is night"
+   ],
+   [
+    "the sun",
+    "a screen at night",
+    "keeps the clock right / can confuse the clock"
+   ]
+  ]
+ },
+ "b1-5-3": {
+  "title": "NASA ScienceCasts: Water Recovery on the Space Station",
+  "lead": "You can’t live without water, and there is no tap in space. NASA explains how astronauts drink the same water again and again.",
+  "type": "video",
+  "yt": "I-Rc-kS9HPQ",
+  "src": "NASA",
+  "min": "1 min",
+  "tf": [
+   [
+    "Sending water into space costs a lot.",
+    true,
+    "True: it is difficult and expensive"
+   ],
+   [
+    "Astronauts don’t need much water.",
+    false,
+    "False: about a gallon, nearly four litres, a day"
+   ],
+   [
+    "The system collects water from people’s breath.",
+    true,
+    "True: and from their sweat and urine"
+   ],
+   [
+    "Half of the water is lost.",
+    false,
+    "False: the system can use 98 per cent again"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "Why is recycling water so important for the future?",
+    [
+     "People will travel too far to get new supplies.",
+     "There is water on the Moon.",
+     "Water gets old quickly."
+    ],
+    0
+   ],
+   [
+    "What collects the water from the air?",
+    [
+     "special air conditioners",
+     "plants",
+     "windows"
+    ],
+    0
+   ],
+   [
+    "What else does the system clean?",
+    [
+     "food",
+     "the crew’s urine",
+     "clothes"
+    ],
+    1
+   ],
+   [
+    "What did they add to the system in 2021?",
+    [
+     "a new window",
+     "a part that takes out more water",
+     "a second kitchen"
+    ],
+    1
+   ],
+   [
+    "What does NASA save with this system?",
+    [
+     "time",
+     "energy",
+     "millions of dollars"
+    ],
+    2
+   ],
+   [
+    "Where does NASA want to go?",
+    [
+     "to the Moon, Mars and further",
+     "only to the space station",
+     "back to Earth"
+    ],
+    0
+   ]
+  ],
+  "pairs": [
+   [
+    "breath and sweat",
+    "urine",
+    "caught from the cabin air / cleaned in a special processor"
+   ],
+   [
+    "trips near Earth",
+    "trips to Mars",
+    "water can be sent / no new water can be sent"
+   ],
+   [
+    "98%",
+    "2%",
+    "water that is used again / water that is lost"
+   ]
+  ]
+ },
+ "b1p-5-3": {
+  "title": "Crazy Engineering: Gecko Gripper",
+  "lead": "How do you make things stick in space? Engineers at NASA found the answer on the foot of a small animal.",
+  "type": "video",
+  "yt": "6zasTmmR95E",
+  "src": "NASA/JPL",
+  "min": "4 min",
+  "tf": [
+   [
+    "The feet of a gecko feel sticky.",
+    false,
+    "False: they are not sticky to the touch"
+   ],
+   [
+    "A gecko’s foot has millions of tiny hairs.",
+    true,
+    "True: they help it to hold almost anything"
+   ],
+   [
+    "The new material can be used again and again.",
+    true,
+    "True: you can turn the stickiness on and off"
+   ],
+   [
+    "Nobody has tested it without gravity.",
+    false,
+    "False: they tested it on a special plane"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What is the problem with Velcro?",
+    [
+     "It is too expensive.",
+     "You need two sides, and bits can come off.",
+     "It is too heavy for space."
+    ],
+    1
+   ],
+   [
+    "How fast can a gecko go from the floor to the ceiling?",
+    [
+     "in two seconds",
+     "in twenty seconds",
+     "in two minutes"
+    ],
+    0
+   ],
+   [
+    "When does the new material stick?",
+    [
+     "when it is wet",
+     "when it is hot",
+     "when you pull it sideways"
+    ],
+    2
+   ],
+   [
+    "What is the special plane’s funny name?",
+    [
+     "the Flying Gecko",
+     "the Vomit Comet",
+     "the Space Bus"
+    ],
+    1
+   ],
+   [
+    "How long does each test without gravity last?",
+    [
+     "about 20 seconds",
+     "about 20 minutes",
+     "about two hours"
+    ],
+    0
+   ],
+   [
+    "What might future robots do outside the Space Station?",
+    [
+     "grow plants",
+     "take tourists",
+     "repair and inspect it"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "Velcro",
+    "the gecko gripper",
+    "needs two sides / needs only one smooth surface"
+   ],
+   [
+    "smooth surfaces",
+    "rocks",
+    "the gecko material / grippers with claws"
+   ],
+   [
+    "satellites",
+    "space rubbish",
+    "hold them and repair them / collect it and clear it away"
+   ]
+  ]
+ },
+ "b1p-10-3": {
+  "title": "About NASA Mathematician Katherine Johnson",
+  "lead": "Before NASA trusted machines, it trusted a woman with a pencil. She helped people reach the Moon and come home.",
+  "type": "video",
+  "yt": "jdqLM20r0qA",
+  "src": "NASA",
+  "min": "3 min",
+  "tf": [
+   [
+    "Katherine went to college when she was 15.",
+    true,
+    "True: she was brilliant at maths"
+   ],
+   [
+    "Everyone treated her fairly.",
+    false,
+    "False: she faced problems because of her skin colour and because she was a woman"
+   ],
+   [
+    "At NASA, a “computer” was once a person.",
+    true,
+    "True: women did the calculations by hand"
+   ],
+   [
+    "She stopped working before the Moon landing.",
+    false,
+    "False: her most famous work was on Apollo 11"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What could she do at school?",
+    [
+     "solve problems before the teacher finished writing them",
+     "read in five languages",
+     "repair machines"
+    ],
+    0
+   ],
+   [
+    "What changed in 1939?",
+    [
+     "She joined NASA.",
+     "She became one of the first Black students at her university.",
+     "She won a medal."
+    ],
+    1
+   ],
+   [
+    "Why did the maths have to be perfect?",
+    [
+     "The machines were slow.",
+     "She wanted a better job.",
+     "The astronauts’ lives depended on it."
+    ],
+    2
+   ],
+   [
+    "What did John Glenn do in 1962?",
+    [
+     "He flew around the Earth.",
+     "He walked on the Moon.",
+     "He became president."
+    ],
+    0
+   ],
+   [
+    "What did she receive in 2015?",
+    [
+     "a house",
+     "one of the highest honours in the USA",
+     "a place on a space flight"
+    ],
+    1
+   ],
+   [
+    "What did she mean by “You are no better than anyone else, and no one is better than you”?",
+    [
+     "Competition is good.",
+     "Nobody can be perfect.",
+     "All people are equal."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "1962",
+    "1969",
+    "John Glenn’s flight around the Earth / the first people on the Moon"
+   ],
+   [
+    "Neil Armstrong",
+    "Katherine Johnson",
+    "walked on the Moon / calculated how to get there"
+   ],
+   [
+    "1918",
+    "2020",
+    "she was born / she died, aged 101"
+   ]
+  ]
+ },
+ "b1p-11-3": {
+  "title": "Teen Brain Development",
+  "lead": "“Why can’t I stay up late?” A teenager finds a better answer than “Because I say so”: the brain is still being built.",
+  "type": "video",
+  "yt": "EpfnDijz2d8",
+  "src": "National Institute on Drug Abuse (NIDA/NIH)",
+  "min": "3 min",
+  "tf": [
+   [
+    "The brain keeps developing until our mid-twenties.",
+    true,
+    "True: our experiences shape it"
+   ],
+   [
+    "A baby’s brain is finished at birth.",
+    false,
+    "False: a lot still has to be “programmed”"
+   ],
+   [
+    "Small everyday events can change the brain.",
+    true,
+    "True: they can make or break connections"
+   ],
+   [
+    "We have no control over how our brain develops.",
+    false,
+    "False: our decisions make a difference"
+   ]
+  ],
+  "ins": "Watch once. Don’t write. Then check your answers to “Guess first”.",
+  "mc": [
+   [
+    "What is the speaker’s complaint at the start?",
+    [
+     "School is boring.",
+     "Adults say no, but don’t explain why.",
+     "Friends don’t listen."
+    ],
+    1
+   ],
+   [
+    "What does a newborn’s brain look like from the outside?",
+    [
+     "a smaller adult brain",
+     "a map",
+     "a keyboard"
+    ],
+    0
+   ],
+   [
+    "What do the thick bundles of fibres do?",
+    [
+     "protect the brain",
+     "store food",
+     "connect different parts of the brain"
+    ],
+    2
+   ],
+   [
+    "What does the speaker compare harmful habits to?",
+    [
+     "a slow car",
+     "mixing up the letters on a keyboard",
+     "a broken window"
+    ],
+    1
+   ],
+   [
+    "Why is the damage worse for teenagers?",
+    [
+     "They are weaker.",
+     "They sleep more.",
+     "The “program” is still being written."
+    ],
+    2
+   ],
+   [
+    "What does the speaker choose at the end?",
+    [
+     "to make smarter decisions",
+     "to ignore adults",
+     "to study computers"
+    ],
+    0
+   ]
+  ],
+  "pairs": [
+   [
+    "short connections",
+    "long connections",
+    "between brain cells / between different parts of the brain"
+   ],
+   [
+    "too little sleep",
+    "new experiences",
+    "can harm the program / build new circuits"
+   ],
+   [
+    "adults say",
+    "the speaker says",
+    "“You can’t do that.” / “We are the programmers of our brains.”"
+   ]
+  ]
+ },
+ "b2-8-3": {
+  "title": "NASA Scientists Trek to the South Pole",
+  "lead": "Two scientists are going to drive round the South Pole on a route that nobody has measured. But first, they have to pack.",
+  "type": "video",
+  "yt": "gJFwdYnyjyg",
+  "src": "NASA",
+  "min": "3 min",
+  "tf": [
+   [
+    "The scientists are going alone.",
+    false,
+    "False: two other crew members go with them"
+   ],
+   [
+    "Very few people have been to this part of the continent.",
+    true,
+    "True: it is “kind of a question mark”"
+   ],
+   [
+    "The South Pole is at sea level.",
+    false,
+    "False: it is about 10,000 feet, or 3,000 metres, above it"
+   ],
+   [
+    "Planes need skis to land there.",
+    true,
+    "True: there is no bare rock at the Pole"
+   ]
+  ],
+  "ins": "Watch once without writing. Then check your guesses and correct the false sentences.",
+  "mc": [
+   [
+    "Why are they going?",
+    [
+     "to rescue another team",
+     "to check the measurements of a new satellite",
+     "to look for animals"
+    ],
+    1
+   ],
+   [
+    "What does the radar measure?",
+    [
+     "the speed of the wind",
+     "the distance to the sea",
+     "the layers under the snow"
+    ],
+    2
+   ],
+   [
+    "What can they learn from these layers?",
+    [
+     "how much snow falls there",
+     "how old the radar is",
+     "who was there before"
+    ],
+    0
+   ],
+   [
+    "Why do they take a safety system, although they expect thick ice?",
+    [
+     "The rules are new.",
+     "Better safe than sorry.",
+     "It is a present."
+    ],
+    1
+   ],
+   [
+    "What is McMurdo Station like?",
+    [
+     "a small tent",
+     "an empty airport",
+     "a large base with about a thousand beds"
+    ],
+    2
+   ],
+   [
+    "What must they do before they start driving?",
+    [
+     "get used to the altitude",
+     "wait for the summer",
+     "learn to ski"
+    ],
+    0
+   ]
+  ],
+  "pairs": [
+   [
+    "300 kilometres",
+    "750 kilometres",
+    "along the line of 88 degrees south / the whole drive there and back"
+   ],
+   [
+    "Christchurch",
+    "McMurdo Station",
+    "the first stop / the base on the edge of Antarctica"
+   ],
+   [
+    "satellites",
+    "the team on the ground",
+    "see little of this area / can measure it exactly"
+   ]
+  ]
+ },
+ "b2-10-3": {
+  "title": "NASA Hidden Figure Dorothy J. Vaughan",
+  "lead": "She led a team of women who did the calculations for flight, in a country that kept them in a separate room.",
+  "type": "video",
+  "yt": "ygZbRXntRq0",
+  "src": "NASA",
+  "min": "2 min",
+  "tf": [
+   [
+    "At that time, a “computer” could be a person.",
+    true,
+    "True: women did the calculations by hand"
+   ],
+   [
+    "Her team worked in the same office as everyone else.",
+    false,
+    "False: the unit was segregated, for Black women only"
+   ],
+   [
+    "She became a supervisor.",
+    true,
+    "True: the first Black supervisor in the organisation"
+   ],
+   [
+    "She refused to work with electronic computers.",
+    false,
+    "False: she joined a group that led the way with them"
+   ]
+  ],
+  "ins": "Watch once without writing. Then check your guesses and correct the false sentences.",
+  "mc": [
+   [
+    "When did she start her career there?",
+    [
+     "1933",
+     "1943",
+     "1958"
+    ],
+    1
+   ],
+   [
+    "What did she do for the women in her team?",
+    [
+     "She spoke up for them.",
+     "She taught them to fly.",
+     "She paid for their studies."
+    ],
+    0
+   ],
+   [
+    "What happened in 1949?",
+    [
+     "She left.",
+     "The unit closed.",
+     "She was promoted to lead the unit."
+    ],
+    2
+   ],
+   [
+    "What changed in 1958?",
+    [
+     "The organisation became NASA.",
+     "She went to the Moon.",
+     "The war ended."
+    ],
+    0
+   ],
+   [
+    "What was different about her new group after that?",
+    [
+     "It was larger.",
+     "Men and women, Black and white, worked together.",
+     "It was in another country."
+    ],
+    1
+   ],
+   [
+    "How does the film connect her with the future?",
+    [
+     "Her legacy is part of the plan to return to the Moon.",
+     "Her family runs NASA.",
+     "Her machine is still used."
+    ],
+    0
+   ]
+  ],
+  "pairs": [
+   [
+    "1943",
+    "1949",
+    "started work as a mathematician / became head of the unit"
+   ],
+   [
+    "the West Area Computing Unit",
+    "the electronic computing group",
+    "segregated / mixed"
+   ],
+   [
+    "Neil Armstrong",
+    "Dorothy Vaughan",
+    "made the famous “small step” / helped to make it possible"
+   ]
+  ]
+ },
+ "c1-2-3": {
+  "title": "Data Visualization at the Census Bureau",
+  "lead": "A page of numbers says nothing to most people. Two specialists explain how pictures make data speak, and what you should look for.",
+  "type": "video",
+  "yt": "4tq5iE59dEM",
+  "src": "U.S. Census Bureau",
+  "min": "4 min",
+  "tf": [
+   [
+    "Data visualisation means showing numbers as pictures.",
+    true,
+    "True: so that people can see what the numbers mean"
+   ],
+   [
+    "The specialists only work with printed charts.",
+    false,
+    "False: many of their charts and maps are interactive"
+   ],
+   [
+    "They used a sports event to interest people in population figures.",
+    true,
+    "True: they showed where the players came from"
+   ],
+   [
+    "The census takes place every year.",
+    false,
+    "False: every ten years"
+   ]
+  ],
+  "ins": "Watch once without writing. Then decide which of your guesses you would change, and why.",
+  "mc": [
+   [
+    "What can users identify with the help of graphs and maps?",
+    [
+     "mistakes in spelling",
+     "patterns, trends and outliers",
+     "the names of citizens"
+    ],
+    1
+   ],
+   [
+    "What does Viviana do for people who ask for data?",
+    [
+     "She sends them to a library.",
+     "She teaches them statistics.",
+     "She finds it and formats it so that they can read it."
+    ],
+    2
+   ],
+   [
+    "Why do they “take it another step further”?",
+    [
+     "because interactive pictures help users to engage and understand",
+     "because printing is expensive",
+     "because the law demands it"
+    ],
+    0
+   ],
+   [
+    "What are “people in the field”?",
+    [
+     "farmers",
+     "people who work outside the office",
+     "football players"
+    ],
+    1
+   ],
+   [
+    "Why does the census matter to lawmakers and teachers?",
+    [
+     "Billions in public money are shared out according to it.",
+     "It tests what children know.",
+     "It decides who can vote."
+    ],
+    0
+   ],
+   [
+    "What does “allocate” mean in the film?",
+    [
+     "collect and count",
+     "hide",
+     "divide and give out for a special reason"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "a table of numbers",
+    "a map or chart",
+    "shows exact values / shows the pattern at a glance"
+   ],
+   [
+    "a trend",
+    "an outlier",
+    "the general direction / the value that doesn’t fit"
+   ],
+   [
+    "disseminate",
+    "allocate",
+    "spread information / share out money"
+   ]
+  ]
+ },
+ "c1-3-3": {
+  "title": "How to Avoid Income Scams",
+  "lead": "“You’ll make six figures in 90 days.” A lawyer explains how the sellers of easy money work, and who really gets rich.",
+  "type": "video",
+  "yt": "mEGG3PNyv1M",
+  "src": "U.S. Federal Trade Commission",
+  "min": "3 min",
+  "tf": [
+   [
+    "Pressure to join quickly is a warning sign.",
+    true,
+    "True: so is a guarantee of success"
+   ],
+   [
+    "Some methods of making money are guaranteed.",
+    false,
+    "False: there is no such thing"
+   ],
+   [
+    "Success stories are good evidence.",
+    false,
+    "False: they are often misleading or simply fake"
+   ],
+   [
+    "The people who get rich are the sellers of the system.",
+    true,
+    "True: that is how the scam works"
+   ]
+  ],
+  "ins": "Watch once without writing. Then decide which of your guesses you would change, and why.",
+  "mc": [
+   [
+    "What does the lawyer call the promise of big money?",
+    [
+     "a fair risk",
+     "an income illusion",
+     "a golden chance"
+    ],
+    1
+   ],
+   [
+    "How much did one operation take from its victims?",
+    [
+     "54 million dollars",
+     "5.4 million dollars",
+     "540,000 dollars"
+    ],
+    0
+   ],
+   [
+    "What did the customers of that programme actually receive?",
+    [
+     "a complete business",
+     "their money back",
+     "training videos and unhelpful coaching"
+    ],
+    2
+   ],
+   [
+    "How does the advertisement try to win trust?",
+    [
+     "It shows official documents.",
+     "It claims to be honest and free of hype.",
+     "It names famous people."
+    ],
+    1
+   ],
+   [
+    "What should you add to the company’s name when you search online?",
+    [
+     "“scam”, “complaint” or “review”",
+     "“best”, “cheap” or “new”",
+     "“jobs”, “address” or “phone”"
+    ],
+    0
+   ],
+   [
+    "What should you do after you spot a scam?",
+    [
+     "Keep quiet to avoid trouble.",
+     "Join, and then complain.",
+     "Warn others and report it."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "“No strings attached”",
+    "“In the next 90 days or less”",
+    "hides the conditions / creates a feeling of speed"
+   ],
+   [
+    "what the advert says",
+    "what the lawyer says",
+    "“Of course you’d be successful” / “There is no guaranteed way”"
+   ],
+   [
+    "before you invest",
+    "after you spot a scam",
+    "stop and do your research / tell friends, neighbours and the authorities"
+   ]
+  ]
+ },
+ "b1p-1-3": {
+  "title": "The surprising benefits of exercising with friends",
+  "lead": "Rowing hurts. Why does it hurt less when a friend is rowing next to you, or shouting your name?",
+  "type": "video",
+  "yt": "9WceU6hpuME",
+  "src": "BBC Ideas",
+  "min": "5 min",
+  "cl": [
+   [
+    18,
+    37
+   ],
+   [
+    70,
+    106
+   ],
+   [
+    156,
+    181
+   ]
+  ],
+  "tf": [
+   [
+    "Friends can help you to keep going when you are tired.",
+    true,
+    "Fact: people who felt supported got tired less quickly"
+   ],
+   [
+    "People enjoy rowing alone more than rowing together.",
+    false,
+    "Myth: one of them calls it “miserable”"
+   ],
+   [
+    "Doing something hard together can bring people closer.",
+    true,
+    "Fact: teams that helped each other felt closer"
+   ],
+   [
+    "The good feeling is gone the next morning.",
+    false,
+    "Myth: they still felt better a week later"
+   ]
+  ],
+  "ins": "Watch the three parts without writing. Then check your Myth or fact answers.",
+  "mc": [
+   [
+    "What do friends shout from behind?",
+    [
+     "Slow down!",
+     "Come on, you can finish it!",
+     "You can sleep later!"
+    ],
+    1
+   ],
+   [
+    "How long did the twenty-five teenagers have to row?",
+    [
+     "for ten minutes",
+     "until the music stopped",
+     "as long as they could"
+    ],
+    2
+   ],
+   [
+    "What was different about those who felt supported?",
+    [
+     "They got tired less quickly.",
+     "They rowed in silence.",
+     "They always came first."
+    ],
+    0
+   ],
+   [
+    "How does one rower describe rowing alone?",
+    [
+     "relaxing",
+     "miserable",
+     "exciting"
+    ],
+    1
+   ],
+   [
+    "What did more than fifty teams of teenagers do?",
+    [
+     "They went fifty miles in two days.",
+     "They played fifty matches.",
+     "They rowed across a lake."
+    ],
+    0
+   ],
+   [
+    "Which teams felt closer at the end?",
+    [
+     "the fastest ones",
+     "the smallest ones",
+     "the ones that helped each other"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "25 teenagers",
+    "more than 50 teams",
+    "rowed for as long as they could / went fifty miles in two days"
+   ],
+   [
+    "alone",
+    "with support",
+    "miserable / tired less quickly"
+   ],
+   [
+    "at the end",
+    "a week later",
+    "felt closer to each other / still felt better"
+   ]
+  ]
+ },
+ "b1p-7-3": {
+  "title": "5 reasons why you should sleep more",
+  "lead": "Your memory, your exam and a famous rock song: what does your head do while you are asleep?",
+  "type": "video",
+  "yt": "NdGtpitysAw",
+  "src": "BBC Ideas",
+  "min": "4 min",
+  "cl": [
+   [
+    1,
+    36
+   ],
+   [
+    42,
+    91
+   ]
+  ],
+  "tf": [
+   [
+    "Sleep helps you to remember what you learn.",
+    true,
+    "True: it is good for your memory"
+   ],
+   [
+    "You only need sleep after you have learned something.",
+    false,
+    "False: you need it before and after"
+   ],
+   [
+    "It’s a good idea to study all night before an exam.",
+    false,
+    "False: your brain can’t take in new things"
+   ],
+   [
+    "A famous song was written after a night’s sleep.",
+    true,
+    "True: Keith Richards of the Rolling Stones"
+   ]
+  ],
+  "ins": "Watch the two parts without writing. Then check your predictions.",
+  "mc": [
+   [
+    "Which part of your life does the first part of the film talk about?",
+    [
+     "learning",
+     "eating",
+     "sport"
+    ],
+    0
+   ],
+   [
+    "What should your head be like before you learn something?",
+    [
+     "a full cupboard",
+     "a dry sponge",
+     "a clean window"
+    ],
+    1
+   ],
+   [
+    "What does the film tell students not to do?",
+    [
+     "drink water",
+     "study with friends",
+     "stay awake all night before an exam"
+    ],
+    2
+   ],
+   [
+    "What did Keith Richards do before he went to sleep?",
+    [
+     "He started a tape recorder.",
+     "He watched a film.",
+     "He wrote a letter."
+    ],
+    0
+   ],
+   [
+    "What did he find at the start of the tape in the morning?",
+    [
+     "a friend’s message",
+     "the beginning of “Satisfaction”",
+     "nothing"
+    ],
+    1
+   ],
+   [
+    "What was on the rest of the tape?",
+    [
+     "a second song",
+     "street noise",
+     "his own snoring"
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "before learning",
+    "after learning",
+    "sleep makes your head ready / sleep keeps what you have learned"
+   ],
+   [
+    "a dry sponge",
+    "a tired brain",
+    "takes in a lot / can’t take in much more"
+   ],
+   [
+    "the start of the tape",
+    "the rest of the tape",
+    "a famous song / forty-three minutes of snoring"
+   ]
+  ]
+ },
+ "c1-1-3": {
+  "title": "Do we think differently in different languages?",
+  "lead": "Some speakers swear that they become a different person in another language. What does the science really say?",
+  "type": "video",
+  "yt": "XINQvKbqzq0",
+  "src": "BBC Ideas",
+  "min": "5 min",
+  "cl": [
+   [
+    58,
+    115
+   ],
+   [
+    136,
+    191
+   ]
+  ],
+  "tf": [
+   [
+    "Some people feel more assertive in one of their languages.",
+    true,
+    "Fact: one speaker says this about Dutch"
+   ],
+   [
+    "Every language has separate words for green and blue.",
+    false,
+    "Myth: Himba, for example, has one word for both"
+   ],
+   [
+    "The gender of a noun may influence how people describe the thing.",
+    true,
+    "Fact: the bridge example"
+   ],
+   [
+    "All of us find the same colours equally easy to recognise.",
+    false,
+    "Myth: it may depend on the words that our language gives us"
+   ]
+  ],
+  "ins": "Watch the two parts without writing. Then check your predictions.",
+  "mc": [
+   [
+    "Which sentence best summarises the two parts?",
+    [
+     "Translation is always impossible.",
+     "The languages we speak may shape what we notice and how we describe it.",
+     "Some languages are better for thinking than others."
+    ],
+    1
+   ],
+   [
+    "How does one speaker feel in German?",
+    [
+     "more grounded and closer to their emotions",
+     "quieter and less confident",
+     "faster and funnier"
+    ],
+    0
+   ],
+   [
+    "Why does another speaker feel more assertive in Dutch?",
+    [
+     "because they learned it at work",
+     "because it has fewer words",
+     "because you get straight to the point"
+    ],
+    2
+   ],
+   [
+    "Where is Himba spoken?",
+    [
+     "in Nepal",
+     "in Namibia",
+     "in New Zealand"
+    ],
+    1
+   ],
+   [
+    "What did people have to do in the colour experiment?",
+    [
+     "find a colour again after thirty seconds",
+     "mix two colours",
+     "name ten colours in a minute"
+    ],
+    0
+   ],
+   [
+    "Why was it easy for the Himba speakers?",
+    [
+     "They had practised for weeks.",
+     "They had more time.",
+     "The colour is central to their language."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "a bridge as “she”",
+    "a bridge as “he”",
+    "described as useful or powerful / described as big and strong"
+   ],
+   [
+    "German",
+    "Dutch",
+    "grounded, closer to one’s emotions / assertive, straight to the point"
+   ],
+   [
+    "Himba speakers",
+    "English speakers",
+    "found the colour easily / found it hard"
+   ]
+  ]
+ },
+ "c1-5-3": {
+  "title": "How Gen Z and TikTok are changing the way we speak",
+  "lead": "A word is cool until your mother uses it. How does slang move, who is left out, and what does the algorithm have to do with it?",
+  "type": "video",
+  "yt": "p-N3-Q8WyfU",
+  "src": "BBC World Service · The Global Story",
+  "min": "27 min",
+  "cl": [
+   [
+    203,
+    273
+   ],
+   [
+    319,
+    384
+   ],
+   [
+    755,
+    797
+   ]
+  ],
+  "tf": [
+   [
+    "Groups often drop a word when outsiders start to use it.",
+    true,
+    "Fact: they soon find another one"
+   ],
+   [
+    "New words only began to travel with the internet.",
+    false,
+    "Myth: a trader could bring them to a remote village"
+   ],
+   [
+    "In the past, slang could differ even within one country.",
+    true,
+    "Fact: from one part to another"
+   ],
+   [
+    "Your voice goes up at the end of a sentence only when you are unsure.",
+    false,
+    "Myth: it can also suggest that there is more to come"
+   ]
+  ],
+  "ins": "Watch the three parts without writing. Then check your predictions.",
+  "mc": [
+   [
+    "Which sentence best summarises the three parts?",
+    [
+     "Young people have stopped using real words.",
+     "Slang has always marked who belongs, but online it spreads faster and sounds more alike.",
+     "Slang is a problem that schools should solve."
+    ],
+    1
+   ],
+   [
+    "What can’t anybody explain to one of the speakers?",
+    [
+     "what “skibidi” means",
+     "how to open the app",
+     "why his children are quiet"
+    ],
+    0
+   ],
+   [
+    "What is slang for, above all?",
+    [
+     "saving time",
+     "being rude to teachers",
+     "showing who is in the group"
+    ],
+    2
+   ],
+   [
+    "How did new words reach remote villages?",
+    [
+     "through the radio",
+     "sometimes with a trader",
+     "in school books"
+    ],
+    1
+   ],
+   [
+    "Why does rising intonation work well in short videos?",
+    [
+     "It feels engaging and keeps people watching.",
+     "It is easier to translate.",
+     "It makes the video louder."
+    ],
+    0
+   ],
+   [
+    "What does the creator gain if people watch to the end?",
+    [
+     "a longer film",
+     "fewer comments",
+     "The algorithm shows the video to more people."
+    ],
+    2
+   ]
+  ],
+  "pairs": [
+   [
+    "the in-group",
+    "outsiders",
+    "know what the word means / make it uncool when they use it"
+   ],
+   [
+    "a trader",
+    "an algorithm",
+    "how words travelled slowly / what spreads them in days"
+   ],
+   [
+    "slang in the past",
+    "slang online",
+    "different from place to place / more and more the same everywhere"
+   ]
+  ]
+ }
+}

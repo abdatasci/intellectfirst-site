@@ -13,15 +13,15 @@ P3_APP = 'Discuss and decide'
 APP_FILE = 'ifge-c1.js'
 WRITE_LINES = 26
 APP = {'id': 'ifge-c1', 'track': 'general', 'level': 'C1', 'icon': '🎬', 'video': True, 'title': 'IF General English C1 · Video',
-       'sub': 'Real articles, BBC podcasts and TED-Ed videos',
-       'blurb': 'The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.'}
+       'sub': 'Real articles, podcasts and films',
+       'blurb': 'The course you study in class: in each unit an IF version of a real article, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.'}
 APP_HEAD = ('/* IF General English C1 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-c1-<unit>-<lesson>).\n'
-            '   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;\n'
+            '   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;\n'
             '   the readings are IF Academy\'s own texts written from the facts of the credited originals. All questions are IF Academy\'s own. */\n')
 
 # Student booklet (tools/ifge-c1/booklet.py, a link to tools/pet-teens/booklet.py) -> private-materials/ifge-c1-booklet.pdf
 BOOKLET_TITLE = 'IF General English C1'
-BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, role-plays, presentations and some writing.'
+BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: IF texts about real research, podcasts and films, with key words, grammar, role-plays, presentations and some writing.'
 BOOKLET_LEVEL = 'C1 Advanced · adults'
 
 # Worksheet note under 'The real article' (the PET default says 'written for young people').

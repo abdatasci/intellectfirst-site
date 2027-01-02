@@ -12,7 +12,7 @@ import { createHash, randomBytes } from 'node:crypto';
 
 export const TRIES = 3;
 /** The version of me/canvas.js and me/canvas.css. Raise it here, in me/canvas.js and in me/app.js (CVER) with every change of the player. */
-export const PLAYER = '10';
+export const PLAYER = '11';
 /** Every answer names the player that belongs to this server; the page loads it when it has another one (pv = the page's own version).
     Pages from before 29 Dec 2026 send no pv and cannot do that, so there the teacher reads above the task what to do. */
 export function stamp(r, pv, staff) {
@@ -53,7 +53,7 @@ export function studentStep(st, seed) {
   if (st.type === 'roles') Object.assign(o, pick(st, ['size', 'scene', 'task']));
   if (st.type === 'talk') { Object.assign(o, pick(st, ['prompts', 'rounds'])); if (st.play) o.play = playOf(st.play); }
   if (st.type === 'write') Object.assign(o, pick(st, ['q', 'words']));
-  if (st.type === 'study') o.items = st.items.map(x => pick(x, ['ref', 'what', 'must', 'skip']));
+  if (st.type === 'study') o.items = st.items.map(x => pick(x, ['ref', 'what', 'must', 'skip', ...(/^https:\/\/(www\.)?(youtube\.com|ted\.com|bbc\.co\.uk)\//.test(x.url || '') ? ['url'] : [])]));
   return o;
 }
 /** The same step for a lesson with one student: the teacher is the partner. A lesson may bring its own words for this in "one";

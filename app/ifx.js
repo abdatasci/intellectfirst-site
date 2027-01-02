@@ -169,8 +169,10 @@
   }
   var key3 = function (c, u, l) { return c + '/' + u + '/' + l; };
   var isDone = function (c, u, l) { return !!S.done[key3(c, u, l)]; };
-  function courseStats(c) { var n = 0, d = 0; c.units.forEach(function (u) { u.lessons.forEach(function (l) { n++; if (isDone(c.id, u.id, l.id)) d++; }); }); return { n: n, d: d, p: n ? Math.round(d / n * 100) : 0 }; }
-  function nextLesson(c) { for (var i = 0; i < c.units.length; i++) for (var j = 0; j < c.units[i].lessons.length; j++) { var u = c.units[i], l = u.lessons[j]; if (!isDone(c.id, u.id, l.id)) return { u: u, l: l, ui: i, li: j }; } return null; }
+  /* a lesson added later (opt) never makes a unit that a student has already finished look unfinished */
+  var due = function (c, u) { var rest = u.lessons.filter(function (l) { return !l.opt; }); return rest.length && rest.every(function (l) { return isDone(c.id, u.id, l.id); }) ? u.lessons.filter(function (l) { return !l.opt || isDone(c.id, u.id, l.id); }) : u.lessons; };
+  function courseStats(c) { var n = 0, d = 0; c.units.forEach(function (u) { due(c, u).forEach(function (l) { n++; if (isDone(c.id, u.id, l.id)) d++; }); }); return { n: n, d: d, p: n ? Math.round(d / n * 100) : 0 }; }
+  function nextLesson(c) { for (var i = 0; i < c.units.length; i++) for (var u = c.units[i], q = due(c, u), j = 0; j < q.length; j++) { var l = q[j]; if (!isDone(c.id, u.id, l.id)) return { u: u, l: l, ui: i, li: u.lessons.indexOf(l) }; } return null; }
 
   /* ---------- account (optional) ---------- */
   var ME = null, meLoaded = false;
@@ -347,7 +349,7 @@
   function pushAgain() { if (pushN >= 8) return; pushN++; pushSoon(Math.min(300000, 2500 * Math.pow(2, pushN)) + Math.random() * 1000); }
   window.addEventListener('online', function () { if (pushN) { pushN = 0; pushSoon(); } });
   /** Courses whose Unit 1 (every lesson) this student has finished. */
-  function unit1Done() { var o = {}; COURSES.forEach(function (c) { var u = c.units && c.units[0]; if (u && u.lessons.length && u.lessons.every(function (l) { return isDone(c.id, u.id, l.id); })) o[c.id] = 1; }); return o; }
+  function unit1Done() { var o = {}; COURSES.forEach(function (c) { var u = c.units && c.units[0]; if (u && u.lessons.length && due(c, u).every(function (l) { return isDone(c.id, u.id, l.id); })) o[c.id] = 1; }); return o; }
   /** Class gate: Unit 2 opens only when the whole class has finished Unit 1 (teachers and students without a class are not held back). */
   var GATE = null, gateAt = 0;
   function loadGate() { if (!ME || !ME.profile || access().staff || S.teacher) { GATE = null; return Promise.resolve(); } gateAt = Date.now(); return fetch('/api/school/app/gate', { credentials: 'same-origin', headers: hdrs() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) { var was = JSON.stringify(GATE); GATE = g && g.class ? g : null; if (CLASS_GATE && JSON.stringify(GATE) !== was && /^#\/(course|lesson)/.test(location.hash)) route(); }).catch(function () {}); }
@@ -479,7 +481,7 @@
       .then(function (d) { CLS = (d && d.classes || []).filter(function (c) { return c && c.id; }); put(); }).catch(function () {});
   }
   function unitCard(c, u, ui) {
-    var n = u.lessons.length, d = u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, open = unlocked(ui, c.id), nx = u.lessons.filter(function (l) { return !isDone(c.id, u.id, l.id); })[0] || u.lessons[0];
+    var n = due(c, u).length, d = u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, open = unlocked(ui, c.id), nx = u.lessons.filter(function (l) { return !isDone(c.id, u.id, l.id); })[0] || u.lessons[0];
     return '<a class="card" href="' + (open ? '#/lesson/' + c.id + '/' + u.id + '/' + nx.id : '#/course/' + c.id) + '"><span class="ic">' + (open ? c.icon : '🔒') + '</span><h3>' + esc(u.title) + '</h3><p>' + esc(c.title) + '</p><div class="bar" style="height:10px;margin-top:6px"><i style="width:' + Math.round(d / n * 100) + '%"></i></div><div class="meta"><span class="tag ' + tagFor(c.track) + '">' + esc(c.level) + '</span><span class="tag">' + d + ' / ' + n + ' lessons</span></div></a>';
   }
   function appHero(title, lead, list) {
@@ -518,7 +520,7 @@
       var vid = list.filter(function (c) { return c.video && !inLab(c, list); }), rest = list.filter(function (c) { return ai.indexOf(c) < 0 && ef.indexOf(c) < 0 && vid.indexOf(c) < 0 && !inLab(c, list); });
       h = appHero('IF General English', 'Choose a track. You can follow both: your progress is kept for each.', list) +
         (teensCards() ? '<div class="sec"><h2>🧑‍🎓 English for Teenagers</h2><p class="sec-d">Your class book: lessons and slides in IF Online Classroom, words and tests here.</p></div><div class="grid">' + teensCards() + '</div>' : '') +
-        (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the TED-Ed video, grammar, the Guardian article and the BBC podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
+        (vid.length ? '<div class="sec"><h2>🎬 IF General English · Video lessons</h2><p class="sec-d">The lessons you study in class: key words, the video, grammar, the article and the podcast, with questions after each.</p></div><div class="grid">' + vid.map(courseCard).join('') + '</div>' : '') +
         '<div class="sec"><h2>🤖 IF General English</h2><p class="sec-d">Original IF Academy units for every level, built around everyday communication: vocabulary, grammar, reading, listening and speaking in a clear order.</p></div><div class="grid">' + ai.map(courseCard).join('') + '</div>' +
         '<div class="sec"><h2>📚 English Files</h2><p class="sec-d">The units of your coursebook, in the order you study them at IF Academy. Every unit of your level is open.</p></div><div class="grid">' + ef.map(function (c) { return courseCard(c).replace('<h3>', bookOfMine.indexOf(c.id) >= 0 ? '<span class="tag" style="float:right">Your class book</span><h3>' : '<h3>'); }).join('') + '</div>' +
         (rest.length ? '<div class="sec"><h2>More General English</h2></div><div class="grid">' + rest.map(courseCard).join('') + '</div>' : '');
@@ -626,7 +628,7 @@
       var open = !!e.open[u.id];
       var cov = e.mode === 'staff' && e.classes.length ? '<div class="cover">' + e.classes.map(function (k) { var on = k.covered.indexOf(u.id) >= 0; return '<label class="chip' + (on ? ' on' : '') + '"><input type="checkbox" data-cover="' + esc(k.id) + '" data-unit="' + esc(u.id) + '"' + (on ? ' checked' : '') + '> Covered · ' + esc(k.label) + '</label>'; }).join('') + '</div>' : '';
       html += '<section class="unit' + (open ? '' : ' unit-locked') + '"><div class="unit-h"><div style="flex:1"><small>' + (u.test ? '📝 Mock test' : u.extra ? '🗣️ Speaking words' : u.label ? esc(u.label) : esc(t('unit')) + ' ' + esc(u.id)) + (u.g ? ' · ' + esc(u.g) : '') + (e.mode === 'class' && (e.covered || []).indexOf(u.id) >= 0 ? ' · ✅ covered in class' : '') + '</small><h3>' + esc(u.title) + '</h3>' + (open ? '<ul class="objs">' + u.obj.map(function (o) { return '<li>🎯 ' + esc(o) + '</li>'; }).join('') + '</ul>' : '') + cov + '</div>' +
-        (open ? IFXPath.ring(u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, u.lessons.length) : e.mode === 'class' ? '<span class="btn sm gold" style="cursor:default">🔒 Not covered in class yet</span>' : '<a class="btn sm gold" href="' + lockTo().href + '"' + lockTo().attr + '>' + esc(lockTo().label) + '</a>') + '</div>' +
+        (open ? IFXPath.ring(u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, due(c, u).length) : e.mode === 'class' ? '<span class="btn sm gold" style="cursor:default">🔒 Not covered in class yet</span>' : '<a class="btn sm gold" href="' + lockTo().href + '"' + lockTo().attr + '>' + esc(lockTo().label) + '</a>') + '</div>' +
         (open ? IFXPath.html(u.lessons.map(function (l) {
           var done = isDone(c.id, u.id, l.id), isNext = nx && nx.u.id === u.id && nx.l.id === l.id;
           return { href: '#/lesson/' + c.id + '/' + u.id + '/' + l.id, title: l.title, type: l.type, state: done ? 'done' : isNext ? 'next' : 'todo', sub: TYPE[l.type] + (done ? ' · ' + S.done[key3(c.id, u.id, l.id)].score + '%' : '') };
@@ -1629,7 +1631,7 @@
     if (sd) html += '<div class="std"><div class="std-l"><b>' + esc(sd.level) + '</b><span>Standard</span></div><div class="grow"><p class="std-ref">📐 Referenced to the ' + esc(sd.ref) + '</p><p>' + esc(sd.desc) + '</p><div class="std-m">' + sd.modes.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div></div></div>';
     c.units.forEach(function (u, ui) {
       var open = unlocked(ui, c.id), waitC = !open && ui === 1 && GATE && (GATE.done[c.id] || 0) < GATE.total;
-      html += '<section class="unit"><div class="unit-h">' + DOODLE(c.id, u.id, 'doodle uh') + '<div style="flex:1"><small>' + esc(t('unit')) + ' ' + (ui + 1) + ' · ' + esc(u.topic) + '</small><h3>' + esc(u.title) + '</h3>' + (window.IFStd && IFStd.unit(c.id, u.id) ? '<p class="cando">🎯 ' + esc(IFStd.unit(c.id, u.id)) + '</p>' : '') + '</div>' + (open ? IFXPath.ring(u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, u.lessons.length) : waitC ? '<span class="btn sm gold" style="cursor:default">🔒 Opens when your class finishes Unit 1 (' + (GATE.done[c.id] || 0) + ' of ' + GATE.total + ')</span>' : '<a class="btn sm gold" href="' + lockTo().href + '"' + lockTo().attr + '>' + esc(lockTo().label) + '</a>') + '</div>' +
+      html += '<section class="unit"><div class="unit-h">' + DOODLE(c.id, u.id, 'doodle uh') + '<div style="flex:1"><small>' + esc(t('unit')) + ' ' + (ui + 1) + ' · ' + esc(u.topic) + '</small><h3>' + esc(u.title) + '</h3>' + (window.IFStd && IFStd.unit(c.id, u.id) ? '<p class="cando">🎯 ' + esc(IFStd.unit(c.id, u.id)) + '</p>' : '') + '</div>' + (open ? IFXPath.ring(u.lessons.filter(function (l) { return isDone(c.id, u.id, l.id); }).length, due(c, u).length) : waitC ? '<span class="btn sm gold" style="cursor:default">🔒 Opens when your class finishes Unit 1 (' + (GATE.done[c.id] || 0) + ' of ' + GATE.total + ')</span>' : '<a class="btn sm gold" href="' + lockTo().href + '"' + lockTo().attr + '>' + esc(lockTo().label) + '</a>') + '</div>' +
         IFXPath.html(u.lessons.map(function (l) {
           var done = isDone(c.id, u.id, l.id), isNext = nx && nx.u.id === u.id && nx.l.id === l.id;
           return { href: open ? '#/lesson/' + c.id + '/' + u.id + '/' + l.id : waitC ? '#/course/' + c.id : lockTo().href, top: !open && !waitC, title: l.title, type: l.type, state: !open ? 'locked' : done ? 'done' : isNext ? 'next' : 'todo', sub: TYPE[l.type] + (done ? ' · ' + S.done[key3(c.id, u.id, l.id)].score + '%' : '') };
@@ -1861,12 +1863,16 @@
        Guardian article (opens on the Guardian) of a class lesson, then the questions. Nothing is copied into the app. */
     if (it.k === 'media') {
       var ml = L.l, mh = '';
-      if (ml.type === 'video') mh = '<div class="mframe"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(ml.yt) + '?rel=0&modestbranding=1&playsinline=1" title="' + esc(ml.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="small" style="text-align:center;color:var(--muted);margin-top:8px">' + esc(ml.src || 'TED-Ed on YouTube') + ' · <a href="https://www.youtube.com/watch?v=' + esc(ml.yt) + '" target="_blank" rel="noopener">open on YouTube</a></p>';
-      else if (ml.type === 'podcast') mh = (ml.mp3 ? '<audio class="maud" controls preload="metadata" src="' + esc(ml.mp3) + '"></audio><div class="mspd">Speed <button class="chip" data-r="0.8">0.8×</button><button class="chip on" data-r="1">1×</button><button class="chip" data-r="1.2">1.2×</button></div>' : '<p class="note">This episode plays on the BBC page.</p>') + '<p class="small" style="text-align:center;margin-top:8px"><a href="' + esc(ml.page) + '" target="_blank" rel="noopener">BBC Learning English page: transcript and quiz</a></p>';
+      /* Rights rule (director, 1 Jan 2027): only an item marked ok plays inside the app, always in the publisher's own YouTube player (or public-domain audio).
+         Checked in the media register. Everything else opens on the publisher's own page. */
+      if (ml.type === 'video') mh = (ml.ok ? '<div class="mframe"><iframe src="' + ytSrc(ml) + '" title="' + esc(ml.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + clipNote(ml) : mOut(ml)) + '<p class="small" style="text-align:center;color:var(--muted);margin-top:8px">' + esc(ml.src || 'TED-Ed on YouTube') + (ml.ok ? ' · <a href="' + esc(mUrl(ml)) + '" target="_blank" rel="noopener">open on YouTube</a>' : '') + '</p>';
+      else if (ml.type === 'podcast') mh = ml.ok && ml.mp3 ? '<audio class="maud" controls preload="metadata" src="' + esc(mSrc(ml)) + '"></audio><div class="mspd">Speed <button class="chip" data-r="0.8">0.8×</button><button class="chip on" data-r="1">1×</button><button class="chip" data-r="1.2">1.2×</button></div>' + clipNote(ml) + '<p class="small" style="text-align:center;margin-top:8px"><a href="' + esc(ml.page) + '" target="_blank" rel="noopener">' + esc(ml.src || 'The publisher’s page') + '</a></p>' : mOut(ml) + '<p class="small" style="text-align:center;color:var(--muted);margin-top:8px">' + esc(ml.src || 'BBC Learning English') + '</p>';
       else mh = '<p style="text-align:center;margin:14px 0"><a class="btn gold" href="' + esc(ml.url) + '" target="_blank" rel="noopener">📰 Open the article</a></p><p class="small" style="text-align:center;color:var(--muted)">It opens on the Guardian in a new tab. Read it, then come back here for the questions.</p>';
-      v.innerHTML = '<div class="player">' + pTop() + '<article class="reading mlesson"><p class="h-eyebrow">' + (ml.type === 'video' ? '🎬 Video' : ml.type === 'podcast' ? '🎧 Podcast · BBC ' + esc(ml.series || '6 Minute English') : '📰 Reading · The Guardian') + '</p><h3>' + esc(ml.title.replace(/^\d+\.\d+ \w+: /, '')) + '</h3><p>' + esc(ml.intro || '') + '</p>' + mh + '</article>' +
+      if (ml.more) mh += '<p class="small" style="text-align:center;margin-top:4px">If you want more: <a href="' + esc(ml.more.url) + '" target="_blank" rel="noopener">“' + esc(ml.more.t) + '”</a> · ' + esc(ml.more.by) + ' (opens on YouTube)</p>';
+      v.innerHTML = '<div class="player">' + pTop() + '<article class="reading mlesson"><p class="h-eyebrow">' + (ml.type === 'video' && !/^\d+\.\d+ Podcast:/.test(ml.title) ? '🎬 Video' : ml.type === 'video' ? '🎧 Podcast · BBC Learning English' : ml.type === 'podcast' ? '🎧 Podcast · ' + esc(ml.ok ? ml.series || 'VOA' : 'BBC ' + (ml.series || '6 Minute English')) : '📰 Reading · The Guardian') + '</p><h3>' + esc(ml.title.replace(/^\d+\.\d+ \w+: /, '')) + '</h3><p>' + esc(ml.intro || '') + '</p>' + mh + '</article>' +
         '<p style="text-align:center;margin-top:18px"><button class="btn" id="nx">Questions →</button></p></div>';
       bindTop();
+      bindParts(ml);
       $$('.mspd [data-r]').forEach(function (b) { b.onclick = function () { var a = $('.maud'); if (a) a.playbackRate = +b.dataset.r; $$('.mspd [data-r]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
       $('#nx').onclick = function () { var a = $('.maud'); if (a) a.pause(); L.i++; drawStep(); }; return;
     }
@@ -1903,8 +1909,28 @@
     spans.forEach(function (el, k) { el.onclick = function () { start(k); }; });   // tap a sentence to listen from there
   }
   var paras = function (s) { return String(s).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); };
+  /* films and podcasts: `cl` = the cleared parts for the class, [[start, end], …] in seconds; without it the whole item plays */
+  var mPart = function (l, i) { return (l.cl || [])[i || 0] || [0, 0]; };
+  var mUrl = function (l) { return l.type === 'video' ? 'https://www.youtube.com/watch?v=' + l.yt + (mPart(l)[0] > 3 ? '&t=' + mPart(l)[0] + 's' : '') : l.page; };
+  var ytSrc = function (l, i) { var p = mPart(l, i); return esc('https://www.youtube-nocookie.com/embed/' + l.yt + '?rel=0&modestbranding=1&playsinline=1' + (p[0] ? '&start=' + p[0] : '') + (p[1] ? '&end=' + p[1] : '')); };
+  var mSrc = function (l, i) { var p = mPart(l, i); return l.mp3 + (p[1] ? '#t=' + p[0] + ',' + p[1] : ''); };
+  var mmss = function (n) { return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); };
+  var clipNote = function (l) {
+    if (!l.cl) return '';
+    if (l.cl.length < 2) return '<p class="small" style="text-align:center;margin-top:8px">Your part: ' + mmss(l.cl[0][0]) + ' to ' + mmss(l.cl[0][1]) + '</p>';
+    return '<div class="mspd mparts">Play the parts in order ' + l.cl.map(function (p, i) { return '<button class="chip' + (i ? '' : ' on') + '" data-mp="' + i + '">Part ' + (i + 1) + ' · ' + mmss(p[0]) + '–' + mmss(p[1]) + '</button>'; }).join('') + '</div>';
+  };
+  function bindParts(l) {   // a film or podcast with several cleared parts: each button plays one of them
+    $$('.mparts [data-mp]').forEach(function (b) { b.onclick = function () {
+      var box = b.closest('.mlesson, .peek'), f = box && box.querySelector('iframe'), a = box && box.querySelector('audio'); if (!f && !a) return;
+      if (a) { var r = a.playbackRate; a.src = mSrc(l, +b.dataset.mp); a.playbackRate = r; a.play(); }
+      else f.src = ytSrc(l, +b.dataset.mp).replace(/&amp;/g, '&') + '&autoplay=1';
+      box.querySelectorAll('[data-mp]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    }; });
+  }
+  var mOut = function (l, again) { var yt = l.type === 'video'; return '<p style="text-align:center;margin:' + (again ? '0 0 8px' : '14px 0') + '"><a class="btn ' + (again ? 'ghost sm' : 'gold') + '" href="' + esc(mUrl(l)) + '" target="_blank" rel="noopener">' + (yt ? '🎬 ' : '🎧 ') + (again ? (yt ? 'Watch again' : 'Listen again') : (yt ? 'Watch on YouTube' : 'Listen on the BBC page')) + '</a></p>' + (again ? '' : '<p class="small" style="text-align:center;color:var(--muted)">It opens in a new tab. Then come back here for the questions.</p>'); };
   function drawEx(e) {
-    var v = view(), peek = L.l.type === 'video' ? '<details class="peek" id="mpk"><summary>Watch again</summary><div class="mframe" data-yt="' + esc(L.l.yt) + '"></div></details>' : L.l.type === 'podcast' && L.l.mp3 ? '<details class="peek"><summary>🎧 Listen again</summary><audio class="maud" controls preload="none" src="' + esc(L.l.mp3) + '" style="width:100%;margin-top:8px"></audio></details>' : L.l.type === 'article' ? '<p style="text-align:center;margin:0 0 8px"><a class="btn ghost sm" href="' + esc(L.l.url) + '" target="_blank" rel="noopener">📰 Open the article again</a></p>' : L.l.type === 'reading' ? '<details class="peek"><summary>📖 Look at the text</summary><div class="txt">' + paras(L.l.text) + '</div></details>' : L.l.type === 'listen' ? '<p style="text-align:center;margin:0 0 8px"><button class="btn ghost sm" id="replay">🎧 Listen again</button></p>' : '';
+    var v = view(), peek = (L.l.type === 'video' || L.l.type === 'podcast') && !L.l.ok ? mOut(L.l, 1) : L.l.type === 'video' ? '<details class="peek" id="mpk"><summary>Watch again</summary><div class="mframe" data-src="' + ytSrc(L.l) + '"></div>' + clipNote(L.l) + '</details>' : L.l.type === 'podcast' && L.l.mp3 ? '<details class="peek"><summary>🎧 Listen again</summary><audio class="maud" controls preload="none" src="' + esc(mSrc(L.l)) + '" style="width:100%;margin-top:8px"></audio>' + clipNote(L.l) + '</details>' : L.l.type === 'article' ? '<p style="text-align:center;margin:0 0 8px"><a class="btn ghost sm" href="' + esc(L.l.url) + '" target="_blank" rel="noopener">📰 Open the article again</a></p>' : L.l.type === 'reading' ? '<details class="peek"><summary>📖 Look at the text</summary><div class="txt">' + paras(L.l.text) + '</div></details>' : L.l.type === 'listen' ? '<p style="text-align:center;margin:0 0 8px"><button class="btn ghost sm" id="replay">🎧 Listen again</button></p>' : '';
     var body = '';
     var vis = (e.pic ? '<div class="qpic">' + PIC(e.pic, 'pic big') + '</div>' : '') + (e.scene ? scene(e.scene) : '');
     var sayBtn = e.say || e.listen ? ' <button class="say" style="width:38px;height:38px;font-size:16px;vertical-align:middle" id="sq" aria-label="Listen">🔊</button>' : '';
@@ -1930,7 +1956,8 @@
     var teach = L.teach ? '<div class="teachbar"><button class="btn ghost sm" id="rv">👁 ' + esc(t('reveal')) + '</button><button class="btn sm" id="tn">' + esc(t('next')) + ' ›</button></div>' : '';
     v.innerHTML = '<div class="player">' + pTop() + peek + body + teach + '</div>' + (e.t === 'mc' || e.t === 'tf' || e.t === 'picmc' || e.t === 'match' || L.teach ? '' : '<div class="fb" id="fb"><div class="fb-in"><span class="msg"></span><button class="btn" id="ck" disabled>' + esc(t('check')) + '</button></div></div>');
     bindTop(); ruHint(e);
-    var mpk = $('#mpk'); if (mpk) mpk.addEventListener('toggle', function () { var f = mpk.querySelector('.mframe'); if (mpk.open && !f.innerHTML) f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(f.dataset.yt) + '?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; });
+    if (L.l.cl && L.l.ok) bindParts(L.l);
+    var mpk = $('#mpk'); if (mpk) mpk.addEventListener('toggle', function () { var f = mpk.querySelector('.mframe'); if (mpk.open && !f.innerHTML) f.innerHTML = '<iframe src="' + esc(f.dataset.src) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; });
     if ($('#replay')) $('#replay').onclick = function () { playScript(L.l.script); };
     if (e.say || e.listen) { $('#sq').onclick = function () { say(e.listen || e.say); }; if (e.listen || e.t === 'picmc') setTimeout(function () { say(e.listen || e.say); }, 250); }
     if (L.teach) {

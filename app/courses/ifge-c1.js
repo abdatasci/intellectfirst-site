@@ -1,5 +1,5 @@
 /* IF General English C1 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-c1-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-c1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-c1",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English C1 · Video",
-"sub": "Real articles, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real articles, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -309,10 +309,11 @@ IFX.course({
 },
 {
 "id": "1.2l",
-"type": "podcast",
+"type": "video",
 "title": "1.2 Podcast: Why are we all so stressed?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
-"series": "6 Minute English",
+"yt": "QdE63sYqwd8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 23 Apr 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -541,93 +542,105 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: The benefits of a bilingual brain",
-"yt": "MMmOLN5zBLY",
-"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.3 Film: Do we think differently in different languages?",
+"yt": "XINQvKbqzq0",
+"ok": 1,
+"cl": [
+[
+58,
+115
+],
+[
+136,
+191
+]
+],
+"src": "BBC Ideas · YouTube",
+"intro": "BBC Ideas · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "A child who learns two languages at once will fall behind.",
-"a": false,
-"why": "Myth: an old view based on flawed studies"
-},
-{
-"t": "tf",
-"q": "Adults may decide more rationally in a second language.",
+"q": "Some people feel more assertive in one of their languages.",
 "a": true,
-"why": "Fact: there is less emotional bias"
+"why": "Fact: one speaker says this about Dutch"
 },
 {
 "t": "tf",
-"q": "Being bilingual makes you more intelligent.",
+"q": "Every language has separate words for green and blue.",
 "a": false,
-"why": "Myth: not smarter, but a healthier brain"
+"why": "Myth: Himba, for example, has one word for both"
 },
 {
 "t": "tf",
-"q": "Speaking two languages may delay dementia.",
+"q": "The gender of a noun may influence how people describe the thing.",
 "a": true,
-"why": "Fact: by as much as five years"
+"why": "Fact: the bridge example"
+},
+{
+"t": "tf",
+"q": "All of us find the same colours equally easy to recognise.",
+"a": false,
+"why": "Myth: it may depend on the words that our language gives us"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Which sentence best summarises the two parts?",
 "o": [
-"Only children can really learn a second language.",
-"Bilinguals are more intelligent than monolinguals.",
-"Bilingualism may not make you smarter, but it keeps the brain healthier and more active."
+"Translation is always impossible.",
+"The languages we speak may shape what we notice and how we describe it.",
+"Some languages are better for thinking than others."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does one speaker feel in German?",
+"o": [
+"more grounded and closer to their emotions",
+"quieter and less confident",
+"faster and funnier"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does another speaker feel more assertive in Dutch?",
+"o": [
+"because they learned it at work",
+"because it has fewer words",
+"because you get straight to the point"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Which two skills are described as “active”?",
+"q": "Where is Himba spoken?",
 "o": [
-"speaking and writing",
-"listening and reading",
-"reading and writing"
+"in Nepal",
+"in Namibia",
+"in New Zealand"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did people have to do in the colour experiment?",
+"o": [
+"find a colour again after thirty seconds",
+"mix two colours",
+"name ten colours in a minute"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "A compound bilingual develops two languages with…",
+"q": "Why was it easy for the Himba speakers?",
 "o": [
-"two separate sets of concepts",
-"one set of concepts",
-"no grammar"
+"They had practised for weeks.",
+"They had more time.",
+"The colour is central to their language."
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A coordinate bilingual uses one language at school or work and the other…",
-"o": [
-"only in writing",
-"at home or with friends",
-"never"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A subordinate bilingual learns a second language by…",
-"o": [
-"filtering it through the first",
-"living abroad",
-"learning both at once"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why may children learn languages more easily?",
-"o": [
-"They are less shy.",
-"Their brains are more plastic.",
-"They have more free time."
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -1128,10 +1141,11 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
+"type": "video",
 "title": "2.2 Podcast: Restoring trust in science",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
-"series": "6 Minute English",
+"yt": "obpKWRcXezA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 30 Jun 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -1360,93 +1374,95 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: How to spot a misleading graph",
-"yt": "E91bGT9BjYk",
-"intro": "TED-Ed · Lea Gaslowitz · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: Data Visualization at the Census Bureau",
+"yt": "4tq5iE59dEM",
+"ok": 1,
+"src": "U.S. Census Bureau · YouTube",
+"intro": "U.S. Census Bureau · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "If the numbers in a graph are true, the graph cannot mislead.",
-"a": false,
-"why": "Myth: scale and selection can mislead with true numbers"
-},
-{
-"t": "tf",
-"q": "Bar charts are especially misleading when the scale is cut.",
+"q": "Data visualisation means showing numbers as pictures.",
 "a": true,
-"why": "Fact: we assume bar size is proportional to the value"
+"why": "So that people can see what the numbers mean"
 },
 {
 "t": "tf",
-"q": "A rising number of viewers proves that an event is getting more popular.",
+"q": "The specialists only work with printed charts.",
 "a": false,
-"why": "Myth: the population grew too; the share held steady"
+"why": "Many of their charts and maps are interactive"
 },
 {
 "t": "tf",
-"q": "A change of half a degree in ocean temperature is too small to matter.",
+"q": "They used a sports event to interest people in population figures.",
+"a": true,
+"why": "They showed where the players came from"
+},
+{
+"t": "tf",
+"q": "The census takes place every year.",
 "a": false,
-"why": "Myth: it can cause huge damage to sea life"
+"why": "Every ten years"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What can users identify with the help of graphs and maps?",
 "o": [
-"Graphs are less reliable than words.",
-"Graphs can mislead through scale, selection and missing context, so read them carefully.",
-"Most graphs contain invented numbers."
+"mistakes in spelling",
+"patterns, trends and outliers",
+"the names of citizens"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "In the 1992 advert, what did a truck maker claim?",
+"q": "What does Viviana do for people who ask for data?",
 "o": [
-"the cheapest trucks in America",
-"the most reliable trucks in America",
-"the fastest trucks in America"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What range did the scale on that graph cover?",
-"o": [
-"0 to 100 per cent",
-"50 to 100 per cent",
-"95 to 100 per cent"
+"She sends them to a library.",
+"She teaches them statistics.",
+"She finds it and formats it so that they can read it."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What does zooming in on part of the y-axis do to a small difference?",
+"q": "Why do they “take it another step further”?",
 "o": [
-"makes it look much bigger",
-"hides it",
-"makes it disappear"
+"because interactive pictures help users to engage and understand",
+"because printing is expensive",
+"because the law demands it"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is it called when you choose a time range that hides an important change?",
+"q": "What are “people in the field”?",
 "o": [
-"context",
-"cherry-picking",
-"peer review"
+"farmers",
+"people who work outside the office",
+"football players"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did the chart of Super Bowl viewers fail to account for?",
+"q": "Why does the census matter to lawmakers and teachers?",
 "o": [
-"the price of tickets",
-"population growth",
-"the weather"
+"Billions in public money are shared out according to it.",
+"It tests what children know.",
+"It decides who can vote."
 ],
-"a": 1
+"a": 0
+},
+{
+"t": "mc",
+"q": "What does “allocate” mean in the film?",
+"o": [
+"collect and count",
+"hide",
+"divide and give out for a special reason"
+],
+"a": 2
 }
 ]
 },
@@ -1947,10 +1963,11 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
+"type": "video",
 "title": "3.2 Podcast: Nudges: The secrets of persuasion",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
-"series": "6 Minute English",
+"yt": "Dk8AAU_UdVk",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 11 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -2179,93 +2196,95 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to spot a pyramid scheme",
-"yt": "SBGfHk91Vrk",
-"intro": "TED-Ed · Stacie Bosley · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: How to Avoid Income Scams",
+"yt": "mEGG3PNyv1M",
+"ok": 1,
+"src": "U.S. Federal Trade Commission · YouTube",
+"intro": "U.S. Federal Trade Commission · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "In a pyramid scheme, most members earn at least a little.",
-"a": false,
-"why": "Myth: the vast majority earn less than they paid in"
-},
-{
-"t": "tf",
-"q": "A pyramid scheme and a Ponzi scheme are the same thing.",
-"a": false,
-"why": "Myth: in a Ponzi scheme members think they have made a real investment"
-},
-{
-"t": "tf",
-"q": "Pyramid schemes often spread through groups where people already trust each other.",
+"q": "Pressure to join quickly is a warning sign.",
 "a": true,
-"why": "Fact: for example religious and immigrant communities"
+"why": "So is a guarantee of success"
 },
 {
 "t": "tf",
-"q": "Victims usually report the scheme quickly.",
+"q": "Some methods of making money are guaranteed.",
 "a": false,
-"why": "Myth: many are embarrassed and blame themselves"
+"why": "There is no such thing"
+},
+{
+"t": "tf",
+"q": "Success stories are good evidence.",
+"a": false,
+"why": "They are often misleading or simply fake"
+},
+{
+"t": "tf",
+"q": "The people who get rich are the sellers of the system.",
+"a": true,
+"why": "That is how the scam works"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "What does the lawyer call the promise of big money?",
 "o": [
-"Pyramid schemes only fool careless people.",
-"Pyramid schemes reward recruitment, cannot work for most members and can be recognised by warning signs.",
-"All companies that sell through networks of members are illegal."
+"a fair risk",
+"an income illusion",
+"a golden chance"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did the company offer in 2004?",
+"q": "How much did one operation take from its victims?",
 "o": [
-"a free holiday",
-"a full-time income for part-time work",
-"cheap medicine"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did new members have to do to start?",
-"o": [
-"buy a kit and recruit two more members",
-"pass an exam",
-"sell ten kits"
+"54 million dollars",
+"5.4 million dollars",
+"540,000 dollars"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much was the company making by 2013?",
+"q": "What did the customers of that programme actually receive?",
 "o": [
-"$2 million",
-"$20 million",
-"$200 million"
+"a complete business",
+"their money back",
+"training videos and unhelpful coaching"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How do members of a pyramid scheme mainly make money?",
+"q": "How does the advertisement try to win trust?",
 "o": [
-"by selling products to customers",
-"by recruiting more people",
-"by investing in shares"
+"It shows official documents.",
+"It claims to be honest and free of hype.",
+"It names famous people."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How are legitimate multi-level marketing companies different?",
+"q": "What should you add to the company’s name when you search online?",
 "o": [
-"They pay members mainly for selling a product.",
-"They never recruit.",
-"They are always small."
+"“scam”, “complaint” or “review”",
+"“best”, “cheap” or “new”",
+"“jobs”, “address” or “phone”"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What should you do after you spot a scam?",
+"o": [
+"Keep quiet to avoid trouble.",
+"Join, and then complain.",
+"Warn others and report it."
+],
+"a": 2
 }
 ]
 },
@@ -2766,10 +2785,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: What is the future of work?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
-"series": "6 Minute English",
+"yt": "s1HxJVusR2w",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 1 Feb 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -2998,8 +3018,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: The benefits of daydreaming",
+"title": "4.3 Film: The benefits of daydreaming",
 "yt": "oiAQlDBJ88U",
+"ok": 1,
+"src": "TED-Ed · Elizabeth Cox · YouTube · 4 min",
 "intro": "TED-Ed · Elizabeth Cox · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3585,10 +3607,11 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
+"type": "video",
 "title": "5.2 Podcast: The art of conversation",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
-"series": "6 Minute English",
+"yt": "xGhbhWUqL-w",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 Nov 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3817,93 +3840,109 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: How miscommunication happens (and how to avoid it)",
-"yt": "gCfzeONu3Mo",
-"intro": "TED-Ed · Katherine Hampsten · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: How Gen Z and TikTok are changing the way we speak",
+"yt": "p-N3-Q8WyfU",
+"ok": 1,
+"cl": [
+[
+203,
+273
+],
+[
+319,
+384
+],
+[
+755,
+797
+]
+],
+"src": "BBC World Service · The Global Story · YouTube",
+"intro": "BBC World Service · The Global Story · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Communication is like throwing a ball to someone and walking away.",
-"a": false,
-"why": "Myth: that is the simplistic transmission model"
-},
-{
-"t": "tf",
-"q": "Speaking the same language in the same room guarantees understanding.",
-"a": false,
-"why": "Myth: even then, communication is complex"
-},
-{
-"t": "tf",
-"q": "Each person hears a message through their own experience.",
+"q": "Groups often drop a word when outsiders start to use it.",
 "a": true,
-"why": "Fact: our filters shift the meaning"
+"why": "Fact: they soon find another one"
 },
 {
 "t": "tf",
-"q": "Adding more people to a conversation makes it only slightly more complicated.",
+"q": "New words only began to travel with the internet.",
 "a": false,
-"why": "Myth: the complexity grows very quickly"
+"why": "Myth: a trader could bring them to a remote village"
+},
+{
+"t": "tf",
+"q": "In the past, slang could differ even within one country.",
+"a": true,
+"why": "Fact: from one part to another"
+},
+{
+"t": "tf",
+"q": "Your voice goes up at the end of a sentence only when you are unsure.",
+"a": false,
+"why": "Myth: it can also suggest that there is more to come"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Which sentence best summarises the three parts?",
 "o": [
-"Miscommunication is caused mainly by people who speak unclearly.",
-"Meaning is created together and filtered through each person’s experience, so we must listen actively.",
-"Face-to-face communication never goes wrong."
+"Young people have stopped using real words.",
+"Slang has always marked who belongs, but online it spreads faster and sounds more alike.",
+"Slang is a problem that schools should solve."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How does the transmission model see communication?",
+"q": "What can’t anybody explain to one of the speakers?",
 "o": [
-"as a message moving directly from one person to another",
-"as a game played by many people",
-"as a conversation without words"
+"what “skibidi” means",
+"how to open the app",
+"why his children are quiet"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the transactional model compared to?",
+"q": "What is slang for, above all?",
 "o": [
-"a phone call",
-"a game of catch",
-"a letter"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "In the transactional model, how is meaning created?",
-"o": [
-"by the speaker alone",
-"by the listener alone",
-"together"
+"saving time",
+"being rude to teachers",
+"showing who is in the group"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What is the message compared to as it passes back and forth?",
+"q": "How did new words reach remote villages?",
 "o": [
-"a lump of clay",
-"a glass of water",
-"a stone"
+"through the radio",
+"sometimes with a trader",
+"in school books"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does rising intonation work well in short videos?",
+"o": [
+"It feels engaging and keeps people watching.",
+"It is easier to translate.",
+"It makes the video louder."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Which distractions does the video mention?",
+"q": "What does the creator gain if people watch to the end?",
 "o": [
-"traffic or a growling stomach",
-"music and television",
-"bright lights"
+"a longer film",
+"fewer comments",
+"The algorithm shows the video to more people."
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -4404,10 +4443,11 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
+"type": "video",
 "title": "6.2 Podcast: Why sitting is bad for health",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
-"series": "6 Minute English",
+"yt": "DsQMLrPdLf8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 4 Apr 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -4636,8 +4676,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: Why do our bodies age?",
+"title": "6.3 Film: Why do our bodies age?",
 "yt": "GASaqPv0t0g",
+"ok": 1,
+"src": "TED-Ed · Monica Menesini · YouTube · 5 min",
 "intro": "TED-Ed · Monica Menesini · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5223,10 +5265,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Would you like a robot companion?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
-"series": "6 Minute English",
+"yt": "MXCrPmVuXjs",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5455,8 +5498,10 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: The ethical dilemma of self-driving cars",
+"title": "7.3 Film: The ethical dilemma of self-driving cars",
 "yt": "ixIoDYVfKA0",
+"ok": 1,
+"src": "TED-Ed · Patrick Lin · YouTube · 4 min",
 "intro": "TED-Ed · Patrick Lin · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6042,10 +6087,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Heatwaves: can we adapt?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
-"series": "6 Minute English",
+"yt": "ACG6qr4waWU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 Aug 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6274,8 +6320,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What is the tragedy of the commons?",
+"title": "8.3 Film: What is the tragedy of the commons?",
 "yt": "CxC161GvMPc",
+"ok": 1,
+"src": "TED-Ed · Nicholas Amendolare · YouTube · 5 min",
 "intro": "TED-Ed · Nicholas Amendolare · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6861,10 +6909,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Making cities feel quieter",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
-"series": "6 Minute English",
+"yt": "LZYCjqAOhEE",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7093,8 +7142,10 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: What happens if you cut down all of a city’s trees?",
+"title": "9.3 Film: What happens if you cut down all of a city’s trees?",
 "yt": "zarll9bx6FI",
+"ok": 1,
+"src": "TED-Ed · Stefan Al · YouTube · 5 min",
 "intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7680,10 +7731,11 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
+"type": "video",
 "title": "10.2 Podcast: The power of poetry",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
-"series": "6 Minute English",
+"yt": "Cq8v437OWyU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 4 Jun 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7912,8 +7964,10 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Who decides what art means?",
+"title": "10.3 Film: Who decides what art means?",
 "yt": "HoXyw909Qu0",
+"ok": 1,
+"src": "TED-Ed · Hayley Levitt · YouTube · 4 min",
 "intro": "TED-Ed · Hayley Levitt · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

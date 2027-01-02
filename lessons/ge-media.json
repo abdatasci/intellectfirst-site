@@ -1,158 +1,194 @@
 {
 "ge-a1-10c": {
 "podcast": {
-"title": "Talking about birthdays",
+"title": "What Do Americans Say at the New Year?",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260220",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260220_REE_birthdays_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/6347919.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/12/09/49a0f3cf-5893-4d10-af6f-dd40aa5f900d.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-11c": {
 "podcast": {
-"title": "Talking about health",
+"title": "Deep Breathing Helps the Lungs",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241129",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_health_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5562324.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/08/31/e4c6afbe-53af-4766-85d2-46e8e6089496.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-12c": {
 "podcast": {
-"title": "Talking about summer plans",
+"title": "Do You Like Camping or ‘Glamping’?",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250718",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_summer_plans_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/4490109.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/07/20/e9b69fb3-b880-4e63-9608-83d63ea981ba.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1,
+"cl": [
+[
+0,
+250
+]
+]
 }
 },
 "ge-a1-1c": {
 "podcast": {
-"title": "Talking about yourself",
+"title": "How Do You Feel or How Are You?",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240830",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s2e7_yourself.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5127993.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2019/10/17/7b5e4f31-9bba-4d7c-9cbf-a0677461e962.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-2c": {
 "podcast": {
-"title": "Talking about family",
+"title": "Is It a Couch or a Sofa?",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240503",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep1_family.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5861657.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/04/21/10cf2462-b548-4f7c-8b0d-fd70351168a7.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-3c": {
 "podcast": {
-"title": "Talking about routines",
+"title": "Ways We Sleep. Zzzzzz",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240607",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep6_routines.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/4282439.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2018/03/08/0e246e40-5671-4192-9509-3e9558775728.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-4c": {
 "podcast": {
-"title": "Talking about food shopping",
+"title": "American Breakfast",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250110",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_food_shopping_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/american-breakfast/5612538.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/10/13/38d96890-0f6c-4a5f-9b48-496f8695fb8f.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-5c": {
 "podcast": {
-"title": "Talking about home towns",
+"title": "Boston Common: America’s First Public Park",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241108",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e5_home_towns_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/7393798.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2023/12/14/01000000-0aff-0242-61fd-08dbfcd215a4.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-6c": {
 "podcast": {
-"title": "Talking about hobbies",
+"title": "Football or Soccer?",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241122",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e7_hobbies.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/7054234.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2023/04/17/01000000-0aff-0242-4d2e-08db3f87a4cd.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-7c": {
 "podcast": {
-"title": "Talking about fashion",
+"title": "All about Clothes",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241025",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e3_fashion.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/6868141.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2022/12/09/022a0000-0aff-0242-0b7b-08dada028fe4.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-8c": {
 "podcast": {
-"title": "Talking about weekends",
+"title": "Pandemic Closes Restaurants, Owner Flies to Save Dogs",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260320",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260320_REE_weekends_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5712548.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/01/04/cc09140f-e181-4e26-a885-3fe4b6d1ec44.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a1-9c": {
 "podcast": {
-"title": "Talking about friends",
+"title": "Besties, Buds, BFFs … Friends!",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240517",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_ep3_friends.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/2977108.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2015/09/24/f690b263-68ce-4c18-b821-ac059dc4529a.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1,
+"cl": [
+[
+0,
+240
+]
+]
 }
 },
 "ge-a2-10c": {
@@ -196,28 +232,32 @@
 },
 "ge-a2-1c": {
 "podcast": {
-"title": "Talking about evenings",
+"title": "Bees Help Woman Get Through Pandemic",
 "slides": [
 8,
 9,
 10
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250307",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_evenings_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5583306.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/09/15/fc1d6d9a-758f-40e6-bd0a-ae6ee6ed687d.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a2-2c": {
 "podcast": {
-"title": "Talking about restaurants",
+"title": "Ten Restaurants that Changed How Americans Eat",
 "slides": [
 8,
 9,
 10
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241018",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_s3e2_restaurants.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5675175.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2020/11/27/97c7e7dc-09af-45e8-9e21-d80cc4ce75e3.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a2-3c": {
@@ -248,15 +288,17 @@
 },
 "ge-a2-5c": {
 "podcast": {
-"title": "Talking about future plans",
+"title": "What Will Office of the Future Be Like?",
 "slides": [
 7,
 8,
 9
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/241206",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_future_plans.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/7274676.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2023/09/19/01000000-0aff-0242-6dc7-08dbb932309e.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-a2-6c": {
@@ -300,15 +342,17 @@
 },
 "ge-a2-9c": {
 "podcast": {
-"title": "Talking about money",
+"title": "Buy and Pay",
 "slides": [
 8,
 9,
 10
 ],
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250221",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/RealEasyEnglish_money_download.mp3",
-"series": "Real Easy English"
+"page": "https://learningenglish.voanews.com/a/5845605.html",
+"mp3": "https://voa-audio.voanews.eu/vle/2021/04/08/6f234314-ab2c-4875-ac52-c29b10a0d058.mp3",
+"src": "VOA Learning English",
+"pageT": "The page of this episode",
+"ok": 1
 }
 },
 "ge-b1-10c": {
@@ -319,18 +363,36 @@
 9,
 10
 ],
-"yt": "w-YLJ-pHRhA"
+"yt": "w-YLJ-pHRhA",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-b1-11c": {
 "video": {
-"title": "An athlete uses physics to shatter world records",
+"title": "Is gaming a sport?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "RaGUW1d0w8g"
+"yt": "gfnyMyCZjqA",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+91,
+128
+],
+[
+141,
+178
+],
+[
+178,
+212
+]
+]
 }
 },
 "ge-b1-12c": {
@@ -342,42 +404,302 @@
 10
 ],
 "page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260605",
-"mp3": "https://downloads.bbc.co.uk/learningenglish/realeasyenglish/260605_REE_old_friends_download.mp3",
-"series": "Real Easy English"
+"src": "Real Easy English",
+"pageT": "The page of this episode"
+}
+},
+"ge-b1-1c": {
+"video": {
+"title": "What I Love About My Job",
+"slides": [
+11,
+12,
+13
+],
+"yt": "OTD-32871T8",
+"src": "US Geological Survey · YouTube",
+"ok": 1,
+"cl": [
+[
+10,
+58
+],
+[
+99,
+151
+],
+[
+152,
+167
+]
+]
+}
+},
+"ge-b1-2c": {
+"video": {
+"title": "Keeping kids off smartphones",
+"slides": [
+11,
+12,
+13
+],
+"yt": "af7VzZTzmlg",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+35,
+64
+],
+[
+106,
+146
+],
+[
+221,
+251
+]
+]
+}
+},
+"ge-b1-3c": {
+"video": {
+"title": "Making male friends",
+"slides": [
+10,
+11,
+12
+],
+"yt": "wAV-vbHLn3Q",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+24,
+51
+],
+[
+178,
+192
+],
+[
+278,
+324
+]
+]
+}
+},
+"ge-b1-4c": {
+"video": {
+"title": "Money and lifestyle",
+"slides": [
+10,
+11,
+12
+],
+"yt": "zsOnAHAY6to",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+92,
+141
+],
+[
+143,
+182
+],
+[
+216,
+235
+]
+]
+}
+},
+"ge-b1-5c": {
+"video": {
+"title": "3 tips on how to study effectively",
+"slides": [
+10,
+11,
+12
+],
+"yt": "TjPFZaMe2yw",
+"src": "TED-Ed · YouTube",
+"ok": 1,
+"cl": [
+[
+7,
+51
+],
+[
+137,
+273
+]
+]
+}
+},
+"ge-b1-6c": {
+"video": {
+"title": "The surprising benefits of exercising with friends",
+"slides": [
+11,
+12,
+13
+],
+"yt": "9WceU6hpuME",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+18,
+37
+],
+[
+70,
+106
+],
+[
+156,
+181
+]
+]
+}
+},
+"ge-b1-7c": {
+"video": {
+"title": "Mystery flying objects",
+"slides": [
+11,
+12,
+13
+],
+"yt": "mEoSi6l99OE",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+48,
+68
+],
+[
+148,
+166
+],
+[
+221,
+252
+]
+]
+}
+},
+"ge-b1-8c": {
+"video": {
+"title": "How to solve the world’s plastic problem",
+"slides": [
+10,
+11,
+12
+],
+"yt": "W1wmSJsxk3w",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+0,
+28
+],
+[
+134,
+162
+],
+[
+205,
+264
+]
+]
 }
 },
 "ge-b1-9c": {
 "video": {
-"title": "A glimpse of teenage life in ancient Rome",
+"title": "Why do we have so much stuff?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "juWYhMoDTN0"
+"yt": "KtWlmbDsx-U",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+0,
+48
+],
+[
+184,
+221
+],
+[
+240,
+273
+]
+]
 }
 },
 "ge-b2-10c": {
 "video": {
-"title": "Rosalind Franklin: DNA's unsung hero",
+"title": "Discoveries of the deep sea",
 "slides": [
 9,
 10,
 11,
 12
 ],
-"yt": "BIP0lYrdirI"
+"yt": "bLkvQrqkVCI",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+84,
+117
+],
+[
+129,
+159
+],
+[
+240,
+278
+]
+]
 }
 },
 "ge-b2-11c": {
 "video": {
-"title": "How can you change someone's mind?",
+"title": "How to disagree better",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "58jHhNzUHm4"
+"yt": "rWHGKGS7zSc",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+113,
+167
+],
+[
+172,
+199
+],
+[
+212,
+237
+]
+]
 }
 },
 "ge-b2-12c": {
@@ -388,31 +710,37 @@
 9,
 10
 ],
-"yt": "CNbnLgetqHs"
+"yt": "CNbnLgetqHs",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-b2-1c": {
 "video": {
-"title": "Why is it so hard to break a bad habit?",
+"title": "Five tips to get a new habit to stick",
 "slides": [
 8,
 9,
 10,
 11
 ],
-"yt": "wr6fQ4KpbRM"
+"yt": "GnTIKh5w0j8",
+"src": "BBC Ideas · YouTube",
+"ok": 1
 }
 },
 "ge-b2-2c": {
 "video": {
-"title": "How do you know what's true?",
+"title": "How false news can spread",
 "slides": [
 8,
 9,
 10,
 11
 ],
-"yt": "xg5y6Ao7VE4"
+"yt": "cSKGa_7XJkg",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-b2-3c": {
@@ -423,52 +751,92 @@
 9,
 10
 ],
-"yt": "lN7Fmt1i5TI"
+"yt": "lN7Fmt1i5TI",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-b2-4c": {
 "video": {
-"title": "Would you sacrifice one person to save five?",
+"title": "What do lucky people do differently?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "yg16u_bzjPE"
+"yt": "liyXmIQOTLs",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+47,
+112
+],
+[
+116,
+156
+]
+]
 }
 },
 "ge-b2-5c": {
 "video": {
-"title": "Why do we feel nostalgia?",
+"title": "Is there anything good about shame?",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "WiTgn5QH_HU"
+"yt": "hmnW6F3-KqE",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+108,
+167
+],
+[
+202,
+250
+]
+]
 }
 },
 "ge-b2-6c": {
 "video": {
-"title": "Frida Kahlo: The woman behind the legend",
+"title": "Are artistic brains different?",
 "slides": [
 7,
 8,
 9,
 10
 ],
-"yt": "B9XYtPqWLB4"
+"yt": "Oq2bnLC_DXU",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+110,
+153
+],
+[
+207,
+246
+]
+]
 }
 },
 "ge-b2-7c": {
 "video": {
-"title": "The power of the placebo effect",
+"title": "The world’s most mysterious book",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "z03FQGlGgo0"
+"yt": "8NS4CbBJQ84",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-b2-8c": {
@@ -479,29 +847,55 @@
 9,
 10
 ],
-"yt": "Ts3LIirgDbU"
+"yt": "Ts3LIirgDbU",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-b2-9c": {
 "video": {
-"title": "How to get motivated even when you don't feel like it",
+"title": "Who does the housework?",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "II5h6uJPvvs"
+"yt": "D9jZMLm72a8",
+"src": "BBC Learning English · YouTube",
+"ok": 1,
+"cl": [
+[
+134,
+192
+],
+[
+228,
+270
+]
+]
 }
 },
 "ge-c1-10c": {
 "video": {
-"title": "The method that can \"prove\" almost anything",
+"title": "Why getting things wrong is good for science",
 "slides": [
 10,
 11,
 12
 ],
-"yt": "i60wwZDA1CI"
+"yt": "eff7OOjOR3w",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+82,
+145
+],
+[
+198,
+262
+]
+]
 }
 },
 "ge-c1-11c": {
@@ -512,7 +906,9 @@
 11,
 12
 ],
-"yt": "v5FL9VTBZzQ"
+"yt": "v5FL9VTBZzQ",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-12c": {
@@ -523,7 +919,9 @@
 11,
 12
 ],
-"yt": "LxZkdQfgot8"
+"yt": "LxZkdQfgot8",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-1c": {
@@ -535,18 +933,32 @@
 10,
 11
 ],
-"yt": "G3hXvByzLHs"
+"yt": "G3hXvByzLHs",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-2c": {
 "video": {
-"title": "How will AI change the world?",
+"title": "How AI is changing the job market",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "RzkD_rTEBYs"
+"yt": "p_kF_SDB0-c",
+"src": "BBC World Service · YouTube",
+"ok": 1,
+"cl": [
+[
+78,
+135
+],
+[
+506,
+581
+]
+]
 }
 },
 "ge-c1-3c": {
@@ -557,18 +969,32 @@
 9,
 10
 ],
-"yt": "awhOrqGb-TU"
+"yt": "awhOrqGb-TU",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-4c": {
 "video": {
-"title": "What Earth in 2125 could look like",
+"title": "The simple idea that could transform city life",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "4UJTtk_2ly0"
+"yt": "mnb9OF_19Rg",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+67,
+133
+],
+[
+200,
+251
+]
+]
 }
 },
 "ge-c1-5c": {
@@ -580,7 +1006,9 @@
 11,
 12
 ],
-"yt": "rEnf_CFoyv0"
+"yt": "rEnf_CFoyv0",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-6c": {
@@ -591,7 +1019,9 @@
 9,
 10
 ],
-"yt": "fNV7CsKI5m8"
+"yt": "fNV7CsKI5m8",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-7c": {
@@ -602,18 +1032,36 @@
 9,
 10
 ],
-"yt": "p7EsMIxcN5s"
+"yt": "p7EsMIxcN5s",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c1-8c": {
 "video": {
-"title": "Can you outsmart a troll (by thinking like one)?",
+"title": "A brief history of media panics",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "Iu4OdhjnN4I"
+"yt": "Mp4S896JXyU",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+71,
+138
+],
+[
+268,
+300
+],
+[
+389,
+406
+]
+]
 }
 },
 "ge-c1-9c": {
@@ -624,7 +1072,9 @@
 10,
 11
 ],
-"yt": "AESkozhaT4s"
+"yt": "AESkozhaT4s",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-10c": {
@@ -635,7 +1085,9 @@
 10,
 11
 ],
-"yt": "D-2p86FvqF4"
+"yt": "D-2p86FvqF4",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-11c": {
@@ -647,19 +1099,27 @@
 12,
 13
 ],
-"yt": "JhxuP0AuRPA"
+"yt": "JhxuP0AuRPA",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-12c": {
 "video": {
-"title": "Why your life needs novelty, no matter your age",
+"title": "Would you opt for a life with no pain?",
 "slides": [
 10,
 11,
 12
 ],
-"yt": "qrVHoobmZLw",
-"src": "TED · YouTube"
+"yt": "XNP1x11Z2Ig",
+"src": "TED-Ed · YouTube",
+"ok": 1,
+"more": {
+"t": "Why your life needs novelty, no matter your age",
+"by": "TED, Kenneth Chabert",
+"url": "https://www.youtube.com/watch?v=qrVHoobmZLw"
+}
 }
 },
 "ge-c2-1c": {
@@ -671,7 +1131,9 @@
 11,
 12
 ],
-"yt": "PJJ_pRqvtCs"
+"yt": "PJJ_pRqvtCs",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-2c": {
@@ -682,7 +1144,9 @@
 10,
 11
 ],
-"yt": "_Z_FOtfKyfo"
+"yt": "_Z_FOtfKyfo",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-3c": {
@@ -693,18 +1157,36 @@
 9,
 10
 ],
-"yt": "RX-upJeSm7w"
+"yt": "RX-upJeSm7w",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-4c": {
 "video": {
-"title": "How to enter flow state",
+"title": "What the infinite scroll is doing to our brains",
 "slides": [
 8,
 9,
 10
 ],
-"yt": "0rIjFCNay2Q"
+"yt": "sZPdqwMVCD0",
+"src": "BBC World Service · YouTube",
+"ok": 1,
+"cl": [
+[
+156,
+256
+],
+[
+260,
+324
+],
+[
+353,
+382
+]
+]
 }
 },
 "ge-c2-5c": {
@@ -715,7 +1197,9 @@
 9,
 10
 ],
-"yt": "Xu-QfE_1ksk"
+"yt": "Xu-QfE_1ksk",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-6c": {
@@ -726,7 +1210,9 @@
 10,
 11
 ],
-"yt": "jLOuMXnM5wk"
+"yt": "jLOuMXnM5wk",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-7c": {
@@ -737,18 +1223,32 @@
 9,
 10
 ],
-"yt": "XJasV-itdoc"
+"yt": "XJasV-itdoc",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 },
 "ge-c2-8c": {
 "video": {
-"title": "The \"End of History\" Illusion",
+"title": "How good are you at predicting the future?",
 "slides": [
 9,
 10,
 11
 ],
-"yt": "kfDvdYj0_fA"
+"yt": "NG7RTZQAIfA",
+"src": "BBC Ideas · YouTube",
+"ok": 1,
+"cl": [
+[
+44,
+128
+],
+[
+199,
+250
+]
+]
 }
 },
 "ge-c2-9c": {
@@ -759,7 +1259,9 @@
 11,
 12
 ],
-"yt": "c_Eutci7ack"
+"yt": "c_Eutci7ack",
+"src": "TED-Ed · YouTube",
+"ok": 1
 }
 }
 }

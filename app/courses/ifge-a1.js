@@ -1,5 +1,5 @@
 /* IF General English A1 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-a1-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-a1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-a1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-a1",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English A1 · Video",
-"sub": "Very easy real-world texts, BBC podcasts and short videos",
-"blurb": "The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Very easy real-world texts, podcasts and short films",
+"blurb": "The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -542,8 +542,10 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: How some friendships last — and others don’t",
+"title": "1.3 Film: How some friendships last — and others don’t",
 "yt": "kOVdiDUlNsg",
+"ok": 1,
+"src": "TED-Ed · Iseult Gillespie · YouTube · 5 min",
 "intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -1130,10 +1132,11 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
+"type": "video",
 "title": "2.2 Podcast: Talking about family",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240503",
-"series": "6 Minute English",
+"yt": "x72gP4HrU58",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -1362,8 +1365,10 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: What can DNA tests really tell us about our ancestry?",
+"title": "2.3 Film: What can DNA tests really tell us about our ancestry?",
 "yt": "YiydsMxOdM8",
+"ok": 1,
+"src": "TED-Ed · Prosanta Chakrabarty · YouTube · 6 min",
 "intro": "TED-Ed · Prosanta Chakrabarty · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2182,93 +2187,95 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: Why can’t you put metal in a microwave?",
-"yt": "ZExGV6jSuBw",
-"intro": "TED-Ed · Aaron Slepkov · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: What Do Astronauts Eat in Space?",
+"yt": "0nOlFG6XEpo",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The microwave idea started with a sweet in a pocket.",
+"q": "Astronauts can eat chocolate in space.",
 "a": true,
-"why": "True: a candy bar melted in 1945"
+"why": "Chocolate, nuts and dried fruit are snacks"
 },
 {
 "t": "tf",
-"q": "Microwaves heat the water in food.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "A fork in a microwave can make sparks.",
-"a": true,
-"why": "True"
-},
-{
-"t": "tf",
-"q": "Soup from a microwave is different from soup from a cooker.",
+"q": "Astronauts eat a lot of bread in space.",
 "a": false,
-"why": "False: it is the same soup"
+"why": "Bread makes crumbs, so they eat tortillas"
+},
+{
+"t": "tf",
+"q": "Astronauts can have fresh apples.",
+"a": true,
+"why": "But only a few"
+},
+{
+"t": "tf",
+"q": "Astronauts have no choice. They all eat the same food.",
+"a": false,
+"why": "They try the food first and say what they want"
 },
 {
 "t": "mc",
-"q": "Who was Percy Spencer?",
+"q": "What do they add to some food before they heat it?",
 "o": [
-"an engineer",
-"a cook",
-"a teacher"
+"milk",
+"water",
+"oil"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What strong flavour do many astronauts love?",
+"o": [
+"hot sauce",
+"sugar",
+"mint"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When did his candy bar melt?",
+"q": "Why don’t they eat normal bread?",
 "o": [
-"in 1945",
-"in 1985",
-"in 2005"
+"It is very heavy.",
+"It is expensive.",
+"It makes crumbs."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How long can you keep the tortillas?",
+"o": [
+"18 days",
+"up to 18 months",
+"18 years"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What do they make with tortillas?",
+"o": [
+"tacos and pizzas",
+"cakes",
+"soup"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened in his next tests?",
+"q": "Who tries the new food before it goes to space?",
 "o": [
-"Popcorn popped and an egg exploded.",
-"The plants grew.",
-"The ice got bigger."
+"only doctors",
+"nobody",
+"people on Earth"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What do microwaves heat in food?",
-"o": [
-"the water",
-"the salt",
-"the plate"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How far do microwaves go into food?",
-"o": [
-"a few centimetres",
-"a few metres",
-"a few kilometres"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which thing can make sparks?",
-"o": [
-"a fork",
-"a potato",
-"a cup of water"
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -2770,10 +2777,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: Talking about routines",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240607",
-"series": "6 Minute English",
+"yt": "sJ7sRSK2in4",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Jun 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3002,8 +3010,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: Why sitting is bad for you",
+"title": "4.3 Film: Why sitting is bad for you",
 "yt": "wUEl8KrMz14",
+"ok": 1,
+"src": "TED-Ed · Murat Dalkilinç · YouTube · 5 min",
 "intro": "TED-Ed · Murat Dalkilinç · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3822,91 +3832,93 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: The science of spiciness",
-"yt": "qD0_yWgifDM",
-"intro": "TED-Ed · Rose Eveleth · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: Space is Spicier: Peppers Growing on Station",
+"yt": "F3_1xgCbORs",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Spicy is a taste, like sweet or salty.",
-"a": false,
-"why": "False: it is not a taste; it is like heat"
-},
-{
-"t": "tf",
-"q": "A sweet bell pepper has got 0 heat on the Scoville scale.",
+"q": "You can grow peppers on the space station.",
 "a": true,
-"why": "True: 0 units"
+"why": "Astronauts do it"
 },
 {
 "t": "tf",
-"q": "People used spices like mustard thousands of years ago.",
-"a": true,
-"why": "True: about 23,000 years ago"
-},
-{
-"t": "tf",
-"q": "People who love spicy food feel less pain.",
+"q": "The plants grow in a big garden.",
 "a": false,
-"why": "False: they feel the same pain; they just like it more"
+"why": "In a box, about as big as a kitchen oven"
+},
+{
+"t": "tf",
+"q": "A pepper has more vitamin C than an orange.",
+"a": true,
+"why": "The scientist says so"
+},
+{
+"t": "tf",
+"q": "The peppers are ready in one week.",
+"a": false,
+"why": "In about three and a half months"
 },
 {
 "t": "mc",
-"q": "What does the brain think when you eat a chilli?",
+"q": "What is Matt’s job?",
 "o": [
-"My mouth is on fire.",
-"My mouth is cold.",
-"My mouth is sweet."
+"He is a cook.",
+"He is a plant scientist.",
+"He is an astronaut."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did the astronaut give the plants?",
+"o": [
+"water",
+"salt",
+"milk"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happens to your body?",
+"q": "How many small plants are there?",
 "o": [
-"You sweat and your heart beats faster.",
-"You sleep.",
-"You get cold."
+"8",
+"48",
+"480"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Where do these peppers come from?",
+"o": [
+"New Mexico, in the USA",
+"Italy",
+"India"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does menthol (mint) do?",
+"q": "Why did they choose these peppers?",
 "o": [
-"It feels cold.",
-"It feels hot.",
-"It feels sweet."
+"They were cheap.",
+"They are blue.",
+"They have a good flavour and grow well."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Why does wasabi burn your nose?",
+"q": "Where do the scientists want to send people?",
 "o": [
-"Its small molecules go up into the nose.",
-"It is very cold.",
-"It is very salty."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How hot is the Carolina Reaper?",
-"o": [
-"1.5 to 2 million units",
-"1,200 units",
-"0 units"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is one reason for spices in hot countries?",
-"o": [
-"to kill bacteria",
-"to make food cold",
-"to make food sweet"
+"to the Moon and Mars",
+"to the Sun",
+"to New Mexico"
 ],
 "a": 0
 }
@@ -4642,8 +4654,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: How playing an instrument benefits your brain",
+"title": "6.3 Film: How playing an instrument benefits your brain",
 "yt": "R0JKCYZ8hng",
+"ok": 1,
+"src": "TED-Ed · Anita Collins · YouTube · 5 min",
 "intro": "TED-Ed · Anita Collins · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5462,8 +5476,15 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: The science of stage fright (and how to overcome it)",
+"title": "7.3 Film: The science of stage fright (and how to overcome it)",
 "yt": "K93fMnFKwfI",
+"ok": 1,
+"more": {
+"t": "How I beat stage fright",
+"by": "TED, Joe Kowan",
+"url": "https://www.youtube.com/watch?v=lq_BVyou38s"
+},
+"src": "TED-Ed · Mikael Cho · YouTube · 4 min",
 "intro": "TED-Ed · Mikael Cho · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6050,10 +6071,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Talking about travel",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/240628",
-"series": "6 Minute English",
+"yt": "JgB6-RWnV9M",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Jun 2024 · 5 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6282,8 +6304,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: Newton’s 3 Laws, with a bicycle",
+"title": "8.3 Film: Newton’s 3 Laws, with a bicycle",
 "yt": "JGO_zDWmkvk",
+"ok": 1,
+"src": "TED-Ed · Joshua Manley · YouTube · 4 min",
 "intro": "TED-Ed · Joshua Manley · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6870,10 +6894,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Talking about your year",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/251226",
-"series": "6 Minute English",
+"yt": "WGZFo81hvj0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Dec 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7102,8 +7127,10 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: The history of the world according to cats",
+"title": "9.3 Film: The history of the world according to cats",
 "yt": "Jsj-hDW9bS8",
+"ok": 1,
+"src": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min",
 "intro": "TED-Ed · Eva-Maria Geigl · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7922,8 +7949,10 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Why do we have to wear sunscreen?",
+"title": "10.3 Film: Why do we have to wear sunscreen?",
 "yt": "ZSJITdsTze0",
+"ok": 1,
+"src": "TED-Ed · Kevin P. Boyd · YouTube · 5 min",
 "intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

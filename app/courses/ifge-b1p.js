@@ -1,5 +1,5 @@
 /* IF General English B1+ · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b1p-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-b1p/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-b1p/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-b1p",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English B1+ · Video",
-"sub": "Real articles, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real articles, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -546,93 +546,109 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: How some friendships last — and others don’t",
-"yt": "kOVdiDUlNsg",
-"intro": "TED-Ed · Iseult Gillespie · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.3 Film: The surprising benefits of exercising with friends",
+"yt": "9WceU6hpuME",
+"ok": 1,
+"cl": [
+[
+18,
+37
+],
+[
+70,
+106
+],
+[
+156,
+181
+]
+],
+"src": "BBC Ideas · YouTube",
+"intro": "BBC Ideas · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "People usually think strangers like them more than they really do.",
-"a": false,
-"why": "Myth: the “liking gap” is the opposite"
-},
-{
-"t": "tf",
-"q": "A good friend can make a hill look less steep.",
+"q": "Friends can help you to keep going when you are tired.",
 "a": true,
-"why": "Fact: the 2008 study"
+"why": "Fact: people who felt supported got tired less quickly"
 },
 {
 "t": "tf",
-"q": "Long-distance friendships cannot stay strong.",
+"q": "People enjoy rowing alone more than rowing together.",
 "a": false,
-"why": "Myth: they can, with regular contact"
+"why": "Myth: one of them calls it “miserable”"
 },
 {
 "t": "tf",
-"q": "Talking openly is a good way to solve problems between friends.",
+"q": "Doing something hard together can bring people closer.",
 "a": true,
-"why": "Fact"
+"why": "Fact: teams that helped each other felt closer"
+},
+{
+"t": "tf",
+"q": "The good feeling is gone the next morning.",
+"a": false,
+"why": "Myth: they still felt better a week later"
 },
 {
 "t": "mc",
-"q": "In the 2008 study, what did people with a good friend think about the hill?",
+"q": "What do friends shout from behind?",
 "o": [
-"It was steeper.",
-"It was less steep.",
-"It was too dangerous."
+"Slow down!",
+"Come on, you can finish it!",
+"You can sleep later!"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is the “liking gap”?",
+"q": "How long did the twenty-five teenagers have to row?",
 "o": [
-"We think strangers like us less than they actually do.",
-"We like old friends more than new ones.",
-"Friends like the same things."
+"for ten minutes",
+"until the music stopped",
+"as long as they could"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What was different about those who felt supported?",
+"o": [
+"They got tired less quickly.",
+"They rowed in silence.",
+"They always came first."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What happened to people who talked to one new person a day for a week?",
+"q": "How does one rower describe rowing alone?",
 "o": [
-"They felt more afraid.",
-"They felt less afraid of rejection and more confident.",
-"They stopped talking to old friends."
+"relaxing",
+"miserable",
+"exciting"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where can companionship start?",
+"q": "What did more than fifty teams of teenagers do?",
 "o": [
-"only online",
-"in the same class or on the same team",
-"only at work"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What helps to keep a friendship strong?",
-"o": [
-"being consistent",
-"meeting only once a year",
-"never disagreeing"
+"They went fifty miles in two days.",
+"They played fifty matches.",
+"They rowed across a lake."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the best way to deal with a problem between friends?",
+"q": "Which teams felt closer at the end?",
 "o": [
-"ignore it",
-"talk about it without judging",
-"ask other friends to decide"
+"the fastest ones",
+"the smallest ones",
+"the ones that helped each other"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -1374,8 +1390,10 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: A day in the life of an ancient Egyptian doctor",
+"title": "2.3 Film: A day in the life of an ancient Egyptian doctor",
 "yt": "2rvLEJrQm7g",
+"ok": 1,
+"src": "TED-Ed · Elizabeth Cox · YouTube · 5 min",
 "intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2192,8 +2210,10 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to practice effectively...for just about anything",
+"title": "3.3 Film: How to practice effectively...for just about anything",
 "yt": "f2O6mQkFiiw",
+"ok": 1,
+"src": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min",
 "intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3024,8 +3044,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: Could we actually live on Mars?",
+"title": "4.3 Film: Could we actually live on Mars?",
 "yt": "DMMPYkRrd4o",
+"ok": 1,
+"src": "TED-Ed · Mari Foroutan · YouTube · 4 min",
 "intro": "TED-Ed · Mari Foroutan · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3617,10 +3639,11 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
+"type": "video",
 "title": "5.2 Podcast: Do our pets care about us?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220210",
-"series": "6 Minute English",
+"yt": "aq1snwtQUQ4",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 10 Feb 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3850,93 +3873,95 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: Which is stronger: Glue or tape?",
-"yt": "HHuTrcXNxOk",
-"intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: Crazy Engineering: Gecko Gripper",
+"yt": "6zasTmmR95E",
+"ok": 1,
+"src": "NASA/JPL · YouTube",
+"intro": "NASA/JPL · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The oldest glue we know is over 8,000 years old.",
-"a": true,
-"why": "True: from a cave near the Dead Sea"
-},
-{
-"t": "tf",
-"q": "Tape is generally stronger than glue.",
+"q": "The feet of a gecko feel sticky.",
 "a": false,
-"why": "False: glue is generally stronger"
+"why": "They are not sticky to the touch"
 },
 {
 "t": "tf",
-"q": "You can usually peel tape off and use it again.",
+"q": "A gecko’s foot has millions of tiny hairs.",
 "a": true,
-"why": "True: its bonds are reversible"
+"why": "They help it to hold almost anything"
 },
 {
 "t": "tf",
-"q": "Liquid glue is perfect for repairs in space.",
+"q": "The new material can be used again and again.",
+"a": true,
+"why": "You can turn the stickiness on and off"
+},
+{
+"t": "tf",
+"q": "Nobody has tested it without gravity.",
 "a": false,
-"why": "False: it doesn’t work in zero gravity"
+"why": "They tested it on a special plane"
 },
 {
 "t": "mc",
-"q": "What was the ancient glue used for?",
+"q": "What is the problem with Velcro?",
 "o": [
-"building houses",
-"waterproofing baskets and making tools",
-"fixing boats"
+"It is too expensive.",
+"You need two sides, and bits can come off.",
+"It is too heavy for space."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What two kinds of bonds does glue need?",
+"q": "How fast can a gecko go from the floor to the ceiling?",
 "o": [
-"adhesive and cohesive bonds",
-"hot and cold bonds",
-"wet and dry bonds"
+"in two seconds",
+"in twenty seconds",
+"in two minutes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why do many glues have a strong smell?",
+"q": "When does the new material stick?",
 "o": [
-"because of the plants in them",
-"because the solvent evaporates",
-"because they are very old"
+"when it is wet",
+"when it is hot",
+"when you pull it sideways"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the special plane’s funny name?",
+"o": [
+"the Flying Gecko",
+"the Vomit Comet",
+"the Space Bus"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why can two-part glues be stronger?",
+"q": "How long does each test without gravity last?",
 "o": [
-"They are thicker.",
-"Their parts react chemically instead of just drying.",
-"They contain tape."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Which glue may form the strongest bonds?",
-"o": [
-"super glue",
-"school glue",
-"flour and water"
+"about 20 seconds",
+"about 20 minutes",
+"about two hours"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Why is duct tape used for repairs in space?",
+"q": "What might future robots do outside the Space Station?",
 "o": [
-"It is cheaper.",
-"Liquid glues don’t work in zero gravity.",
-"Astronauts like the colour."
+"grow plants",
+"take tourists",
+"repair and inspect it"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -4446,10 +4471,11 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
+"type": "video",
 "title": "6.2 Podcast: Talking at the table",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240502",
-"series": "6 Minute English",
+"yt": "xy27CfuFtJE",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 2 May 2024 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -4683,8 +4709,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: Why do we have to wear sunscreen?",
+"title": "6.3 Film: Why do we have to wear sunscreen?",
 "yt": "ZSJITdsTze0",
+"ok": 1,
+"src": "TED-Ed · Kevin P. Boyd · YouTube · 5 min",
 "intro": "TED-Ed · Kevin P. Boyd · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5280,10 +5308,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Microadventures!",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-180322",
-"series": "6 Minute English",
+"yt": "aMe78rHCzF0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 22 Mar 2018 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5517,93 +5546,105 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: What would happen if you didn’t sleep?",
-"yt": "dqONk48l5vY",
-"intro": "TED-Ed · Claudia Aguirre · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.3 Film: 5 reasons why you should sleep more",
+"yt": "NdGtpitysAw",
+"ok": 1,
+"cl": [
+[
+1,
+36
+],
+[
+42,
+91
+]
+],
+"src": "BBC Ideas · YouTube",
+"intro": "BBC Ideas · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "A student once stayed awake for 11 days.",
+"q": "Sleep helps you to remember what you learn.",
 "a": true,
-"why": "True: 264 hours in 1965"
+"why": "It is good for your memory"
 },
 {
 "t": "tf",
-"q": "Teenagers need less sleep than adults.",
+"q": "You only need sleep after you have learned something.",
 "a": false,
-"why": "False: about 10 hours, adults 7 to 8"
+"why": "You need it before and after"
 },
 {
 "t": "tf",
-"q": "The brain cleans itself mainly while we sleep.",
-"a": true,
-"why": "True: the glymphatic system"
+"q": "It’s a good idea to study all night before an exam.",
+"a": false,
+"why": "Your brain can’t take in new things"
 },
 {
 "t": "tf",
-"q": "Two thirds of US teenagers are regularly sleep-deprived.",
+"q": "A famous song was written after a night’s sleep.",
 "a": true,
-"why": "True: an estimated 66%"
+"why": "Keith Richards of the Rolling Stones"
 },
 {
 "t": "mc",
-"q": "How old was Randy Gardner in 1965?",
+"q": "Which part of your life does the first part of the film talk about?",
 "o": [
-"15",
-"17",
-"21"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What happened to Randy by the second day?",
-"o": [
-"His eyes stopped focusing.",
-"He fell asleep.",
-"He felt stronger."
+"learning",
+"eating",
+"sport"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did he feel by the third day?",
+"q": "What should your head be like before you learn something?",
 "o": [
-"calm and relaxed",
-"moody and uncoordinated",
-"very hungry"
+"a full cupboard",
+"a dry sponge",
+"a clean window"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How much sleep do adults need, according to the video?",
+"q": "What does the film tell students not to do?",
 "o": [
-"5 to 6 hours",
-"7 to 8 hours",
-"10 to 11 hours"
+"drink water",
+"study with friends",
+"stay awake all night before an exam"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did Keith Richards do before he went to sleep?",
+"o": [
+"He started a tape recorder.",
+"He watched a film.",
+"He wrote a letter."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did he find at the start of the tape in the morning?",
+"o": [
+"a friend’s message",
+"the beginning of “Satisfaction”",
+"nothing"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which chemicals build up and help us feel sleepy?",
+"q": "What was on the rest of the tape?",
 "o": [
-"adenosine and melatonin",
-"sugar and salt",
-"vitamin C and iron"
+"a second song",
+"street noise",
+"his own snoring"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What does the glymphatic system do?",
-"o": [
-"It clears waste from the brain.",
-"It controls our dreams.",
-"It wakes us up."
-],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -6109,10 +6150,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Can we live without plastic?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231214",
-"series": "6 Minute English",
+"yt": "mpxwlItsDA8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 14 Dec 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6341,8 +6383,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What would happen if you didn’t drink water?",
+"title": "8.3 Film: What would happen if you didn’t drink water?",
 "yt": "9iMGFqMmUFs",
+"ok": 1,
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
 "intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6929,10 +6973,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Making old things last longer",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2021/ep-210624",
-"series": "6 Minute English",
+"yt": "ObuDxIh89V8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7161,8 +7206,10 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: The history of chocolate",
+"title": "9.3 Film: The history of chocolate",
 "yt": "ibjUpk9Iagk",
+"ok": 1,
+"src": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min",
 "intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7466,7 +7513,7 @@ IFX.course({
 "Discuss and decide · Who should the science centre be named after? Talk about: Marie Curie, Isaac Newton, Ada Lovelace, Albert Einstein, a local scientist, Charles Darwin.",
 "Photo talk · Imagine a photo of a busy laboratory bench with bottles, test tubes and scientific equipment. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of a student with headphones working at a long table in a grand old library. Describe it for one minute: who, where, what is happening, how they feel.",
-"What do you think made Marie Curie so successful?",
+"What do you think made Katherine Johnson so successful?",
 "Is it harder or easier to become a scientist today?"
 ],
 "lessons": [
@@ -7749,10 +7796,11 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
+"type": "video",
 "title": "10.2 Podcast: Why are some animals black and white?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260305",
-"series": "6 Minute English",
+"yt": "a5UADG2c0sw",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 5 Mar 2026 · 7 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7981,93 +8029,95 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: The genius of Marie Curie",
-"yt": "w6JFRi0Qm_s",
-"intro": "TED-Ed · Shohini Ghose · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: About NASA Mathematician Katherine Johnson",
+"yt": "jdqLM20r0qA",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Marie Curie was born in France.",
-"a": false,
-"why": "Myth: she grew up in Warsaw"
-},
-{
-"t": "tf",
-"q": "She discovered two new elements.",
+"q": "Katherine went to college when she was 15.",
 "a": true,
-"why": "Fact: polonium and radium"
+"why": "She was brilliant at maths"
 },
 {
 "t": "tf",
-"q": "She was the first woman to win a Nobel Prize.",
-"a": true,
-"why": "Fact: in 1903"
-},
-{
-"t": "tf",
-"q": "Her papers are still safe to touch without protection.",
+"q": "Everyone treated her fairly.",
 "a": false,
-"why": "Myth: you need protective gear"
+"why": "She faced problems because of her skin colour and because she was a woman"
+},
+{
+"t": "tf",
+"q": "At NASA, a “computer” was once a person.",
+"a": true,
+"why": "Women did the calculations by hand"
+},
+{
+"t": "tf",
+"q": "She stopped working before the Moon landing.",
+"a": false,
+"why": "Her most famous work was on Apollo 11"
 },
 {
 "t": "mc",
-"q": "Why did Marie study at the “Floating University”?",
+"q": "What could she do at school?",
 "o": [
-"It was on a boat.",
-"Women could not go to university in Warsaw.",
-"It was free."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did she study at the Sorbonne in Paris?",
-"o": [
-"physics and mathematics",
-"medicine and biology",
-"history and languages"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Who discovered that uranium gave off strange radiation in 1896?",
-"o": [
-"Pierre Curie",
-"Henri Becquerel",
-"Marie Curie"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Why did she call one new element polonium?",
-"o": [
-"after her home country, Poland",
-"after a Greek word",
-"after her daughter"
+"solve problems before the teacher finished writing them",
+"read in five languages",
+"repair machines"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "In which subject did she win her second Nobel Prize, in 1911?",
+"q": "What changed in 1939?",
 "o": [
-"physics",
-"chemistry",
-"medicine"
+"She joined NASA.",
+"She became one of the first Black students at her university.",
+"She won a medal."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did she do during the First World War?",
+"q": "Why did the maths have to be perfect?",
 "o": [
-"She opened mobile X-ray units.",
-"She taught in Poland.",
-"She stopped working."
+"The machines were slow.",
+"She wanted a better job.",
+"The astronauts’ lives depended on it."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What did John Glenn do in 1962?",
+"o": [
+"He flew around the Earth.",
+"He walked on the Moon.",
+"He became president."
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "What did she receive in 2015?",
+"o": [
+"a house",
+"one of the highest honours in the USA",
+"a place on a space flight"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did she mean by “You are no better than anyone else, and no one is better than you”?",
+"o": [
+"Competition is good.",
+"Nobody can be perfect.",
+"All people are equal."
+],
+"a": 2
 }
 ]
 },
@@ -8569,10 +8619,11 @@ IFX.course({
 },
 {
 "id": "11.2l",
-"type": "podcast",
+"type": "video",
 "title": "11.2 Podcast: How important is politeness?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250605",
-"series": "6 Minute English",
+"yt": "5wynL5ttotw",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 5 Jun 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -8801,93 +8852,95 @@ IFX.course({
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Video: How friendship affects your brain",
-"yt": "YmVpwXH4jhA",
-"intro": "TED-Ed · Shannon Odell · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "11.3 Film: Teen Brain Development",
+"yt": "EpfnDijz2d8",
+"ok": 1,
+"src": "National Institute on Drug Abuse (NIDA/NIH) · YouTube",
+"intro": "National Institute on Drug Abuse (NIDA/NIH) · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Teenagers often spend as much time with friends as with their parents.",
+"q": "The brain keeps developing until our mid-twenties.",
 "a": true,
-"why": "Fact"
+"why": "Our experiences shape it"
 },
 {
 "t": "tf",
-"q": "The brain’s reward centre is less active in the teenage years.",
+"q": "A baby’s brain is finished at birth.",
 "a": false,
-"why": "Myth: it is more active"
+"why": "A lot still has to be “programmed”"
 },
 {
 "t": "tf",
-"q": "Our ability to understand other people is finished by age five.",
-"a": false,
-"why": "Myth: it keeps developing in the teen years"
-},
-{
-"t": "tf",
-"q": "Friends often walk at the same speed without noticing.",
+"q": "Small everyday events can change the brain.",
 "a": true,
-"why": "Fact"
+"why": "They can make or break connections"
+},
+{
+"t": "tf",
+"q": "We have no control over how our brain develops.",
+"a": false,
+"why": "Our decisions make a difference"
 },
 {
 "t": "mc",
-"q": "What did the speaker’s friend Priya do after a breakup?",
+"q": "What is the speaker’s complaint at the start?",
 "o": [
-"She went on holiday.",
-"She came over and listened.",
-"She sent a long letter."
+"School is boring.",
+"Adults say no, but don’t explain why.",
+"Friends don’t listen."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What do scientists call the big change in teenagers’ social lives?",
+"q": "What does a newborn’s brain look like from the outside?",
 "o": [
-"a social reorientation",
-"a friendship test",
-"a brain holiday"
+"a smaller adult brain",
+"a map",
+"a keyboard"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What does the ventral striatum do?",
+"q": "What do the thick bundles of fibres do?",
 "o": [
-"It controls movement.",
-"It is the brain’s reward centre.",
-"It stores memories of school."
+"protect the brain",
+"store food",
+"connect different parts of the brain"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does the speaker compare harmful habits to?",
+"o": [
+"a slow car",
+"mixing up the letters on a keyboard",
+"a broken window"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What is “Theory of Mind”?",
+"q": "Why is the damage worse for teenagers?",
 "o": [
-"understanding other people’s thoughts and feelings",
-"remembering lots of facts",
-"thinking very quickly"
+"They are weaker.",
+"They sleep more.",
+"The “program” is still being written."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "When does Theory of Mind begin?",
+"q": "What does the speaker choose at the end?",
 "o": [
-"at about 18 months",
-"at about five years",
-"at about thirteen"
+"to make smarter decisions",
+"to ignore adults",
+"to study computers"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "What is “interpersonal synchrony”?",
-"o": [
-"arguing with friends",
-"people’s actions and feelings becoming coordinated",
-"making new friends online"
-],
-"a": 1
 }
 ]
 },
@@ -9389,10 +9442,11 @@ IFX.course({
 },
 {
 "id": "12.2l",
-"type": "podcast",
+"type": "video",
 "title": "12.2 Podcast: Real Easy English: Talking about mistakes",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/250502",
-"series": "6 Minute English",
+"yt": "eK5Tsornvng",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · 2 May 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -9621,8 +9675,10 @@ IFX.course({
 {
 "id": "12.3w",
 "type": "video",
-"title": "12.3 Video: Why you procrastinate even when it feels bad",
+"title": "12.3 Film: Why you procrastinate even when it feels bad",
 "yt": "FWTNMzK9vG4",
+"ok": 1,
+"src": "TED-Ed · YouTube · 6 min",
 "intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

@@ -1,6 +1,6 @@
 /* IF General English C1 · More videos: the first C1 video course (13 Dec 2026), kept as extra practice when the class course was rebuilt in the B1+/B2 format (19 Dec 2026).
-   Built by a script from the lesson data. Videos play from YouTube, podcasts from the BBC, articles open on the Guardian:
-   nothing is copied; the questions and examples are IF Academy's own. */
+   Podcasts come from BBC Learning English, films from TED-Ed and US public agencies, all in YouTube's own player (tools/ifge-media/c1x.json, 2 Jan 2027); articles open on the Guardian.
+   Nothing is copied; the questions and examples are IF Academy's own. */
 IFX.course({
 "id": "ifge-c1x",
 "track": "general",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English C1 · More videos",
-"sub": "TED-Ed videos, Guardian articles, BBC podcasts",
-"blurb": "Extra C1 practice: for each lesson the key words, the TED-Ed video, the grammar, the Guardian article and the BBC 6 Minute English podcast, with questions after each.",
+"sub": "Films, Guardian articles, podcasts",
+"blurb": "Extra C1 practice: for each lesson the key words, a short authentic film, the grammar, a Guardian article and a podcast with real speakers, with questions after each.",
 "units": [
 {
 "id": "u1",
@@ -68,13 +68,13 @@ IFX.course({
 {
 "id": "1.1w",
 "type": "video",
-"title": "1.1 Video: Why you procrastinate even when it feels bad",
+"title": "1.1 Film: Why you procrastinate even when it feels bad",
 "yt": "FWTNMzK9vG4",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "A TED-Ed film. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Procrastination is a time-management problem that discipline can fix.",
 "Procrastination is an emotional reaction to a task that feels threatening.",
@@ -166,7 +166,14 @@ IFX.course({
 ],
 "a": 1
 }
-]
+],
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"more": {
+"t": "Inside the mind of a master procrastinator",
+"by": "TED, Tim Urban",
+"url": "https://www.youtube.com/watch?v=arj7oStGLkU"
+}
 },
 {
 "id": "1.1g",
@@ -318,9 +325,11 @@ IFX.course({
 },
 {
 "id": "1.1l",
-"type": "podcast",
+"type": "video",
 "title": "1.1 Podcast: Why do we procrastinate?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230216",
+"yt": "vP3VOKBcloo",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 16 February 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -383,8 +392,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/200216_6_minute_english_why_do_we_procrastinate_download.mp3"
+]
 },
 {
 "id": "1.2v",
@@ -438,50 +446,52 @@ IFX.course({
 {
 "id": "1.2w",
 "type": "video",
-"title": "1.2 Video: How to stay calm under pressure",
+"title": "1.2 Film: How to stay calm under pressure",
 "yt": "CqgmozFr_GM",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Choking is caused by a lack of practice and preparation.",
-"Choking is mostly a problem of focus: pressure pulls attention to worries or to technique.",
-"Choking is a matter of personality and cannot really be changed."
+"Choking is a matter of personality and cannot really be changed.",
+"Choking is mostly a problem of focus: pressure pulls attention to worries or to technique."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "Choking under pressure happens mainly to beginners.",
 "a": false,
-"why": "Myth: automatic, well-practised skills are most at risk"
+"why": "Automatic, well-practised skills are most at risk"
 },
 {
 "t": "tf",
 "q": "Under pressure, hard thinking tasks suffer more than easy ones.",
 "a": true,
-"why": "Fact: stress uses up working memory"
+"why": "Stress uses up working memory"
 },
 {
 "t": "tf",
 "q": "Thinking carefully about your technique helps you perform.",
 "a": false,
-"why": "Myth: it interrupts skills that should be automatic"
+"why": "It interrupts skills that should be automatic"
 },
 {
 "t": "tf",
 "q": "You can train yourself to perform well under pressure.",
 "a": true,
-"why": "Fact: practise under stress"
+"why": "Practise under stress"
 },
 {
 "t": "mc",
 "q": "Both groups of theories say choking comes down to …",
 "o": [
-"the complex problems",
-"temporary “scratch pad”",
+"talent",
+"luck",
 "focus"
 ],
 "a": 2
@@ -490,19 +500,19 @@ IFX.course({
 "t": "mc",
 "q": "Distraction theories: the mind is busy with …",
 "o": [
+"plans for the next event",
 "worries, doubts and fears",
-"less accurate",
-"deep breaths, a cue word"
+"a different task"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
 "q": "Working memory is described as the brain’s …",
 "o": [
-"less accurate",
+"alarm system",
 "temporary “scratch pad”",
-"focus"
+"permanent store"
 ],
 "a": 1
 },
@@ -511,8 +521,8 @@ IFX.course({
 "q": "In the maths study, stressed students did worse on …",
 "o": [
 "the complex problems",
-"deep breaths, a cue word",
-"less accurate"
+"all of the problems",
+"the simple problems"
 ],
 "a": 0
 },
@@ -520,8 +530,8 @@ IFX.course({
 "t": "mc",
 "q": "Explicit monitoring: pressure makes people …",
 "o": [
-"the complex problems",
-"focus",
+"forget the rules",
+"work too quickly",
 "overanalyse the task"
 ],
 "a": 2
@@ -530,11 +540,11 @@ IFX.course({
 "t": "mc",
 "q": "Golfers who focused on their stroke mechanics became …",
 "o": [
-"self-conscious, anxious",
-"less accurate",
-"temporary “scratch pad”"
+"faster but less careful",
+"more relaxed",
+"less accurate"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -688,9 +698,11 @@ IFX.course({
 },
 {
 "id": "1.2l",
-"type": "podcast",
+"type": "video",
 "title": "1.2 Podcast: Why are we all so stressed?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260423",
+"yt": "QdE63sYqwd8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 23 April 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -753,8 +765,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260423_6_minute_english_why_are_we_all_so_stressed_download.mp3"
+]
 },
 {
 "id": "1.3v",
@@ -808,103 +819,105 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: The benefits of a bilingual brain",
-"yt": "MMmOLN5zBLY",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.3 Film: This is what happens in your brain when you can’t recall a word",
+"yt": "wtovy-1-QUM",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Children should learn two languages early, because adults cannot learn well.",
-"Bilingual people are more intelligent than people with one language.",
-"Bilingualism may not make you smarter, but it keeps the brain healthier and more active."
+"Forgetting names is an early sign that the memory is failing for good.",
+"People who speak several languages should avoid mixing them if they want a good memory.",
+"The word is almost always still in the brain, and the annoying feeling may even help us to find it."
 ],
 "a": 2
 },
 {
 "t": "tf",
-"q": "A child who learns two languages at once will fall behind.",
+"q": "Only older people have this experience.",
 "a": false,
-"why": "Myth: an old view based on flawed studies"
+"why": "Everyone has it, although it becomes more common with age"
 },
 {
 "t": "tf",
-"q": "Adults who learn a language later can be more rational in it.",
+"q": "It is often easier to recognise a face and remember the person’s job than to remember the name.",
 "a": true,
-"why": "Fact: less emotional bias in the second language"
+"why": "Names are what trip us up"
 },
 {
 "t": "tf",
-"q": "Being bilingual makes you more intelligent.",
+"q": "The film says that scientists know exactly what causes the feeling.",
 "a": false,
-"why": "Myth: not necessarily smarter, but a healthier brain"
+"why": "It describes several theories and says that the truth may be a mixture"
 },
 {
 "t": "tf",
-"q": "Speaking two languages may delay dementia.",
+"q": "People in this state tend to put more time and effort into finding the answer.",
 "a": true,
-"why": "Fact: by as much as five years"
+"why": "The feeling of being close seems to motivate us"
 },
 {
 "t": "mc",
-"q": "The two active language skills are …",
+"q": "Which layer of a word do some researchers think is the easiest to lose?",
 "o": [
-"speaking and writing",
-"listening and reading",
-"five years"
+"how it sounds",
+"the ideas connected with it",
+"what it means"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The two passive skills are …",
+"q": "Which kind of word causes the problem most often?",
 "o": [
-"filtering it through the first",
-"listening and reading",
-"speaking and writing"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A compound bilingual develops two languages with …",
-"o": [
-"five years",
-"one set of concepts",
-"plastic"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "A coordinate bilingual uses one language at school and the other …",
-"o": [
-"listening and reading",
-"filtering it through the first",
-"at home, with friends"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "A subordinate bilingual learns a second language by …",
-"o": [
-"filtering it through the first",
-"grey matter",
-"listening and reading"
+"proper names",
+"words for everyday objects",
+"verbs of movement"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Children may learn more easily because their brains are more …",
+"q": "Why does the film mention “The Wizard of Oz”?",
 "o": [
-"at home, with friends",
-"one set of concepts",
-"plastic"
+"to show how a wrong but related word can block the right one",
+"to show that faces are harder to remember than names",
+"to show that people remember old films better than new ones"
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "What did the study of people in a stressful test show?",
+"o": [
+"They stopped trying sooner.",
+"They had the problem more often.",
+"They found the words faster."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might people who speak several languages have this problem more often?",
+"o": [
+"They think about the sound of a word before its meaning.",
+"A word in one language can get in the way of the word in the other.",
+"They know fewer words in each of their languages."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does “cueing” mean in the film?",
+"o": [
+"waiting calmly and thinking about something different",
+"using small clues, such as memories and letters, to reach the word",
+"asking somebody else to say the word for you"
+],
+"a": 1
 }
 ]
 },
@@ -1058,9 +1071,11 @@ IFX.course({
 },
 {
 "id": "1.3l",
-"type": "podcast",
+"type": "video",
 "title": "1.3 Podcast: Learning multiple languages",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/250410",
+"yt": "9ifQ3xRz4hM",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 10 April 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -1123,8 +1138,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250410_6_minute_english_learning_multiple_languages_download.mp3"
+]
 },
 {
 "id": "c",
@@ -1317,17 +1331,19 @@ IFX.course({
 {
 "id": "2.1w",
 "type": "video",
-"title": "2.1 Video: Why people fall for misinformation",
+"title": "2.1 Film: Why people fall for misinformation",
 "yt": "hz6GULbowAk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"The tongue map shows how careless scientists can mislead the public for a century.",
+"The tongue map shows that textbooks cannot be trusted and should be replaced by original research.",
 "The tongue map shows how honest research can be distorted by retelling, simple pictures and our love of a neat story.",
-"The tongue map shows that textbooks cannot be trusted and should be replaced by original research."
+"The tongue map shows how careless scientists can mislead the public for a century."
 ],
 "a": 1
 },
@@ -1335,53 +1351,53 @@ IFX.course({
 "t": "tf",
 "q": "Each part of the tongue detects a different taste.",
 "a": false,
-"why": "Myth: every taste can be sensed across the whole tongue"
+"why": "Every taste can be sensed across the whole tongue"
 },
 {
 "t": "tf",
 "q": "The scientist behind the “tongue map” got his results wrong.",
 "a": false,
-"why": "Myth: his data were sound; later versions distorted them"
+"why": "His data were sound; later versions distorted them"
 },
 {
 "t": "tf",
 "q": "False facts always start with somebody who wants to deceive.",
 "a": false,
-"why": "Myth: many grow from honest mistakes"
+"why": "Many grow from honest mistakes"
 },
 {
 "t": "tf",
 "q": "A clear, simple story is easier to believe than a complicated truth.",
 "a": true,
-"why": "Fact: we like neat stories, and science is often messy"
+"why": "We like neat stories, and science is often messy"
 },
 {
 "t": "mc",
 "q": "Hänig published his paper in the year …",
 "o": [
-"simpler, with clear labels",
-"it was written in German",
-"1901"
+"1901",
+"1801",
+"1974"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "According to the map, sweetness is detected at …",
 "o": [
-"can be sensed all over the tongue",
 "the tip of the tongue",
-"it was written in German"
+"the back of the tongue",
+"the sides of the tongue"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "For the bitter taste, Hänig used …",
 "o": [
 "quinine sulfate",
-"the tip of the tongue",
-"unintentional: the result of mistakes"
+"lemon juice",
+"strong coffee"
 ],
 "a": 0
 },
@@ -1389,18 +1405,18 @@ IFX.course({
 "t": "mc",
 "q": "He was careful to note that every taste …",
 "o": [
-"simpler, with clear labels",
-"can be sensed all over the tongue",
-"1901"
+"needs a different part of the brain",
+"changes as we grow older",
+"can be sensed all over the tongue"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "Misinformation, unlike disinformation, is …",
 "o": [
-"it was written in German",
-"can be sensed all over the tongue",
+"official: the result of bad laws",
+"deliberate: the result of a plan",
 "unintentional: the result of mistakes"
 ],
 "a": 2
@@ -1409,11 +1425,11 @@ IFX.course({
 "t": "mc",
 "q": "Few people could read the original because …",
 "o": [
-"unintentional: the result of mistakes",
-"the tip of the tongue",
-"it was written in German"
+"it was written in German",
+"it was kept secret for years",
+"only one copy was printed"
 ],
-"a": 2
+"a": 0
 }
 ]
 },
@@ -1567,9 +1583,11 @@ IFX.course({
 },
 {
 "id": "2.1l",
-"type": "podcast",
+"type": "video",
 "title": "2.1 Podcast: Restoring trust in science",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220630",
+"yt": "obpKWRcXezA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 30 June 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -1632,8 +1650,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220602_6min_english_science_download.mp3"
+]
 },
 {
 "id": "2.2v",
@@ -1701,101 +1718,103 @@ IFX.course({
 {
 "id": "2.2w",
 "type": "video",
-"title": "2.2 Video: How to spot a misleading graph",
-"yt": "E91bGT9BjYk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.2 Film: Why Statistics?",
+"yt": "yxXsPc0bphQ",
+"ok": 1,
+"src": "U.S. Census Bureau · YouTube",
+"intro": "U.S. Census Bureau · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Graphs are less reliable than words, so we should trust written reports instead.",
-"Graphs can mislead through scale, selection and missing context, so read the labels and ask what story is being told.",
-"Most graphs in advertising and politics contain invented numbers."
+"Statistics are mostly useful for scientists who study tiny things.",
+"Statistics make things that are too big to see small enough to understand.",
+"Statistics are dangerous because people exaggerate them."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "If the numbers in a graph are true, the graph cannot mislead.",
-"a": false,
-"why": "Myth: scale and selection can mislead with true numbers"
-},
-{
-"t": "tf",
-"q": "Bar charts are especially misleading when the scale is cut.",
+"q": "The presenter compares statistics with a microscope.",
 "a": true,
-"why": "Fact: we assume bar size is proportional to the value"
+"why": "One is for things that are too small, the other for things that are too big"
 },
 {
 "t": "tf",
-"q": "A rising number of viewers proves that a programme is getting more popular.",
+"q": "The Census Bureau talks to every American every year.",
 "a": false,
-"why": "Myth: the population grew too; the share held steady"
+"why": "It asks a few questions about every ten years"
 },
 {
 "t": "tf",
-"q": "A change of half a degree in ocean temperature is too small to matter.",
+"q": "A few simple questions can teach us a great deal.",
+"a": true,
+"why": "For example, where new hospitals are needed"
+},
+{
+"t": "tf",
+"q": "According to the film, statistics describe only people’s ages.",
 "a": false,
-"why": "Myth: it can cause massive ecological disruption"
+"why": "Also births, deaths, jobs, earnings and accidents"
 },
 {
 "t": "mc",
-"q": "The 1992 advert claimed that the company made the most reliable …",
+"q": "What does a microscope help us to understand, in the film?",
 "o": [
-"trucks in America",
-"inconsistent",
-"context"
+"disease and how viruses spread",
+"why stars are so bright",
+"how people vote"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The scale on that graph only went from …",
+"q": "Why can’t one person know the whole population?",
 "o": [
-"inconsistent",
-"cherry-picking",
-"95 to 100 per cent"
+"People don’t tell the truth.",
+"There isn’t enough time in a life to meet everyone.",
+"The law doesn’t allow scientists to ask everyone."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Which questions does the census ask?",
+"o": [
+"age, sex, birth and where you live",
+"hobbies and favourite food",
+"income, religion and politics"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "How can a city decide where to build schools?",
+"o": [
+"by looking at the price of land in each area",
+"by asking the head teachers",
+"by finding the areas with a lot of young people"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Zooming in on part of the y-axis makes a small difference look …",
+"q": "What does he call statistics at the end?",
 "o": [
-"cherry-picking",
-"much bigger (exaggerated)",
-"temperature data"
+"a telescope",
+"a macroscope",
+"a mirror"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "On the unemployment chart, the scale of the x-axis was …",
+"q": "What does “take a slice of the country” mean?",
 "o": [
-"context",
-"inconsistent",
-"population growth"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Choosing a time range that hides an event is called …",
-"o": [
-"temperature data",
-"cherry-picking",
-"inconsistent"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The Super Bowl chart did not account for …",
-"o": [
-"much bigger (exaggerated)",
-"population growth",
-"95 to 100 per cent"
+"sell some of the land",
+"study a part of it that is small enough to understand",
+"divide it into regions that are all exactly the same size"
 ],
 "a": 1
 }
@@ -1951,9 +1970,11 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
+"type": "video",
 "title": "2.2 Podcast: Are opinion polls accurate?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221215",
+"yt": "hfNU4h38Iis",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 15 December 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -2016,8 +2037,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221215_6_minute_english_opinion_polls_DOWNLOAD.mp3"
+]
 },
 {
 "id": "2.3v",
@@ -2085,103 +2105,105 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: How to choose your news",
+"title": "2.3 Film: How to choose your news",
 "yt": "q-Y-z6HmRgI",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
+"Traditional newspapers and television were more reliable than the internet is today.",
 "There is now so much news that the best solution is to follow one trusted source.",
-"We are freer than ever to choose our news, so we must take responsibility for checking and selecting it.",
-"Traditional newspapers and television were more reliable than the internet is today."
+"We are freer than ever to choose our news, so we must take responsibility for checking and selecting it."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "A few decades ago, people had far fewer news sources to choose from.",
 "a": true,
-"why": "Fact: a few papers and three or four TV networks"
+"why": "A few papers and three or four TV networks"
 },
 {
 "t": "tf",
 "q": "In a breaking story, following every update keeps you best informed.",
 "a": false,
-"why": "Myth: check a few times a day and let the details emerge"
+"why": "Check a few times a day and let the details emerge"
 },
 {
 "t": "tf",
 "q": "Words such as “likely” and “probably” show that a report is being careful or guessing.",
 "a": true,
-"why": "Fact: they help you separate fact from opinion"
+"why": "They help you separate fact from opinion"
 },
 {
 "t": "tf",
 "q": "Social media helps the truth to spread but not rumours.",
 "a": false,
-"why": "Myth: rumours spread before they can be verified"
+"why": "Rumours spread before they can be verified"
 },
 {
 "t": "mc",
 "q": "A few decades ago, TV news came from only three or four …",
 "o": [
-"networks",
-"web search to verify it",
-"follow it in real time"
+"presenters",
+"newspapers",
+"networks"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
 "q": "Public trust broke down after a series of …",
 "o": [
-"reporter",
-"networks",
-"scandals"
+"scandals",
+"strikes",
+"elections"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "With social media and blogs, every citizen became a potential …",
 "o": [
-"networks",
-"scandals",
-"reporter"
+"advertiser",
+"reporter",
+"censor"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "One of the best ways to get the truth is to find the original …",
 "o": [
-"reporter",
-"anonymous sources",
-"material and judge for yourself"
+"journalist and write to them",
+"material and judge for yourself",
+"headline and share it"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "The more chaotic the story, the less you should …",
 "o": [
-"reporter",
-"scandals",
-"follow it in real time"
+"trust the first photographs",
+"follow it in real time",
+"discuss it with friends"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "When you cannot get the direct story, read coverage in …",
 "o": [
-"several different outlets",
-"networks",
-"web search to verify it"
+"the comments under the article",
+"one outlet that you like",
+"several different outlets"
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -2335,9 +2357,11 @@ IFX.course({
 },
 {
 "id": "2.3l",
-"type": "podcast",
+"type": "video",
 "title": "2.3 Podcast: Doomscrolling: Why do we do it?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230209",
+"yt": "WsKg6HsoDaw",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 9 February 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -2400,8 +2424,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230209_6_minute_english_doomscrolling_DOWNLOAD.mp3"
+]
 },
 {
 "id": "c",
@@ -2594,17 +2617,19 @@ IFX.course({
 {
 "id": "3.1w",
 "type": "video",
-"title": "3.1 Video: 5 sneaky ways stores get you to spend more",
+"title": "3.1 Film: 5 sneaky ways stores get you to spend more",
 "yt": "a_4eFB8pPwI",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Shops use illegal tricks, so governments should control prices more strictly.",
+"Consumers are completely irrational, so there is little point in comparing prices.",
 "Retailers design our choices by using our mental shortcuts, so slowing down helps us to choose on our own terms.",
-"Consumers are completely irrational, so there is little point in comparing prices."
+"Shops use illegal tricks, so governments should control prices more strictly."
 ],
 "a": 1
 },
@@ -2612,85 +2637,85 @@ IFX.course({
 "t": "tf",
 "q": "Economists have always assumed that shoppers behave irrationally.",
 "a": false,
-"why": "Myth: older theory assumed rational consumers"
+"why": "Older theory assumed rational consumers"
 },
 {
 "t": "tf",
 "q": "A “50% off” label proves that you are getting good value.",
 "a": false,
-"why": "Myth: the original price may have been inflated"
+"why": "The original price may have been inflated"
 },
 {
 "t": "tf",
 "q": "People work harder to avoid a small loss than to win a small gain.",
 "a": true,
-"why": "Fact: a 5-cent fee beat a 5-cent credit"
+"why": "A 5-cent fee worked better than a 5-cent credit"
 },
 {
 "t": "tf",
 "q": "A higher price can make the same product seem better.",
 "a": true,
-"why": "Fact: in a 2008 study the “expensive” wine was the cheap one"
+"why": "In a 2008 study the “expensive” wine was the cheap one"
 },
 {
 "t": "mc",
-"q": "Herbert Simon’s model is called …",
+"q": "What is Herbert Simon’s model called?",
 "o": [
-"loss aversion",
-"baseline (reference point)",
-"bounded rationality"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Heuristics are mental …",
-"o": [
-"shortcuts for faster decisions",
 "bounded rationality",
-"three bottles"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "With anchoring, the first piece of information becomes your …",
-"o": [
-"three bottles",
-"loss aversion",
-"baseline (reference point)"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Careful language and pricing make one product more appealing: this is the …",
-"o": [
-"three bottles",
-"loss aversion",
-"framing effect"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The 5-cent fee worked better than the 5-cent credit because of …",
-"o": [
-"shortcuts for faster decisions",
-"baseline (reference point)",
+"the framing effect",
 "loss aversion"
 ],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What are heuristics?",
+"o": [
+"mistakes in the way a price is calculated",
+"mental shortcuts that help us to decide faster",
+"discounts that are offered for a short time"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "With anchoring, what does the first piece of information become?",
+"o": [
+"the first thing that we forget",
+"the reason why we leave the shop",
+"the point that we compare everything else with"
+],
 "a": 2
 },
 {
 "t": "mc",
-"q": "In the wine study, people actually tasted only …",
+"q": "Careful language and pricing make one product more appealing. What is this called?",
 "o": [
-"three bottles",
-"slower",
-"eye level"
+"the framing effect",
+"bounded rationality",
+"loss aversion"
 ],
 "a": 0
+},
+{
+"t": "mc",
+"q": "Why did the 5-cent fee work better than the 5-cent credit?",
+"o": [
+"People didn’t notice the credit.",
+"The fee was much larger than the credit.",
+"People dislike losing money more than they enjoy gaining it."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "How many different wines did people really taste in the study?",
+"o": [
+"ten",
+"three",
+"five"
+],
+"a": 1
 }
 ]
 },
@@ -2844,9 +2869,11 @@ IFX.course({
 },
 {
 "id": "3.1l",
-"type": "podcast",
+"type": "video",
 "title": "3.1 Podcast: How advertisers make us spend money",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260611",
+"yt": "vOuhs1mA0xo",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 11 June 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -2909,8 +2936,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260611_6_minute_english_how_advertisers_make_us_spend_money_download.mp3"
+]
 },
 {
 "id": "3.2v",
@@ -2978,103 +3004,105 @@ IFX.course({
 {
 "id": "3.2w",
 "type": "video",
-"title": "3.2 Video: The psychology behind irrational decisions",
-"yt": "V2EMuoM5IX4",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.2 Film: Free Trials Can Cost You",
+"yt": "nKYfJ_GwKak",
+"ok": 1,
+"src": "U.S. Federal Trade Commission · YouTube",
+"intro": "U.S. Federal Trade Commission · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Human beings are irrational, so important decisions should be left to computers.",
-"Mental shortcuts once kept us alive but mislead us with numbers and risk, so we should pause when the intuitive answer comes too easily.",
-"Game shows and marketing use tricks that only uneducated people fall for."
+"A free trial can turn into a bill, so check the terms before and after you sign up.",
+"The best way to save money is never to try new products.",
+"Free trials are illegal and you should report every one of them."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "tf",
-"q": "Most people treat a possible loss and a possible gain of the same size equally.",
-"a": false,
-"why": "Myth: losing feels about twice as strong as gaining"
-},
-{
-"t": "tf",
-"q": "Mental shortcuts work especially badly with probability.",
+"q": "Some companies use free trials to sign you up for other products.",
 "a": true,
-"why": "Fact: probability is where they fail most often"
+"why": "These can cost a lot of money you hadn’t planned for"
 },
 {
 "t": "tf",
-"q": "A number that is obviously wrong cannot influence our next guess.",
+"q": "The conditions are always shown in large letters.",
 "a": false,
-"why": "Myth: the anchoring effect changed the students’ estimates"
+"why": "They may be hidden deep in the fine print"
 },
 {
 "t": "tf",
-"q": "Mental shortcuts are a design fault with no real use.",
+"q": "You should untick a box that has been ticked for you.",
+"a": true,
+"why": "It may allow the company to continue after the trial"
+},
+{
+"t": "tf",
+"q": "If you are charged without permission, you can’t do anything.",
 "a": false,
-"why": "Myth: quick decisions with little information helped us to survive"
+"why": "Contact the seller, then your card company"
 },
 {
 "t": "mc",
-"q": "In round one, most people choose the guaranteed …",
+"q": "What should you do before you sign up?",
 "o": [
-"conjunction fallacy",
-"flip the coin",
-"bonus of $500"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "In round two, most people choose to …",
-"o": [
-"50 and 67",
-"twice as strong as the pleasure of gaining",
-"flip the coin"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The pain of losing is about …",
-"o": [
-"twice as strong as the pleasure of gaining",
-"intuition",
-"50 and 67"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Heuristics are based on previous experience and …",
-"o": [
-"intuition",
-"twice as strong as the pleasure of gaining",
-"50 and 67"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Choosing the longer, less likely sequence is called the …",
-"o": [
-"flip the coin",
-"conjunction fallacy",
-"pause for a second"
+"buy the full product",
+"research the company online",
+"tell your bank"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The share of students who chose it was …",
+"q": "What does the film call other customers’ complaints?",
 "o": [
-"pause for a second",
-"twice as strong as the pleasure of gaining",
-"65 per cent"
+"a red flag",
+"a green light",
+"a small price"
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why should you mark your calendar?",
+"o": [
+"The company will phone you.",
+"The trial has a time limit, and then you have to cancel.",
+"The price falls after a month if you wait long enough."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does “you may be on the hook” mean?",
+"o": [
+"you may win a prize",
+"you may have to pay",
+"you may be lucky"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What should you read carefully every month?",
+"o": [
+"the product’s instructions",
+"your credit card statement",
+"the company’s website"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does it mean to “dispute the charge”?",
+"o": [
+"to ask the company for a better product instead",
+"to say officially that you should not have to pay",
+"to pay in smaller parts"
+],
+"a": 1
 }
 ]
 },
@@ -3228,9 +3256,11 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
+"type": "video",
 "title": "3.2 Podcast: Nudges: The secrets of persuasion",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240411",
+"yt": "Dk8AAU_UdVk",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 11 April 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -3293,8 +3323,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240411_6_minute_english_nudges_the_secrets_of_persuasion_download.mp3"
+]
 },
 {
 "id": "3.3v",
@@ -3362,103 +3391,105 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to spot a pyramid scheme",
-"yt": "SBGfHk91Vrk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "3.3 Film: Let’s Talk About How Impersonation Scams Work",
+"yt": "-89h8FGgypQ",
+"ok": 1,
+"src": "U.S. Federal Trade Commission · YouTube",
+"intro": "U.S. Federal Trade Commission · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Pyramid schemes are a rare kind of fraud that only affects careless people.",
-"Pyramid schemes reward recruitment, cannot work mathematically for most members, and can be recognised by a few warning signs.",
-"All companies that sell through networks of members are illegal pyramid schemes."
+"Scammers mostly steal cards from people in the street and use them before the bank notices.",
+"Scammers pretend to be somebody you trust and use panic to make you move your money.",
+"Large companies often lose their customers’ money by mistake."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "In a pyramid scheme, most members earn at least a little.",
-"a": false,
-"why": "Myth: the vast majority earn less than they paid in"
-},
-{
-"t": "tf",
-"q": "A pyramid scheme and a Ponzi scheme are the same thing.",
-"a": false,
-"why": "Myth: in a Ponzi scheme members believe it is a real investment"
-},
-{
-"t": "tf",
-"q": "Pyramid schemes often spread through groups where people already trust each other.",
+"q": "The speaker was nearly caught by such a scam herself.",
 "a": true,
-"why": "Fact: churches, immigrant communities, close groups"
+"why": "A message seemed to come from PayPal"
 },
 {
 "t": "tf",
-"q": "Victims usually report the scheme quickly.",
+"q": "These scams only happen by phone.",
 "a": false,
-"why": "Myth: many are embarrassed into silence"
+"why": "Also by text, post, email and social media"
+},
+{
+"t": "tf",
+"q": "Different people in the story may work together.",
+"a": true,
+"why": "The “agency” that helps you is part of the scam"
+},
+{
+"t": "tf",
+"q": "A real company may ask you to move your money to keep it safe.",
+"a": false,
+"why": "No real company or agency does that"
 },
 {
 "t": "mc",
-"q": "To start earning, new members had to buy a kit and recruit …",
+"q": "What does “impersonate” mean?",
 "o": [
-"30,000 new members",
-"two more members",
-"36 people"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "At its peak the company brought in, every month, …",
-"o": [
-"36 people",
-"recruiting more people",
-"30,000 new members"
+"speak to you in person",
+"send a letter",
+"pretend to be somebody else"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "In a pyramid scheme, members make money mainly by …",
+"q": "What do the scammers usually say first?",
 "o": [
-"36 people",
-"recruiting more people",
-"selling a product or service"
+"Your order has arrived.",
+"You have won a large prize in a game.",
+"There is an urgent problem with your account."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "If everyone recruits six people, the second round has …",
+"q": "What do they say your money is linked to?",
 "o": [
-"36 people",
-"recruiting more people",
-"30,000 new members"
+"a crime, such as money laundering",
+"a family member",
+"an old debt that you never paid"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "By the twelfth round, the newest members would need more recruits than …",
+"q": "How might they ask you to “protect” the money?",
 "o": [
-"36 people",
-"two more members",
-"the population of the world"
+"by buying gold bars or paying into a Bitcoin machine",
+"by changing your password",
+"by visiting your bank with a friend and closing your account"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why do they create panic?",
+"o": [
+"so that you forget the number",
+"so that you call the police",
+"so that you have no time to think"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Legitimate multi-level marketing pays members mainly for …",
+"q": "What does “legitimate” mean in the film?",
 "o": [
-"two more members",
-"the population of the world",
-"selling a product or service"
+"large and rich",
+"real and legal",
+"friendly and helpful"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -3612,9 +3643,11 @@ IFX.course({
 },
 {
 "id": "3.3l",
-"type": "podcast",
+"type": "video",
 "title": "3.3 Podcast: The psychology of greed",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240118",
+"yt": "wgO7yK7NZpg",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 18 January 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -3677,8 +3710,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240118_6_minute_english_the_psychology_of_greed_download.mp3"
+]
 },
 {
 "id": "c",
@@ -3871,103 +3903,105 @@ IFX.course({
 {
 "id": "4.1w",
 "type": "video",
-"title": "4.1 Video: What is imposter syndrome and how can you combat it?",
+"title": "4.1 Film: What is imposter syndrome and how can you combat it?",
 "yt": "ZQUxL4Jm1Lo",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
+"People who feel like impostors are usually right to doubt their abilities.",
 "Imposter syndrome is a rare condition that affects mostly women and needs professional treatment.",
-"Feeling like a fraud is extremely common, has little to do with real ability, and is best fought by talking about it openly.",
-"People who feel like impostors are usually right to doubt their abilities."
+"Feeling like a fraud is extremely common, has little to do with real ability, and is best fought by talking about it openly."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "Only people with modest achievements feel like frauds.",
 "a": false,
-"why": "Myth: a famous writer and a famous physicist felt it too"
+"why": "A famous writer and a famous physicist felt it too"
 },
 {
 "t": "tf",
 "q": "Imposter syndrome is a recognised mental illness.",
 "a": false,
-"why": "Myth: it is not a disease or an abnormality"
+"why": "It is not a disease or an abnormality"
 },
 {
 "t": "tf",
 "q": "It was first studied among female students and staff at a university.",
 "a": true,
-"why": "Fact: by two psychologists, Clance and Imes"
+"why": "By two psychologists, Clance and Imes"
 },
 {
 "t": "tf",
 "q": "Positive feedback usually makes the feeling disappear.",
 "a": false,
-"why": "Myth: it often fails to ease it"
+"why": "It often fails to ease it"
 },
 {
 "t": "mc",
 "q": "Maya Angelou had written …",
 "o": [
-"eleven books",
-"talk about it",
-"an admissions error"
+"three books",
+"more than forty books",
+"eleven books"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
 "q": "Einstein called himself an “involuntary …",
 "o": [
-"an admissions error",
 "swindler”",
-"pluralistic ignorance"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The psychologist first noticed the problem in her …",
-"o": [
-"talk about it",
-"undergraduate patients",
-"pluralistic ignorance"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Some students believed their place at the university was …",
-"o": [
-"eleven books",
-"an admissions error",
-"undergraduate patients"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Highly skilled people tend to think that others are …",
-"o": [
-"just as skilled",
-"pluralistic ignorance",
-"swindler”"
+"genius",
+"celebrity"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When everyone doubts privately but nobody says so, it is called …",
+"q": "The psychologist first noticed the problem in her …",
 "o": [
-"undergraduate patients",
-"pluralistic ignorance",
+"young children",
+"male colleagues",
+"undergraduate patients"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Some students believed their place at the university was …",
+"o": [
+"a reward for hard work",
+"a secret that others knew",
 "an admissions error"
 ],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Highly skilled people tend to think that others are …",
+"o": [
+"more anxious",
+"just as skilled",
+"less honest"
+],
 "a": 1
+},
+{
+"t": "mc",
+"q": "When everyone doubts privately but nobody says so, it is called …",
+"o": [
+"pluralistic ignorance",
+"social loafing",
+"confirmation bias"
+],
+"a": 0
 }
 ]
 },
@@ -4121,9 +4155,11 @@ IFX.course({
 },
 {
 "id": "4.1l",
-"type": "podcast",
+"type": "video",
 "title": "4.1 Podcast: Are you unhappy at work?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230817",
+"yt": "V2eW5jGQe8I",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 17 August 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -4186,8 +4222,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230817_6_minute_english_unhappy_at_work_download.mp3"
+]
 },
 {
 "id": "4.2v",
@@ -4255,50 +4290,52 @@ IFX.course({
 {
 "id": "4.2w",
 "type": "video",
-"title": "4.2 Video: How to manage your time more effectively (according to machines)",
+"title": "4.2 Film: How to manage your time more effectively (according to machines)",
 "yt": "iDbdXTMnOmE",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Computers manage time perfectly, so people should plan their days with software.",
 "Computer scheduling teaches two lessons: do not over-prioritise, and group your interruptions.",
+"Computers manage time perfectly, so people should plan their days with software.",
 "Modern life has too many interruptions, so we should give up email."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "tf",
 "q": "The spacecraft stopped sending pictures because it had nothing to do.",
 "a": false,
-"why": "Myth: it was fully occupied, but not with its most important work"
+"why": "It was fully occupied, but not with its most important work"
 },
 {
 "t": "tf",
 "q": "Time spent deciding what to do first is time not spent doing it.",
 "a": true,
-"why": "Fact: this is the video’s first insight"
+"why": "This is the film’s first insight"
 },
 {
 "t": "tf",
 "q": "Always doing the most important task first is the most efficient system.",
 "a": false,
-"why": "Myth: constant re-ranking can take longer than the work"
+"why": "Constant re-ranking can take longer than the work"
 },
 {
 "t": "tf",
 "q": "Checking messages the moment they arrive makes you more productive.",
 "a": false,
-"why": "Myth: every switch has a cost; group them instead"
+"why": "Every switch has a cost; group them instead"
 },
 {
 "t": "mc",
 "q": "The spacecraft landed on Mars in the summer of …",
 "o": [
-"scheduler",
-"rest",
+"2012",
+"1969",
 "1997"
 ],
 "a": 2
@@ -4307,18 +4344,18 @@ IFX.course({
 "t": "mc",
 "q": "The bug was in the part of the system called the …",
 "o": [
-"context switch",
-"scheduler",
-"at random"
+"battery",
+"camera",
+"scheduler"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "With an inbox twice as full, sorting by importance means …",
 "o": [
-"context switch",
-"“buckets”",
+"twice the work",
+"half the work",
 "four times the work"
 ],
 "a": 2
@@ -4327,18 +4364,18 @@ IFX.course({
 "t": "mc",
 "q": "The Linux programmers replaced full ranking with a few priority …",
 "o": [
-"at random",
-"in tension",
-"“buckets”"
+"“buckets”",
+"calendars",
+"alarms"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "You might be better off answering emails in chronological order or …",
 "o": [
-"scheduler",
-"rest",
+"by length",
+"by sender",
 "at random"
 ],
 "a": 2
@@ -4347,11 +4384,11 @@ IFX.course({
 "t": "mc",
 "q": "Moving from one task to another is called a …",
 "o": [
-"at random",
-"four times the work",
-"context switch"
+"priority bucket",
+"context switch",
+"system crash"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -4505,9 +4542,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: What is the future of work?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240201",
+"yt": "s1HxJVusR2w",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 1 February 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -4570,8 +4609,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240201_6_minute_english_future_of_work_download.mp3"
+]
 },
 {
 "id": "4.3v",
@@ -4639,103 +4677,105 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: The benefits of daydreaming",
-"yt": "oiAQlDBJ88U",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "4.3 Film: How Do Astronauts Unwind in Space?",
+"yt": "XQav2pNJ3AA",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Daydreaming is a bad habit of teenagers that disappears as the brain matures.",
-"Daydreaming uses a brain network that, together with logical thinking, helps us to plan, create and understand other people.",
-"The brain is completely at rest when the mind wanders, which is why daydreaming is relaxing."
+"Astronauts have to give up their hobbies before they fly.",
+"Hobbies and free time are not a luxury for astronauts: they protect their mental health.",
+"Astronauts are so busy with experiments that they have no free time at all during a mission."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "We spend less than a tenth of our waking hours daydreaming.",
-"a": false,
-"why": "Myth: between a third and a half"
-},
-{
-"t": "tf",
-"q": "For years, scientists linked the “default mode” pattern with rest.",
+"q": "A working day on the space station can last twelve hours or more.",
 "a": true,
-"why": "Fact: the name makes it sound as if nothing is going on"
+"why": "Typically between twelve and fourteen"
 },
 {
 "t": "tf",
-"q": "Mind-wandering always leads to pleasant thoughts.",
+"q": "Mission control decides what the crew do in their free time.",
 "a": false,
-"why": "Myth: it can also brood over negative events"
+"why": "It is up to the astronauts"
 },
 {
 "t": "tf",
-"q": "Creative thinking needs the daydreaming network and the logical network to work together.",
+"q": "Exercise keeps the crew healthy in more than one way.",
 "a": true,
-"why": "Fact: imaging studies suggest this is crucial"
+"why": "It is good for bones, muscles, heart and mind"
+},
+{
+"t": "tf",
+"q": "On trips to Mars, astronauts will have more space for their hobbies.",
+"a": false,
+"why": "They will be in a smaller spacecraft for longer"
 },
 {
 "t": "mc",
-"q": "We spend, daydreaming, between a third and …",
+"q": "What does “unwind” mean?",
 "o": [
-"half of our waking hours",
-"memory",
-"generative: free-flowing ideas"
+"relax after work",
+"lose your way",
+"take a machine apart"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The areas active during a task are called the …",
+"q": "How far above the Earth do the musicians play?",
 "o": [
-"logical thinking",
-"executive network",
-"default mode network"
+"about 25 miles",
+"about 250 miles",
+"about 2,500 miles"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The areas active when the mind wanders are the …",
+"q": "Why is photography so popular?",
 "o": [
-"memory",
-"default mode network",
-"generative: free-flowing ideas"
+"They need the photos as proof that they have done their work.",
+"They can see their home planet from a unique place.",
+"They can sell the pictures later."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "These areas are also involved when we revisit a …",
+"q": "How long do they exercise every day?",
 "o": [
-"positive emotions",
-"brood over negative past events",
-"memory"
+"about two hours",
+"about five hours",
+"about half an hour"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can sports bring to the crew?",
+"o": [
+"extra holidays",
+"a sense of community",
+"a place in the Olympics"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why might the harmonica be a good hobby on the way to Mars?",
+"o": [
+"It needs no practice.",
+"It is completely silent.",
+"It fits in a pocket."
 ],
 "a": 2
-},
-{
-"t": "mc",
-"q": "The mind can wander to distressing places and …",
-"o": [
-"brood over negative past events",
-"positive emotions",
-"generative: free-flowing ideas"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Free, undirected thought is linked to more ideas and …",
-"o": [
-"positive emotions",
-"logical thinking",
-"executive network"
-],
-"a": 0
 }
 ]
 },
@@ -4889,9 +4929,11 @@ IFX.course({
 },
 {
 "id": "4.3l",
-"type": "podcast",
+"type": "video",
 "title": "4.3 Podcast: The benefits of doing nothing",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230615",
+"yt": "Y681hXWwhQY",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 15 June 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -4954,8 +4996,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230615_6min_english_nothing_download.mp3"
+]
 },
 {
 "id": "c",
@@ -5148,103 +5189,105 @@ IFX.course({
 {
 "id": "5.1w",
 "type": "video",
-"title": "5.1 Video: How to use rhetoric to get what you want",
-"yt": "3klMM9BkW5o",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.1 Film: 4 ways to tell a great story",
+"yt": "JOs-q7rXqdk",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Rhetoric is a set of tricks used by politicians and advertisers, and honest speakers should avoid it.",
-"Aristotle’s three appeals, to character, reason and emotion, still explain how speakers persuade us, and help us to notice it.",
-"The most persuasive speeches rely on facts and statistics alone."
+"Stories are useful for entertaining people, but serious talks should be based on facts.",
+"The best speakers always talk about their own lives, because personal stories never fail.",
+"A true, well-built story connects a speaker with the audience, but it must give the listeners something to take away."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
-"q": "Rhetoric was first studied in the twentieth century.",
-"a": false,
-"why": "Myth: Aristotle wrote about it over 2,000 years ago"
-},
-{
-"t": "tf",
-"q": "The kind of speech that aims at change is about the future.",
+"q": "The film suggests that storytelling developed together with the human mind.",
 "a": true,
-"why": "Fact: deliberative rhetoric looks ahead"
+"why": "It says that evidence from our ancestors points to this"
 },
 {
 "t": "tf",
-"q": "Logos means appealing to the audience’s emotions.",
+"q": "A story always needs a happy ending.",
 "a": false,
-"why": "Myth: logos is logic; pathos is emotion"
+"why": "The ending should satisfy, but it can be funny, moving or surprising"
 },
 {
 "t": "tf",
-"q": "Appeals to emotion are always dishonest.",
+"q": "A whole talk can be built around one story.",
+"a": true,
+"why": "The plot then holds the talk together"
+},
+{
+"t": "tf",
+"q": "Showing your weaknesses on stage makes the audience trust you less.",
 "a": false,
-"why": "Myth: pathos is neither good nor bad in itself"
+"why": "Honesty and vulnerability make people want to follow your journey"
 },
 {
 "t": "mc",
-"q": "Aristotle defined rhetoric as the art of seeing the available means of …",
+"q": "According to the film, what is a speaker’s first job?",
 "o": [
-"persuasion",
-"forensic (judicial)",
-"the future"
+"to win the trust of the audience",
+"to explain the structure of the talk",
+"to make the audience laugh"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Rhetoric about the past, as in a courtroom, is called …",
+"q": "What role did fire play, according to the film?",
 "o": [
-"forensic (judicial)",
-"the present",
-"purpose, place and time"
+"It gave storytellers their most popular subject.",
+"It allowed people to travel to distant lands.",
+"It brought people together after dark, when they shared stories."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What is the basic pattern of a story?",
+"o": [
+"a hero and an enemy slowly become friends",
+"a narrator describes events in the order in which they happened",
+"a character with a goal meets an unexpected obstacle"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What happens if a story has too much detail?",
+"o": [
+"It becomes slow and heavy.",
+"It becomes too emotional.",
+"It sounds invented."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "A wedding speech is an example of rhetoric about …",
+"q": "What is the “trap” of personal stories?",
 "o": [
-"persuasion",
-"credibility",
-"the present"
+"They may be too exciting to remember.",
+"They may be copied by other speakers.",
+"They may please the speaker without giving the audience anything useful."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Deliberative rhetoric focuses on …",
+"q": "Why does the film warn speakers not to exaggerate?",
 "o": [
-"credibility",
-"purpose, place and time",
-"the future"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Ethos is how you convince an audience of your …",
-"o": [
-"credibility",
-"the present",
-"purpose, place and time"
+"Even a small exaggeration can ruin their reputation.",
+"Audiences prefer simple stories.",
+"It makes the talk too long."
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "Logos can use analogies, examples and …",
-"o": [
-"the future",
-"credibility",
-"research or statistics"
-],
-"a": 2
 }
 ]
 },
@@ -5398,9 +5441,11 @@ IFX.course({
 },
 {
 "id": "5.1l",
-"type": "podcast",
+"type": "video",
 "title": "5.1 Podcast: Rhetoric: How persuasive are you?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220414",
+"yt": "K-Nps59NeBA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 14 April 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -5463,8 +5508,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/220414_6min_english_rhetoric_download.mp3"
+]
 },
 {
 "id": "5.2v",
@@ -5532,13 +5576,13 @@ IFX.course({
 {
 "id": "5.2w",
 "type": "video",
-"title": "5.2 Video: 4 things all great listeners know",
+"title": "5.2 Film: 4 things all great listeners know",
 "yt": "i3ku5nx4tMU",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "A TED-Ed film. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Good listening means staying silent and agreeing with the speaker.",
 "Good listening is active: remove distractions, do not interrupt, ask and summarise, and accept silence, even when you disagree.",
@@ -5630,7 +5674,14 @@ IFX.course({
 ],
 "a": 0
 }
-]
+],
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"more": {
+"t": "5 ways to listen better",
+"by": "TED, Julian Treasure",
+"url": "https://www.youtube.com/watch?v=cSohjlYQI2A"
+}
 },
 {
 "id": "5.2g",
@@ -5782,9 +5833,11 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
+"type": "video",
 "title": "5.2 Podcast: The art of conversation",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221124",
+"yt": "xGhbhWUqL-w",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 November 2022 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -5847,8 +5900,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/221124_6_min_english_art_of_conversation_download.mp3"
+]
 },
 {
 "id": "5.3v",
@@ -5916,103 +5968,105 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: How miscommunication happens (and how to avoid it)",
-"yt": "gCfzeONu3Mo",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: How Do NASA Astronauts Communicate Nonverbally in Space?",
+"yt": "OOpVTlrTYXw",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Miscommunication is caused mainly by people who do not speak clearly.",
-"Meaning is created together and filtered through each person’s experience, so we must listen actively and question our own view.",
-"Technology will soon let us share thoughts directly and end misunderstanding."
+"Astronauts only use their radios during emergencies.",
+"Astronauts have to learn sign language because there is no sound in space.",
+"Astronauts use hand signals and looks when talking is impossible, or simply to check on each other."
+],
+"a": 2
+},
+{
+"t": "tf",
+"q": "The “hold” signal tells everybody to stop moving.",
+"a": true,
+"why": "Then they look for something that isn’t normal"
+},
+{
+"t": "tf",
+"q": "The “okay” sign is only used as an answer.",
+"a": false,
+"why": "It can be a question and an answer"
+},
+{
+"t": "tf",
+"q": "A look at a partner’s face can be enough.",
+"a": true,
+"why": "You can see if somebody has doubts about the plan"
+},
+{
+"t": "tf",
+"q": "The signals can’t show numbers.",
+"a": false,
+"why": "They can show, for example, the pressure in a spacesuit"
+},
+{
+"t": "mc",
+"q": "Which everyday examples does the film give at the start?",
+"o": [
+"whistles and bells",
+"facial expressions, hand signals and body language",
+"short letters, emails and texts on a screen"
 ],
 "a": 1
 },
 {
-"t": "tf",
-"q": "Communication is like throwing a ball to someone and walking away.",
-"a": false,
-"why": "Myth: that is the simplistic transmission model"
-},
-{
-"t": "tf",
-"q": "Speaking the same language in the same room guarantees understanding.",
-"a": false,
-"why": "Myth: even then, communication is very complex"
-},
-{
-"t": "tf",
-"q": "Each person hears a message through their own experience.",
-"a": true,
-"why": "Fact: our filters shift the meaning"
-},
-{
-"t": "tf",
-"q": "More people in a conversation make it only slightly more complicated.",
-"a": false,
-"why": "Myth: the complexity grows exponentially"
-},
-{
 "t": "mc",
-"q": "In the transmission model, a message moves …",
+"q": "What does “I’ve got reservations” mean here?",
 "o": [
-"the objective truth",
-"traffic or a growling stomach",
-"directly from one person to another"
+"I’ve booked us a table.",
+"I’m ready to go.",
+"I’m not sure about this plan."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "The transactional model is more like a game of …",
+"q": "Why do they turn the hand on its side?",
 "o": [
-"traffic or a growling stomach",
-"exponentially",
-"catch"
+"to say goodbye",
+"to show numbers from six to ten",
+"to ask another astronaut for help"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did Kayla’s signal mean when she pointed at herself and waved at her ear?",
+"o": [
+"She wants her partner to be quiet.",
+"She is listening to music.",
+"She can’t hear."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "In this model, we create meaning …",
+"q": "What did Raja’s signal mean?",
 "o": [
-"catch",
-"the objective truth",
-"together"
+"Turn upside down.",
+"Let’s go to the other side.",
+"We need to hurry and finish."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "We send and receive messages through our own subjective …",
+"q": "When would astronauts need these signals most?",
 "o": [
-"directly from one person to another",
-"the objective truth",
-"lenses (filters)"
+"when the radio stops working",
+"when they are asleep",
+"when they are bored"
 ],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The message is compared to a lump of …",
-"o": [
-"lenses (filters)",
-"exponentially",
-"clay"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Listeners can also be distracted by stimuli such as …",
-"o": [
-"directly from one person to another",
-"together",
-"traffic or a growling stomach"
-],
-"a": 2
+"a": 0
 }
 ]
 },
@@ -6166,9 +6220,11 @@ IFX.course({
 },
 {
 "id": "5.3l",
-"type": "podcast",
+"type": "video",
 "title": "5.3 Podcast: Rude emails",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260702",
+"yt": "vxoPApiNZBU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 2 July 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -6231,8 +6287,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260702_6_minute_english_rude_emails_download.mp3"
+]
 },
 {
 "id": "c",
@@ -6425,103 +6480,105 @@ IFX.course({
 {
 "id": "6.1w",
 "type": "video",
-"title": "6.1 Video: The benefits of a good night’s sleep",
-"yt": "gedoSfZvBgE",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "6.1 Film: How Head Injuries Disrupt Our Dreams",
+"yt": "4l1Q07FBE7o",
+"ok": 1,
+"src": "National Institutes of Health · YouTube",
+"intro": "National Institutes of Health · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Sleep is mainly a way to rest the body after the important work of the day is done.",
-"During sleep the brain moves new information into long-term memory, so sleeping after study helps more than a night of cramming.",
-"People who sleep less have more time to learn and therefore remember more."
+"People with head injuries need less sleep than others.",
+"A researcher has found a medicine that stops bad dreams and repairs the brain after a head injury.",
+"Sleep cleans the brain, and a researcher wants to know why head injuries can stop this from working well."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
-"q": "Sleep is lost time: the brain simply switches off.",
+"q": "The body and the mind shut down while we sleep.",
 "a": false,
-"why": "Myth: it is an intensely active period of restructuring"
+"why": "They carry out many jobs"
 },
 {
 "t": "tf",
-"q": "We forget a large part of new material within twenty minutes.",
+"q": "Sleep helps us to strengthen our memories.",
 "a": true,
-"why": "Fact: about 40%, a psychologist showed"
+"why": "The brain sorts through the day"
 },
 {
 "t": "tf",
-"q": "The same stage of sleep strengthens facts and physical skills.",
-"a": false,
-"why": "Myth: slow-wave sleep for facts, REM sleep for skills"
+"q": "Poor sleep may be connected with serious diseases.",
+"a": true,
+"why": "Waste builds up, as in dementia"
 },
 {
 "t": "tf",
-"q": "Studying all night is the best preparation for a morning test.",
+"q": "Everybody has sleep problems after a head injury.",
 "a": false,
-"why": "Myth: without sleep, less is retained"
+"why": "Some do and some don’t, and the team wants to know why"
 },
 {
 "t": "mc",
-"q": "Sleep takes up nearly …",
+"q": "What does the speaker compare waste in the brain with?",
 "o": [
-"memory consolidation",
-"a third of our lives",
-"slow-wave (non-REM) sleep"
+"water in a river",
+"rubbish in the kitchen",
+"dust under the bed"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The share of blood sent to the brain as you fall asleep is …",
+"q": "What does the “glymphatic system” do?",
 "o": [
-"slow-wave (non-REM) sleep",
-"memory consolidation",
-"a fifth"
+"It creates our dreams.",
+"It wakes us up in the morning.",
+"It removes waste while we sleep."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "We normally forget 40% of new material within …",
+"q": "Who often has repeated head injuries because of their work?",
 "o": [
-"slow-wave (non-REM) sleep",
-"memory consolidation",
-"the first twenty minutes"
+"doctors and nurses who work at night",
+"professional athletes and soldiers",
+"teachers"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why does the team study blood and sweat?",
+"o": [
+"They are easy to collect.",
+"They change colour.",
+"They are free of waste."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What can MRI pictures show?",
+"o": [
+"what people are dreaming about",
+"how much somebody has slept",
+"how injuries change the brain over time"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Moving information from short-term to long-term memory is called …",
+"q": "What could be the result of the research?",
 "o": [
-"a fifth",
-"memory consolidation",
-"REM sleep"
+"safer sports cars",
+"shorter working days for soldiers",
+"personal treatment plans for patients"
 ],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The part of the brain that makes this possible is the …",
-"o": [
-"memory consolidation",
-"hippocampus",
-"a fifth"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Memories formed at times of strong feeling are …",
-"o": [
-"REM sleep",
-"better recorded",
-"slow-wave (non-REM) sleep"
-],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -6675,9 +6732,11 @@ IFX.course({
 },
 {
 "id": "6.1l",
-"type": "podcast",
+"type": "video",
 "title": "6.1 Podcast: Why you need a good night’s sleep",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-241031",
+"yt": "j2PdEQpu5js",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 31 October 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -6808,17 +6867,19 @@ IFX.course({
 {
 "id": "6.2w",
 "type": "video",
-"title": "6.2 Video: Why sitting is bad for you",
+"title": "6.2 Film: Why sitting is bad for you",
 "yt": "wUEl8KrMz14",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Sitting is harmless as long as you sit up straight.",
+"Only people who never exercise are harmed by sitting.",
 "The body is built for motion, and long periods of sitting harm the spine, the circulation, the brain and long-term health, so move often.",
-"Only people who never exercise are harmed by sitting."
+"Sitting is harmless as long as you sit up straight."
 ],
 "a": 1
 },
@@ -6826,33 +6887,33 @@ IFX.course({
 "t": "tf",
 "q": "The human body is designed for long periods of rest.",
 "a": false,
-"why": "Myth: it is built to move"
+"why": "It is built to move"
 },
 {
 "t": "tf",
 "q": "Sitting with a curved back puts uneven pressure on the spine.",
 "a": true,
-"why": "Fact: over time it causes wear and tear"
+"why": "Over time it causes wear and tear"
 },
 {
 "t": "tf",
 "q": "Sitting still helps the brain to concentrate for longer.",
 "a": false,
-"why": "Myth: less blood and oxygen reach it, so concentration dips"
+"why": "Less blood and oxygen reach it, so concentration dips"
 },
 {
 "t": "tf",
 "q": "The effects of sitting last only as long as you sit.",
 "a": false,
-"why": "Myth: there are long-term links with serious illness"
+"why": "There are long-term links with serious illness"
 },
 {
 "t": "mc",
 "q": "The body has over 360 …",
 "o": [
-"muscles",
+"bones",
 "joints",
-"fats in the blood"
+"muscles"
 ],
 "a": 1
 },
@@ -6860,48 +6921,48 @@ IFX.course({
 "t": "mc",
 "q": "It also has about 700 skeletal …",
 "o": [
-"fats in the blood",
-"muscles",
-"swelling in the limbs"
+"organs",
+"nerves",
+"muscles"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "A curved back and slumped shoulders put uneven pressure on the …",
 "o": [
+"stomach",
 "spine",
-"joints",
-"muscles"
+"knees"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
 "q": "A hunched position leaves less space for the …",
 "o": [
-"fats in the blood",
-"muscles",
-"lungs to expand"
+"heart to slow down",
+"lungs to expand",
+"muscles to relax"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Compressed nerves and blood vessels cause numbness and …",
 "o": [
-"muscles",
-"spine",
-"swelling in the limbs"
+"swelling in the limbs",
+"pain in the eyes",
+"warmth in the hands"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "Sitting switches off an enzyme that breaks down …",
 "o": [
-"swelling in the limbs",
-"spine",
+"sugar in food",
+"salt in the body",
 "fats in the blood"
 ],
 "a": 2
@@ -7058,9 +7119,11 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
+"type": "video",
 "title": "6.2 Podcast: Why sitting is bad for health",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2024/ep-240404",
+"yt": "DsQMLrPdLf8",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 4 April 2024 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -7123,8 +7186,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/240404_6ME_why_sitting_is_bad_for_health_download.mp3"
+]
 },
 {
 "id": "6.3v",
@@ -7192,51 +7254,53 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: Why do our bodies age?",
+"title": "6.3 Film: Why do our bodies age?",
 "yt": "GASaqPv0t0g",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
+"With the right diet and exercise, humans can expect to live to 150.",
 "Ageing is caused by a single faulty gene that scientists will soon be able to switch off.",
-"Ageing is the result of many kinds of damage and decline in our cells, which science is only beginning to understand.",
-"With the right diet and exercise, humans can expect to live to 150."
+"Ageing is the result of many kinds of damage and decline in our cells, which science is only beginning to understand."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "The oldest person on record lived to more than 120.",
 "a": true,
-"why": "Fact: 122 years and 164 days"
+"why": "122 years and 164 days"
 },
 {
 "t": "tf",
 "q": "Scientists fully understand how ageing works.",
 "a": false,
-"why": "Myth: the exact mechanisms are poorly understood"
+"why": "The exact mechanisms are poorly understood"
 },
 {
 "t": "tf",
 "q": "The protective ends of our chromosomes get longer as cells divide.",
 "a": false,
-"why": "Myth: they shorten every time"
+"why": "They shorten every time"
 },
 {
 "t": "tf",
 "q": "Stem cells become fewer and less effective as we age.",
 "a": true,
-"why": "Fact: they lose their regenerative potential"
+"why": "They lose their regenerative potential"
 },
 {
 "t": "mc",
 "q": "The oldest known person died in 1997 at the age of …",
 "o": [
-"telomeres",
+"112",
 "122",
-"nanobots"
+"102"
 ],
 "a": 1
 },
@@ -7244,9 +7308,9 @@ IFX.course({
 "t": "mc",
 "q": "The human body’s capacity is set at about …",
 "o": [
-"damage",
+"120 years",
 "90 years",
-"mitochondria"
+"70 years"
 ],
 "a": 1
 },
@@ -7254,41 +7318,41 @@ IFX.course({
 "t": "mc",
 "q": "Ageing is driven by intrinsic processes and by the …",
 "o": [
-"nine physiological traits",
-"damage",
-"environment (sunlight, toxins)"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "Scientists have identified, as central to ageing, …",
-"o": [
 "environment (sunlight, toxins)",
-"nine physiological traits",
-"telomeres"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Over the years our bodies accumulate genetic …",
-"o": [
-"damage",
-"90 years",
-"122"
+"number of children we have",
+"country where we are born"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The parts of the cell that produce energy are the …",
+"q": "Scientists have identified, as central to ageing, …",
 "o": [
-"nanobots",
-"mitochondria",
-"environment (sunlight, toxins)"
+"nine physiological traits",
+"three bad habits",
+"twenty dangerous genes"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Over the years our bodies accumulate genetic …",
+"o": [
+"memory",
+"damage",
+"energy"
 ],
 "a": 1
+},
+{
+"t": "mc",
+"q": "The parts of the cell that produce energy are the …",
+"o": [
+"stem cells",
+"chromosomes",
+"mitochondria"
+],
+"a": 2
 }
 ]
 },
@@ -7442,9 +7506,11 @@ IFX.course({
 },
 {
 "id": "6.3l",
-"type": "podcast",
+"type": "video",
 "title": "6.3 Podcast: Ways to live for 100 years",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-231026",
+"yt": "tieXTqc15rE",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 26 October 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -7507,8 +7573,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/231026_6_minute_english_ways_to_live_for_100_years_download.mp3"
+]
 },
 {
 "id": "c",
@@ -7701,103 +7766,105 @@ IFX.course({
 {
 "id": "7.1w",
 "type": "video",
-"title": "7.1 Video: How does artificial intelligence learn?",
-"yt": "0yCJMt9Mx9c",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "7.1 Film: From Earth to Mars: How NASA Uses AI",
+"yt": "q6VDPqRQo90",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"AI learns by copying rules that programmers write out for it one by one.",
-"AI teaches itself in three basic ways, which can be combined, and the more it teaches itself, the harder it is to see how it decides.",
-"AI can now learn without any data, which makes it safer than human experts."
+"NASA uses AI mainly to write reports and create images.",
+"NASA has just started to use AI, from driving on Mars to finding planets, and hopes that it will replace its scientists.",
+"NASA has used AI for years, from driving on Mars to finding planets, and still needs people to help to train it."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
-"q": "The scientists who design an AI always know how it reaches its answers.",
+"q": "NASA began to use artificial intelligence very recently.",
 "a": false,
-"why": "Myth: often they do not know exactly"
+"why": "Its researchers have used it for decades"
 },
 {
 "t": "tf",
-"q": "There are three basic types of machine learning.",
+"q": "The rover on Mars can choose a safe path by itself.",
 "a": true,
-"why": "Fact: unsupervised, supervised and reinforcement"
+"why": "It takes pictures and finds rocks and holes"
 },
 {
 "t": "tf",
-"q": "Supervised learning runs without any human involvement.",
+"q": "AI can help after hurricanes and wildfires.",
+"a": true,
+"why": "It analyses satellite pictures for the rescue teams"
+},
+{
+"t": "tf",
+"q": "Only scientists can help the citizen science project.",
 "a": false,
-"why": "Myth: people check and adjust it"
-},
-{
-"t": "tf",
-"q": "Some AI models copy the way brain cells are connected.",
-"a": true,
-"why": "Fact: artificial neural networks"
+"why": "Anybody with internet access can join"
 },
 {
 "t": "mc",
-"q": "AI already helps doctors to diagnose patients and city planners to predict …",
+"q": "How does the film define AI?",
 "o": [
-"unsupervised learning",
-"traffic",
-"artificial neural networks"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "AI is often described as …",
-"o": [
-"self-taught",
-"transparent",
-"reinforcement learning"
+"computers or robots built to think and learn like people",
+"machines that are stronger and faster than any person",
+"programs that never make mistakes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Finding general patterns without human guidance is called …",
+"q": "How does AI find new planets?",
 "o": [
-"artificial neural networks",
-"supervised learning",
-"unsupervised learning"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "To build a diagnosing program, doctors collect data from healthy patients and …",
-"o": [
-"artificial neural networks",
-"those diagnosed with the condition",
-"supervised learning"
+"It compares old drawings of the sky.",
+"It looks for patterns in huge amounts of data.",
+"It listens for radio messages."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "The hands-on approach, in which people check accuracy, is called …",
+"q": "What does “adopt tools across the agency” mean?",
 "o": [
-"unsupervised learning",
-"supervised learning",
-"reinforcement learning"
+"start to use them everywhere at NASA",
+"sell them to other countries",
+"repair them more often"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What could AI look for on a spacesuit?",
+"o": [
+"the astronaut’s name",
+"damage",
+"dust from the Moon"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "For treatment plans that change stage by stage, the doctors choose …",
+"q": "What is the researcher building?",
 "o": [
-"unsupervised learning",
-"transparent",
-"reinforcement learning"
+"a very long answer key for her AI",
+"a new kind of rover",
+"a telescope in her garden"
 ],
-"a": 2
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does she need volunteers?",
+"o": [
+"Every question has to be checked by many people.",
+"The questions are secret, so she can’t use a computer.",
+"She has no computer."
+],
+"a": 0
 }
 ]
 },
@@ -7951,9 +8018,11 @@ IFX.course({
 },
 {
 "id": "7.1l",
-"type": "podcast",
+"type": "video",
 "title": "7.1 Podcast: Should we fear chatbots?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230706",
+"yt": "DxR2waii1Ck",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 6 July 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -8016,8 +8085,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230706_6_minute_english_chatbots_download.mp3"
+]
 },
 {
 "id": "7.2v",
@@ -8085,51 +8153,53 @@ IFX.course({
 {
 "id": "7.2w",
 "type": "video",
-"title": "7.2 Video: Can machines read your emotions?",
+"title": "7.2 Film: Can machines read your emotions?",
 "yt": "QFk3e5PcK7s",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Machines will never be able to recognise human emotions, because feelings cannot be measured.",
 "Machines are learning to recognise our emotions from data, which could help us greatly or be used to manipulate and watch us.",
-"Emotion recognition is already perfect and is used mainly to treat illness."
+"Emotion recognition is already perfect and is used mainly to treat illness.",
+"Machines will never be able to recognise human emotions, because feelings cannot be measured."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "tf",
 "q": "Numbers are the only language that machines understand.",
 "a": true,
-"why": "Fact: emotions must be turned into numbers"
+"why": "Emotions must be turned into numbers"
 },
 {
 "t": "tf",
 "q": "A smile signals joy only in certain cultures.",
 "a": false,
-"why": "Myth, says the video: some emotions are universal"
+"why": "Some emotions are universal"
 },
 {
 "t": "tf",
 "q": "Machines can detect emotion only from the face.",
 "a": false,
-"why": "Myth: also voice, heart rate and even writing"
+"why": "Also voice, heart rate and even writing"
 },
 {
 "t": "tf",
 "q": "Machines already recognise irony reliably.",
 "a": false,
-"why": "Myth: they have a long way to go"
+"why": "They have a long way to go"
 },
 {
 "t": "mc",
 "q": "If machines can read our emotional states, they may assist us or …",
 "o": [
-"vocal tone",
+"ignore us",
 "manipulate us",
-"irony"
+"replace us"
 ],
 "a": 1
 },
@@ -8137,19 +8207,19 @@ IFX.course({
 "t": "mc",
 "q": "The psychologist named anger, disgust, fear, joy, sadness and …",
 "o": [
-"what we are going to do with it",
-"better it identifies new images",
-"surprise"
+"boredom",
+"surprise",
+"pride"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Neural networks consist of artificial …",
 "o": [
 "nodes",
-"manipulate us",
-"irony"
+"wires",
+"pixels"
 ],
 "a": 0
 },
@@ -8157,19 +8227,19 @@ IFX.course({
 "t": "mc",
 "q": "To train the network, photos are first …",
 "o": [
-"better it identifies new images",
-"manipulate us",
-"marked happy or sad (pre-classified)"
+"sent to the people in them",
+"marked happy or sad (pre-classified)",
+"printed in black and white"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "The more training data it is given, the …",
 "o": [
 "better it identifies new images",
-"manipulate us",
-"marked happy or sad (pre-classified)"
+"more mistakes it makes",
+"slower it becomes"
 ],
 "a": 0
 },
@@ -8178,8 +8248,8 @@ IFX.course({
 "q": "Besides the face, emotions show in body language and …",
 "o": [
 "vocal tone",
-"surprise",
-"nodes"
+"clothing",
+"job title"
 ],
 "a": 0
 }
@@ -8335,9 +8405,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Would you like a robot companion?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
+"yt": "MXCrPmVuXjs",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 18 September 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -8400,8 +8472,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250918_6_minute_english_would_you_like_a_robot_companion_download.mp3"
+]
 },
 {
 "id": "7.3v",
@@ -8469,61 +8540,63 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: The ethical dilemma of self-driving cars",
+"title": "7.3 Film: The ethical dilemma of self-driving cars",
 "yt": "ixIoDYVfKA0",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Self-driving cars are too dangerous and should not be allowed on public roads.",
 "Self-driving cars should make roads safer, but someone must decide in advance how they behave in a crash, and those choices are ethically difficult.",
+"Self-driving cars are too dangerous and should not be allowed on public roads.",
 "Programmers have already agreed on a fair rule for every possible accident."
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "tf",
 "q": "Self-driving cars are expected to reduce road accidents.",
 "a": true,
-"why": "Fact: by removing human error"
+"why": "By removing human error"
 },
 {
 "t": "tf",
 "q": "A driver’s panicked move and a programmed move are judged alike.",
 "a": false,
-"why": "Myth: one is a reaction, the other a decision"
+"why": "One is a reaction, the other a decision"
 },
 {
 "t": "tf",
 "q": "“Minimise harm” is a simple rule that settles every case.",
 "a": false,
-"why": "Myth: it soon leads to murky choices"
+"why": "It soon leads to murky choices"
 },
 {
 "t": "tf",
 "q": "Thought experiments are pointless, since real life is different.",
 "a": false,
-"why": "Myth: they test our intuitions"
+"why": "They test our intuitions"
 },
 {
 "t": "mc",
 "q": "The car is boxed in when a heavy object falls off …",
 "o": [
-"harmful emissions",
-"a motorcycle",
-"the truck in front"
+"the truck in front",
+"a cyclist’s bag",
+"a bridge above"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "It can go straight, swerve left into an SUV or swerve right into …",
 "o": [
 "a motorcycle",
-"a deliberate decision",
-"governments"
+"a bus",
+"a wall"
 ],
 "a": 0
 },
@@ -8531,29 +8604,29 @@ IFX.course({
 "t": "mc",
 "q": "A human driver’s move would be seen as a reaction, not …",
 "o": [
-"a deliberate decision",
-"human error",
-"targeting algorithm"
+"a programmed decision",
+"a legal decision",
+"a deliberate decision"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
 "q": "Self-driving cars should cut accidents by removing …",
 "o": [
+"traffic lights",
 "human error",
-"governments",
-"harmful emissions"
+"older cars"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
 "q": "Other benefits include less road congestion and fewer …",
 "o": [
 "harmful emissions",
-"a deliberate decision",
-"targeting algorithm"
+"petrol stations",
+"parking spaces"
 ],
 "a": 0
 },
@@ -8561,11 +8634,11 @@ IFX.course({
 "t": "mc",
 "q": "Hitting the rider with the helmet would penalise …",
 "o": [
-"a motorcycle",
-"harmful emissions",
-"the responsible motorist"
+"the passenger behind",
+"the responsible motorist",
+"the faster driver"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -8719,9 +8792,11 @@ IFX.course({
 },
 {
 "id": "7.3l",
-"type": "podcast",
+"type": "video",
 "title": "7.3 Podcast: Sharing the road with driverless cars",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260820",
+"yt": "SC_opiKLohg",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 20 August 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -8784,8 +8859,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260820_6_minute_english_sharing_the_road_with_driverless_cars_download.mp3"
+]
 },
 {
 "id": "c",
@@ -8978,103 +9052,105 @@ IFX.course({
 {
 "id": "8.1w",
 "type": "video",
-"title": "8.1 Video: Is the weather actually becoming more extreme?",
-"yt": "NCPTbfQyMt8",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "8.1 Film: Tell Me Why: The Climate Extremes Index Matters",
+"yt": "JqEh6XlvAZI",
+"ok": 1,
+"src": "NOAA · YouTube",
+"intro": "NOAA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Extreme weather is simply bad luck, because weather is chaotic and cannot be explained.",
-"Weather is chaotic and climate is predictable, and small shifts in climate make extreme weather more likely.",
-"Climate cannot be predicted, because we cannot even forecast the weather for next month."
+"The index tells people what the weather will be tomorrow.",
+"A single number, built from several parts, shows how much extreme weather a country has over time.",
+"Scientists have proved that extreme weather can’t be measured, because every country is too different."
 ],
 "a": 1
 },
 {
 "t": "tf",
-"q": "Weather and climate are two words for the same thing.",
-"a": false,
-"why": "Myth: one is now and here, the other an average"
-},
-{
-"t": "tf",
-"q": "A forecast for the coming week is right about 80% of the time.",
+"q": "The index covers only the United States.",
 "a": true,
-"why": "Fact: roughly 80% accuracy"
+"why": "The film talks about how often and how much of that country is affected"
 },
 {
 "t": "tf",
-"q": "With enough data, weather could be forecast months ahead.",
+"q": "It only measures temperature.",
 "a": false,
-"why": "Myth: not reliably beyond two weeks"
+"why": "Also rain and snow, drought and tropical storms"
 },
 {
 "t": "tf",
-"q": "A rise of one degree is too small to matter.",
+"q": "The film compares data with a football field.",
+"a": true,
+"why": "An American football field, from goal line to goal line"
+},
+{
+"t": "tf",
+"q": "The index counts every July in the record.",
 "a": false,
-"why": "Myth: it adds a vast amount of energy"
+"why": "Only those that are close to the extremes"
 },
 {
 "t": "mc",
-"q": "The number of extreme weather events has been rising for the last …",
+"q": "What does the presenter say is “enough to make a grown man cry”?",
 "o": [
-"40 years",
-"time and place",
-"boundary conditions"
+"putting all extreme weather into one number",
+"a hot summer in Philadelphia",
+"losing an important football match at home"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Weather means the state of the atmosphere at a particular …",
+"q": "How do they sort the temperatures of Philadelphia?",
 "o": [
-"40 years",
-"time and place",
-"likelihood of extreme weather"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "Climate describes average conditions over a period of …",
-"o": [
-"a month or more",
-"40 years",
-"two weeks"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Twice a day, more than 800 stations around the world release …",
-"o": [
-"time and place",
-"1 degree Celsius",
-"balloons carrying instruments"
+"from the oldest to the newest",
+"from north to south",
+"from the coolest July to the warmest"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Weather cannot be reliably predicted beyond …",
+"q": "What can you find out from the sorted record?",
 "o": [
-"two weeks",
-"likelihood of extreme weather",
-"time and place"
+"why so many people chose to live in the city",
+"why the city was built there",
+"whether the warm extremes are mostly in recent decades"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What do they do after one city?",
+"o": [
+"choose another month and start from the beginning",
+"throw the old data away",
+"add neighbouring cities, then the whole country"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What does “precipitation” mean?",
+"o": [
+"rain, snow and hail",
+"air pressure",
+"strong wind"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The limits within which the climate varies are called …",
+"q": "Why should we track extremes, according to the film?",
 "o": [
-"boundary conditions",
-"a month or more",
-"40 years"
+"They make good television.",
+"It is a way to win at football.",
+"Important decisions depend on them."
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -9223,9 +9299,11 @@ IFX.course({
 },
 {
 "id": "8.1l",
-"type": "podcast",
+"type": "video",
 "title": "8.1 Podcast: How do climate scientists make predictions?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260806",
+"yt": "sv9DItmJvlI",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 6 August 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -9288,8 +9366,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260806_6_minute_english_how_do_climate_scientists_make_predictions_download.mp3"
+]
 },
 {
 "id": "8.2v",
@@ -9357,17 +9434,19 @@ IFX.course({
 {
 "id": "8.2w",
 "type": "video",
-"title": "8.2 Video: How does extreme heat affect your body?",
+"title": "8.2 Film: How does extreme heat affect your body?",
 "yt": "fLu080UX25o",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Heatwaves are uncomfortable but harmless for healthy people in modern cities.",
+"Air conditioning has solved the problem of heat for everyone.",
 "Heatwaves are becoming more frequent, the body can only cool itself under the right conditions, and extreme heat disrupts a whole city.",
-"Air conditioning has solved the problem of heat for everyone."
+"Heatwaves are uncomfortable but harmless for healthy people in modern cities."
 ],
 "a": 1
 },
@@ -9375,63 +9454,63 @@ IFX.course({
 "t": "tf",
 "q": "Sweating cools the body in any kind of weather.",
 "a": false,
-"why": "Myth: not when humidity is high"
+"why": "Not when humidity is high"
 },
 {
 "t": "tf",
 "q": "The same temperature can be normal in July and a heatwave in March.",
 "a": true,
-"why": "Fact: it depends on place and season"
+"why": "It depends on place and season"
 },
 {
 "t": "tf",
 "q": "Office workers are the first to feel a city heatwave.",
 "a": false,
-"why": "Myth: outdoor workers are"
+"why": "Outdoor workers are"
 },
 {
 "t": "tf",
 "q": "In extreme heat, aircraft may have to carry less weight.",
 "a": true,
-"why": "Fact: so passengers lose their seats"
+"why": "So passengers lose their seats"
 },
 {
 "t": "mc",
 "q": "By 2050, the mid-latitudes could see extreme heat on …",
 "o": [
-"90 to 180 days a year",
-"40°C",
-"two or more days"
+"10 to 20 days a year",
+"every day of the year",
+"90 to 180 days a year"
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
 "q": "To release heat, blood vessels near the skin …",
 "o": [
+"turn blue",
 "widen",
-"two or more days",
-"500,000"
+"close completely"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
 "q": "When humidity is high, evaporation …",
 "o": [
-"500,000",
-"90 to 180 days a year",
-"slows and finally stops"
+"slows and finally stops",
+"turns into ice",
+"becomes faster"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "The limit of human survival is a wet-bulb temperature of about …",
 "o": [
 "35°C",
-"two or more days",
-"widen"
+"25°C",
+"55°C"
 ],
 "a": 0
 },
@@ -9439,21 +9518,21 @@ IFX.course({
 "t": "mc",
 "q": "A heatwave is unusually hot weather lasting …",
 "o": [
-"40°C",
-"two or more days",
-"slows and finally stops"
+"a whole month",
+"at least one hour",
+"two or more days"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "Heat stroke occurs when body temperature goes above …",
 "o": [
-"35°C",
 "40°C",
-"slows and finally stops"
+"37°C",
+"45°C"
 ],
-"a": 1
+"a": 0
 }
 ]
 },
@@ -9607,9 +9686,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Heatwaves: can we adapt?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230824",
+"yt": "ACG6qr4waWU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 August 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -9672,8 +9753,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230824_6_minute_heatwaves_can_we_adapt_downloads.mp3"
+]
 },
 {
 "id": "8.3v",
@@ -9741,13 +9821,15 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What is the tragedy of the commons?",
+"title": "8.3 Film: What is the tragedy of the commons?",
 "yt": "CxC161GvMPc",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Shared resources always collapse, so everything should be privately owned.",
 "When individuals each take a little extra from a shared resource, everyone loses in the end, but agreements and laws can prevent it.",
@@ -9759,53 +9841,53 @@ IFX.course({
 "t": "tf",
 "q": "In the pond example, the best plan is for each villager to take one fish a day.",
 "a": true,
-"why": "Fact: then the pond refills each night"
+"why": "Then the pond refills each night"
 },
 {
 "t": "tf",
 "q": "The idea was first described in the twentieth century.",
 "a": false,
-"why": "Myth: in a pamphlet of 1833"
+"why": "In a pamphlet of 1833"
 },
 {
 "t": "tf",
 "q": "In a tragedy of the commons, one person gains while everyone shares the cost.",
 "a": true,
-"why": "Fact: that is its key feature"
+"why": "That is its key feature"
 },
 {
 "t": "tf",
-"q": "The video concludes that people cannot solve such problems.",
+"q": "The film concludes that people cannot solve such problems.",
 "a": false,
-"why": "Myth: agreements and laws can"
+"why": "Agreements and laws can"
 },
 {
 "t": "mc",
 "q": "The pond starts off with …",
 "o": [
-"resistant bacteria",
 "a dozen (12) fish",
-"the common good"
+"four fish",
+"a hundred fish"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "For every two fish, each night there will be …",
 "o": [
-"a dozen (12) fish",
-"one baby fish",
-"share"
+"ten baby fish",
+"two baby fish",
+"one baby fish"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "If each villager takes one fish, the number left overnight is …",
 "o": [
 "eight",
-"the common good",
-"1833"
+"four",
+"twelve"
 ],
 "a": 0
 },
@@ -9813,19 +9895,19 @@ IFX.course({
 "t": "mc",
 "q": "The idea first appeared in a pamphlet published in …",
 "o": [
-"one baby fish",
 "1833",
-"the common good"
+"1733",
+"1968"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "The ecologist used it for any limited resource that many people …",
 "o": [
 "share",
-"a dozen (12) fish",
-"one baby fish"
+"destroy",
+"own"
 ],
 "a": 0
 },
@@ -9833,11 +9915,11 @@ IFX.course({
 "t": "mc",
 "q": "Such situations set short-term self-interest against …",
 "o": [
-"the common good",
-"share",
-"eight"
+"tradition",
+"the laws of nature",
+"the common good"
 ],
-"a": 0
+"a": 2
 }
 ]
 },
@@ -9991,9 +10073,11 @@ IFX.course({
 },
 {
 "id": "8.3l",
-"type": "podcast",
+"type": "video",
 "title": "8.3 Podcast: What is degrowth?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250724",
+"yt": "Dg5map5dnhA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 24 July 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -10056,8 +10140,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250724_6_minute_english_degrowth_download.mp3"
+]
 },
 {
 "id": "c",
@@ -10250,17 +10333,19 @@ IFX.course({
 {
 "id": "9.1w",
 "type": "video",
-"title": "9.1 Video: What happens if you cut down all of a city’s trees?",
+"title": "9.1 Film: What happens if you cut down all of a city’s trees?",
 "yt": "zarll9bx6FI",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Trees are a luxury that crowded cities cannot afford.",
+"Modern technology has made trees unnecessary in cities.",
 "From ancient times to today, trees have been essential to the water, air and health of successful cities.",
-"Modern technology has made trees unnecessary in cities."
+"Trees are a luxury that crowded cities cannot afford."
 ],
 "a": 1
 },
@@ -10268,63 +10353,63 @@ IFX.course({
 "t": "tf",
 "q": "Some ancient cities were more crowded than New York is today.",
 "a": true,
-"why": "Fact: Uruk, in 3000 BC"
+"why": "Uruk, in 3000 BC"
 },
 {
 "t": "tf",
 "q": "Trees matter for the look of a city, not for its health.",
 "a": false,
-"why": "Myth: they protect water, air and minds"
+"why": "They protect water, air and minds"
 },
 {
 "t": "tf",
 "q": "Hospital patients with a view of trees recover faster.",
 "a": true,
-"why": "Fact: faster than those facing a brick wall"
+"why": "Faster than those facing a brick wall"
 },
 {
 "t": "tf",
 "q": "Most of the world will live in cities by 2050.",
 "a": true,
-"why": "Fact: over 65%, it is estimated"
+"why": "Over 65%, it is estimated"
 },
 {
 "t": "mc",
 "q": "As Uruk grew, farmers cut down trees to make space for …",
 "o": [
-"stress levels",
-"1.2 million trees",
-"more crops"
+"wider roads",
+"more crops",
+"a new palace"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "In Anuradhapura trees were protected because they were …",
 "o": [
-"a park",
 "sacred",
-"stress levels"
+"rare",
+"useful for ships"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "Without trees, Uruk’s soil became …",
 "o": [
-"solar radiation",
-"too salty for farming",
-"more crops"
+"too hard to dig",
+"too wet for building",
+"too salty for farming"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "Trees act like a natural sponge for …",
 "o": [
 "storm water",
-"a park",
-"too salty for farming"
+"noise",
+"insects"
 ],
 "a": 0
 },
@@ -10333,8 +10418,8 @@ IFX.course({
 "q": "In the 1870s, buildings in Manhattan absorbed up to nine times more …",
 "o": [
 "solar radiation",
-"a park",
-"stress levels"
+"street noise",
+"rainwater"
 ],
 "a": 0
 },
@@ -10342,9 +10427,9 @@ IFX.course({
 "t": "mc",
 "q": "Green foliage increases attention spans and decreases …",
 "o": [
-"more crops",
+"reading speed",
 "stress levels",
-"storm water"
+"sleep at night"
 ],
 "a": 1
 }
@@ -10500,9 +10585,11 @@ IFX.course({
 },
 {
 "id": "9.1l",
-"type": "podcast",
+"type": "video",
 "title": "9.1 Podcast: Making cities feel quieter",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260521",
+"yt": "LZYCjqAOhEE",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 21 May 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -10565,8 +10652,7 @@ IFX.course({
 ],
 "a": 1
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260521_6_minute_english_making_cities_feel_quieter_download.mp3"
+]
 },
 {
 "id": "9.2v",
@@ -10634,13 +10720,15 @@ IFX.course({
 {
 "id": "9.2w",
 "type": "video",
-"title": "9.2 Video: What if your president was chosen via lottery?",
+"title": "9.2 Film: What if your president was chosen via lottery?",
 "yt": "DDo4rW0DMpk",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Lotteries are clearly fairer than elections and should replace them everywhere.",
 "Ancient Athens chose most officials by lottery, and some thinkers want to try it again, while critics say elections are essential to freedom.",
@@ -10652,43 +10740,43 @@ IFX.course({
 "t": "tf",
 "q": "In ancient Athens, most public jobs were filled by election.",
 "a": false,
-"why": "Myth: most were filled by lottery"
+"why": "Most were filled by lottery"
 },
 {
 "t": "tf",
 "q": "Athenians thought elections favoured the rich and well-connected.",
 "a": true,
-"why": "Fact: so they preferred lotteries"
+"why": "So they preferred lotteries"
 },
 {
 "t": "tf",
 "q": "Every adult in Athens could be chosen.",
 "a": false,
-"why": "Myth: women, foreigners and slaves were excluded"
+"why": "Women, foreigners and slaves were excluded"
 },
 {
 "t": "tf",
 "q": "The modern proposal would also choose people at random.",
 "a": true,
-"why": "Fact: for single-issue assemblies"
+"why": "For single-issue assemblies"
 },
 {
 "t": "mc",
 "q": "Athens moved away from elected officials between 508 and …",
 "o": [
-"lottocracy",
 "322 BCE",
-"a single year"
+"1066 CE",
+"1789 CE"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "Citizens could put their name into the machine from the age of …",
 "o": [
 "30",
-"lottocracy",
-"a public examination"
+"50",
+"18"
 ],
 "a": 0
 },
@@ -10696,19 +10784,19 @@ IFX.course({
 "t": "mc",
 "q": "Before starting, a chosen citizen had to pass …",
 "o": [
-"30",
-"millionaires",
-"a public examination"
+"a term in the army",
+"a public examination",
+"a vote in the assembly"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Most people chosen served for …",
 "o": [
 "a single year",
-"30",
-"lottocracy"
+"five years",
+"life"
 ],
 "a": 0
 },
@@ -10716,21 +10804,21 @@ IFX.course({
 "t": "mc",
 "q": "Philosophers pointed out that decision-making requires …",
 "o": [
-"30",
-"a single year",
-"expertise"
+"money",
+"expertise",
+"youth"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "The modern version is called …",
 "o": [
-"expertise",
-"a public examination",
-"lottocracy"
+"direct democracy",
+"lottocracy",
+"monarchy"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -10884,9 +10972,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: What makes a good citizen?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251009",
+"yt": "vNQUAtFQf9A",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 9 October 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -10949,8 +11039,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/251009_6_minute_english_what_makes_a_good_citizen_download.mp3"
+]
 },
 {
 "id": "9.3v",
@@ -11018,13 +11107,13 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: The missing ingredient in how we learn",
+"title": "9.3 Film: The missing ingredient in how we learn",
 "yt": "mA1lnxfqHk8",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"intro": "A TED-Ed film. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Play is a pleasant break that has no place in serious education.",
 "Several school models keep learning through play alive, and evidence suggests it works, though it demands a lot from teachers.",
@@ -11116,7 +11205,14 @@ IFX.course({
 ],
 "a": 0
 }
-]
+],
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"more": {
+"t": "Do schools kill creativity?",
+"by": "TED, Sir Ken Robinson",
+"url": "https://www.youtube.com/watch?v=iG9CE55wbtY"
+}
 },
 {
 "id": "9.3g",
@@ -11268,9 +11364,11 @@ IFX.course({
 },
 {
 "id": "9.3l",
-"type": "podcast",
+"type": "video",
 "title": "9.3 Podcast: Which country has the best schools?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250116",
+"yt": "Xbv4IIqwW-4",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 16 January 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -11333,8 +11431,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250116_6_minute_english_which_country_has_the_best_schools_download.mp3"
+]
 },
 {
 "id": "c",
@@ -11527,61 +11624,63 @@ IFX.course({
 {
 "id": "10.1w",
 "type": "video",
-"title": "10.1 Video: How to increase your happiness",
+"title": "10.1 Film: How to increase your happiness",
 "yt": "m4Ics03xzUQ",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
 "Happy people are grateful because they have been lucky in life.",
-"Gratefulness leads to happiness, and anyone can practise it, moment by moment, by stopping, looking and acting.",
-"Happiness depends on reaching important goals and owning valuable things."
+"Happiness depends on reaching important goals and owning valuable things.",
+"Gratefulness leads to happiness, and anyone can practise it, moment by moment, by stopping, looking and acting."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "People who have everything they need are always happy.",
 "a": false,
-"why": "Myth: many want more and stay unhappy"
+"why": "Many want more and stay unhappy"
 },
 {
 "t": "tf",
 "q": "Gratefulness needs something valuable that is truly given.",
 "a": true,
-"why": "Fact: both must come together"
+"why": "Both must come together"
 },
 {
 "t": "tf",
 "q": "We should be grateful for everything, even war.",
 "a": false,
-"why": "Myth: for the opportunity in each moment"
+"why": "For the opportunity in each moment"
 },
 {
 "t": "tf",
 "q": "The method has three simple steps.",
 "a": true,
-"why": "Fact: stop, look, go"
+"why": "Stop, look, go"
 },
 {
 "t": "mc",
 "q": "Many people think happiness makes us …",
 "o": [
-"scarcity",
-"grateful",
-"stop signs into our lives"
+"lazy",
+"generous",
+"grateful"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
 "q": "Gratefulness arises when something is valuable and …",
 "o": [
-"stop, look, go",
+"hard to get",
 "really given",
-"grateful"
+"expensive"
 ],
 "a": 1
 },
@@ -11589,28 +11688,28 @@ IFX.course({
 "t": "mc",
 "q": "Every moment is described as …",
 "o": [
-"the loss of a friend",
-"scarcity",
-"a gift"
+"a test",
+"a gift",
+"a memory"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "We cannot be grateful for violence, war or …",
 "o": [
-"stop signs into our lives",
-"grateful",
-"the loss of a friend"
+"ordinary days",
+"the loss of a friend",
+"hard work"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "The three steps of the method are …",
 "o": [
-"really given",
-"stop signs into our lives",
+"ask, listen, answer",
+"plan, work, rest",
 "stop, look, go"
 ],
 "a": 2
@@ -11619,8 +11718,8 @@ IFX.course({
 "t": "mc",
 "q": "To stop more often, we need to build …",
 "o": [
-"the loss of a friend",
-"stop, look, go",
+"more free days into our calendar",
+"new goals into our plans",
 "stop signs into our lives"
 ],
 "a": 2
@@ -11777,9 +11876,11 @@ IFX.course({
 },
 {
 "id": "10.1l",
-"type": "podcast",
+"type": "video",
 "title": "10.1 Podcast: Are you flourishing?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250807",
+"yt": "UNobPCDAcaA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 7 August 2025 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -11842,8 +11943,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/250807_6_minute_english_are_you_flourishing_download.mp3"
+]
 },
 {
 "id": "10.2v",
@@ -11911,81 +12011,83 @@ IFX.course({
 {
 "id": "10.2w",
 "type": "video",
-"title": "10.2 Video: The art of the metaphor",
+"title": "10.2 Film: The art of the metaphor",
 "yt": "A0edKgL9EgM",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
+"Good writers avoid metaphors because they say things that are not true.",
 "Metaphors are decorations that make simple ideas harder to understand.",
-"Metaphors use images and the senses to let us feel and know things directly, which is why they are at the heart of poetry.",
-"Good writers avoid metaphors because they say things that are not true."
+"Metaphors use images and the senses to let us feel and know things directly, which is why they are at the heart of poetry."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "A metaphor talks about one thing by describing another.",
 "a": true,
-"why": "Fact: that is the definition"
+"why": "That is the definition"
 },
 {
 "t": "tf",
 "q": "Metaphors are true or false, like scientific statements.",
 "a": false,
-"why": "Myth: they are art, not science"
+"why": "They are art, not science"
 },
 {
 "t": "tf",
 "q": "A simile openly admits that it is making a comparison.",
 "a": true,
-"why": "Fact: with “like” or “as”"
+"why": "With “like” or “as”"
 },
 {
 "t": "tf",
 "q": "Metaphors live only in nouns.",
 "a": false,
-"why": "Myth: also in verbs and adjectives"
+"why": "Also in verbs and adjectives"
 },
 {
 "t": "mc",
 "q": "A metaphor talks about one thing by …",
 "o": [
-"handles on a door",
 "describing something else",
-"comparison"
+"giving its exact definition",
+"repeating it many times"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "Before abstract ideas, we know the world through …",
 "o": [
-"confused",
 "our senses",
-"handles on a door"
+"our teachers",
+"our dictionaries"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
 "q": "A metaphor isn’t true or untrue: it is …",
 "o": [
+"a lie, not a fact",
 "art, not science",
-"our senses",
-"handles on a door"
+"science, not art"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
 "q": "A bad metaphor leaves you …",
 "o": [
 "confused",
-"feel things directly",
-"describing something else"
+"amused",
+"persuaded"
 ],
 "a": 0
 },
@@ -11993,21 +12095,21 @@ IFX.course({
 "t": "mc",
 "q": "A simile is a metaphor that admits it is making a …",
 "o": [
-"describing something else",
-"our senses",
-"comparison"
+"comparison",
+"mistake",
+"joke"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
 "q": "Similes tend to make you think; metaphors let you …",
 "o": [
-"describing something else",
 "feel things directly",
-"handles on a door"
+"remember facts",
+"see the grammar"
 ],
-"a": 1
+"a": 0
 }
 ]
 },
@@ -12161,9 +12263,11 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
+"type": "video",
 "title": "10.2 Podcast: The power of poetry",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260604",
+"yt": "Cq8v437OWyU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 4 June 2026 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -12226,8 +12330,7 @@ IFX.course({
 ],
 "a": 0
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/260604_6_minute_english_the_power_of_poetry_download.mp3"
+]
 },
 {
 "id": "10.3v",
@@ -12295,80 +12398,82 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Who decides what art means?",
+"title": "10.3 Film: Who decides what art means?",
 "yt": "HoXyw909Qu0",
-"intro": "A TED-Ed video. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"intro": "TED-Ed · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the video?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
+"Art has no meaning at all, so interpreting it is a waste of time.",
 "The meaning of a work of art is whatever the artist says it is.",
-"Thinkers disagree about how far an artist’s intention decides what art means, from “not at all” to “completely”, with a middle ground.",
-"Art has no meaning at all, so interpreting it is a waste of time."
+"Thinkers disagree about how far an artist’s intention decides what art means, from “not at all” to “completely”, with a middle ground."
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "tf",
 "q": "Experts have agreed for decades on what gives art its meaning.",
 "a": false,
-"why": "Myth: there is no consensus"
+"why": "There is no consensus"
 },
 {
 "t": "tf",
 "q": "Some critics said the artist’s intention does not matter.",
 "a": true,
-"why": "Fact: the “Intentional Fallacy”"
+"why": "The “Intentional Fallacy”"
 },
 {
 "t": "tf",
 "q": "Other thinkers said only the artist’s meaning counts.",
 "a": true,
-"why": "Fact: the only possible interpretation"
+"why": "The only possible interpretation"
 },
 {
 "t": "tf",
-"q": "The video gives a final answer to the question.",
+"q": "The film gives a final answer to the question.",
 "a": false,
-"why": "Myth: it probably never will"
+"why": "It probably never will"
 },
 {
 "t": "mc",
 "q": "In the example, the painting turns out to be a copy of the artist’s …",
 "o": [
-"the waves",
-"the only possible interpretation",
-"first-grade art project"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "The silver dots were really …",
-"o": [
-"fairies",
-"the only possible interpretation",
-"a conversation"
+"first-grade art project",
+"last unfinished work",
+"most expensive painting"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The view that the artist’s intention is irrelevant is called …",
+"q": "The silver dots were really …",
 "o": [
-"first-grade art project",
-"the waves",
-"the Intentional Fallacy"
+"coins",
+"stars",
+"fairies"
 ],
 "a": 2
 },
 {
 "t": "mc",
+"q": "The view that the artist’s intention is irrelevant is called …",
+"o": [
+"the Intentional Fallacy",
+"the Golden Rule",
+"the Silver Standard"
+],
+"a": 0
+},
+{
+"t": "mc",
 "q": "Art was compared to a dessert: what matters is whether it …",
 "o": [
-"a conversation",
-"the waves",
+"costs a lot",
+"looks familiar",
 "“works”"
 ],
 "a": 2
@@ -12377,21 +12482,21 @@ IFX.course({
 "t": "mc",
 "q": "The opposite view: the artist’s meaning is …",
 "o": [
-"“works”",
-"a conversation",
-"the only possible interpretation"
+"one opinion among many",
+"the only possible interpretation",
+"the least useful guide"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
 "q": "Marks in the sand would lose their meaning if they were made by …",
 "o": [
-"a lighter",
-"the waves",
-"a conversation"
+"a famous artist",
+"a child",
+"the waves"
 ],
-"a": 1
+"a": 2
 }
 ]
 },
@@ -12545,9 +12650,11 @@ IFX.course({
 },
 {
 "id": "10.3l",
-"type": "podcast",
+"type": "video",
 "title": "10.3 Podcast: What’s the point of museums?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
+"yt": "ziimjZ-OrgU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 20 April 2023 · 6 min. Listen once for the quiz answer, then again for the questions.",
 "ex": [
 {
@@ -12610,8 +12717,7 @@ IFX.course({
 ],
 "a": 2
 }
-],
-"mp3": "https://downloads.bbc.co.uk/learningenglish/features/6min/230420_6min_english_museum_download.mp3"
+]
 },
 {
 "id": "c",

@@ -1,5 +1,5 @@
 /* IF General English A2 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-a2-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-a2/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-a2/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-a2",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English A2 · Video",
-"sub": "Easy real-world texts, BBC podcasts and short videos",
-"blurb": "The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Easy real-world texts, podcasts and short films",
+"blurb": "The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -310,10 +310,11 @@ IFX.course({
 },
 {
 "id": "1.2l",
-"type": "podcast",
+"type": "video",
 "title": "1.2 Podcast: Talking about housework",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260828",
-"series": "6 Minute English",
+"yt": "q4JyFF46528",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Aug 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -542,8 +543,10 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: What would happen if you didn’t sleep?",
+"title": "1.3 Film: What would happen if you didn’t sleep?",
 "yt": "dqONk48l5vY",
+"ok": 1,
+"src": "TED-Ed · Claudia Aguirre · YouTube · 5 min",
 "intro": "TED-Ed · Claudia Aguirre · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -1130,10 +1133,11 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
+"type": "video",
 "title": "2.2 Podcast: Talking about desserts",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260911",
-"series": "6 Minute English",
+"yt": "P3jsDVjil2o",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Sep 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -1362,91 +1366,93 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: How sugar affects the brain",
-"yt": "lEXBxijQREo",
-"intro": "TED-Ed · Nicole Avena · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "2.3 Film: What is the difference between total sugars and added sugars?",
+"yt": "POWuyPkHRls",
+"ok": 1,
+"src": "U.S. Food and Drug Administration · YouTube",
+"intro": "U.S. Food and Drug Administration · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "There is sugar in tomato sauce and yoghurt.",
+"q": "There is sugar in milk and fruit.",
 "a": true,
-"why": "Fact: it is often hidden"
+"why": "Natural sugar"
 },
 {
 "t": "tf",
-"q": "Broccoli makes the brain feel the same as sugar.",
+"q": "“Added sugars” are the natural sugars in fruit.",
 "a": false,
-"why": "Myth: broccoli has no effect"
+"why": "Somebody puts them in when they make the food"
 },
 {
 "t": "tf",
-"q": "Your stomach can tell your brain that you are full.",
+"q": "Honey and syrup count as added sugars.",
 "a": true,
-"why": "Fact"
+"why": "The speaker names both"
 },
 {
 "t": "tf",
-"q": "A piece of cake once in a while is very bad for you.",
+"q": "Food with a lot of added sugar gives you everything your body needs.",
 "a": false,
-"why": "Myth: it won’t hurt you"
+"why": "It makes it harder to get the good things you need"
 },
 {
 "t": "mc",
-"q": "In the example, what does the person take a bite of?",
+"q": "What does the film explain?",
 "o": [
-"cereal",
-"a carrot",
-"a sandwich"
+"words on a food label",
+"a recipe for cake",
+"a new diet for children"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Where are the taste buds?",
+"q": "“Total sugars” are …",
 "o": [
-"on the tongue",
-"in the stomach",
-"in the brain"
+"only natural sugars",
+"only added sugars",
+"natural and added sugars together"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "When are sugars “added”?",
+"o": [
+"when food is made in a factory",
+"when fruit grows",
+"when you wash food"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What question does the brain’s reward system ask?",
+"q": "Which of these is an added sugar?",
 "o": [
-"“Should I do that again?”",
-"“Am I tired?”",
-"“Is it hot?”"
+"the sugar in an apple",
+"the sugar in a packet of table sugar",
+"the sugar in plain milk"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "For which sugars does the label show a percentage for the day?",
+"o": [
+"added sugars",
+"total sugars",
+"no sugars"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What is the name of the brain chemical in the video?",
-"o": [
-"dopamine",
-"vitamin C",
-"sugar"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happens if you eat the same healthy meal for many days?",
-"o": [
-"The brain feels less and less reward.",
-"The brain feels more reward.",
-"You get hungry."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the message at the end?",
+"q": "What is the speaker’s advice?",
 "o": [
 "Never eat sugar.",
-"A little sugar sometimes is OK.",
-"Eat cake every day."
+"Choose food with a lower number for added sugars.",
+"Drink more juice."
 ],
 "a": 1
 }
@@ -1950,10 +1956,11 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
+"type": "video",
 "title": "3.2 Podcast: Talking about the countryside",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261113",
-"series": "6 Minute English",
+"yt": "Z6pHAPhiQqM",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Nov 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -2182,8 +2189,10 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: Urbanization and the future of cities",
+"title": "3.3 Film: Urbanization and the future of cities",
 "yt": "fKnAJCSGSdk",
+"ok": 1,
+"src": "TED-Ed · Vance Kite · YouTube · 4 min",
 "intro": "TED-Ed · Vance Kite · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2770,10 +2779,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: Talking about embarrassing moments",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261120",
-"series": "6 Minute English",
+"yt": "60DxmhYEyHI",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Nov 2026 · 8 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3002,8 +3012,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: The history of chocolate",
+"title": "4.3 Film: The history of chocolate",
 "yt": "ibjUpk9Iagk",
+"ok": 1,
+"src": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min",
 "intro": "TED-Ed · Deanna Pucciarelli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3590,10 +3602,11 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
+"type": "video",
 "title": "5.2 Podcast: Talking about online shopping",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261204",
-"series": "6 Minute English",
+"yt": "fUGRyWAyAPA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Dec 2026 · 8 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3822,8 +3835,10 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: The life cycle of a t-shirt",
+"title": "5.3 Film: The life cycle of a t-shirt",
 "yt": "BiSYoeqb_VY",
+"ok": 1,
+"src": "TED-Ed · Angel Chang · YouTube · 6 min",
 "intro": "TED-Ed · Angel Chang · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -4410,10 +4425,11 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
+"type": "video",
 "title": "6.2 Podcast: Talking about hard jobs",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/260918",
-"series": "6 Minute English",
+"yt": "HHLfkHkUc14",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Sep 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -4642,8 +4658,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: A day in the life of an ancient Egyptian doctor",
+"title": "6.3 Film: A day in the life of an ancient Egyptian doctor",
 "yt": "2rvLEJrQm7g",
+"ok": 1,
+"src": "TED-Ed · Elizabeth Cox · YouTube · 5 min",
 "intro": "TED-Ed · Elizabeth Cox · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5230,10 +5248,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Talking about airports",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261002",
-"series": "6 Minute English",
+"yt": "0W6PymVdXVw",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Oct 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5462,8 +5481,10 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: Why do airlines sell too many tickets?",
+"title": "7.3 Film: Why do airlines sell too many tickets?",
 "yt": "ZFNstNKgEDI",
+"ok": 1,
+"src": "TED-Ed · Nina Klietsch · YouTube · 5 min",
 "intro": "TED-Ed · Nina Klietsch · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6050,10 +6071,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Talking about the cinema",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261009",
-"series": "6 Minute English",
+"yt": "I4G9TjlbdtM",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Oct 2026 · 7 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6282,8 +6304,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: How playing sports benefits your body ... and your brain",
+"title": "8.3 Film: How playing sports benefits your body ... and your brain",
 "yt": "hmFQqjMF_f0",
+"ok": 1,
+"src": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min",
 "intro": "TED-Ed · Leah Lagos and Jaspal Ricky Singh · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6860,10 +6884,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Talking about the ocean",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261030",
-"series": "6 Minute English",
+"yt": "LMtpF7ZQqGA",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Oct 2026 · 5 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7092,93 +7117,95 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: Why the octopus brain is so extraordinary",
-"yt": "VLkKiVIBxXU",
-"intro": "TED-Ed · Cláudio L. Guerra · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "9.3 Film: Stealth Octopus",
+"yt": "kLvqG1W5KMY",
+"ok": 1,
+"src": "NOAA Ocean Exploration · YouTube",
+"intro": "NOAA Ocean Exploration · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "An octopus has about as many brain cells as a dog.",
+"q": "This octopus is rare.",
 "a": true,
-"why": "Fact: about 500 million"
+"why": "A scientist says it is quite a rare species"
 },
 {
 "t": "tf",
-"q": "Most of an octopus’s brain cells are in its head.",
+"q": "It lives near the beach.",
 "a": false,
-"why": "Myth: only about 10% are in the central brain"
+"why": "It lives in the deep ocean"
 },
 {
 "t": "tf",
-"q": "An octopus can bend its arms at any point.",
+"q": "You can almost see through its body.",
 "a": true,
-"why": "Fact: it has no bones"
+"why": "It is transparent"
 },
 {
 "t": "tf",
-"q": "Octopuses have given scientists ideas for robots.",
-"a": true,
-"why": "Fact: soft, flexible robots"
+"q": "Red is easy to see in the deep ocean.",
+"a": false,
+"why": "There is no red light there, so red animals are almost invisible"
 },
 {
 "t": "mc",
-"q": "What does “cephalopoda” mean in Greek?",
+"q": "What do the scientists say when they see the octopus?",
 "o": [
-"head-feet",
-"eight arms",
-"clever animal"
+"“Oh no!”",
+"“We have a little octopus!”",
+"“Let’s go home!”"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the octopus move when it swims?",
+"o": [
+"its “ears”",
+"its tail",
+"its eyes"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How many brain cells (neurons) does an octopus have?",
+"q": "What colour is it?",
 "o": [
-"about 500 million",
-"about 5,000",
-"about 5 billion"
+"blue",
+"red",
+"green"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What happens to red light in deep water?",
+"o": [
+"It disappears.",
+"It gets brighter.",
+"It turns white."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Instead of a map of its body, the octopus brain has…",
+"q": "Why is it good to be transparent?",
 "o": [
-"a behaviour library",
-"a list of colours",
-"a second head"
+"You swim faster.",
+"You find food.",
+"Other animals can’t see you."
 ],
-"a": 0
+"a": 2
 },
 {
 "t": "mc",
-"q": "Which can humans NOT do, according to the video?",
+"q": "How do the scientists feel?",
 "o": [
-"bend the knee backwards",
-"bend the elbow",
-"pick up an apple"
+"bored",
+"excited",
+"afraid"
 ],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which is NOT in the video’s list of octopus skills?",
-"o": [
-"counting to ten",
-"opening a bottle",
-"escaping from a maze"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why do scientists study octopus intelligence?",
-"o": [
-"to understand intelligence in general",
-"to make better food",
-"to keep them as pets"
-],
-"a": 0
+"a": 1
 }
 ]
 },
@@ -7680,10 +7707,11 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
+"type": "video",
 "title": "10.2 Podcast: Talking about weddings",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/real-easy-english/261106",
-"series": "6 Minute English",
+"yt": "z5H_dK2b7K0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · Real Easy English · Nov 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7912,8 +7940,15 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Why do we feel nostalgia?",
+"title": "10.3 Film: Why do we feel nostalgia?",
 "yt": "WiTgn5QH_HU",
+"ok": 1,
+"more": {
+"t": "One second every day",
+"by": "TED, Cesar Kuriyama",
+"url": "https://www.youtube.com/watch?v=7uN4I1wEOXE"
+},
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
 "intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

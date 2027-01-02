@@ -13,15 +13,15 @@ P3_APP = 'Discuss and decide'
 APP_FILE = 'ifge-a2.js'
 WRITE_LINES = 12
 APP = {'id': 'ifge-a2', 'track': 'general', 'level': 'A2', 'icon': '🎬', 'video': True, 'title': 'IF General English A2 · Video',
-       'sub': 'Easy real-world texts, BBC podcasts and short videos',
-       'blurb': 'The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.'}
+       'sub': 'Easy real-world texts, podcasts and short films',
+       'blurb': 'The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.'}
 APP_HEAD = ('/* IF General English A2 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-a2-<unit>-<lesson>).\n'
-            '   Built by tools/pet-teens/build.py with tools/ifge-a2/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;\n'
+            '   Built by tools/pet-teens/build.py with tools/ifge-a2/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;\n'
             '   the readings are IF Academy\'s own texts written from the facts of the credited originals. All questions are IF Academy\'s own. */\n')
 
 # Student booklet (tools/ifge-a2/booklet.py, a link to tools/pet-teens/booklet.py) -> private-materials/ifge-a2-booklet.pdf
 BOOKLET_TITLE = 'IF General English A2'
-BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: easy IF texts about real research, BBC podcasts and TED-Ed videos, with key words, grammar, speaking and writing.'
+BOOKLET_BLURB = 'Worksheets for all 10 units and 30 lessons: easy IF texts about real research, podcasts and films, with key words, grammar, speaking and writing.'
 BOOKLET_LEVEL = 'A2 Elementary · teens and adults'
 
 MEDIA_NOTES = {'article': 'Scan the code on page 1 to see the original article at home. It is in harder English: try to find two facts from the IF text.'}

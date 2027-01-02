@@ -1,5 +1,5 @@
 /* IF General English B1 · Video (20 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b1-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-b1/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-b1",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English B1 · Video",
-"sub": "Real research, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF text about real research, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real research, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF text about real research, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -27,7 +27,7 @@ IFX.course({
 "Discuss and decide · What should you take to the cave? Talk about: a lot of books, a guitar, a notebook and pens, a big lamp, board games, healthy snacks.",
 "Photo talk · Imagine a photo of a person standing in a huge dark cave under beams of sunlight. Describe it for one minute: who, where, what is happening, how they feel.",
 "Photo talk · Imagine a photo of tall office buildings with many lit windows at night. Describe it for one minute: who, where, what is happening, how they feel.",
-"Would you like to take part in an experiment like Siffre’s?",
+"Would you like to spend a week without clocks, phones or daylight? Why or why not?",
 "Should phones have a “night mode” that turns on automatically?"
 ],
 "lessons": [
@@ -310,10 +310,11 @@ IFX.course({
 },
 {
 "id": "1.2l",
-"type": "podcast",
+"type": "video",
 "title": "1.2 Podcast: Is breakfast the most important meal of the day?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251030",
-"series": "6 Minute English",
+"yt": "C830bmzNjDc",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 30 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -542,93 +543,95 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: How does your body know what time it is?",
-"yt": "Y8ZXOfWUbms",
-"intro": "TED-Ed · Marco A. Sotomayor · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.3 Film: Shining a Light on the Body’s Internal Clock",
+"yt": "VXlY4REsS74",
+"ok": 1,
+"src": "National Institutes of Health (NIH) · YouTube",
+"intro": "National Institutes of Health (NIH) · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Without clocks or daylight, the cave explorer still slept and woke regularly.",
+"q": "Your body runs in cycles of about 24 hours.",
 "a": true,
-"why": "Fact"
+"why": "They are called circadian rhythms"
 },
 {
 "t": "tf",
-"q": "In the cave, two minutes felt shorter and shorter to him.",
+"q": "The body clock is in the heart.",
 "a": false,
-"why": "Myth: counting two minutes took up to five"
+"why": "It is in a tiny part of the brain"
 },
 {
 "t": "tf",
-"q": "Light from screens at night can make it harder to fall asleep.",
+"q": "The body clock gets information from your eyes.",
 "a": true,
-"why": "Fact"
+"why": "It notices light and darkness"
 },
 {
 "t": "tf",
-"q": "The word “circadian” means “about a week”.",
+"q": "Light from a phone at night has no effect on it.",
 "a": false,
-"why": "Myth: it means “about a day”"
+"why": "Artificial light can confuse it"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Who is Michael?",
 "o": [
-"Our bodies have natural clocks that are controlled by the brain and by signals like light.",
-"We can only tell the time with a watch.",
-"Sleep is not important for the brain."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "When did Michel Siffre go into the cave?",
-"o": [
-"1926",
-"1962",
-"1992"
+"a doctor in a hospital",
+"a student who does research",
+"a TV presenter"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What happened when he counted to 120?",
+"q": "What examples does he give at the start?",
 "o": [
-"It took exactly two minutes.",
-"It took up to five minutes.",
-"He forgot the numbers."
+"feeling hungry or sleepy at the same time",
+"waking up late",
+"dreaming"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Why does the body need to adjust its clock?",
+"o": [
+"People travel a lot.",
+"The length of the day changes with the seasons.",
+"We get older."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Which signals help to set our body clock?",
+"q": "What is the job of this small part of the brain?",
 "o": [
-"light, food, noise and temperature",
-"only music",
-"only the time on our phones"
+"to match the body to the sun",
+"to help us see colours",
+"to make us dream"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Around what time does our body temperature rise and make us more awake?",
+"q": "Which of these can confuse your body clock?",
 "o": [
-"10 a.m.",
-"3 p.m.",
-"10 p.m."
+"cold weather",
+"working at night",
+"eating fruit"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "How many timekeeping systems does the brain have, according to the video?",
+"q": "What does his team hope to do?",
 "o": [
-"one",
-"two",
-"three"
+"build better phones",
+"find treatments for people with problems",
+"make people sleep less"
 ],
-"a": 2
+"a": 1
 }
 ]
 },
@@ -636,18 +639,18 @@ IFX.course({
 "id": "1.3g",
 "type": "grammar",
 "title": "1.3 Grammar: Question forms",
-"rule": "<p><b>word order: (Q) + A + S + I:</b> When did Siffre go into the cave?, How long does it take?, Is he sleeping? — <i>question word · auxiliary · subject · infinitive</i></p><p><b>subject questions:</b> Who went into the cave? (not Who did go), What controls our body clock? — <i>who / what is the subject: no do / does / did</i></p><p><b>question words:</b> What time…? How often…? How long…?, Which…? Whose…? Why…? — <i>how + adjective / adverb</i></p>",
+"rule": "<p><b>word order: (Q) + A + S + I:</b> When did the alarm go off?, How long does it take?, Is he sleeping? — <i>question word · auxiliary · subject · infinitive</i></p><p><b>subject questions:</b> Who went to bed late? (not Who did go), What controls our body clock? — <i>who / what is the subject: no do / does / did</i></p><p><b>question words:</b> What time…? How often…? How long…?, Which…? Whose…? Why…? — <i>how + adjective / adverb</i></p>",
 "ex": [
 {
 "t": "gap",
-"q": "When ___ Michel Siffre go into the cave?",
+"q": "When ___ you go to bed last night?",
 "a": [
 "did"
 ]
 },
 {
 "t": "gap",
-"q": "Who ___ the experiment in 1962? (do)",
+"q": "Who ___ this experiment last year? (do)",
 "a": [
 "did"
 ]
@@ -661,14 +664,14 @@ IFX.course({
 },
 {
 "t": "gap",
-"q": "What ___ our body clock? Light and food. (control)",
+"q": "What ___ our body clock? A tiny part of the brain. (control)",
 "a": [
 "controls"
 ]
 },
 {
 "t": "gap",
-"q": "How ___ did he stay underground?",
+"q": "How ___ did you sleep on Sunday? Nine hours.",
 "a": [
 "long"
 ]
@@ -1362,8 +1365,10 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: The incredible history of China’s terracotta warriors",
+"title": "2.3 Film: The incredible history of China’s terracotta warriors",
 "yt": "mP5p4QbvPtc",
+"ok": 1,
+"src": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min",
 "intro": "TED-Ed · Megan Campisi and Pen-Pen Chen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -1950,10 +1955,11 @@ IFX.course({
 },
 {
 "id": "3.2l",
-"type": "podcast",
+"type": "video",
 "title": "3.2 Podcast: Have you ever seen a whale?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251002",
-"series": "6 Minute English",
+"yt": "wr-v6RJ594s",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 2 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -2182,8 +2188,10 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: How to stay calm under pressure",
+"title": "3.3 Film: How to stay calm under pressure",
 "yt": "CqgmozFr_GM",
+"ok": 1,
+"src": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min",
 "intro": "TED-Ed · Noa Kageyama and Pen-Pen Chen · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2770,10 +2778,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: Dreaming of being a chef",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260219",
-"series": "6 Minute English",
+"yt": "nx2BboYL2Y0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · Feb 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3002,8 +3011,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: Why you procrastinate even when it feels bad",
+"title": "4.3 Film: Why you procrastinate even when it feels bad",
 "yt": "FWTNMzK9vG4",
+"ok": 1,
+"src": "TED-Ed · YouTube · 6 min",
 "intro": "TED-Ed · YouTube · 6 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3590,10 +3601,11 @@ IFX.course({
 },
 {
 "id": "5.2l",
-"type": "podcast",
+"type": "video",
 "title": "5.2 Podcast: What’s it like to be a twin?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250828",
-"series": "6 Minute English",
+"yt": "CrwwsrWfYDk",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 28 Aug 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3822,93 +3834,95 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: What would happen if you didn’t drink water?",
-"yt": "9iMGFqMmUFs",
-"intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.3 Film: NASA ScienceCasts: Water Recovery on the Space Station",
+"yt": "I-Rc-kS9HPQ",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Babies are more watery than adults.",
+"q": "Sending water into space costs a lot.",
 "a": true,
-"why": "Fact: about 75% compared with 55–60%"
+"why": "It is difficult and expensive"
 },
 {
 "t": "tf",
-"q": "Bones contain no water at all.",
+"q": "Astronauts don’t need much water.",
 "a": false,
-"why": "Myth: they are about 31% water"
+"why": "About a gallon, nearly four litres, a day"
 },
 {
 "t": "tf",
-"q": "Everybody needs exactly eight glasses a day.",
-"a": false,
-"why": "Myth: it depends on weight and environment"
-},
-{
-"t": "tf",
-"q": "It is possible to drink too much water.",
+"q": "The system collects water from people’s breath.",
 "a": true,
-"why": "Fact: it is called hyponatremia"
+"why": "And from their sweat and urine"
+},
+{
+"t": "tf",
+"q": "Half of the water is lost.",
+"a": false,
+"why": "The system can use 98 per cent again"
 },
 {
 "t": "mc",
-"q": "Which sentence best summarises the video?",
+"q": "Why is recycling water so important for the future?",
 "o": [
-"Our bodies need the right amount of water — not too little and not too much.",
-"We should drink as much water as possible.",
-"Water is only important for athletes."
+"People will travel too far to get new supplies.",
+"There is water on the Moon.",
+"Water gets old quickly."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How much of an adult’s brain and heart is water?",
+"q": "What collects the water from the air?",
 "o": [
-"about a quarter",
-"about half",
-"almost three quarters"
+"special air conditioners",
+"plants",
+"windows"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What else does the system clean?",
+"o": [
+"food",
+"the crew’s urine",
+"clothes"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What did they add to the system in 2021?",
+"o": [
+"a new window",
+"a part that takes out more water",
+"a second kitchen"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does NASA save with this system?",
+"o": [
+"time",
+"energy",
+"millions of dollars"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "How much water do we lose every day, for example through sweat?",
+"q": "Where does NASA want to go?",
 "o": [
-"two to three litres",
-"half a litre",
-"ten litres"
+"to the Moon, Mars and further",
+"only to the space station",
+"back to Earth"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "What happens to a dehydrated brain?",
-"o": [
-"It works harder and can shrink for a short time.",
-"It works faster.",
-"Nothing happens."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What happens to cells when people drink far too much water?",
-"o": [
-"They swell.",
-"They shrink.",
-"They disappear."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the recommended daily intake for women?",
-"o": [
-"about 1 litre",
-"about 2–2.7 litres",
-"about 5 litres"
-],
-"a": 1
 }
 ]
 },
@@ -4410,10 +4424,11 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
+"type": "video",
 "title": "6.2 Podcast: Do you have good dining etiquette?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251120",
-"series": "6 Minute English",
+"yt": "cGJCcidYYaY",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 20 Nov 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -4642,8 +4657,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: How to practice effectively...for just about anything",
+"title": "6.3 Film: How to practice effectively...for just about anything",
 "yt": "f2O6mQkFiiw",
+"ok": 1,
+"src": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min",
 "intro": "TED-Ed · Annie Bosler and Don Greene · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5230,10 +5247,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Would you like a robot companion?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250918",
-"series": "6 Minute English",
+"yt": "MXCrPmVuXjs",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 18 Sep 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5462,8 +5480,10 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: Will there ever be a mile-high skyscraper?",
+"title": "7.3 Film: Will there ever be a mile-high skyscraper?",
 "yt": "kF54-camgCg",
+"ok": 1,
+"src": "TED-Ed · Stefan Al · YouTube · 5 min",
 "intro": "TED-Ed · Stefan Al · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6050,10 +6070,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Do you need to declutter your home?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250710",
-"series": "6 Minute English",
+"yt": "Z_ptQVVLFoo",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 10 Jul 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6282,8 +6303,10 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: What really happens to the plastic you throw away?",
+"title": "8.3 Film: What really happens to the plastic you throw away?",
 "yt": "_6xlNyWPpB8",
+"ok": 1,
+"src": "TED-Ed · Emma Bryce · YouTube · 4 min",
 "intro": "TED-Ed · Emma Bryce · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -6870,10 +6893,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Did a civilisation exist on Earth before humans?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-251023",
-"series": "6 Minute English",
+"yt": "DJSvLo9dA9U",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 23 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7102,8 +7126,10 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: How the world’s first metro system was built",
+"title": "9.3 Film: How the world’s first metro system was built",
 "yt": "VdZd5zYTKAw",
+"ok": 1,
+"src": "TED-Ed · Christian Wolmar · YouTube · 5 min",
 "intro": "TED-Ed · Christian Wolmar · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7690,10 +7716,11 @@ IFX.course({
 },
 {
 "id": "10.2l",
-"type": "podcast",
+"type": "video",
 "title": "10.2 Podcast: How do you say sorry?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2025/ep-250703",
-"series": "6 Minute English",
+"yt": "eabT4z25qxE",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 3 Jul 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7922,8 +7949,10 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: The benefits of a bilingual brain",
+"title": "10.3 Film: The benefits of a bilingual brain",
 "yt": "MMmOLN5zBLY",
+"ok": 1,
+"src": "TED-Ed · Mia Nacamulli · YouTube · 5 min",
 "intro": "TED-Ed · Mia Nacamulli · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {

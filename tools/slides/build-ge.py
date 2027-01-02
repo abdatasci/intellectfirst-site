@@ -12,7 +12,7 @@ A words, B grammar, C reading + listening + unit review. Reading and listening c
 (intellectfirst.com/listen/<deck>-<slide>/); the lines go to tools/listen/ef-scripts.json.
 Writes lessons/<deck>/ (N.webp, N-k.webp click patches, steps.json; 1920 x 1080) and updates lessons/index.json.
 """
-import json, os, sys, re, html, hashlib, subprocess, io, random, base64
+import json, os, sys, re, html, hashlib, subprocess, io, random, base64, shutil, tempfile
 import qrcode, qrcode.image.svg
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,7 +20,8 @@ from ifrender import render
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CID = sys.argv[1]
-ONLY = set(sys.argv[2:])
+PATCH = '--listening' in sys.argv   # only change the slides of the real listening (30 Dec 2026); every other slide stays as it is
+ONLY = set(a for a in sys.argv[2:] if not a.startswith('--'))
 C = json.loads(subprocess.run(['node', '-e', "process.stdout.write(JSON.stringify(require('./tools/slides/ge-data.cjs')(process.argv[1])))", CID], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 LEVEL = C['level']
 COURSE = 'General English ' + LEVEL
@@ -81,13 +82,16 @@ TH = ['magazine', 'notebook', 'journal']; THEME = TH[0]       # one look per uni
 
 DN = ['Before you start', 'Practice', 'Wrap-up']
 
-# Listening from real sources (director, 19 Dec 2026): a deck listed in tools/slides/ge-media.json gets a TED-Ed video or a
-# BBC Learning English podcast in place of the IF script, with a QR code and link ("Scan or click"), its own questions
+# Listening from real sources (director, 19 and 30 Dec 2026): a deck listed in tools/slides/ge-media.json gets a rights-cleared
+# film or podcast in place of the IF script, with a QR code and link ("Scan or click"), its own questions
 # and no script slide. lessons/ge-media.json tells the app where the video or podcast slides are (the green play button).
 GEM = json.load(open(os.path.join(ROOT, 'tools/slides/ge-media.json'), encoding='utf-8'))
 GEM.pop('_note', None)
 APPMEDIA = {}
 BUILT = set()
+TOUCH = {}   # deck: the slides that belong to the real listening
+EXTRA = {}   # deck: added slides (lessons/<deck>/x/), for lessons that keep their IF listening
+def mlabel(m): return ('Film' if m['type'] == 'video' else 'Podcast') + ' · ' + m['series']
 def listen_page(lid):   # a reading or script QR code only where its audio page exists (most were never recorded)
     return os.path.exists(os.path.join(ROOT, 'listen', lid, 'index.html'))
 def mqr(url, verb, w=250):
@@ -256,20 +260,23 @@ def decks_for(ui, u):
             for j, pg_ in enumerate(pages):
                 q = f'<div class="qr"><img src="{qr_data(url)}"><b>Listen</b><small>scan to play</small></div>' if j == 0 and (listen_page(lid) or deck not in GEM) else ''
                 S.append(page(hd(f'Reading · {j + 1} of {len(pages)}', e(R['title']), 'Read and listen. Underline three new words.', 8 if j == 0 else None, 'Alone') + f'<div class="body read" style="max-width:{960 if q else 1250}px">' + ''.join(f'<p>{e(p)}</p>' for p in pg_) + '</div>' + q))
-        MD = GEM.get(deck); BUILT.add(deck)
+        MX = GEM.get(deck); BUILT.add(deck); MD = MX if MX and not MX.get('extra') else None; dv = len(S) + 1
         S.append(part(2, DN[1], 'Check the text, then ' + ('watch.' if MD and MD['type'] == 'video' else 'listen.'), ['Reading check', 'Video' if MD and MD['type'] == 'video' else 'Podcast', 'Second time'] if MD else ['Reading check', 'Listening', 'Script']))
         if R: S += ex_slides('Reading · check', 'Read and choose', R['ex'], k + 'r', 8, 'Alone')
-        if MD:
-            vid = MD['type'] == 'video'; first = len(S) + 1
-            S.append(page(hd('Listening · ' + (('TED video' if MD.get('by') else 'TED-Ed video') if vid else 'BBC Learning English podcast'), e(MD['title']), ('Watch' if vid else 'Listen') + ' once for the main idea. Scan or click to ' + ('watch.' if vid else 'listen.'), 3, 'Listening') +
+        def real(MD, S, first):   # the slides of a film or podcast: QR code and link, first time, second time
+            vid = MD['type'] == 'video'
+            S.append(page(hd('Listening · ' + mlabel(MD), e(MD['title']), ('Watch' if vid else 'Listen') + ' once for the main idea. Scan or click to ' + ('watch.' if vid else 'listen.'), 3, 'Listening') +
                           f'<div class="body" style="max-width:900px"><p class="big" style="font-size:38px">{e(MD["intro"])}</p><p class="tip"><b>Source:</b> {e(MD["src"])}</p></div>' + mqr(MD['url'], 'watch' if vid else 'listen')))
             S += ex_slides('Listening · first time', 'The main idea', MD['gist'], k + 'g', 4, 'Pairs', ('Watch' if vid else 'Listen') + ' once. Choose the best summary, then compare with a partner.')
             S += ex_slides('Listening · second time', ('Watch' if vid else 'Listen') + ' and choose', MD['ex'], k + 'l', 10, 'Alone', ('Watch' if vid else 'Listen') + ' again and answer. Click to reveal each answer.')
-            last = len(S)
-            ent = {'title': MD['title'], 'slides': list(range(first, last + 1))}
-            if vid: ent.update({'yt': MD['yt'], **({'src': MD['by']} if MD.get('by') else {})})
-            else: ent.update({'page': MD['url'], **({'mp3': MD['mp3']} if MD.get('mp3') else {}), **({'series': MD['series']} if MD.get('series') else {})})
-            APPMEDIA[deck] = {('video' if vid else 'podcast'): ent}
+            ent = {'title': MD['title'], 'slides': list(range(first, first + len(S)))}
+            if vid: ent.update({'yt': MD['yt'], 'src': MD['series'] + ' · YouTube'})
+            else: ent.update({'page': MD['url'], **({'mp3': MD['mp3']} if MD.get('ok') else {}), 'src': MD['series'], 'pageT': 'The page of this episode'})
+            for f in ('ok', 'cl', 'more'):
+                if MD.get(f): ent[f] = MD[f]
+            return S, {('video' if vid else 'podcast'): ent}
+        if MD:
+            new, APPMEDIA[deck] = real(MD, [], len(S) + 1); TOUCH[deck] = [dv] + list(range(len(S) + 1, len(S) + 1 + len(new))); S += new
         elif LI:
             first = len(S) + 1; lid = f'{deck}-{first}'; url = f'https://intellectfirst.com/listen/{lid}/'
             sp = {}; lines = []
@@ -282,23 +289,58 @@ def decks_for(ui, u):
             sc = LI['script']
             for j in range(0, len(sc), 9):
                 S.append(page(hd('Listening · script', 'Check with the script', 'Click to reveal each line. Underline the words from this unit.', 5, 'Pairs') + '<div class="body dlg">' + ''.join(f'<p data-k="{i + 1}"><b>{e(ln["s"])}</b>{e(ln["t"])}</p>' for i, ln in enumerate(sc[j:j + 9])) + '</div>'))
+        if MX and not MD:   # the IF listening stays; the real one follows it as added slides x1, x2 …
+            new, APPMEDIA[deck] = real(MX, [], len(S) + 1); EXTRA[deck] = (len(S), new)
         S.append(part(3, DN[2], 'Talk, debate and review the unit.', ['Discussion', 'Debate', 'Unit review']))
         S.append(page(hd('Speaking · discussion', "Let's talk", 'Choose two questions. Ask your partner one follow-up question each time.', 10, 'Pairs') + cards(([f'What did you think of “{R["title"]}”?'] if R else []) + ['Has anything like this happened to you or someone you know?', 'Use three words from this unit to talk about yourself.', f'Ask your partner a question with today’s grammar ({G["title"].split(":")[0].lower()}).' if G else 'Ask your partner one more question.'])))
         S.append(page(hd('Debate · team against team', f'Debate: {e(u["title"])}', '5 minutes to prepare, then one minute per speaker. The class votes.', 12, 'Teams') +
                       cards([f'Team A: {topic} has changed our lives for the better.', f'Team B: {topic} has made life harder.', 'Use: The main advantage is… / The problem is that…', 'Concede: That’s a fair point, but…', 'Vote: which team used more words from the unit?', 'Winner chooses the next topic.'])))
         if K: S += ex_slides('Unit review · quiz', f'Unit {n} review', K['ex'], k + 'k', 10, 'Teams', 'Teams answer. Click to reveal. One point per correct answer.')
         S.append(goals([f'I know the words of Unit {n}', *([f'I can use {e(G["title"].split(":")[0].lower())}'] if G else []), *([f'I can read and talk about “{e(R["title"])}”'] if R else []), *([f'I can follow “{e(MD["title"] if MD else LI["title"])}”'] if (MD or LI) else [])], hw('Reading, Listening and Unit check')))
+        if deck in TOUCH: TOUCH[deck].append(len(S))
         out[k] = ((R or LI or K)['title'], S)
     return out
+
+def patch(pg, slides, did, rec, foot):
+    """--listening: put only the slides of the real listening into a deck that is already there; the number of slides stays."""
+    D = os.path.join(ROOT, 'lessons', did)
+    if did in TOUCH:
+        old = len([f for f in os.listdir(D) if re.match(r'\d+\.webp$', f)])
+        assert old == len(slides), (did, old, len(slides))
+        st = json.load(open(os.path.join(D, 'steps.json')))
+        with tempfile.TemporaryDirectory() as T:
+            blank = '<html><body><div class="s"></div></body></html>'
+            render(pg, [x if i in TOUCH[did] else blank for i, x in enumerate(slides, 1)], T, did, lambda n: foot(n) if n in TOUCH[did] else '')
+            nst = json.load(open(os.path.join(T, 'steps.json')))
+            for i in TOUCH[did]:
+                for f in os.listdir(D):
+                    if re.match(rf'{i}(-\d+)?\.webp$', f): os.remove(os.path.join(D, f))
+                for f in os.listdir(T):
+                    if re.match(rf'{i}(-\d+)?\.webp$', f): shutil.copyfile(os.path.join(T, f), os.path.join(D, f))
+                st.pop(str(i), None)
+                if str(i) in nst: st[str(i)] = nst[str(i)]
+        json.dump(dict(sorted(st.items(), key=lambda x: int(x[0]))), open(os.path.join(D, 'steps.json'), 'w'), separators=(',', ':'))
+        h = hashlib.md5()
+        for f in sorted(os.listdir(D)):
+            if f.endswith('.webp'): h.update(open(os.path.join(D, f), 'rb').read())
+        rec.update({'v': h.hexdigest()[:8], 'steps': sum(map(len, st.values()))})
+    if did in EXTRA:
+        at, new = EXTRA[did]; base = len([f for f in os.listdir(D) if re.match(r'\d+\.webp$', f)])
+        assert base == len(slides), (did, base, len(slides))
+        n, nst, v = render(pg, new, os.path.join(D, 'x'), did, lambda i: foot('+' + str(i)))
+        old = sum(map(len, json.load(open(os.path.join(D, 'steps.json'))).values()))
+        rec.update({'mix': list(range(1, at + 1)) + [f'x{i + 1}' for i in range(n)] + list(range(at + 1, base + 1)), 'xv': v, 'slides': base + n, 'steps': old + nst})
+    print(did, rec['slides'], 'slides', rec['steps'], 'clicks', TOUCH.get(did) or 'added after ' + str(EXTRA[did][0]) if did in TOUCH or did in EXTRA else '', flush=True)
 
 def main():
     idxp = os.path.join(ROOT, 'lessons/index.json'); IDX = json.load(open(idxp)); byid = {d['id']: d for d in IDX['decks']}
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1440, 'height': 810}, device_scale_factor=4 / 3)
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME") or None); pg = b.new_page(viewport={'width': 1440, 'height': 810}, device_scale_factor=4 / 3)
         for ui, u in enumerate(C['units']):
             for k, (title, slides) in decks_for(ui, u).items():
                 did = f'{CID}-{k.lower()}'
                 if ONLY and k.lower() not in ONLY: continue
+                if PATCH: patch(pg, slides, did, byid[did], foot_fn(k)); continue
                 ns, nst, v = render(pg, slides, os.path.join(ROOT, 'lessons', did), did, foot_fn(k))
                 rec = byid.get(did)
                 if not rec: rec = {'id': did, 'book': 'b-' + CID}; IDX['decks'].append(rec); byid[did] = rec
@@ -307,8 +349,10 @@ def main():
         b.close()
     json.dump(IDX, open(idxp, 'w'), ensure_ascii=False, separators=(',', ':'))
     ap = os.path.join(ROOT, 'lessons/ge-media.json'); AM = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else {}
-    for dk in BUILT: AM.pop(dk, None)
+    for dk in BUILT:
+        if not PATCH or dk in APPMEDIA: AM.pop(dk, None)
     AM.update(APPMEDIA); json.dump(dict(sorted(AM.items())), open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    if PATCH: return
     sp = os.path.join(ROOT, 'tools/listen/ef-scripts.json'); EF = json.load(open(sp)); decks = {x['deck'] for x in SCRIPTS} | BUILT
     out, done = [], set()   # keep the file's order: a rebuilt deck's scripts go where its old ones were
     for x in EF:

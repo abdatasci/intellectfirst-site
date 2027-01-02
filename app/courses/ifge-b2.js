@@ -1,5 +1,5 @@
 /* IF General English B2 · Video (19 Dec 2026): the app side of the class course in IF Online Classroom (decks ifge-b2-<unit>-<lesson>).
-   Built by tools/pet-teens/build.py with tools/ifge-b2/course.py — do not edit by hand. Videos and podcasts play from YouTube or the BBC;
+   Built by tools/pet-teens/build.py with tools/ifge-b2/course.py — do not edit by hand. Films and podcasts play from YouTube or VOA;
    the readings are IF Academy's own texts written from the facts of the credited originals. All questions are IF Academy's own. */
 IFX.course({
 "id": "ifge-b2",
@@ -8,8 +8,8 @@ IFX.course({
 "icon": "🎬",
 "video": true,
 "title": "IF General English B2 · Video",
-"sub": "Real articles, BBC podcasts and TED-Ed videos",
-"blurb": "The course you study in class: in each unit an IF version of a real article, a BBC Learning English podcast and a TED-Ed video, with the key words, the grammar, speaking and writing around them.",
+"sub": "Real articles, podcasts and films",
+"blurb": "The course you study in class: in each unit an IF version of a real article, a real podcast and a short real film, with the key words, the grammar, speaking and writing around them.",
 "units": [
 {
 "id": "u1",
@@ -322,6 +322,7 @@ IFX.course({
 "type": "video",
 "title": "1.2 Podcast: Is breakfast the most important meal of the day?",
 "yt": "C830bmzNjDc",
+"ok": 1,
 "src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 30 Oct 2025 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
@@ -556,8 +557,15 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Video: Why is it so hard to break a bad habit?",
+"title": "1.3 Film: Why is it so hard to break a bad habit?",
 "yt": "wr6fQ4KpbRM",
+"ok": 1,
+"more": {
+"t": "A simple way to break a bad habit",
+"by": "TED, Judson Brewer",
+"url": "https://www.youtube.com/watch?v=-moW9jvvMr4"
+},
+"src": "TED-Ed · Shannon Odell · YouTube · 5 min",
 "intro": "TED-Ed · Shannon Odell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -1148,10 +1156,11 @@ IFX.course({
 },
 {
 "id": "2.2l",
-"type": "podcast",
+"type": "video",
 "title": "2.2 Podcast: Is this the era of distrust?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-200813",
-"series": "6 Minute English",
+"yt": "AhoslePC6yI",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 13 Aug 2020 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -1387,8 +1396,10 @@ IFX.course({
 {
 "id": "2.3w",
 "type": "video",
-"title": "2.3 Video: How do you know what’s true?",
+"title": "2.3 Film: How do you know what’s true?",
 "yt": "xg5y6Ao7VE4",
+"ok": 1,
+"src": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min",
 "intro": "TED-Ed · Sheila Marie Orfano · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2216,8 +2227,10 @@ IFX.course({
 {
 "id": "3.3w",
 "type": "video",
-"title": "3.3 Video: Do personality tests work?",
+"title": "3.3 Film: Do personality tests work?",
 "yt": "lN7Fmt1i5TI",
+"ok": 1,
+"src": "TED-Ed · Merve Emre · YouTube · 5 min",
 "intro": "TED-Ed · Merve Emre · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -2807,10 +2820,11 @@ IFX.course({
 },
 {
 "id": "4.2l",
-"type": "podcast",
+"type": "video",
 "title": "4.2 Podcast: Are you following your dreams?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-220908",
-"series": "6 Minute English",
+"yt": "26PrgjTboVQ",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 8 Sept 2022 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -3019,8 +3033,10 @@ IFX.course({
 {
 "id": "4.3w",
 "type": "video",
-"title": "4.3 Video: Would you sacrifice one person to save five?",
+"title": "4.3 Film: Would you sacrifice one person to save five?",
 "yt": "yg16u_bzjPE",
+"ok": 1,
+"src": "TED-Ed · Eleanor Nelsen · YouTube · 5 min",
 "intro": "TED-Ed · Eleanor Nelsen · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -3853,8 +3869,10 @@ IFX.course({
 {
 "id": "5.3w",
 "type": "video",
-"title": "5.3 Video: Why do we feel nostalgia?",
+"title": "5.3 Film: Why do we feel nostalgia?",
 "yt": "WiTgn5QH_HU",
+"ok": 1,
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
 "intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -4453,10 +4471,11 @@ IFX.course({
 },
 {
 "id": "6.2l",
-"type": "podcast",
+"type": "video",
 "title": "6.2 Podcast: What’s the point of museums?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230420",
-"series": "6 Minute English",
+"yt": "ziimjZ-OrgU",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 20 Apr 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -4661,8 +4680,10 @@ IFX.course({
 {
 "id": "6.3w",
 "type": "video",
-"title": "6.3 Video: Frida Kahlo: The woman behind the legend",
+"title": "6.3 Film: Frida Kahlo: The woman behind the legend",
 "yt": "B9XYtPqWLB4",
+"ok": 1,
+"src": "TED-Ed · Iseult Gillespie · YouTube · 4 min",
 "intro": "TED-Ed · Iseult Gillespie · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5252,10 +5273,11 @@ IFX.course({
 },
 {
 "id": "7.2l",
-"type": "podcast",
+"type": "video",
 "title": "7.2 Podcast: Food superstitions",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210610",
-"series": "6 Minute English",
+"yt": "uiSNeh10yPc",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 10 Jun 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -5492,8 +5514,10 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Video: The power of the placebo effect",
+"title": "7.3 Film: The power of the placebo effect",
 "yt": "z03FQGlGgo0",
+"ok": 1,
+"src": "TED-Ed · Emma Bryce · YouTube · 5 min",
 "intro": "TED-Ed · Emma Bryce · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -5801,8 +5825,8 @@ IFX.course({
 "Panel · A group presentation: three speakers, six minutes Present a plan to help your town or city deal with tourists: more of them, or fewer. Plan: Speaker 1: the situation now (report what people told you); Speaker 2: the problems and opportunities; Speaker 3: your three-point plan; Hand-overs between speakers; Questions from the class.",
 "Discuss and decide · Which extra item is most important for a winter mountain trip? Talk about: a satellite phone, extra food, a first-aid kit, a second sleeping bag, a paper map and compass, a portable stove.",
 "Hot seat · A TV show interviews a modern explorer about to leave on an expedition to the South Pole. Student A · the explorer: Explain your plan, your team and your biggest fears. Tell the interviewer what other explorers warned you about.",
-"Was Amundsen’s decision to keep his plan secret fair?",
-"Why do you think Amundsen’s team succeeded?",
+"Should governments pay for expeditions to places where nobody lives?",
+"The scientists say “better safe than sorry”. When is it right to be that careful, and when is it too much?",
 "3-minute talk · A 3-minute talk Tell the story of a famous expedition or journey (the South Pole, the Moon, a mountain, the ocean). Plan: Hook: one dramatic moment; The goal and the team; What went wrong; What went right; The lesson for us today."
 ],
 "lessons": [
@@ -6087,10 +6111,11 @@ IFX.course({
 },
 {
 "id": "8.2l",
-"type": "podcast",
+"type": "video",
 "title": "8.2 Podcast: Is tourism harmful?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-190912",
-"series": "6 Minute English",
+"yt": "UhR-Bn4UII0",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 12 Sep 2019 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -6320,93 +6345,95 @@ IFX.course({
 {
 "id": "8.3w",
 "type": "video",
-"title": "8.3 Video: The dangerous race for the South Pole",
-"yt": "Ts3LIirgDbU",
-"intro": "TED-Ed · Elizabeth Leane · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "8.3 Film: NASA Scientists Trek to the South Pole",
+"yt": "gJFwdYnyjyg",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Amundsen first planned to go to the North Pole.",
-"a": true,
-"why": "Fact: an Arctic expedition"
-},
-{
-"t": "tf",
-"q": "Scott’s expedition was smaller than Amundsen’s.",
+"q": "The scientists are going alone.",
 "a": false,
-"why": "Myth: over three times as many men"
+"why": "Two other crew members go with them"
 },
 {
 "t": "tf",
-"q": "Amundsen reached the South Pole first.",
+"q": "Very few people have been to this part of the continent.",
 "a": true,
-"why": "Fact: 14 December 1911"
+"why": "It is “kind of a question mark”"
 },
 {
 "t": "tf",
-"q": "All of Scott’s team returned home safely.",
+"q": "The South Pole is at sea level.",
 "a": false,
-"why": "Myth: none of the five survived"
+"why": "It is about 10,000 feet, or 3,000 metres, above it"
+},
+{
+"t": "tf",
+"q": "Planes need skis to land there.",
+"a": true,
+"why": "There is no bare rock at the Pole"
 },
 {
 "t": "mc",
-"q": "Why did Amundsen change his plan?",
+"q": "Why are they going?",
 "o": [
-"Others claimed to have reached the North Pole.",
-"His ship was too small.",
-"The Norwegian Crown asked him to."
+"to rescue another team",
+"to check the measurements of a new satellite",
+"to look for animals"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What does the radar measure?",
+"o": [
+"the speed of the wind",
+"the distance to the sea",
+"the layers under the snow"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What can they learn from these layers?",
+"o": [
+"how much snow falls there",
+"how old the radar is",
+"who was there before"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "When did Amundsen tell his crew about the new plan?",
+"q": "Why do they take a safety system, although they expect thick ice?",
 "o": [
-"two years before",
-"only when they were leaving",
-"after they reached Antarctica"
+"The rules are new.",
+"Better safe than sorry.",
+"It is a present."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Where did Scott hear that Amundsen was also heading south?",
+"q": "What is McMurdo Station like?",
 "o": [
-"in London",
-"in Melbourne",
-"in Norway"
+"a small tent",
+"an empty airport",
+"a large base with about a thousand beds"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "What did Amundsen rely on most to travel?",
+"q": "What must they do before they start driving?",
 "o": [
-"ponies and motor sledges",
-"more than 100 dogs and skis",
-"walking without sledges"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did Amundsen’s team leave at the Pole?",
-"o": [
-"flags, a tent and a letter for Scott",
-"food and fuel",
-"nothing at all"
+"get used to the altitude",
+"wait for the summer",
+"learn to ski"
 ],
 "a": 0
-},
-{
-"t": "mc",
-"q": "Why did the rescue never reach Scott’s team?",
-"o": [
-"The weather was perfect.",
-"There were mishaps and miscommunications.",
-"Nobody knew where they were going."
-],
-"a": 1
 }
 ]
 },
@@ -6917,10 +6944,11 @@ IFX.course({
 },
 {
 "id": "9.2l",
-"type": "podcast",
+"type": "video",
 "title": "9.2 Podcast: Why do we procrastinate?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2023/ep-230216",
-"series": "6 Minute English",
+"yt": "vP3VOKBcloo",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 16 Feb 2023 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -7149,8 +7177,10 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Video: How to get motivated even when you don’t feel like it",
+"title": "9.3 Film: How to get motivated even when you don’t feel like it",
 "yt": "II5h6uJPvvs",
+"ok": 1,
+"src": "TED-Ed · 2024 · YouTube · 5 min",
 "intro": "TED-Ed · 2024 · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -7456,8 +7486,8 @@ IFX.course({
 "Role-play · A patient visits a doctor with a bad cold and asks for antibiotics. Student A · the patient: You have an important exam in three days. Last time you were given antibiotics and you felt better quickly. Ask for them again.",
 "Discuss and decide · Which research area deserves this year’s prize? Talk about: new antibiotics, clean energy, space exploration, cures for rare diseases, protecting oceans, artificial intelligence.",
 "Discuss and decide · Whose name should the new science building have? Talk about: a forgotten woman scientist, a lab technician, a science teacher, a student who made a discovery, a doctor from the area, a team, not one person.",
-"Hot seat · A history podcast imagines interviewing a scientist whose discovery was credited to others. Student A · the scientist: You took an important photo in your lab but your name was left out of the story for years. Talk about how you hate being ignored and what you hope to be remembered for.",
-"Was it right for Wilkins to show Photo 51 without asking her?",
+"Hot seat · A history podcast imagines interviewing a scientist whose discovery was credited to others. Student A · the scientist: You did the calculations for a famous flight but your name was left out of the story for years. Talk about how you hate being ignored and what you hope to be remembered for.",
+"Dorothy Vaughan spoke up for the women in her team. Is that part of every leader’s job?",
 "Should Nobel Prizes be given to people after their death?",
 "3-minute talk · A 3-minute talk Present a scientific discovery or invention that changed everyday life. Plan: Hook: imagine life without it; How and when it was discovered; The people involved, including one who was forgotten; How it is used today; Close: why it matters."
 ],
@@ -7973,91 +8003,93 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Video: Rosalind Franklin: DNA’s unsung hero",
-"yt": "BIP0lYrdirI",
-"intro": "TED-Ed · Cláudio L. Guerra · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "10.3 Film: NASA Hidden Figure Dorothy J. Vaughan",
+"yt": "ygZbRXntRq0",
+"ok": 1,
+"src": "NASA · YouTube",
+"intro": "NASA · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Rosalind Franklin was born in London.",
+"q": "At that time, a “computer” could be a person.",
 "a": true,
-"why": "Fact: in 1920"
+"why": "Women did the calculations by hand"
 },
 {
 "t": "tf",
-"q": "She took the famous X-ray image of DNA called Photo 51.",
+"q": "Her team worked in the same office as everyone else.",
+"a": false,
+"why": "The unit was segregated, for Black women only"
+},
+{
+"t": "tf",
+"q": "She became a supervisor.",
 "a": true,
-"why": "Fact: in 1952"
+"why": "The first Black supervisor in the organisation"
 },
 {
 "t": "tf",
-"q": "She gave Photo 51 to Watson and Crick herself.",
+"q": "She refused to work with electronic computers.",
 "a": false,
-"why": "Myth: Wilkins showed it without her knowledge"
-},
-{
-"t": "tf",
-"q": "She shared the Nobel Prize in 1962.",
-"a": false,
-"why": "Myth: she had died in 1958"
+"why": "She joined a group that led the way with them"
 },
 {
 "t": "mc",
-"q": "What did her research on coal help to produce during World War Two?",
+"q": "When did she start her career there?",
 "o": [
-"better gas masks",
-"new fuels for planes",
-"warmer clothes"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Why did she clash with Maurice Wilkins?",
-"o": [
-"He thought she had been hired as his assistant.",
-"He wanted to leave King’s College.",
-"He refused to use X-rays."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "How long did it take to make Photo 51?",
-"o": [
-"about 10 minutes",
-"about 100 hours",
-"about a year"
+"1933",
+"1943",
+"1958"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "How were the 1953 papers arranged in the journal?",
+"q": "What did she do for the women in her team?",
 "o": [
-"Her paper was placed first.",
-"Her paper was placed last, so it looked like a confirmation.",
-"Her paper was not published."
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "What did her later work on viruses lead to?",
-"o": [
-"a Nobel Prize for a colleague in 1982",
-"a new vaccine in 1953",
-"nothing important"
+"She spoke up for them.",
+"She taught them to fly.",
+"She paid for their studies."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did Watson describe her in his book The Double Helix?",
+"q": "What happened in 1949?",
 "o": [
-"as plain-dressing and belligerent",
-"as a brilliant leader",
-"as his best friend"
+"She left.",
+"The unit closed.",
+"She was promoted to lead the unit."
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "What changed in 1958?",
+"o": [
+"The organisation became NASA.",
+"She went to the Moon.",
+"The war ended."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What was different about her new group after that?",
+"o": [
+"It was larger.",
+"Men and women, Black and white, worked together.",
+"It was in another country."
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "How does the film connect her with the future?",
+"o": [
+"Her legacy is part of the plan to return to the Moon.",
+"Her family runs NASA.",
+"Her machine is still used."
 ],
 "a": 0
 }
@@ -8067,7 +8099,7 @@ IFX.course({
 "id": "10.3g",
 "type": "grammar",
 "title": "10.3 Grammar: Passive infinitives and -ing forms",
-"rule": "<p><b>to be + past participle:</b> She wanted to be taken seriously., Her work deserves to be remembered. — <i>want, expect, hope, deserve, need + to be done</i></p><p><b>being + past participle:</b> She hated being treated as an assistant., Nobody likes being ignored. — <i>like, hate, enjoy, avoid, remember + being done</i></p><p><b>after prepositions:</b> She was upset about being left out., Without being asked, he showed the photo. — <i>preposition + being done</i></p>",
+"rule": "<p><b>to be + past participle:</b> She wanted to be taken seriously., Her work deserves to be remembered. — <i>want, expect, hope, deserve, need + to be done</i></p><p><b>being + past participle:</b> She hated being treated as an assistant., Nobody likes being ignored. — <i>like, hate, enjoy, avoid, remember + being done</i></p><p><b>after prepositions:</b> She was upset about being left out., Without being asked, she helped the others. — <i>preposition + being done</i></p>",
 "ex": [
 {
 "t": "gap",
@@ -8570,10 +8602,11 @@ IFX.course({
 },
 {
 "id": "11.2l",
-"type": "podcast",
+"type": "video",
 "title": "11.2 Podcast: Is it OK to disagree?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2026/ep-260101",
-"series": "6 Minute English",
+"yt": "oeoQU26Lx0A",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 1 Jan 2026 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -8810,8 +8843,15 @@ IFX.course({
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Video: How can you change someone’s mind?",
+"title": "11.3 Film: How can you change someone’s mind?",
 "yt": "58jHhNzUHm4",
+"ok": 1,
+"more": {
+"t": "How to disagree productively and find common ground",
+"by": "TED, Julia Dhar",
+"url": "https://www.youtube.com/watch?v=phgjouv0BUA"
+},
+"src": "TED-Ed · Hugo Mercier · YouTube · 5 min",
 "intro": "TED-Ed · Hugo Mercier · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
@@ -9398,10 +9438,11 @@ IFX.course({
 },
 {
 "id": "12.2l",
-"type": "podcast",
+"type": "video",
 "title": "12.2 Podcast: What makes a good story?",
-"page": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english/ep-210121",
-"series": "6 Minute English",
+"yt": "Y7QvqbwRjLQ",
+"ok": 1,
+"src": "BBC Learning English on YouTube · the BBC page has the transcript",
 "intro": "BBC Learning English · 6 Minute English · 21 Jan 2021 · 6 min. Listen once for the main idea, then again for the questions.",
 "ex": [
 {
@@ -9630,8 +9671,10 @@ IFX.course({
 {
 "id": "12.3w",
 "type": "video",
-"title": "12.3 Video: The tragic myth of Orpheus and Eurydice",
+"title": "12.3 Film: The tragic myth of Orpheus and Eurydice",
 "yt": "RhaepLsP5eg",
+"ok": 1,
+"src": "TED-Ed · Brendan Pelsue · YouTube · 5 min",
 "intro": "TED-Ed · Brendan Pelsue · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
