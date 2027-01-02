@@ -3,7 +3,7 @@ Data: c1x.json next to this file. Run: python3 tools/ifge-media/c1x.py"""
 import json,os,random
 H=os.path.dirname(os.path.abspath(__file__));F=os.path.join(H,'../../app/courses/ifge-c1x.js')
 HEAD='''/* IF General English C1 · More videos: the first C1 video course (13 Dec 2026), kept as extra practice when the class course was rebuilt in the B1+/B2 format (19 Dec 2026).
-   Podcasts come from BBC Learning English, films from TED, TED-Ed and US public agencies, all in YouTube's own player (tools/ifge-media/c1x.json, 2 Jan 2027); articles open on the Guardian.
+   Podcasts come from BBC Learning English, films from TED-Ed and US public agencies, all in YouTube's own player (tools/ifge-media/c1x.json, 2 Jan 2027); articles open on the Guardian.
    Nothing is copied; the questions and examples are IF Academy's own. */
 '''
 s=open(F,encoding='utf8').read();c=json.loads(s[s.index('IFX.course(')+11:s.rindex(');')])

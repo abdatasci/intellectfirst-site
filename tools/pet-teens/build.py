@@ -677,7 +677,7 @@ def app_course():
                 lessons.append({'id': n + 'r', 'type': 'reading', 'title': f'{n} Reading: {txt["title"]}', 'text': '\n\n'.join(p[1] for p in txt['paras']) + '\n\n' + txt['credit'], 'ex': tf + mc + les.get('app_ex', [])})
             elif 'ok' in md:      # ok 0: cleared tasks, but the film opens on the publisher's own page
                 pod = md['type'] == 'podcast'     # the id stays the one the lesson always had ('l' or 'w'), so a tick made before the change stays
-                lessons.append({'id': n + md['aid'], 'type': md['type'], 'title': f'{n} {"Podcast" if pod else "Film"}: {md["title"]}', **({'page': md['page'], 'mp3': md['mp3'], 'series': md['series']} if pod else {'yt': md['yt']}), **({'ok': 1} if md['ok'] else {}), **({'cl': md['cl']} if md.get('cl') else {}),
+                lessons.append({'id': n + md['aid'], 'type': md['type'], 'title': f'{n} {"Podcast" if pod else "Film"}: {md["title"]}', **({'page': md['page'], 'mp3': md['mp3'], 'series': md['series']} if pod else {'yt': md['yt']}), **({'ok': 1} if md['ok'] else {}), **({'cl': md['cl']} if md.get('cl') else {}), **({'more': md['more']} if md.get('more') else {}),
                                 'src': md['src'], 'intro': md['src'] + '. ' + ('Listen once for the main idea, then again for the questions.' if pod else 'Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.'),
                                 'ex': tf + mc + les.get('app_ex', [])})
             elif md['type'] == 'podcast' and not md.get('yt'):
@@ -767,7 +767,7 @@ def main():
                 if d['id'] == deck: decks[i] = entry; break
             else: decks.append(entry)
             md = les['media']; m = {}
-            if 'ok' in md: m[md['type']] = {**({'yt': md['yt'], 'src': md['src']} if md['type'] == 'video' else {'page': md['page'], 'mp3': md['mp3'], 'series': md['series'], 'src': md['src']}), 'slides': M['video'], 'title': md['title'], **({'ok': 1} if md['ok'] else {}), **({'cl': md['cl']} if md.get('cl') else {})}
+            if 'ok' in md: m[md['type']] = {**({'yt': md['yt'], 'src': md['src']} if md['type'] == 'video' else {'page': md['page'], 'mp3': md['mp3'], 'series': md['series'], 'src': md['src']}), 'slides': M['video'], 'title': md['title'], **({'ok': 1} if md['ok'] else {}), **({'cl': md['cl']} if md.get('cl') else {}), **({'more': md['more']} if md.get('more') else {})}
             elif md['type'] == 'podcast' and not md.get('yt'):
                 m['podcast'] = {'page': md['page'], **({'mp3': md['mp3']} if md.get('mp3') else {}), 'slides': M['video'], 'title': md['title'], 'series': md.get('series', '6 Minute English')}
             elif md['type'] in ('video', 'podcast'):

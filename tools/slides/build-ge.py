@@ -272,7 +272,7 @@ def decks_for(ui, u):
             ent = {'title': MD['title'], 'slides': list(range(first, first + len(S)))}
             if vid: ent.update({'yt': MD['yt'], 'src': MD['series'] + ' · YouTube'})
             else: ent.update({'page': MD['url'], **({'mp3': MD['mp3']} if MD.get('ok') else {}), 'src': MD['series'], 'pageT': 'The page of this episode'})
-            for f in ('ok', 'cl'):
+            for f in ('ok', 'cl', 'more'):
                 if MD.get(f): ent[f] = MD[f]
             return S, {('video' if vid else 'podcast'): ent}
         if MD:

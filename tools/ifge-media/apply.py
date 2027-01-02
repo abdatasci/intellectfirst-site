@@ -11,7 +11,14 @@ D = json.load(open(os.path.join(HERE, 'lessons.json')))
 SERIES = 'VOA Learning English'
 # lessons that keep their TED-Ed film and its tasks (director, 1 Jan 2027: quality first, not mostly VOA). TED's policy puts TED-Ed films on YouTube
 # under YouTube's standard terms, so they play in YouTube's own player, unchanged, with the publisher's link beside them.
-KEEP = set('''a1-1-3 a1-2-3 a1-4-3 a1-6-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-5-3 a2-6-3 a2-7-3 a2-8-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b2-2-3 b2-3-3 b2-4-3 b2-5-3 b2-6-3 b2-7-3 b2-9-3 b2-12-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-8-3 b1p-9-3 b1p-12-3 c1-4-3 c1-6-3 c1-7-3 c1-8-3 c1-9-3 c1-10-3'''.split())
+KEEP = set('''a1-7-3 a2-10-3 b2-1-3 b2-11-3 a1-1-3 a1-2-3 a1-4-3 a1-6-3 a1-8-3 a1-9-3 a1-10-3 a2-1-3 a2-3-3 a2-4-3 a2-5-3 a2-6-3 a2-7-3 a2-8-3 b1-2-3 b1-3-3 b1-4-3 b1-6-3 b1-7-3 b1-8-3 b1-9-3 b1-10-3 b2-2-3 b2-3-3 b2-4-3 b2-5-3 b2-6-3 b2-7-3 b2-9-3 b2-12-3 b1p-2-3 b1p-3-3 b1p-4-3 b1p-6-3 b1p-8-3 b1p-9-3 b1p-12-3 c1-4-3 c1-6-3 c1-7-3 c1-8-3 c1-9-3 c1-10-3'''.split())
+# TED talks (TED's policy asks a commercial course for a licence): only as an optional link that opens on YouTube (director, 2 Jan 2027)
+MORE = {
+ 'a1-7-3': {'t': "How I beat stage fright", 'by': "TED, Joe Kowan", 'url': 'https://www.youtube.com/watch?v=lq_BVyou38s'},
+ 'a2-10-3': {'t': "One second every day", 'by': "TED, Cesar Kuriyama", 'url': 'https://www.youtube.com/watch?v=7uN4I1wEOXE'},
+ 'b2-1-3': {'t': "A simple way to break a bad habit", 'by': "TED, Judson Brewer", 'url': 'https://www.youtube.com/watch?v=-moW9jvvMr4'},
+ 'b2-11-3': {'t': "How to disagree productively and find common ground", 'by': "TED, Julia Dhar", 'url': 'https://www.youtube.com/watch?v=phgjouv0BUA'},
+}
 # the BBC podcast lessons: the same episode on BBC Learning English's own YouTube channel, so it plays inside the lesson in YouTube's player.
 # A BBC podcast that is not in this list opens on the BBC's own page.
 BBC = json.load(open(os.path.join(HERE, 'bbc-youtube.json')))
@@ -19,8 +26,6 @@ BBC = json.load(open(os.path.join(HERE, 'bbc-youtube.json')))
 # id: (new title or None, new topic in the tags or None)
 T = {
  'a1-3-3': ('Food in space', 'food and the kitchen'),
- 'a1-7-3': (None, 'stage fright'),
- 'a2-10-3': (None, 'memories'),
  'a2-2-3': ('Hidden sugar', None),
  'b1-5-3': ('Every drop counts', 'water'),
  'b1p-1-3': (None, 'how friends help us'),
@@ -28,9 +33,7 @@ T = {
  'b1p-11-3': ('Your brain under construction', 'the teenage brain'),
  'b1p-5-3': ('What makes it stick?', None),
  'b1p-7-3': ('Sleep on it', 'sleep, memory and learning'),
- 'b2-1-3': (None, 'curiosity and bad habits'),
  'b2-10-3': ('The woman who led the computers', 'Dorothy Vaughan and the human computers'),
- 'b2-11-3': (None, 'finding common ground'),
  'b2-8-3': ('Journey to the South Pole', 'an expedition today'),
  'c1-1-3': (None, 'languages and thinking'),
  'c1-2-3': ('Pictures of numbers', 'charts, maps and data'),
@@ -40,7 +43,6 @@ T = {
 
 # numbers in the film or podcast (b2)
 N = {
- 'b2-1-3': [['3', 'steps of a habit: trigger, behaviour, reward'], ['6', 'how many times, on average, the smokers had tried to stop before'], ['twice', 'how much better the training worked than the best therapy at the time'], ['2', 'unhealthy habits he names as leading causes of illness and death']],
  'b2-10-3': [['1943', 'the year she began her career as a “human computer”'], ['1949', 'when she was promoted to lead her unit'], ['1958', 'when the organisation became NASA'], ['one small step', 'Neil Armstrong’s words on the Moon, which we hear in the film']],
  'b2-8-3': [['88° South', 'the line that the scientists will follow'], ['750', 'kilometres: the whole drive there and back'], ['10,000', 'feet: the height of the South Pole above the sea'], ['about 1,000', 'beds at McMurdo Station']],
 }
@@ -52,7 +54,6 @@ E = {
  'b1p-10-3': [('What do you know about Marie Curie?', 'What do you know about the people who sent the first astronauts to the Moon?'), ('What do you think made Marie Curie so successful?', 'What do you think made Katherine Johnson so successful?')],
  'b1p-11-3': [('Scientists say the teenage brain finds time with friends especially rewarding, so shared hobbies are a great way to build friendships.', 'Scientists say the brain keeps developing until our mid-twenties and that everyday experiences can change it, so new hobbies are good for you and for your friendships.')],
  'b1p-7-3': [('Did you know that in 1965 a seventeen-year-old student stayed awake for eleven days? By the second day, his eyes had stopped focusing properly.', 'Did you know that one of the most famous rock songs ever started during a night’s sleep? Keith Richards heard it on his tape recorder the next morning.'), ('Most of us will never try anything like that, but many teenagers still don’t get enough sleep. We need about ten hours a night, but how many of us really get that?', 'Most of us will never write a hit in bed, but we all learn better when we sleep well. So why do so many students stay awake all night before an exam?'), ('While we sleep, the brain cleans away waste that builds up during the day. If we don’t sleep enough, we feel moody and we can’t concentrate in class.', 'Before a lesson, your head should be like a dry sponge. If you don’t sleep enough, it can’t take in anything new, and you feel moody in class.')],
- 'b2-1-3': [('The video says intentions alone often fail. Why do you think that is?', 'The speaker says that forcing yourself often fails. Why do you think that is?')],
  'b2-10-3': [('What do you know about DNA?', 'Before machines, people did all the calculations for planes and rockets. Who do you think they were?'), ('You took an important photo in your lab but your name was left out of the story for years.', 'You did the calculations for a famous flight but your name was left out of the story for years.'), ('Was it right for Wilkins to show Photo 51 without asking her?', 'Dorothy Vaughan spoke up for the women in her team. Is that part of every leader’s job?'), ('Why is it important for young women to hear stories like Franklin’s?', 'Why is it important for young people to hear stories like Dorothy Vaughan’s?'), ('Without being asked, he showed the photo.', 'Without being asked, she helped the others.')],
  'b2-8-3': [('What made Amundsen’s team successful?', 'What makes an expedition successful?'), ('Was Amundsen’s decision to keep his plan secret fair?', 'Should governments pay for expeditions to places where nobody lives?'), ('Why do you think Amundsen’s team succeeded?', 'The scientists say “better safe than sorry”. When is it right to be that careful, and when is it too much?'), ('Retell the race to the South Pole in eight sentences, using a different reporting verb in each.', 'Report a real expedition or a difficult journey in eight sentences, using a different reporting verb in each.')],
 }
@@ -153,3 +154,4 @@ def apply(units, prefix):
             if lid in D: lesson(les, lid, lv)
             elif lid in BBC: y = BBC[lid]; les['media'].update(yt=y, bbc=1, url='https://www.youtube.com/watch?v=' + y, short='youtube.com/watch?v=' + y)
             elif lid in KEEP: les['media'].update(ok=1, aid='w', src=les['media']['src'] if 'YouTube' in les['media']['src'] else les['media']['src'] + ' · YouTube')
+            if lid in MORE: les['media']['more'] = MORE[lid]

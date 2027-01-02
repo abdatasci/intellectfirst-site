@@ -4906,88 +4906,87 @@
  },
  "ge-c2-12c": {
   "type": "video",
-  "yt": "qrVHoobmZLw",
-  "url": "https://www.youtube.com/watch?v=qrVHoobmZLw",
-  "src": "TED on YouTube · 8 minutes",
-  "title": "Why your life needs novelty, no matter your age",
-  "intro": "Educator Kenneth Chabert on 'powerful first experiences' and why we should keep seeking new beginnings at every stage of life.",
+  "yt": "XNP1x11Z2Ig",
+  "url": "https://www.youtube.com/watch?v=XNP1x11Z2Ig",
+  "src": "TED-Ed on YouTube · 4 minutes",
+  "title": "Would you opt for a life with no pain?",
+  "intro": "A machine offers you a life of endless pleasure. The catch: you leave reality for good. A famous thought experiment about what makes a life, and its ending, a good one.",
   "gist": [
    {
     "t": "mc",
-    "q": "What is Chabert's main message?",
+    "q": "What is the point of the thought experiment?",
     "o": [
-     "We should keep seeking 'powerful first experiences' at any age.",
-     "Travel is the only way to grow.",
-     "Life naturally stops changing after 30."
+     "Scientists will soon be able to replace real life.",
+     "Pleasure may not be the only thing that we value in life.",
+     "Pain always makes people stronger."
     ],
-    "a": 0
+    "a": 1
    }
   ],
   "ex": [
    {
     "t": "mc",
-    "q": "What did Chabert do for the first time, aged 31?",
+    "q": "What must you give up if you plug into the machine?",
     "o": [
-     "ride a horse",
-     "make a snow angel",
-     "go skydiving"
+     "your memories of your family",
+     "the real world, for good",
+     "the choice between two lives"
     ],
     "a": 1
    },
    {
     "t": "mc",
-    "q": "Why was he in Montana?",
+    "q": "For a hedonist, plugging in would be…",
     "o": [
-     "to speak at a conference",
-     "on holiday",
-     "to visit family"
+     "a no-brainer",
+     "a moral dilemma",
+     "a last resort"
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "How does he define a 'powerful first experience'?",
+    "q": "Nozick designed the experiment in order to…",
     "o": [
-     "any holiday abroad",
-     "a childhood memory",
-     "doing something you never thought you would do, in a place you never thought you would be"
+     "advertise a new machine",
+     "measure how much pleasure people feel",
+     "argue against hedonism"
     ],
     "a": 2
    },
    {
     "t": "mc",
-    "q": "The 'reminiscence bump' refers to the tendency to remember experiences from roughly ages…",
+    "q": "Why is Betsy so happy?",
     "o": [
-     "5 to 10",
-     "15 to 30",
-     "40 to 60"
-    ],
-    "a": 1
-   },
-   {
-    "t": "mc",
-    "q": "One reason life may seem to speed up after 30 is that…",
-    "o": [
-     "we repeat the same habits",
-     "we travel more",
-     "we sleep less"
+     "She doesn’t know that Xander is deceiving her.",
+     "She has forgiven her sister.",
+     "She has plugged into the machine."
     ],
     "a": 0
    },
    {
     "t": "mc",
-    "q": "His organisation works with…",
+    "q": "If you would want Betsy to know the truth, the film suggests that you…",
     "o": [
-     "professional athletes",
-     "young men of colour from the inner city",
-     "retired people"
+     "care more about pleasure than she does",
+     "may value something more than pleasure",
+     "don’t believe in love"
     ],
     "a": 1
+   },
+   {
+    "t": "tf",
+    "q": "By the end, the film has proved that nobody should plug in.",
+    "a": false
    }
   ],
-  "by": "TED · YouTube",
   "ok": 1,
-  "series": "TED"
+  "series": "TED-Ed",
+  "more": {
+   "t": "Why your life needs novelty, no matter your age",
+   "by": "TED, Kenneth Chabert",
+   "url": "https://www.youtube.com/watch?v=qrVHoobmZLw"
+  }
  },
  "ge-b1-1c": {
   "type": "video",

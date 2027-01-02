@@ -7940,95 +7940,90 @@ IFX.course({
 {
 "id": "10.3w",
 "type": "video",
-"title": "10.3 Film: One second every day",
-"yt": "7uN4I1wEOXE",
+"title": "10.3 Film: Why do we feel nostalgia?",
+"yt": "WiTgn5QH_HU",
 "ok": 1,
-"cl": [
-[
-43,
-146
-],
-[
-200,
-241
-]
-],
-"src": "TED · Cesar Kuriyama · YouTube",
-"intro": "TED · Cesar Kuriyama · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"more": {
+"t": "One second every day",
+"by": "TED, Cesar Kuriyama",
+"url": "https://www.youtube.com/watch?v=7uN4I1wEOXE"
+},
+"src": "TED-Ed · Clay Routledge · YouTube · 4 min",
+"intro": "TED-Ed · Clay Routledge · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Cesar records one minute every day.",
-"a": false,
-"why": "Myth: only one second"
-},
-{
-"t": "tf",
-"q": "He started when he turned 30.",
+"q": "Nostalgia was once thought to be an illness.",
 "a": true,
-"why": "Fact: and he wants to go on for the rest of his life"
+"why": "Fact: in the late 1600s"
 },
 {
 "t": "tf",
-"q": "He wants to forget the past.",
+"q": "The word “nostalgia” comes from Latin.",
 "a": false,
-"why": "Myth: he hates not remembering"
+"why": "Myth: from two Greek words"
 },
 {
 "t": "tf",
-"q": "One second can help you to remember a whole day.",
+"q": "Feeling nostalgic usually makes people feel worse.",
+"a": false,
+"why": "Myth: it usually doesn’t"
+},
+{
+"t": "tf",
+"q": "Advertisers often use nostalgia to sell things.",
 "a": true,
-"why": "Fact: it brings back the rest of the day"
+"why": "Fact"
 },
 {
 "t": "mc",
-"q": "Why did Cesar start this project?",
+"q": "Who first described nostalgia as an illness?",
 "o": [
-"He hates forgetting what he did.",
-"He wants to be famous.",
-"He has a new camera."
+"a medical student called Johannes Hofer",
+"a Swiss general",
+"a famous singer"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How did he feel the first time he forgot to film?",
+"q": "Who had this “illness”?",
 "o": [
-"It hurt him.",
-"He laughed.",
-"He didn’t notice."
+"Swiss soldiers far from home",
+"children at school",
+"sailors in the Arctic"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How long will the film of his 30s be?",
+"q": "What did some doctors blame for it?",
 "o": [
-"one minute",
-"one day",
-"one hour"
+"the sound of cowbells in the Alps",
+"cold weather",
+"bad food"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "How does the project change his days?",
+"q": "What did army commanders ban?",
 "o": [
-"He sleeps more.",
-"He tries to do something interesting.",
-"He stays at home."
+"singing traditional Swiss songs",
+"writing letters",
+"talking about mountains"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What does he hate at concerts?",
+"q": "What do studies today show nostalgia can do?",
 "o": [
-"loud music",
-"expensive tickets",
-"people who film the whole show"
+"make people feel better about themselves and more generous",
+"give people a fever",
+"make people forget the past"
 ],
-"a": 2
+"a": 0
 }
 ]
 },

@@ -25,7 +25,7 @@ IFX.course({
 "Discuss and decide · How could a workplace help people eat better? Talk about: free fruit every morning, a longer lunch break, a cooking class once a month, no vending machines, cheaper healthy meals in the canteen, a shared kitchen with a fridge.",
 "Discuss and decide · What is the best way to break the habit of checking your phone too often? Talk about: switch off notifications, leave the phone in another room, use an app that limits screen time, ask a friend to check on you, replace it with a new habit, like reading, a reward after a phone-free day.",
 "Advice line · A student podcast has a “habit helpline”. A listener calls in. Student A · the caller: You keep checking your phone in lessons, even when you don’t want to. You tend to do it when you’re bored or stressed. Describe the problem honestly.",
-"The speaker says that forcing yourself often fails. Why do you think that is?",
+"The video says intentions alone often fail. Why do you think that is?",
 "Should schools and workplaces teach people how habits work?",
 "Explainer · Teach the class: a 3-minute mini-lesson Teach your classmates how bad habits work and one method to break them. Plan: Hook: a bad habit most people have; The habit loop: cue, action, reward; An example from real life; The method: change the cue or the place; Check question for the class."
 ],
@@ -557,111 +557,98 @@ IFX.course({
 {
 "id": "1.3w",
 "type": "video",
-"title": "1.3 Film: A simple way to break a bad habit",
-"yt": "-moW9jvvMr4",
+"title": "1.3 Film: Why is it so hard to break a bad habit?",
+"yt": "wr6fQ4KpbRM",
 "ok": 1,
-"cl": [
-[
-57,
-161
-],
-[
-193,
-261
-],
-[
-383,
-410
-],
-[
-426,
-439
-]
-],
-"src": "TED · Judson Brewer · YouTube",
-"intro": "TED · Judson Brewer · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"more": {
+"t": "A simple way to break a bad habit",
+"by": "TED, Judson Brewer",
+"url": "https://www.youtube.com/watch?v=-moW9jvvMr4"
+},
+"src": "TED-Ed · Shannon Odell · YouTube · 5 min",
+"intro": "TED-Ed · Shannon Odell · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Our brains learn a habit in three steps.",
+"q": "When a behaviour leads to a reward, the brain releases dopamine.",
 "a": true,
-"why": "Fact: trigger, behaviour, reward"
+"why": "Fact: dopamine helps link the behaviour to the reward"
 },
 {
 "t": "tf",
-"q": "The best way to stop is to force yourself.",
+"q": "Good intentions are usually enough to change a habit.",
 "a": false,
-"why": "Myth: most of the smokers had already tried that and failed"
+"why": "Myth: intentions alone often fail"
 },
 {
 "t": "tf",
-"q": "The smokers in the study were told not to smoke.",
-"a": false,
-"why": "Myth: they were told to smoke and be curious about it"
-},
-{
-"t": "tf",
-"q": "Cravings are made of feelings in the body that come and go.",
+"q": "Moving house or starting a new job can be a good time to change habits.",
 "a": true,
-"why": "Fact: tightness, tension, restlessness"
+"why": "Fact: a new environment removes old cues"
+},
+{
+"t": "tf",
+"q": "Habits are a sign that your brain is lazy.",
+"a": false,
+"why": "Myth: habits save time and mental energy"
 },
 {
 "t": "mc",
-"q": "Why did this way of learning develop in the first place?",
+"q": "In the video’s example, what makes the person start biting their nails?",
 "o": [
-"to help us remember where food is",
-"to help us fall asleep",
-"to help us make friends"
+"a stressful email",
+"a boring film",
+"feeling hungry"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "What new trigger does our “creative brain” add?",
+"q": "Which three kinds of cue does the video mention?",
 "o": [
-"loud noises",
-"feeling bad",
-"bright colours"
+"music, smells and colours",
+"location, time of day and emotional state",
+"friends, family and colleagues"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why might a teenager start smoking, in his example?",
+"q": "Why are habits useful, according to the video?",
 "o": [
-"because it is cheap",
-"because a doctor said so",
-"to look cool"
+"They make us more creative.",
+"They help us fall asleep.",
+"They save time and mental energy."
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What did his team tell the smokers to do?",
+"q": "In the 2005 study, when did students’ habits change?",
 "o": [
-"throw their cigarettes away",
-"smoke, and be really curious about it",
-"pay for every cigarette"
+"during their exams",
+"after they moved to a different university",
+"when they got a part-time job"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What did one woman notice?",
+"q": "When was habit reversal training developed?",
 "o": [
-"It smelled of cheese and tasted of chemicals.",
-"It helped her to relax.",
-"It tasted better than before."
+"in the 1950s",
+"in the 1970s",
+"in the 2000s"
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "mc",
-"q": "What does curiosity do to a craving?",
+"q": "What is the video’s final advice?",
 "o": [
-"It makes it stronger.",
-"It hides it for a day.",
-"It breaks it into small pieces that we can manage."
+"Change everything at once.",
+"Never reward yourself.",
+"Be patient and kind to yourself."
 ],
 "a": 2
 }
@@ -8856,113 +8843,100 @@ IFX.course({
 {
 "id": "11.3w",
 "type": "video",
-"title": "11.3 Film: How to disagree productively and find common ground",
-"yt": "phgjouv0BUA",
+"title": "11.3 Film: How can you change someone’s mind?",
+"yt": "58jHhNzUHm4",
 "ok": 1,
-"cl": [
-[
-64,
-145
-],
-[
-228,
-298
-],
-[
-382,
-428
-],
-[
-555,
-635
-]
-],
-"src": "TED · Julia Dhar · YouTube",
-"intro": "TED · Julia Dhar · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"more": {
+"t": "How to disagree productively and find common ground",
+"by": "TED, Julia Dhar",
+"url": "https://www.youtube.com/watch?v=phgjouv0BUA"
+},
+"src": "TED-Ed · Hugo Mercier · YouTube · 5 min",
+"intro": "TED-Ed · Hugo Mercier · YouTube · 5 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "The best debaters start with the point they disagree on most.",
+"q": "Good facts always change people’s minds.",
 "a": false,
-"why": "Myth: they start by finding common ground"
+"why": "Myth: arguments can backfire"
 },
 {
 "t": "tf",
-"q": "In a formal debate, people can’t choose their side.",
+"q": "People often accept a correct answer once it is explained.",
 "a": true,
-"why": "Fact: so attacking the person makes no sense"
+"why": "Fact: the dinner party puzzle"
 },
 {
 "t": "tf",
-"q": "Arguing against your own opinion can be useful.",
+"q": "Who an argument comes from can matter.",
 "a": true,
-"why": "Fact: you can imagine yourself in the other person’s shoes"
+"why": "Fact: trusted sources"
 },
 {
 "t": "tf",
-"q": "Good debaters never think that they might be wrong.",
+"q": "Talking to people who disagree is a waste of time.",
 "a": false,
-"why": "Myth: she calls it “the humility of uncertainty”"
+"why": "Myth: it can strengthen your arguments"
 },
 {
 "t": "mc",
-"q": "Why did her parents choose a debate team?",
+"q": "What is the correct answer to the dinner party puzzle?",
 "o": [
-"so that she could win prizes",
-"so that she could argue somewhere else",
-"so that she would speak more"
+"There is not enough information.",
+"Yes",
+"No"
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "What mistake did she make in her first debate?",
+"q": "What do most people do when the puzzle is explained?",
 "o": [
-"She attacked the person, not the idea.",
-"She forgot her speech.",
-"She agreed with everybody."
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "What is the foundation of debate?",
-"o": [
-"speaking loudly",
-"telling a good story",
-"responding to the other side’s claim"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What is “shared reality”?",
-"o": [
-"something that both sides can agree on",
-"a film that everybody has seen",
-"a rule about time"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Which version of the other side’s idea should you answer?",
-"o": [
-"the weakest one",
-"the clearest and least personal one",
-"the funniest one"
+"They refuse to listen.",
+"They change their minds.",
+"They get angry."
 ],
 "a": 1
 },
 {
 "t": "mc",
-"q": "Why is it so hard to disagree well?",
+"q": "What happened in the 2005 study when people read a correction?",
 "o": [
-"We don’t have enough time.",
-"We don’t know enough words.",
-"We become attached to our own ideas."
+"Everyone accepted it.",
+"Many became even more sure of their original view.",
+"Nobody read it."
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "Why was Gödel’s 1931 proof accepted?",
+"o": [
+"It started from ideas the field already agreed on.",
+"He was very famous.",
+"It was very short."
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "Which three things make arguments more convincing?",
+"o": [
+"volume, speed and length",
+"the audience’s beliefs, trusted sources and values",
+"money, power and fame"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "What is the video’s final advice?",
+"o": [
+"Never discuss difficult topics.",
+"Talk with people to find out what they believe and value.",
+"Use as many facts as possible."
+],
+"a": 1
 }
 ]
 },

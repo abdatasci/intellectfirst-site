@@ -1106,15 +1106,20 @@
 },
 "ge-c2-12c": {
 "video": {
-"title": "Why your life needs novelty, no matter your age",
+"title": "Would you opt for a life with no pain?",
 "slides": [
 10,
 11,
 12
 ],
-"yt": "qrVHoobmZLw",
-"src": "TED · YouTube",
-"ok": 1
+"yt": "XNP1x11Z2Ig",
+"src": "TED-Ed · YouTube",
+"ok": 1,
+"more": {
+"t": "Why your life needs novelty, no matter your age",
+"by": "TED, Kenneth Chabert",
+"url": "https://www.youtube.com/watch?v=qrVHoobmZLw"
+}
 }
 },
 "ge-c2-1c": {

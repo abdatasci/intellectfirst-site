@@ -5476,107 +5476,98 @@ IFX.course({
 {
 "id": "7.3w",
 "type": "video",
-"title": "7.3 Film: How I beat stage fright",
-"yt": "lq_BVyou38s",
+"title": "7.3 Film: The science of stage fright (and how to overcome it)",
+"yt": "K93fMnFKwfI",
 "ok": 1,
-"cl": [
-[
-0,
-54
-],
-[
-163,
-182
-],
-[
-295,
-335
-]
-],
-"src": "TED · Joe Kowan · YouTube",
-"intro": "TED · Joe Kowan · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"more": {
+"t": "How I beat stage fright",
+"by": "TED, Joe Kowan",
+"url": "https://www.youtube.com/watch?v=lq_BVyou38s"
+},
+"src": "TED-Ed · Mikael Cho · YouTube · 4 min",
+"intro": "TED-Ed · Mikael Cho · YouTube · 4 min. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "tf",
-"q": "Joe’s problem is big.",
+"q": "Stage fright is a natural reaction of the body.",
 "a": true,
-"why": "“not just a little bit, it’s a big bit”"
+"why": "True: natural and hormonal"
 },
 {
 "t": "tf",
-"q": "Joe starts to write songs when he is a child.",
+"q": "Our genes have nothing to do with stage fright.",
 "a": false,
-"why": "He is 27"
+"why": "False: genes play a big role"
 },
 {
 "t": "tf",
-"q": "There are 2,000 people at his first show.",
-"a": false,
-"why": "About 20 people"
-},
-{
-"t": "tf",
-"q": "Joe writes a song about stage fright.",
+"q": "Practice helps a lot.",
 "a": true,
-"why": "And he sings it on the TED stage"
+"why": "True: practise a lot, long before"
+},
+{
+"t": "tf",
+"q": "Stage fright is worst the day after a presentation.",
+"a": false,
+"why": "False: it is worst just before"
 },
 {
 "t": "mc",
-"q": "What does Joe write?",
+"q": "What happens to your body with stage fright?",
 "o": [
-"songs",
-"books",
-"letters"
+"Your hands sweat and your heart races.",
+"You feel very sleepy.",
+"You get very hungry."
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "Who does he first play his songs for?",
+"q": "What does your old brain think in a speech?",
 "o": [
-"his school",
-"only himself",
-"a big theatre"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "When does he decide to sing for people?",
-"o": [
-"the week of his 30th birthday",
-"on holiday",
-"on the first day of school"
+"I’m in danger!",
+"I’m on holiday!",
+"I’m very happy!"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "How do the people there look?",
+"q": "Where did Darwin test fear?",
 "o": [
-"happy",
-"sleepy",
-"angry"
+"at the snake exhibit in the London Zoo",
+"at a football match",
+"in a school"
 ],
-"a": 2
+"a": 0
 },
 {
 "t": "mc",
-"q": "How often does Joe go back?",
+"q": "What does your body put into the blood?",
 "o": [
-"every day",
-"every week",
-"every year"
+"adrenaline",
+"water",
+"sugar"
 ],
-"a": 1
+"a": 0
 },
 {
 "t": "mc",
-"q": "What can you hear in his song?",
+"q": "When is stage fright usually worst?",
 "o": [
-"Stage fright is real.",
-"Singing is easy.",
-"He isn’t scared."
+"right before a presentation",
+"a week before",
+"after the presentation"
+],
+"a": 0
+},
+{
+"t": "mc",
+"q": "What should you do in the last minute?",
+"o": [
+"stretch and breathe deeply",
+"eat a big meal",
+"run very fast"
 ],
 "a": 0
 }

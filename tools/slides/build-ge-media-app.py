@@ -13,7 +13,7 @@ for k, m in G.items():
     if m['type'] == 'video': l['yt'] = m['yt']
     else: l.update({'page': m['url'], **({'mp3': m['mp3']} if m.get('mp3') else {}), 'series': m.get('series', '')})
     if m.get('app'): l.update({'type': 'video', 'yt': m['app'], 'ok': 1}); [l.pop(x, None) for x in ('page', 'mp3', 'series')]   # the same episode on the BBC's own channel
-    l.update({f: m[f] for f in ('ok', 'cl') if m.get(f)})   # ok = may play inside the app; cl = its cleared parts
+    l.update({f: m[f] for f in ('ok', 'cl', 'more') if m.get(f)})   # ok = may play inside the app; cl = its cleared parts
     if m.get('extra'): l['opt'] = 1   # added to a unit that keeps its IF listening: a finished unit stays finished
     out.append([f'ge-{lv}', f'u{n}', l])
 js = ('/* IF General English A1–C2 (2 Jan 2027): each unit\'s real video or podcast, the same one as lesson C of the class deck,\n'

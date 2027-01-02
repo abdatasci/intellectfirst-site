@@ -1,5 +1,5 @@
 /* IF General English C1 · More videos: the first C1 video course (13 Dec 2026), kept as extra practice when the class course was rebuilt in the B1+/B2 format (19 Dec 2026).
-   Podcasts come from BBC Learning English, films from TED, TED-Ed and US public agencies, all in YouTube's own player (tools/ifge-media/c1x.json, 2 Jan 2027); articles open on the Guardian.
+   Podcasts come from BBC Learning English, films from TED-Ed and US public agencies, all in YouTube's own player (tools/ifge-media/c1x.json, 2 Jan 2027); articles open on the Guardian.
    Nothing is copied; the questions and examples are IF Academy's own. */
 IFX.course({
 "id": "ifge-c1x",
@@ -68,125 +68,112 @@ IFX.course({
 {
 "id": "1.1w",
 "type": "video",
-"title": "1.1 Film: Inside the mind of a master procrastinator",
-"yt": "arj7oStGLkU",
-"ok": 1,
-"cl": [
-[
-0,
-153
-],
-[
-222,
-312
-],
-[
-421,
-466
-],
-[
-643,
-744
-]
-],
-"src": "TED · Tim Urban · YouTube",
-"intro": "TED · Tim Urban · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "1.1 Film: Why you procrastinate even when it feels bad",
+"yt": "FWTNMzK9vG4",
+"intro": "A TED-Ed film. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the talk?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Procrastinators do better work because they enjoy pressure.",
-"Only students suffer from procrastination, and they grow out of it.",
-"Deadlines rescue procrastinators at the last minute, so the real danger lies in the goals that have no deadline."
+"Procrastination is a time-management problem that discipline can fix.",
+"Procrastination is an emotional reaction to a task that feels threatening.",
+"Procrastination is a sign that the task is not really important to you."
+],
+"a": 1
+},
+{
+"t": "tf",
+"q": "Every time you put a task off, you are procrastinating.",
+"a": false,
+"why": "Myth: choosing what can wait is good time management"
+},
+{
+"t": "tf",
+"q": "Procrastination is your brain trying to protect you.",
+"a": true,
+"why": "Fact: it treats the task as a threat"
+},
+{
+"t": "tf",
+"q": "People who procrastinate are usually lazy.",
+"a": false,
+"why": "Myth: many of them care too much"
+},
+{
+"t": "tf",
+"q": "The best cure is to be much stricter with yourself.",
+"a": false,
+"why": "Myth: self-criticism makes it worse"
+},
+{
+"t": "mc",
+"q": "The amygdala’s job is to …",
+"o": [
+"not so bad",
+"adrenaline",
+"spot threats and process emotions"
 ],
 "a": 2
 },
 {
-"t": "tf",
-"q": "The speaker spread the work on his thesis over the whole year, as planned.",
-"a": false,
-"why": "He wrote it in 72 hours"
-},
-{
-"t": "tf",
-"q": "The Monkey lives entirely in the present.",
-"a": true,
-"why": "It has no memory of the past and no knowledge of the future"
-},
-{
-"t": "tf",
-"q": "The Panic Monster is awake most of the time.",
-"a": false,
-"why": "It sleeps until a deadline or public embarrassment comes close"
-},
-{
-"t": "tf",
-"q": "Long-term procrastination is usually suffered quietly.",
-"a": true,
-"why": "It is less visible and less talked about"
-},
-{
 "t": "mc",
-"q": "How long did he have left when he started his 90-page thesis?",
+"q": "It releases hormones such as …",
 "o": [
-"two weeks",
-"three days",
-"one month"
+"not so bad",
+"apathy",
+"adrenaline"
 ],
-"a": 1
+"a": 2
 },
 {
 "t": "mc",
-"q": "The story that it was the best thesis ever turned out to be …",
+"q": "The prefrontal cortex is responsible for …",
 "o": [
-"a joke",
-"perfectly true",
-"a mistake by the school"
+"not so bad",
+"fight, flight or freeze",
+"long-term thinking, controlling emotions"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "The body’s stress response is called …",
+"o": [
+"long-term thinking, controlling emotions",
+"spot threats and process emotions",
+"fight, flight or freeze"
+],
+"a": 2
+},
+{
+"t": "mc",
+"q": "Once students actually started studying, they said it was …",
+"o": [
+"not so bad",
+"adrenaline",
+"spot threats and process emotions"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "The Instant Gratification Monkey only cares about what is …",
+"q": "People are more prone to it if they have …",
 "o": [
-"useful and quick",
-"easy and fun",
-"new and expensive"
-],
-"a": 1
-},
-{
-"t": "mc",
-"q": "The Dark Playground isn’t really fun because the leisure is …",
-"o": [
-"unearned",
-"too expensive",
-"too short"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "The only thing that the Monkey is afraid of is …",
-"o": [
-"the Panic Monster",
-"the Life Calendar",
-"the Rational Decision-Maker"
-],
-"a": 0
-},
-{
-"t": "mc",
-"q": "Without deadlines, the effects of procrastination …",
-"o": [
-"become funny",
-"go on and on",
-"disappear"
+"anxiety, depression, shame",
+"low self-esteem",
+"adrenaline"
 ],
 "a": 1
 }
-]
+],
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"more": {
+"t": "Inside the mind of a master procrastinator",
+"by": "TED, Tim Urban",
+"url": "https://www.youtube.com/watch?v=arj7oStGLkU"
+}
 },
 {
 "id": "1.1g",
@@ -5589,125 +5576,112 @@ IFX.course({
 {
 "id": "5.2w",
 "type": "video",
-"title": "5.2 Film: 5 ways to listen better",
-"yt": "cSohjlYQI2A",
-"ok": 1,
-"cl": [
-[
-0,
-52
-],
-[
-124,
-213
-],
-[
-233,
-313
-],
-[
-343,
-374
-]
-],
-"src": "TED · Julian Treasure · YouTube",
-"intro": "TED · Julian Treasure · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "5.2 Film: 4 things all great listeners know",
+"yt": "i3ku5nx4tMU",
+"intro": "A TED-Ed film. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of the talk?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"We are losing the ability to listen, but simple daily exercises can bring it back.",
-"Good listeners are born with better ears.",
-"The world is now too noisy for anyone to listen."
+"Good listening means staying silent and agreeing with the speaker.",
+"Good listening is active: remove distractions, do not interrupt, ask and summarise, and accept silence, even when you disagree.",
+"Listening is a natural talent that cannot really be learned."
 ],
-"a": 0
+"a": 1
 },
 {
 "t": "tf",
-"q": "We spend more than half of our communication time listening.",
-"a": true,
-"why": "Roughly 60 per cent"
-},
-{
-"t": "tf",
-"q": "If a sound stays the same, we notice it more and more.",
+"q": "Smiling and nodding at regular intervals is enough to be a good listener.",
 "a": false,
-"why": "After a while we stop hearing it"
+"why": "Myth: going through the motions does not work"
 },
 {
 "t": "tf",
-"q": "Recording has made careful listening seem less necessary.",
+"q": "A phone on the table can make a conversation feel less close, even if nobody touches it.",
 "a": true,
-"why": "We can always play it again"
+"why": "Fact: one study found exactly this"
 },
 {
 "t": "tf",
-"q": "In RASA, the letter S stands for “Silence”.",
+"q": "Asking someone to repeat what you missed shows that you were not listening.",
 "a": false,
-"why": "It stands for “Summarise”"
+"why": "Myth: it shows that you want to understand"
+},
+{
+"t": "tf",
+"q": "Trying hard to change someone’s mind makes them defend their view more strongly.",
+"a": true,
+"why": "Fact: the theory of psychological reactance"
 },
 {
 "t": "mc",
-"q": "According to the speaker, we remember about … of what we hear.",
+"q": "Features of good listening include attentiveness, conveying understanding and …",
 "o": [
-"25 per cent",
-"half",
-"60 per cent"
+"a positive intention towards the speaker",
+"burnout",
+"the speaker, not just your curiosity"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "He defines listening as …",
+"q": "Before the conversation starts, remove any …",
 "o": [
-"making meaning from sound",
-"hearing every word",
-"staying silent"
+"distractions",
+"planning your response",
+"a positive intention towards the speaker"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "People who wear headphones in public live in …",
+"q": "The most obvious rule is: try not to …",
 "o": [
-"complete silence",
-"a shared soundscape",
-"their own little sound bubbles"
+"planning your response",
+"interrupt",
+"distractions"
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "mc",
-"q": "How much silence a day does he recommend?",
+"q": "Ask open-ended questions that benefit …",
 "o": [
-"an hour",
-"half an hour",
-"three minutes"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "“The mixer” is an exercise in which you …",
-"o": [
-"count the different sounds around you",
-"play music and speech together",
-"talk to several people at once"
+"the speaker, not just your curiosity",
+"planning your response",
+"agreeing"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "“Savouring” means enjoying …",
+"q": "To show understanding, you can …",
 "o": [
-"expensive concerts",
-"the sound of your own voice",
-"ordinary sounds, such as a tumble dryer"
+"agreeing",
+"summarise what you heard",
+"interrupt"
 ],
-"a": 2
+"a": 1
+},
+{
+"t": "mc",
+"q": "A common way to miss what is said is …",
+"o": [
+"planning your response",
+"the speaker, not just your curiosity",
+"a positive intention towards the speaker"
+],
+"a": 0
 }
-]
+],
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"more": {
+"t": "5 ways to listen better",
+"by": "TED, Julian Treasure",
+"url": "https://www.youtube.com/watch?v=cSohjlYQI2A"
+}
 },
 {
 "id": "5.2g",
@@ -11133,125 +11107,112 @@ IFX.course({
 {
 "id": "9.3w",
 "type": "video",
-"title": "9.3 Film: Do schools kill creativity?",
-"yt": "iG9CE55wbtY",
-"ok": 1,
-"cl": [
-[
-90,
-178
-],
-[
-200,
-236
-],
-[
-236,
-297
-],
-[
-310,
-372
-]
-],
-"src": "TED · Sir Ken Robinson · YouTube",
-"intro": "TED · Sir Ken Robinson · YouTube. Watch once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
+"title": "9.3 Film: The missing ingredient in how we learn",
+"yt": "mA1lnxfqHk8",
+"intro": "A TED-Ed film. Watch it once for the main idea, then again for detail. Turn the subtitles on the second time if you need them.",
 "ex": [
 {
 "t": "mc",
-"q": "Which sentence is the best summary of these parts?",
+"q": "Which sentence is the best summary of the film?",
 "o": [
-"Creativity matters less than reading and writing.",
-"Only a few gifted children are truly creative.",
-"Children are born creative and willing to take a chance, but education teaches them to fear mistakes."
+"Play is a pleasant break that has no place in serious education.",
+"Several school models keep learning through play alive, and evidence suggests it works, though it demands a lot from teachers.",
+"Traditional lessons at desks have always been the main way children learn."
 ],
-"a": 2
+"a": 1
 },
 {
 "t": "tf",
-"q": "He thinks that only exceptional children have talent.",
+"q": "Kindergarten was welcomed by every government that saw it.",
 "a": false,
-"why": "All children have tremendous talents, he says"
+"why": "Myth: Prussia banned it in 1851"
 },
 {
 "t": "tf",
-"q": "Young children will usually have a go, even if they don’t know the answer.",
-"a": true,
-"why": "They aren’t frightened of being wrong"
-},
-{
-"t": "tf",
-"q": "He says that being wrong is the same thing as being creative.",
+"q": "Separating play from learning is a very old idea.",
 "a": false,
-"why": "It isn’t, but you need to be prepared for it"
+"why": "Myth: a relatively new one"
 },
 {
 "t": "tf",
-"q": "He believes that we grow out of creativity, or are educated out of it.",
+"q": "Montessori classrooms mix children of different ages.",
 "a": true,
-"why": "We don’t grow into it"
+"why": "Fact: so they learn from each other"
+},
+{
+"t": "tf",
+"q": "Learning through play is only for young children.",
+"a": false,
+"why": "Myth: universities use it too"
 },
 {
 "t": "mc",
-"q": "Why is it hard to educate children for the future?",
+"q": "Fröbel’s school was banned by Prussia in …",
 "o": [
-"Children don’t like computers.",
-"Schools are too expensive.",
-"Nobody knows what the world will look like."
+"fall behind",
+"1851",
+"spatial reasoning"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "The strict model separated learning time from …",
+"o": [
+"spatial reasoning",
+"play time",
+"geometry"
+],
+"a": 1
+},
+{
+"t": "mc",
+"q": "Fröbel’s toys taught volume, density and …",
+"o": [
+"1851",
+"spatial reasoning",
+"geometry"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "Creativity, he says, should have the same status as …",
+"q": "Montessori classrooms have mixed ages and low …",
 "o": [
-"sport",
-"science",
-"literacy"
+"direct their own learning",
+"fall behind",
+"teacher to student ratios"
 ],
 "a": 2
 },
 {
 "t": "mc",
-"q": "What was the little girl drawing?",
+"q": "Reggio Emilia schools especially let students …",
 "o": [
-"her family",
-"her teacher",
-"God"
-],
-"a": 2
-},
-{
-"t": "mc",
-"q": "What made the audience laugh about the third king?",
-"o": [
-"He said, “Frank sent this.”",
-"He forgot his costume.",
-"He fell asleep on the stage."
+"direct their own learning",
+"geometry",
+"30 studies"
 ],
 "a": 0
 },
 {
 "t": "mc",
-"q": "If you’re not prepared to be wrong, you’ll never …",
+"q": "Sceptics fear children will avoid subjects and …",
 "o": [
-"become a teacher",
-"pass an exam",
-"come up with anything original"
+"fall behind",
+"1851",
+"spatial reasoning"
 ],
-"a": 2
-},
-{
-"t": "mc",
-"q": "According to Picasso, the problem is to … an artist as we grow up.",
-"o": [
-"become",
-"remain",
-"pay"
-],
-"a": 1
+"a": 0
 }
-]
+],
+"ok": 1,
+"src": "TED-Ed · YouTube",
+"more": {
+"t": "Do schools kill creativity?",
+"by": "TED, Sir Ken Robinson",
+"url": "https://www.youtube.com/watch?v=iG9CE55wbtY"
+}
 },
 {
 "id": "9.3g",
