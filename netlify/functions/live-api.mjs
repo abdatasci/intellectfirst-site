@@ -21,7 +21,8 @@ const json = (d, s = 200) => Response.json(d, { status: s, headers: { 'Cache-Con
 const fail = (s, error) => json({ error }, s);
 const str = (v, n = 80) => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim().slice(0, n);
 const ROOM_HOURS = 4;
-const PARTY = ['mafia', 'mystery', 'kart'];   // kart: an IF Kart live race (a/if-kart/live.js)
+const BOARD = ['board-city','board-wealth'];
+const PARTY = ['mafia', 'mystery', 'kart', ...BOARD];   // kart: an IF Kart live race (a/if-kart/live.js)
 const ARENA = ['race', 'gold', 'hack', 'fish', 'balloon', 'kart', 'mine', 'cash'];   // self-paced IF Live modes that IF Arena players can host
 
 function tokenRequest(clientId, capability) {
@@ -114,6 +115,7 @@ export default wall(async (req) => {
   if (path === 'token' && body.as === 'host') {   // the host of a party game reconnects
     const pin = str(body.pin, 8).replace(/\D/g, ''), room = pin && await L().get('r/' + pin, { type: 'json' });
     if (alive(room) && room.party && room.host === user.id) return ready ? json({ room, token: tokenRequest('host-' + user.id, hostCap(pin)) }) : fail(503, 'not-configured');
+    if (alive(room) && BOARD.includes(room.mode)) return fail(403, 'host-only');
   }
   if (!isStaff(profile?.role)) return fail(403, 'staff');
   const me = { uid: user.id, name: profile.name || user.email };
@@ -131,6 +133,7 @@ export default wall(async (req) => {
     const pin = str(body.pin, 8).replace(/\D/g, '');
     const room = pin && await L().get('r/' + pin, { type: 'json' });
     if (!alive(room)) return fail(404, 'room');
+    if (BOARD.includes(room.mode)) return fail(403, 'host-only');
     if (!ready) return fail(503, 'not-configured');
     if (body.as === 'host') {
       if (room.host !== me.uid) { room.host = me.uid; room.hostName = me.name; await L().setJSON('r/' + pin, room); }
@@ -155,6 +158,7 @@ export default wall(async (req) => {
     const pin = str(body.pin, 8).replace(/\D/g, '');
     const room = pin && await L().get('r/' + pin, { type: 'json' });
     if (!room) return fail(404, 'room');
+    if (BOARD.includes(room.mode) && room.host !== me.uid) return fail(403, 'host-only');
     room.status = ['lobby', 'playing', 'ended'].includes(body.status) ? body.status : room.status;
     if (body.players != null) room.players = +body.players || 0;
     await L().setJSON('r/' + pin, room);
@@ -164,6 +168,7 @@ export default wall(async (req) => {
     const pin = str(body.pin, 8).replace(/\D/g, '');
     const room = pin && await L().get('r/' + pin, { type: 'json' });
     if (!room) return fail(404, 'room');
+    if (BOARD.includes(room.mode) && room.host !== me.uid) return fail(403, 'host-only');
     room.status = 'ended'; await L().setJSON('r/' + pin, room);
     const players = (Array.isArray(body.players) ? body.players : []).slice(0, 200).map(p => ({
       name: str(p.name, 40), uid: str(p.uid, 60) || null, team: str(p.team, 30) || null,
