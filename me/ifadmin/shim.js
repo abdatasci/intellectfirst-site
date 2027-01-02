@@ -21,18 +21,18 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function snap(c) { var m = DATA[c] || {}; return { docs: Object.keys(m).map(function (id) { return { id: id, data: function () { return clone(m[id]); } }; }) }; }
   function emit(c) { (LIS[c] || []).forEach(function (cb) { try { cb(snap(c)); } catch (e) { console.error(e); } }); }
-  /* Payments: one save after another, each with the month as it was before that edit. If somebody else changed the same payment, the server refuses:
+  /* Payments and expenses: one save after another, each with the month as it was before that edit. If somebody else changed the same payment, the server refuses:
      the person is told once, the edits waiting behind it are dropped, and the page shows the newest numbers. */
-  var payQ = Promise.resolve(), payGen = 0;
+  var BOOK = { payments: 'payment', expenses: 'expense' }, payQ = Promise.resolve(), payGen = 0;
   function payNames(rows) { var S = DATA.students || {}; return (rows || []).map(function (r) { return ((S[r.sid] || {}).n || r.sid || '') + ' (' + r.month + ')'; }).filter(Boolean).join(', '); }
-  async function payReload() { var all = await api('all'); if (all.collections) { DATA.payments = all.collections.payments || {}; if (all.stamp) STAMP.payments = all.stamp.payments; emit('payments'); } }
-  function savePay(id, seen, doc) {
+  async function payReload(c) { var all = await api('all'); if (all.collections) { DATA[c] = all.collections[c] || {}; if (all.stamp) STAMP[c] = all.stamp[c]; emit(c); } }
+  function savePay(c, id, seen, doc) {
     var gen = payGen, run = async function () {
-      if (gen !== payGen) { var d = new Error('dropped'); d.code = 'payment-stale'; throw d; }
-      try { return await api('doc/payments/' + encodeURIComponent(id), { method: doc === undefined ? 'DELETE' : 'PUT', body: doc === undefined ? { seen: seen } : { seen: seen, doc: doc } }); }
+      if (gen !== payGen) { var d = new Error('dropped'); d.code = BOOK[c] + '-stale'; throw d; }
+      try { return await api('doc/' + c + '/' + encodeURIComponent(id), { method: doc === undefined ? 'DELETE' : 'PUT', body: doc === undefined ? { seen: seen } : { seen: seen, doc: doc } }); }
       catch (e) {
-        payGen++; try { await payReload(); } catch (x) {}
-        alert((e.say || 'The payment was not saved. Please check it and try again.') + (e.rows && e.rows.length ? '\n\n' + payNames(e.rows) : '')); throw e;
+        payGen++; try { await payReload(c); } catch (x) {}
+        alert((e.say || 'The ' + BOOK[c] + ' was not saved. Please check it and try again.') + (c === 'payments' && e.rows && e.rows.length ? '\n\n' + payNames(e.rows) : '')); throw e;
       }
     };
     var p = payQ.then(run, run); payQ = p.catch(function () {}); return p;
@@ -41,9 +41,9 @@
     var i = path.indexOf('/'), c = path.slice(0, i), id = path.slice(i + 1);
     return {
       set: function (obj) { DATA[c] = DATA[c] || {}; var seen = clone(DATA[c][id] || null); DATA[c][id] = clone(obj); setTimeout(function () { emit(c); }); pending++;
-        return (c === 'payments' ? savePay(id, seen, clone(obj)) : api('doc/' + c + '/' + encodeURIComponent(id), { method: 'PUT', body: obj })).finally(function () { pending--; }); },
+        return (BOOK[c] ? savePay(c, id, seen, clone(obj)) : api('doc/' + c + '/' + encodeURIComponent(id), { method: 'PUT', body: obj })).finally(function () { pending--; }); },
       delete: function () { var seen = clone((DATA[c] || {})[id] || null); if (DATA[c]) delete DATA[c][id]; setTimeout(function () { emit(c); }); pending++;
-        return (c === 'payments' ? savePay(id, seen) : api('doc/' + c + '/' + encodeURIComponent(id), { method: 'DELETE' })).finally(function () { pending--; }); },
+        return (BOOK[c] ? savePay(c, id, seen) : api('doc/' + c + '/' + encodeURIComponent(id), { method: 'DELETE' })).finally(function () { pending--; }); },
       onSnapshot: function (cb) { var m = DATA[c] || {}; setTimeout(function () { cb({ exists: !!m[id], data: function () { return clone(m[id] || {}); } }); }); return function () {}; }
     };
   }

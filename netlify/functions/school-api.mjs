@@ -10,6 +10,7 @@ import { DEV_COOKIE, qrLookup, tgAccount, claimQr, pendingQr, makeQr, makeBrowse
 import { readFile } from 'node:fs/promises';
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
+import { changeLedger } from '../lib/expbook.mjs';
 import { getUser, admin as idAdmin } from '@netlify/identity';
 import { refreshSession, userFromToken } from '../lib/refresh.mjs';   // never deletes the sign-in cookies (parallel requests)
 import { roleForCode, isStaff, lockKeysFromCode, verifyLockKeys, isPrivateCode } from '../lib/codes.mjs';
@@ -372,15 +373,15 @@ async function syncTuition(before, after) {
   const was = before?.pay?.paid || {}, now = after?.pay?.paid || {};
   const add = Object.keys(now).filter(m => !was[m]), gone = Object.keys(was).filter(m => !now[m]);
   if (!add.length && !gone.length) return;
-  let fin = await finDoc();
   const name = `${after.first || ''} ${after.last || ''}`.trim();
+  await changeLedger(fin => {
   fin = fin.filter(e => !gone.some(m => e.source === `pay:${after.id}:${m}`));
   for (const m of add) {
     const amt = Math.round(+(after.pay.amounts || {})[m] || +after.pay.fee || 0), method = (after.pay.methods || {})[m];
     if (fin.some(e => e.source === `pay:${after.id}:${m}`) || !(amt > 0)) continue;
     fin.push({ id: newId('f'), month: m, date: now[m], type: 'income', category: 'Tuition', amount: amt, note: [name, method].filter(Boolean).join(' · '), source: `pay:${after.id}:${m}` });
   }
-  await S().setJSON('finance', fin);
+  return fin; });
 }
 
 /* ---------- routes ---------- */
@@ -1865,7 +1866,7 @@ export default async (req) => {
       const b0 = await req.json().catch(() => null);
       const { submit } = await import('../lib/expsubmit.mjs');
       const r = await submit(uid, profile.name, b0);
-      return r.ok ? json({ ok: true, ref: r.ref }) : fail(r.error === 'limit' ? 429 : 400, r.error);
+      return r.ok ? json({ ok: true, ref: r.ref }) : fail(r.error === 'limit' ? 429 : r.error === 'busy' || r.error === 'unsure' ? 503 : 400, r.error);
     }
     // the school's income/expense ledger and the bulk import that writes it: the director only, never the manager (23 Dec 2026)
     if ((/^admin\/finance(\/|$)/.test(path) || path === 'admin/import-all') && profile.teacherId !== DIRECTOR_ID) return fail(403, 'director');
@@ -1976,9 +1977,8 @@ export default async (req) => {
         p.paidUntil = from.toISOString(); p.track = p.track || 'outside'; delete p.request;
         const amount = Math.round(+String(b.amount || '').replace(/[^\d.]/g, '') || 0) || (b.amount === '' || b.amount == null ? (p.role === 'student' ? (+(await membership()).studentPlan || 4990) * months : +((await membership())[p.track === 'tutor' ? 'teacherPlans' : 'plans'][months] || 0)) : 0);
         if (amount > 0) {
-          const fin = await finDoc(), today = new Date().toISOString().slice(0, 10);
-          fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: p.track === 'tutor' ? 'Teacher plan' : 'Online membership', amount, note: `${p.name} · ${months} month${months > 1 ? 's' : ''}`, source: `member:${b.uid}:${Date.now()}` });
-          await S().setJSON('finance', fin);
+          const today = new Date().toISOString().slice(0, 10), entry = ({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: p.track === 'tutor' ? 'Teacher plan' : 'Online membership', amount, note: `${p.name} · ${months} month${months > 1 ? 's' : ''}`, source: `member:${b.uid}:${Date.now()}` });
+          await changeLedger(fin => fin.some(x => x.id === entry.id) ? null : [...fin, entry]);
         }
       } else if (b.action === 'stop') { p.paidUntil = null; p.trialUntil = new Date(0).toISOString(); p.declined = true; if (p.role === 'student') { p.role = 'guest'; p.track = p.track === 'private' || p.track === 'if' ? p.track : 'outside'; } }
       else if (b.action === 'decline') { delete p.request; p.declined = true; }
@@ -2042,7 +2042,7 @@ export default async (req) => {
         if (s) { idMap[r.student_id] = s; if (r.no_fee) s.noFee = true; }
       }
       // payments → tuition plan + income entries
-      let fin = await finDoc(); const have = new Set(fin.map(e => e.source).filter(Boolean));
+      let fin = await finDoc(); const old = fin.length, have = new Set(fin.map(e => e.source).filter(Boolean));
       let income = 0, expenses = 0, plans = 0;
       const pays = (b.payments || []).slice().sort((x, y) => String(x.month).localeCompare(String(y.month)));
       const touched = new Set();
@@ -2069,7 +2069,7 @@ export default async (req) => {
           note: [r.description, r.staff, r.paid_from ? 'paid from ' + r.paid_from : ''].filter(Boolean).join(' · '), source: src, investor: /own money/i.test(String(r.ruslan || '')) });
         if (e) { fin.push(e); have.add(src); expenses++; }
       }
-      await S().setJSON('finance', fin);
+      const fresh = fin.slice(old); await changeLedger(L => { const is = new Set(L.map(e => e.source).filter(Boolean)); return [...L, ...fresh.filter(e => !is.has(e.source))]; });
       // test results
       let tests = 0; const sk = ['grammar', 'vocabulary', 'pronunciation', 'reading', 'listening', 'speaking', 'writing'];
       for (const r of (b.tests || [])) {
@@ -2133,28 +2133,25 @@ export default async (req) => {
     if (path === 'admin/finance' && method === 'GET') return json({ entries: await finDoc() });
     if (path === 'admin/finance' && method === 'PUT') {
       const e = cleanEntry(b.item || {}); if (!e) return fail(400, 'entry');
-      const fin = await finDoc(); const i = fin.findIndex(x => x.id === e.id);
-      if (i >= 0) fin[i] = { ...fin[i], ...e }; else fin.push(e);
-      await S().setJSON('finance', fin); return json({ entries: fin });
+      return json({ entries: await changeLedger(fin => { const i = fin.findIndex(x => x.id === e.id); if (i >= 0) fin[i] = { ...fin[i], ...e }; else fin.push(e); return fin; }) });
     }
     const fd = path.match(/^admin\/finance\/([A-Za-z0-9-]+)$/);
-    if (fd && method === 'DELETE') { const fin = (await finDoc()).filter(x => x.id !== fd[1]); await S().setJSON('finance', fin); return json({ entries: fin }); }
+    if (fd && method === 'DELETE') return json({ entries: await changeLedger(L => L.filter(x => x.id !== fd[1])) });
     if (path === 'admin/finance/import' && method === 'POST') {
-      const fin = await finDoc(); let added = 0, skipped = 0;
+      let added, skipped; const ready = (Array.isArray(b.rows) ? b.rows.slice(0, 20000) : []).map(cleanEntry);
       const key = e => [e.month, e.type, e.category.toLowerCase(), e.amount, e.note.toLowerCase()].join('|');
-      const have = new Set(fin.map(key));
-      for (const r of (Array.isArray(b.rows) ? b.rows.slice(0, 20000) : [])) {
-        const e = cleanEntry(r); if (!e) { skipped++; continue; }
+      const list = await changeLedger(fin => { added = skipped = 0; const have = new Set(fin.map(key));
+      for (const e of ready) {
+        if (!e) { skipped++; continue; }
         if (have.has(key(e))) { skipped++; continue; }
         have.add(key(e)); fin.push(e); added++;
       }
-      await S().setJSON('finance', fin); return json({ added, skipped, total: fin.length });
+      return fin; }); return json({ added, skipped, total: list.length });
     }
     if (path === 'admin/finance/clear' && method === 'POST') {
       // remove imported entries for given months (keeps automatic tuition entries)
       const months = new Set(Array.isArray(b.months) ? b.months : []);
-      const fin = (await finDoc()).filter(e => !(months.has(e.month) && !e.source));
-      await S().setJSON('finance', fin); return json({ entries: fin });
+      return json({ entries: await changeLedger(L => L.filter(e => !(months.has(e.month) && !e.source))) });
     }
     if (path === 'admin/placements' && method === 'GET') {
       return json({ placements: ((await S().get('placements', { type: 'json' })) || []).slice().reverse() });

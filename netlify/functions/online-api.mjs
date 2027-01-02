@@ -11,6 +11,7 @@ import { getUser } from '@netlify/identity';
 import { randomBytes } from 'node:crypto';
 import { refreshSession, userFromToken } from '../lib/refresh.mjs';
 import { tgAccount } from '../lib/tgauth.mjs';
+import { changeLedger } from '../lib/expbook.mjs';
 import { keepOut, wall } from '../lib/investor-wall.mjs';
 import { getLinks, tgSend, tgToken, addNote } from '../lib/bot-core.mjs';
 import { jaasToken } from '../lib/classlive.mjs';
@@ -85,9 +86,9 @@ async function grant(a, by) {   // open the plan for a month: apps access, speak
   // the school's income list: Kaspi payments only. Rubles are recorded by hand (exchange rate of the day), and so are
   // enquiries from other countries, whose amount and currency are agreed with the student (24 Dec 2026)
   if (a.cur === 'kzt' && a.pay !== 'agree') {
-    const fin = (await S().get('finance', { type: 'json' })) || [], today = new Date().toISOString().slice(0, 10);
-    fin.push({ id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: 'IF Online', amount: a.amount, note: `${a.name} · ${a.planName}`, source: `online:${a.id}` });
-    await S().setJSON('finance', fin);
+    const today = new Date().toISOString().slice(0, 10);
+    const entry = { id: newId('f'), month: today.slice(0, 7), date: today, type: 'income', category: 'IF Online', amount: a.amount, note: `${a.name} · ${a.planName}`, source: `online:${a.id}` };
+    await changeLedger(L => L.some(f => f.source === entry.source) ? null : [...L, entry]);   // one plan is one line
   }
   await addNote(a.uid, { kind: 'online', text: a.lang === 'ru' ? `✅ Спасибо! Тариф «${a.planName}» открыт до ${p ? p.paidUntil.slice(0, 10) : ''}.` : `✅ Thank you! Your plan "${a.planName}" is open until ${p ? p.paidUntil.slice(0, 10) : ''}.` }).catch(() => {});
 }
@@ -327,8 +328,7 @@ export default wall(async (req) => {
         if (a.prev.track) p.track = a.prev.track;
         await U().setJSON(`u/${a.uid}/profile`, p);
       }
-      const fin = (await S().get('finance', { type: 'json' })) || [], left = fin.filter(f => f.source !== `online:${a.id}`);
-      if (left.length !== fin.length) await S().setJSON('finance', left);
+      await changeLedger(L => L.filter(f => f.source !== `online:${a.id}`));
       a.status = 'declined'; a.reason = str(body.reason, 300) || 'payment not received'; a.revokedAt = new Date().toISOString();
       await addNote(a.uid, { kind: 'online', text: a.lang === 'ru' ? '⚠️ Мы не нашли вашу оплату, поэтому доступ к тарифу закрыт. Если вы оплатили, напишите нам в Telegram: t.me/abliem' : '⚠️ We could not find your payment, so the plan has been closed. If you did pay, message us on Telegram: t.me/abliem' }).catch(() => {});
     }

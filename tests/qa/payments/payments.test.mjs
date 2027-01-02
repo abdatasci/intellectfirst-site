@@ -24,7 +24,7 @@ const kept = () => { const u = net.plain.filter(k => k === 'ifadmin|c/payments')
 group('no other file saves payments');
 { const src = d => readdirSync(d).filter(f => f.endsWith('.mjs')).map(f => [d + '/' + f, readFileSync(d + '/' + f, 'utf8')]), files = [...src('netlify/lib'), ...src('netlify/functions')];
   ok(!files.some(([f, t]) => !f.endsWith('paybook.mjs') && /set(JSON)?\(\s*['"`]c\/payments/.test(t)), 'only lib/paybook.mjs writes c/payments'); const dyn = files.filter(([, t]) => /setJSON\('c\/' \+/.test(t)).map(x => x[0].split('/').pop()).sort(); ok(dyn.join() === 'cancel.mjs,ifadmin-api.mjs,lessons.mjs,pending.mjs', 'the places that write "some collection" are known', dyn);
-  for (const f of ['cancel.mjs', 'lessons.mjs']) ok(/run\(D, \[\{ op: 'attendance'/.test(readFileSync('netlify/lib/' + f, 'utf8')), f + ' records attendance only'); ok(/if \(c === 'payments'\) throw/.test(readFileSync('netlify/functions/ifadmin-api.mjs', 'utf8')), 'the general save refuses payments'); }
+  for (const f of ['cancel.mjs', 'lessons.mjs']) ok(/run\(D, \[\{ op: 'attendance'/.test(readFileSync('netlify/lib/' + f, 'utf8')), f + ' records attendance only'); ok(/if \(c === 'payments'[^)]*\) throw/.test(readFileSync('netlify/functions/ifadmin-api.mjs', 'utf8')), 'the general save refuses payments'); }
 
 group('all writers at the same moment');
 for (let round = 0; round < 3; round++) {

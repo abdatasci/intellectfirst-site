@@ -7,8 +7,10 @@
 //   callbacks: sa[:YYYY-MM] (list) · sp:<YYYY-MM>:<key> (person) · sm:<YYYY-MM>:<key>:<K|C|D>[:amount] (paid)
 //              so:<YYYY-MM>:<key> (type an amount) · su (undo the last one) · sx (close)
 //   key: the teacher id (t-…), or u~<uid> for staff with fixed pay only
-//   store "school": salpaid/<YYYY-MM> [{id, key, name, amount, method, date, by, exp}] · bot/sal/<chatId> · bot/salundo/<chatId>
+//   store "school": salpaid/<YYYY-MM> [{id, key, name, amount, method, date, by, op, exp, item}] · bot/sal/<chatId> · bot/salundo/<chatId>
 import { getStore } from '@netlify/blobs';
+import { payError } from './paybook.mjs';
+import { addItems, changeSalaries, readExpenses, removeItems } from './expbook.mjs';
 import { tg, tgSend, money, getLinks, getProfile, DIRECTOR_TID } from './bot-core.mjs';
 
 const S = () => getStore({ name: 'school', consistency: 'strong' });
@@ -86,18 +88,25 @@ async function personView(month, key) {
   return { text: lines.join('\n') + (x.left ? '\n\nHow did you pay it? (dated today)' : ''), kb: { inline_keyboard: rows }, x };
 }
 
-/** Save a payout: the salpaid list and a "Salary" expense in IF Admin. */
-async function save(month, x, code, amount, by) {
-  const E = (await A().get('c/expenses', { type: 'json' })) || {}, d = today(), em = d.slice(0, 7);
-  const doc = (E[em] ||= { items: {} }); doc.items ||= {};
-  const pre = 'e' + em.replace('-', ''); let k = 0; while (doc.items[pre + String(k).padStart(2, '0')]) k++;
-  const exp = pre + String(k).padStart(2, '0');
-  doc.items[exp] = { amt: amount, cat: 'Salary', d, desc: `${x.name} · ${mn(month)} salary`, fix: false, m: METHOD[code] || '' };
-  await A().setJSON('c/expenses', E);
-  const st = (await A().get('stamp', { type: 'json' })) || {}; st.expenses = Date.now(); await A().setJSON('stamp', st);
-  const L = await paidList(month), rec = { id: 'sp' + Date.now().toString(36), key: x.key, name: x.name, amount, method: METHOD[code] || '', date: d, by, exp, expMonth: em, at: new Date().toISOString() };
-  L.push(rec); await S().setJSON('salpaid/' + month, L);
-  return rec;
+/** Save a payout: the salpaid list, then a "Salary" expense in IF Admin. op: the permanent id of this press. Pressed twice, or again after an error, it is one
+    payout: a payout whose expense is still missing (no exp) is finished, not repeated. paid: what the list said was paid before; if that has changed, nothing is
+    saved. → { rec, done } (done: an earlier press saved it, so nobody is told again) */
+async function save(month, x, code, amount, by, op, paid) {
+  const d = today(), em = d.slice(0, 7), sum = L => L.filter(y => y.key === x.key).reduce((a, y) => a + y.amount, 0); let rec;
+  await changeSalaries(month, L => {
+    rec = L.find(y => y.op === op) || null; if (rec) return { skip: true };
+    if (sum(L) !== paid) throw payError('stale', 'Another payout to this person was saved a moment ago. Open the list again.');
+    rec = { id: 'sp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), key: x.key, name: x.name, amount, method: METHOD[code] || '', date: d, by, expMonth: em, at: new Date().toISOString(), op }; L.push(rec); return {};
+  });
+  return finish(month, rec);
+}
+async function finish(month, rec) {
+  if (rec.exp) return { rec, done: true };
+  const [e] = await addItems([{ month: rec.expMonth, op: 'sal:' + rec.id, item: { amt: rec.amount, cat: 'Salary', d: rec.date, desc: `${rec.name} · ${mn(month)} salary`, fix: false, m: rec.method } }]);
+  let now = null, done = false;
+  await changeSalaries(month, L => { now = L.find(y => y.id === rec.id) || null; done = !now || !!now.exp; if (done) return { skip: true }; now.exp = e.id; now.item = e.item; return {}; });
+  if (!now) await removeItems([e]).catch(x => console.error('salary: undone meanwhile', x.message));   // undone while it was being saved
+  return { rec: now || rec, done };
 }
 
 /** The person's own Telegram chat(s), to tell them the salary was paid. */
@@ -139,11 +148,14 @@ export async function salCallback(q, p) {
   }
   if (data.startsWith('sm:')) {
     const [, m, key, code, amt] = data.split(':');
-    const v = await personView(m, key), x = v.x, amount = amt ? +amt : x && x.left;
+    const before = (await paidList(m)).filter(y => y.key === key), paid = before.reduce((a, y) => a + y.amount, 0), half = before.find(y => y.op && !y.exp);
+    const op = `${chatId}:${q.message?.message_id || q.id}:${data}` + (amt ? '' : ':' + paid);   // the same message can offer "what is left" again later
+    const v = await personView(m, key), x = v.x, amount = amt ? +amt : half ? half.amount : x && x.left;
     if (!x) { await answer(q, 'Not found.', true); return true; }
     if (!(amount > 0)) { await answer(q, 'Nothing left to pay. Use "Another amount" to add more.', true); return true; }
     try {
-      const rec = await save(m, x, code, amount, by);
+      const { rec, done } = half ? await finish(m, half) : await save(m, x, code, amount, by, op, paid);
+      if (done) { await answer(q, 'Already saved ✓'); return true; }   // the other press tells everybody
       await S().setJSON('bot/salundo/' + chatId, { month: m, id: rec.id, at: Date.now() });
       await answer(q, 'Saved ✓');
       let told = 0;
@@ -155,17 +167,20 @@ export async function salCallback(q, p) {
       const left = Math.max(0, x.left - amount);
       await edit(q, `✅ ${x.name} · ${mn(m)}: ${money(amount)} by ${rec.method} recorded.\n${left ? 'Still to pay: ' + money(left) : 'Paid in full.'}\nSaved in IF Admin as a Salary expense.\n${told ? `${x.name.split(' ')[0]} was told on Telegram.` : `${x.name.split(' ')[0]} has no Telegram connected: not told.`}`,
         { inline_keyboard: [[{ text: '↩ Undo', callback_data: 'su' }, { text: '💰 Pay someone else', callback_data: 'sa:' + m }]] });
-    } catch (e) { console.error('salary save', e.message); await answer(q, 'Could not save: ' + e.message.slice(0, 150), true); }
+    } catch (e) { console.error('salary save', e.code, e.message); await answer(q, (e.code === 'stale' ? '' : 'Could not save. Press the same button again: it is never paid twice. ') + e.message.slice(0, 100), true); }
     return true;
   }
   if (data === 'su') {
     const u = await S().get('bot/salundo/' + chatId, { type: 'json' });
     if (!u || Date.now() - u.at > 24 * 3600e3) { await answer(q, 'Nothing to undo (only the last payout, within 24 hours).', true); return true; }
-    const L = await paidList(u.month), rec = L.find(x => x.id === u.id);
+    let rec = (await paidList(u.month)).find(x => x.id === u.id), mine = false;
     if (rec) {
-      await S().setJSON('salpaid/' + u.month, L.filter(x => x.id !== u.id));
-      const E = (await A().get('c/expenses', { type: 'json' })) || {}; if (E[rec.expMonth]?.items?.[rec.exp]) { delete E[rec.expMonth].items[rec.exp]; await A().setJSON('c/expenses', E); const st = (await A().get('stamp', { type: 'json' })) || {}; st.expenses = Date.now(); await A().setJSON('stamp', st); }
-      for (const c of await chatsOf(rec.key)) await tgSend(c, `💰 Correction: the salary message for ${mn(u.month)} (${money(rec.amount)}) was sent by mistake. Please ignore it.`).catch(() => {});
+      try {   // the expense first: if somebody changed it since, nothing is undone. Then the list; only the press that takes it off the list tells anybody
+        const it = rec.exp && (rec.item || Object.entries(((await readExpenses())[rec.expMonth] || {}).items || {}).filter(([id, i]) => id === rec.exp && i && i.cat === 'Salary' && +i.amt === rec.amount && String(i.desc || '').startsWith(rec.name)).map(x => x[1])[0]);
+        if (it) await removeItems([{ month: rec.expMonth, id: rec.exp, item: it }]);
+        await changeSalaries(u.month, L => { const i = L.findIndex(x => x.id === u.id); mine = i >= 0; if (!mine) return { skip: true }; L.splice(i, 1); return {}; });
+      } catch (e) { console.error('salary undo', e.code, e.message); await answer(q, e.code === 'stale' ? e.message : 'Could not undo. Please press Undo again.', true); return true; }
+      if (mine) for (const c of await chatsOf(rec.key)) await tgSend(c, `💰 Correction: the salary message for ${mn(u.month)} (${money(rec.amount)}) was sent by mistake. Please ignore it.`).catch(() => {});
     }
     await S().delete('bot/salundo/' + chatId).catch(() => {});
     await answer(q, 'Undone ✓'); await edit(q, `↩ Undone: ${rec ? rec.name + ' · ' + money(rec.amount) + ' removed (and the expense).' : 'nothing found.'}`, { inline_keyboard: [[{ text: SAL_BUTTON, callback_data: 'sa:' + u.month }]] });

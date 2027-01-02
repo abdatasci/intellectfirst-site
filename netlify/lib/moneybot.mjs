@@ -6,6 +6,7 @@
 //              fp:<K|C|D|B> (paid how → save) · fu (undo the last one) · fx (close)
 //   store "school": bot/mo/<chatId> (an expense being added) · bot/moundo/<chatId>
 import { getStore } from '@netlify/blobs';
+import { addItems, removeItems } from './expbook.mjs';
 import { tg, tgSend, money, DIRECTOR_TID } from './bot-core.mjs';
 
 const S = () => getStore({ name: 'school', consistency: 'strong' });
@@ -83,13 +84,9 @@ export async function moCallback(q, p) {
   }
   if (data.startsWith('fp:')) {
     const st = await S().get('bot/mo/' + chatId, { type: 'json' }); if (!st || st.step !== 'how') { await answer(q, 'Start again.', true); return true; }
-    const E = await coll('expenses'), d = today(), em = d.slice(0, 7), doc = (E[em] ||= { items: {} }); doc.items ||= {};
-    const pre = 'e' + em.replace('-', ''); let k = 0; while (doc.items[pre + String(k).padStart(2, '0')]) k++;
-    const id = pre + String(k).padStart(2, '0');
-    doc.items[id] = { amt: st.amt, cat: st.cat, d, desc: st.desc || '', fix: false, m: METHOD[data.slice(3)] || '' };
-    await A().setJSON('c/expenses', E);
-    const sp = (await A().get('stamp', { type: 'json' })) || {}; sp.expenses = Date.now(); await A().setJSON('stamp', sp);
-    await S().setJSON('bot/moundo/' + chatId, { m: em, id, at: Date.now() }); await S().delete('bot/mo/' + chatId).catch(() => {});
+    const d = today(), em = d.slice(0, 7), op = `bot:${chatId}:${st.at}`; let r;   // the same press twice, or again after an error, is one expense
+    try { [r] = await addItems([{ month: em, op, item: { amt: st.amt, cat: st.cat, d, desc: st.desc || '', fix: false, m: METHOD[data.slice(3)] || '' } }]); } catch (e) { console.error('expense', e.code, e.message); await answer(q, e.code === 'unsure' ? 'No answer from the storage. Press the same button again: it is never saved twice.' : 'Could not save. Press the button again.', true); return true; }
+    await S().setJSON('bot/moundo/' + chatId, { m: r.month, id: r.id, item: r.item, at: Date.now() }); await S().delete('bot/mo/' + chatId).catch(() => {});
     await answer(q, 'Saved ✓');
     await edit(q, `✅ Expense saved in IF Admin: ${T(st.amt)} · ${st.cat}${st.desc ? ' — ' + st.desc : ''} · ${METHOD[data.slice(3)]} · ${d.slice(8)}.${d.slice(5, 7)}`, { inline_keyboard: [[{ text: '↩ Undo', callback_data: 'fu' }, { text: '📊 This month', callback_data: 'fy:' + em }]] });
     return true;
@@ -97,8 +94,8 @@ export async function moCallback(q, p) {
   if (data === 'fu') {
     const u = await S().get('bot/moundo/' + chatId, { type: 'json' });
     if (!u || Date.now() - u.at > 24 * 3600e3) { await answer(q, 'Nothing to undo (only the last expense, within 24 hours).', true); return true; }
-    const E = await coll('expenses'); const it = E[u.m]?.items?.[u.id];
-    if (it) { delete E[u.m].items[u.id]; await A().setJSON('c/expenses', E); const sp = (await A().get('stamp', { type: 'json' })) || {}; sp.expenses = Date.now(); await A().setJSON('stamp', sp); }
+    if (!u.item) { await answer(q, 'This expense was saved before an update. Please remove it in IF Admin → Expenses.', true); return true; }
+    let it; try { it = (await removeItems([{ month: u.m, id: u.id, item: u.item }])).removed ? u.item : null; } catch (e) { console.error('expense undo', e.code, e.message); await answer(q, e.code === 'stale' ? e.message : 'Could not undo. Please press Undo again.', true); return true; }
     await S().delete('bot/moundo/' + chatId).catch(() => {});
     await answer(q, 'Undone ✓'); await edit(q, it ? `↩ Removed: ${T(it.amt)} · ${it.cat}` : '↩ Nothing found.', { inline_keyboard: [[{ text: '📊 This month', callback_data: 'fy:' + u.m }]] });
     return true;
