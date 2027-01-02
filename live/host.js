@@ -12,6 +12,22 @@
   $('#fs').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
   function joinUrl(pin) { return location.origin + '/live/?pin=' + pin + (L.local ? '&bus=local' : ''); }
 
+  function modeCards() {
+    var categories = [["Quick challenge","Fast lessons and class revision",["classic"]],["Racing & movement","Drive, fly and compete",["race","kart","balloon"]],["Adventure & strategy","Collect, explore and plan",["gold","mine","fish","hack","cash"]],["Teamwork & speaking","Work together to win",["tug","boss","match"]]], known = [];
+    function cards(ids) {
+      return ids.filter(function (k) { return !!L.MODES[k] && known.indexOf(k) === -1; }).map(function (k) {
+        known.push(k); var m = L.MODES[k];
+        return '<button data-v="' + k + '" class="' + (CFG.mode === k ? 'on' : '') + '" aria-pressed="' + (CFG.mode === k) + '"><span class="mode-art">' + L.modeArt(k) + '</span><span class="mode-title"><b>' + esc(m.name) + '</b><span class="mode-check" aria-hidden="true">✓</span></span><small>' + esc(m.tag) + '</small></button>';
+      }).join('');
+    }
+    var out = categories.map(function (g) {
+      var content = cards(g[2]);
+      return content ? '<section class="mode-group"><h3>' + esc(g[0]) + '</h3><p>' + esc(g[1]) + '</p><div class="modes">' + content + '</div></section>' : '';
+    }).join('');
+    var extra = cards(Object.keys(L.MODES));
+    return out + (extra ? '<section class="mode-group"><h3>More games</h3><div class="modes">' + extra + '</div></section>' : '');
+  }
+
   /* ================= setup ================= */
   async function vSetup() {
     stage(false); $('#pinpill').hidden = true;
@@ -21,7 +37,7 @@
       ROOMS = L.local ? { ready: true, rooms: [], recent: [], classes: [] } : await L.api('rooms');
       GROUPS = ROOMS.classes || []; if (CFG.cls && !groupOf(CFG.cls)) CFG.cls = '';
     } catch (e) {
-      view.innerHTML = '<div class="hwrap"><div class="panel"><h2>IF Live</h2><p class="sub">' + (e.status === 401 ? 'Please sign in with your teacher account first.' : e.status === 403 ? 'Hosting live games is for teachers and staff. Ask the director to give your account the Teacher role.' : 'Could not load. Check the connection and try again.') + '</p><a class="btn navy" href="/me/#/login?next=/live/host/">Sign in</a></div></div>';
+      view.innerHTML = '<div class="hwrap"><div class="panel"><h2>IF Multiplayer</h2><p class="sub">' + (e.status === 401 ? 'Please sign in with your teacher account first.' : e.status === 403 ? 'Hosting live games is for teachers and staff. Ask the director to give your account the Teacher role.' : 'Could not load. Check the connection and try again.') + '</p><a class="btn navy" href="/me/#/login?next=/live/host/">Sign in</a></div></div>';
       return;
     }
     var saved = L.ls.get('live.host');
@@ -29,12 +45,12 @@
     var h = '<div class="hwrap">';
     if (!ROOMS.ready) h += '<div class="note"><b>Live games need one setting before the first game.</b> Create a free account at ably.com, copy the API key from your app\'s <i>API Keys</i> tab (it looks like <code>xVLyHw.A-pwh7w:…</code>) and add it in Netlify → Project configuration → Environment variables as <code>ABLY_API_KEY</code>. Then redeploy the site.</div>';
     if (resume) h += '<div class="note">Your game <b>' + esc(resume.title) + '</b> (PIN ' + resume.pin + ') is still open. <button class="linkbtn" id="resume">Resume it</button> · <button class="linkbtn" id="drop">Close it</button></div>';
-    h += '<div class="grid2"><div class="panel"><h2>Start a live game</h2><p class="sub">Students join on their phones with the QR code or the PIN. You run the game from this screen; project it in class.</p>' +
-      '<label class="f">Board games (on this screen, no PIN)</label><div class="seg">' + [['🏙️ City Tycoon', '/a/city-tycoon/'], ['💰 Money Map', '/a/money-map/'], ['🔤 Word Tiles', '/a/word-tiles/'], ['♟️ Chess', '/a/if-english/gameroom/index.html?only=chess#chess'], ['💬 Alias', '/a/if-english/gameroom/index.html?only=alias#alias'], ['🚫 Taboo', '/a/if-english/gameroom/index.html?only=taboo#taboo'], ['🕵️ Spyfall', '/a/if-english/gameroom/index.html?only=spy#spy'], ['🔎 Alibi', '/a/if-english/gameroom/index.html?only=alibi#alibi']].map(function (g) { return '<a class="bgame" href="' + g[1] + '" target="_blank" rel="noopener">' + g[0] + '</a>'; }).join('') + '</div>' +
+    h += '<div class="grid2"><div class="panel setup-main"><div class="host-hero"><div><span class="live-eyebrow">MULTIPLAYER STUDIO</span><h2>Start a class game</h2><p>Choose your class, game and questions. Players join on their phones with a room code or QR.</p></div><div class="host-hero-art">' + L.modeArt('race') + '</div></div>' +
+      '<details class="board-more"><summary>Board games · shared screen, no PIN</summary><div class="seg">' + [['🏙️ City Tycoon', '/a/city-tycoon/'], ['💰 Money Map', '/a/money-map/'], ['🔤 Word Tiles', '/a/word-tiles/'], ['♟️ Chess', '/a/if-english/gameroom/index.html?only=chess#chess'], ['💬 Alias', '/a/if-english/gameroom/index.html?only=alias#alias'], ['🚫 Taboo', '/a/if-english/gameroom/index.html?only=taboo#taboo'], ['🕵️ Spyfall', '/a/if-english/gameroom/index.html?only=spy#spy'], ['🔎 Alibi', '/a/if-english/gameroom/index.html?only=alibi#alibi']].map(function (g) { return '<a class="bgame" href="' + g[1] + '" target="_blank" rel="noopener">' + g[0] + '</a>'; }).join('') + '</div></details>' +
       (GROUPS.length ? '<label class="f">Which group is playing?</label><select class="inp" id="cls"><option value="">Choose a group…</option>' + GROUPS.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === CFG.cls ? ' selected' : '') + '>' + esc(c.label) + (c.cover ? ' (cover)' : '') + (c.book ? ' · ' + esc(c.book) : '') + '</option>'; }).join('') + '<option value="-">Another group or a mixed class</option></select><div id="clsbox"></div>' : '') +
       '<label class="f">Questions from</label><div class="seg" id="src">' + [['gen', 'General English ✨'], ['v', 'Book vocabulary'], ['vg', 'Vocabulary + Grammar'], ['g', 'Grammar'], ['y', 'Young Learners 🧸'], ['chess', 'Chess ♟️'], ['custom', 'My own questions']].map(function (s) { return '<button data-v="' + s[0] + '" class="' + (CFG.source === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<div id="srcbox"></div>' +
-      '<label class="f">Game mode</label><div class="modes" id="mode">' + Object.keys(L.MODES).map(function (k) { var m = L.MODES[k]; return '<button data-v="' + k + '" class="' + (CFG.mode === k ? 'on' : '') + '"><span class="mi">' + m.icon + '</span><b>' + esc(m.name) + '</b><small>' + esc(m.tag) + '</small></button>'; }).join('') + '</div>' +
+      '<label class="f">Choose a game</label><div id="mode" class="mode-categories">' + modeCards() + '</div>' +
       '<p class="mini" style="margin:6px 0 0">Full 3D games to play on their own (homework or a free lesson): <a href="/a/kids-quest/" target="_blank" rel="noopener">🏎️ IF Kids Quest</a> (Young Learners) · <a href="/a/block-quest/" target="_blank" rel="noopener">⛏️ IF Block Quest</a> (teens and adults).</p>' +
       '<p class="mini" id="modehelp" style="margin-top:6px"></p>' +
       '<div id="timebox"></div>' +
@@ -55,7 +71,7 @@
     ['src', 'mode', 'teams'].forEach(function (id) {
       $('#' + id).querySelectorAll('button').forEach(function (b) {
         b.onclick = function () {
-          $('#' + id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          $('#' + id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); if (id === 'mode') x.setAttribute('aria-pressed', String(x === b)); });
           var v = b.dataset.v;
           if (id === 'src') { CFG.source = v; var kd = v === 'vg' ? 'v' : v; if (v !== 'custom' && v !== 'gen' && v !== 'chess' && (bankOf(CFG.bank) || {}).kind !== kd) { CFG.bank = BANKS.filter(function (x) { return x.kind === kd; })[0].id; CFG.units = []; } srcBox(); }
           if (id === 'mode') { CFG.mode = v; timeBox(); }
@@ -98,7 +114,7 @@
     if (kind === 'book' && p.bank) {
       var b = bankOf(p.bank); if (CFG.bank !== b.id) CFG.units = [];
       CFG.bank = b.id; CFG.source = b.kind === 'v' && CFG.source === 'vg' ? 'vg' : b.kind;
-      if (b.kind === 'y' && ['classic', 'race', 'tug', 'boss', 'balloon', 'kart'].indexOf(CFG.mode) < 0) { CFG.mode = 'tug'; $('#mode').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === 'tug'); }); timeBox(); }
+      if (b.kind === 'y' && ['classic', 'race', 'tug', 'boss', 'balloon', 'kart'].indexOf(CFG.mode) < 0) { CFG.mode = 'tug'; $('#mode').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === 'tug'); x.setAttribute('aria-pressed', String(x.dataset.v === 'tug')); }); timeBox(); }
     } else if (kind === 'gen' && p.level) { CFG.source = 'gen'; CFG.level = p.level; }
     else return;
     if (!quiet) { CFG.clsPick = CFG.clsPick || {}; CFG.clsPick[c.id] = kind; }
@@ -107,12 +123,12 @@
   }
   function drawGroup() {
     var box = $('#clsbox'); if (!box) return;
-    var c = groupOf(CFG.cls); if (!c) { box.innerHTML = '<p class="mini" style="margin:6px 0 0">Choose your group and IF Live sets the questions to its course. You can still change everything below.</p>'; return; }
+    var c = groupOf(CFG.cls); if (!c) { box.innerHTML = '<p class="mini" style="margin:6px 0 0">Choose your group and IF Multiplayer sets the questions to its course. You can still change everything below.</p>'; return; }
     var p = planFor(c), b = p.bank && bankOf(p.bank), onBook = b && (CFG.source === b.kind || (b.kind === 'v' && CFG.source === 'vg')) && CFG.bank === b.id, onGen = p.level && CFG.source === 'gen' && CFG.level === p.level;
     var btns = (b ? '<button type="button" data-v="book" class="' + (onBook ? 'on' : '') + '">' + (p.kids ? '🧸 ' : '📘 ') + esc(b.name) + '</button>' : '') + (p.level ? '<button type="button" data-v="gen" class="' + (onGen ? 'on' : '') + '">✨ General English ' + p.level + '</button>' : '');
     box.innerHTML = (btns ? '<label class="f">Course for this group</label><div class="seg" id="clsc">' + btns + '</div>' : '') +
       '<p class="mini" style="margin:6px 0 0">' + (c.book ? 'Coursebook on the school record: <b>' + esc(c.book) + '</b>.' : 'No coursebook is set for this group on the school record.') +
-      (!b && c.book ? ' IF Live has no question set for this book yet' + (p.level ? ', so General English ' + p.level + ' is offered.' : '; choose the questions below.') : !btns ? ' Choose the questions below.' : !onBook && !onGen ? ' You have chosen something else below.' : '') + '</p>';
+      (!b && c.book ? ' IF Multiplayer has no question set for this book yet' + (p.level ? ', so General English ' + p.level + ' is offered.' : '; choose the questions below.') : !btns ? ' Choose the questions below.' : !onBook && !onGen ? ' You have chosen something else below.' : '') + '</p>';
     box.querySelectorAll('#clsc button').forEach(function (x) { x.onclick = function () { useCourse(x.dataset.v); drawGroup(); }; });
   }
   /** The grammar set that goes with a book: the IF course's own grammar, or the grammar of the book's level. */
@@ -347,6 +363,10 @@
       render(); push(); return;
     }
     if (!p || p.kicked) return;
+    if (name === 'ready' && H.phase === 'lobby' && typeof d.ready === 'boolean') {
+      if (!!p.ready !== d.ready) { p.ready = d.ready; save(); render(); push(true); }
+      return;
+    }
     if (name === 'ans' && H.phase === 'q' && d.q === H.i && !H.ans[pid]) {
       H.ans[pid] = { c: +d.c, ms: Date.now() - H.qStart };
       var n = Object.keys(H.ans).length; save();
@@ -497,7 +517,7 @@
   /* the state every phone and watcher receives */
   function snapshot(full) {
     var rk = ranked().filter(function (p) { return !p.kicked; }), you = {}, roster = {};
-    rk.forEach(function (p, i) { you[p.pid] = [p.score, i + 1, p.gain, p.ok, p.streak]; roster[p.pid] = [p.name, p.team]; });
+    rk.forEach(function (p, i) { you[p.pid] = [p.score, i + 1, p.gain, p.ok, p.streak]; roster[p.pid] = [p.name, p.team, !!p.ready]; });
     var s = { phase: H.phase, mode: H.mode, title: H.title, pin: H.pin, i: H.i, n: H.qs.length, teams: L.TEAMS.slice(0, H.teamsN), roster: roster, you: you,
       board: rk.slice(0, full ? 40 : 10).map(function (p) { return [p.name, p.score, p.team, p.correct, p.answered, p.lf || '', p.pid]; }), tboard: teamBoard(), count: rk.length };
     var q = H.qs[H.i];
@@ -669,8 +689,9 @@
     if (s.phase === 'lobby') {
       var url = joinUrl(s.pin);
       h += '<div class="lobby"><div class="joincard"><div class="url">Go to <b>' + esc(location.host) + '/live</b></div><div class="pin">' + s.pin + '</div><div class="qr">' + (window.qrcode ? L.qr(url) : '') + '</div><div class="url">or scan with your phone camera</div></div>' +
-        '<div><h1>' + esc(s.title) + '</h1><div class="count">' + s.count + ' player' + (s.count === 1 ? '' : 's') + ' joined</div>';
+        '<div class="lobby-people"><div class="lobby-feature"><div><span class="live-eyebrow">ROOM OPEN</span><h1>' + esc(s.title) + '</h1><p>' + esc(L.mode(s.mode).name) + ' · Waiting for players</p></div><div class="lobby-art">' + L.modeArt(s.mode) + '</div></div><div class="count">' + s.count + ' player' + (s.count === 1 ? '' : 's') + ' joined</div>';
       var rost = Object.entries(s.roster);
+      h += '<div class="ready-count">' + rost.filter(function (e) { return e[1][2]; }).length + ' of ' + rost.length + ' ready · the host can start at any time</div>';
       if (s.teams.length) {
         h += '<div class="teams">' + s.teams.map(function (tn, t) { var mem = rost.filter(function (e) { return e[1][1] === t; }); return '<div class="team" style="box-shadow:inset 0 4px 0 ' + L.HEX[t] + '"><h3><span>' + esc(tn) + '</span><span>' + mem.length + '</span></h3><div class="chips">' + mem.map(function (e) { return chip(e, host); }).join('') + '</div></div>'; }).join('') + '</div>';
       } else h += '<div class="chips">' + rost.map(function (e) { return chip(e, host); }).join('') + '</div>';
@@ -732,7 +753,7 @@
       if (s.tboard.length) h += s.tboard.map(function (t, i) { return '<div class="brow t" style="--c:' + L.HEX[t[2]] + '"><span class="r">' + (i + 1) + '</span><span class="n">' + esc(t[0]) + '</span><span class="s">' + t[1] + (s.mode === 'match' ? ' in a row' : ' avg') + '</span></div>'; }).join('');
       h += '<table class="tbl" style="margin-top:14px"><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Correct</th></tr></thead><tbody>' + b.map(function (p, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(p[0]) + (p[2] >= 0 && s.teams.length ? ' <small style="color:' + teamColor(p[2]) + '">' + esc(s.teams[p[2]]) + '</small>' : '') + '</td><td>' + p[1] + '</td><td>' + p[3] + ' / ' + p[4] + '</td></tr>'; }).join('') + '</tbody></table></div>';
       if (host) h += '<div class="ctrl" style="justify-content:center"><span id="savedmsg" style="opacity:.75">' + (L.local ? '' : H.saved ? 'Scores saved to Recent results.' : 'Saving scores…') + '</span><button class="btn big" id="again">New game</button></div>';
-      else h += '<div class="ctrl" style="justify-content:center"><a class="btn" href="/live/host/">Back to IF Live</a></div>';
+      else h += '<div class="ctrl" style="justify-content:center"><a class="btn" href="/live/host/">Back to IF Multiplayer</a></div>';
     }
     h += '</div>';
     view.innerHTML = h;
@@ -750,7 +771,7 @@
       };
     });
   }
-  function chip(e, host) { return host ? '<button class="chip" data-pid="' + esc(e[0]) + '" title="' + (H.teamsN ? 'Move to the next team' : 'Remove') + '">' + esc(e[1][0]) + '</button>' : '<span class="chip">' + esc(e[1][0]) + '</span>'; }
+  function chip(e, host) { var label = esc(e[1][0]) + (e[1][2] ? ' <span aria-label="ready">✓</span>' : ''); return host ? '<button class="chip" data-pid="' + esc(e[0]) + '" title="' + (H.teamsN ? 'Move to the next team' : 'Remove') + '">' + label + '</button>' : '<span class="chip">' + label + '</span>'; }
 
   /* ================= watch mode ================= */
   async function vWatch(pin) {

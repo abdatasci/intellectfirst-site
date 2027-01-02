@@ -1,0 +1,67 @@
+// Isolated UI contract tests. No network, accounts, Ably or production data.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const root = new URL('../../../', import.meta.url);
+const read = p => fs.readFileSync(new URL(p, root), 'utf8');
+const host = read('live/host.js'), player = read('live/player.js');
+const join = read('live/index.html'), hostHtml = read('live/host/index.html');
+const extract = (source, begin, end) => {
+  const i = source.indexOf(begin), j = source.indexOf(end, i);
+  assert(i >= 0 && j > i);
+  return source.slice(i, j);
+};
+let count = 0;
+const check = (v, msg) => { assert(v, msg); count++; };
+const keys = ['classic','race','gold','hack','fish','tug','boss','balloon','kart','mine','cash','match','future'];
+const L = { modeArt: k => '<svg aria-hidden="true"></svg>', MODES: Object.fromEntries(keys.map(k => [k, {name:k, icon:'x', tag:'tag'}])) };
+const CFG = {mode:'kart'};
+const cards = Function('L','CFG','esc',extract(host,'  function modeCards()', '  /* ================= setup')+'return modeCards();')(L, CFG, String);
+for (const k of keys) check(cards.split('data-v="'+k+'"').length === 2, 'unique '+k);
+check(cards.includes('data-v="kart" class="on"'), 'selected mode');
+check(cards.includes('More games'), 'future fallback');
+const status = {hidden:false,textContent:''};
+const S = {pid:'p2',st:{phase:'race',mode:'race',board:[['A',100]],you:{p2:[50,2]},teams:[]}};
+const update = Function('S','$','L','ordinal',extract(player,'  function updateStanding()', '  function teamTag()')+'return updateStanding;')(S,()=>status,{mode:()=>({power:false}),fmtN:String},n=>n+'nd');
+update(); check(status.textContent === 'Your rank: 2nd · Leader: A · 100 points','personal leaderboard');
+S.st.teams=['Blue','Gold']; S.st.tboard=[['Gold',80]]; update(); check(status.textContent.includes('Leading team: Gold'),'leading team');
+S.st.phase='lobby'; update(); check(status.hidden,'hidden in lobby');
+S.st.phase='race'; delete S.st.you.p2; update(); check(status.hidden,'hidden without player');
+const H={phase:'lobby',players:{a:{ready:false,score:123},b:{ready:false,score:44}}};
+let calls=0;
+const onPlayer=Function('H','L','save','render','push',extract(host,'  function onPlayer(', '  /* ---------- power modes')+'return onPlayer;')(H,{local:false},()=>calls++,()=>calls++,()=>calls++);
+onPlayer('ready',{pid:'a',ready:true},'a'); check(H.players.a.ready&&calls===3&&H.players.a.score===123,'ready and no score mutation');
+onPlayer('ready',{pid:'b',ready:true},'a'); check(!H.players.b.ready&&calls===3,'spoof blocked');
+onPlayer('ready',{pid:'a',ready:'yes'},'a'); check(calls===3,'invalid type');
+onPlayer('ready',{pid:'a',ready:true},'a'); check(calls===3,'idempotent');
+onPlayer('ready',{pid:'a',ready:false},'a'); check(!H.players.a.ready&&calls===6,'undo');
+for (const [name,code] of [['host',host],['player',player]]) { new Function(code); check(true,name+' syntax'); }
+check(!join.includes('user-scalable=no'),'zoom');
+check(join.includes('player.js?v=57')&&hostHtml.includes('host.js?v=68'),'versions');
+check(player.includes('if (/[?&]practice\\b/.test(location.search))'),'practice route retained');
+check(player.includes("if (S.pin && L.ls.get('live.p.' + S.pin)"),'reconnect guard retained');
+const shared = read('live/live.js');
+const actual = Function('LIVE', extract(shared,'  LIVE.MODES =', '  /* a question that starts')+'return LIVE.MODES;')({});
+const wanted = {classic:'Class Quiz',race:'Turbo Race',gold:'Treasure Hunt',hack:'Cyber Heist',fish:'Fishing Frenzy',tug:'Tug of War',boss:'Boss Battle',balloon:'Balloon Race',kart:'Kart Race',mine:'Gem Mine',cash:'Vault Heist',match:'Team Talk'};
+check(Object.keys(actual).length === Object.keys(wanted).length,'same 12 legacy mode IDs');
+for (const [key,label] of Object.entries(wanted)) check(actual[key] && actual[key].name === label, key+' public name');
+check(actual.hack.tag === 'Fictional code/vault challenge','fictional subtitle');
+check(join.includes('live.js?v=48')&&hostHtml.includes('live.js?v=48'),'shared cache version');
+check(!host.includes('Back to IF Live')&&!host.includes('<h2>IF Live</h2>'),'brand consistent');
+const draw = Function('LIVE',extract(shared,'  LIVE.modeArt =','  LIVE.MODES =')+'return LIVE.modeArt;')({});
+const drawings = Object.keys(wanted).map(draw);
+for (let i=0;i<drawings.length;i++) {
+  const img = drawings[i];
+  check(img.startsWith('<svg')&&img.endsWith('</svg>')&&img.includes('viewBox="0 0 180 84"'),'valid vector '+i);
+  check(img.includes('aria-hidden="true"')&&!/on\\w+\\s*=|<script|(?:href|src)\\s*=/i.test(img),'decorative static vector '+i);
+}
+check(new Set(drawings).size === 12,'12 distinct illustrations');
+check(draw('future') === draw('classic')&&draw('__proto__')===draw('classic'),'safe fallback');
+check(cards.split('aria-pressed="true"').length===2,'one selected accessibility state');
+check(cards.split('class="mode-art"').length===14,'all cards have art');
+check(player.includes("L.modeArt('match')")&&player.includes('class="wait-art"'),'join and room art wired');
+check(host.includes('L.modeArt(s.mode)')&&host.includes('host-hero-art'),'lobby and host art wired');
+check(join.includes('live.css?v=50')&&hostHtml.includes('live.css?v=50'),'visual stylesheet cache bump');
+const css = read('live/live.css');
+check(css.includes('#101B32')&&css.includes('#E8B94F'),'shared IF palette');
+check(css.includes('prefers-reduced-motion:reduce')&&css.includes('@media(max-width:340px)'),'responsive and reduced motion');
+console.log(count+' IF Multiplayer isolated UI checks passed.');
